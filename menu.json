@@ -1,5 +1,5 @@
 {
- "build": 87,
+ "build": 88,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4210,24 +4210,16 @@
   },
   "rules_text": [
    {
-    "en": "Delivery is priced by the distance from the shop, two ways: 🛵 Normal (in the shop's delivery rounds) or ⚡ Express (leaves as soon as it is ready, no other stop first) — the order form shows the price for your spot",
-    "th": "ค่าส่งคิดตามระยะทางจากร้าน เลือกได้ 2 แบบ: 🛵 ส่งปกติ (จัดส่งตามรอบคิวของร้าน) หรือ ⚡ ส่งด่วน (อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน) — ตอนสั่งจะเห็นราคาของจุดส่งคุณเลย"
+    "en": "Delivery is priced by the distance from the shop — you see the price for your own spot when you order",
+    "th": "ค่าส่งคิดตามระยะทางจากร้าน — ตอนสั่งจะเห็นราคาของจุดส่งคุณเลย"
    },
    {
-    "en": "Zone 1 · up to 3 km (minimum order ฿80): normal ฿16 per km · express ฿30 per km",
-    "th": "โซน 1 · ไม่เกิน 3 กม. (สั่งขั้นต่ำ ฿80): ส่งปกติ กม.ละ ฿16 · ส่งด่วน กม.ละ ฿30"
+    "en": "🛵 Normal delivery = goes out in the shop's delivery rounds",
+    "th": "🛵 ส่งปกติ = จัดส่งตามรอบคิวของร้าน"
    },
    {
-    "en": "Zone 2 · over 3 to 6 km (minimum order ฿150): normal ฿48 for the first 3 km + ฿22 per km after · express ฿90 + ฿40 per km",
-    "th": "โซน 2 · เกิน 3 ถึง 6 กม. (สั่งขั้นต่ำ ฿150): ส่งปกติ 3 กม.แรก ฿48 + ส่วนที่เกิน กม.ละ ฿22 · ส่งด่วน ฿90 + กม.ละ ฿40"
-   },
-   {
-    "en": "Zone 3 · over 6 to 9 km (minimum order ฿220): normal ฿48 for the first 3 km + ฿25 per km after · express ฿90 + ฿45 per km",
-    "th": "โซน 3 · เกิน 6 ถึง 9 กม. (สั่งขั้นต่ำ ฿220): ส่งปกติ 3 กม.แรก ฿48 + ส่วนที่เกิน กม.ละ ฿25 · ส่งด่วน ฿90 + กม.ละ ฿45"
-   },
-   {
-    "en": "Orders placed after 21:00: zone 1 normal ฿25 per km · express ฿45 — zone 2 normal ฿75 + ฿35 per km · express ฿135 + ฿60 — zone 3 normal ฿75 + ฿40 per km · express ฿135 + ฿70",
-    "th": "สั่งหลัง 21:00 น.: โซน 1 ปกติ กม.ละ ฿25 · ด่วน ฿45 — โซน 2 ปกติ ฿75 + กม.ละ ฿35 · ด่วน ฿135 + ฿60 — โซน 3 ปกติ ฿75 + กม.ละ ฿40 · ด่วน ฿135 + ฿70"
+    "en": "⚡ Express delivery = leaves as soon as it is ready — no other stop first",
+    "th": "⚡ ส่งด่วน = อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน"
    },
    {
     "en": "Zone 4 · over 9 km, or the east & south sides of the island: the shop tells you the delivery fee by chat before cooking (paid by transfer)",
@@ -4418,6 +4410,9 @@
        "type": "free",
        "items": [
         "herb",
+        "peatea",
+        "camomile",
+        "rosetea",
         "fegg"
        ],
        "min_food": 180,
@@ -4470,11 +4465,15 @@
       },
       {
        "type": "free",
+       "items": [
+        "frroll",
+        "ffries"
+       ],
        "min_food": 200,
        "hours": 48,
        "label": {
-        "en": "a small snack",
-        "th": "ของทานเล่น 1 ชุดเล็ก"
+        "en": "a small snack (fried spring rolls or French fries)",
+        "th": "ของทานเล่น 1 ชุดเล็ก (ปอเปี๊ยะทอด หรือ เฟรนช์ฟรายส์)"
        }
       }
      ]
