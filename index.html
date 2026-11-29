@@ -24,6 +24,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>   /* a normal browser gets the class "web" before anything is drawn (opened from Telegram's keyboard button the initData is EMPTY, so that cannot be the test: the platform is "unknown" only in a plain browser) */
+  if (!(window.Telegram && Telegram.WebApp && Telegram.WebApp.platform && Telegram.WebApp.platform !== "unknown")) document.documentElement.classList.add("web");
+  document.documentElement.classList.add("js");   /* scripts run: the parts that wait for the menu may wait unseen (with scripts off nothing is held back) */
+</script>
 <style>
   /* Woodstock colours: brown, green, yellow, red on warm cream */
   :root {
@@ -57,7 +61,7 @@
   .hero.haslogo .facts { justify-content: center; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; }
   .facts span { background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 5px 11px; font-size: 13px; }
-  .home { padding: 0 16px; }
+  .home { padding: 22px 16px 0; }
   .points {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px;
     background: var(--yellow); color: var(--brown); border-radius: 16px; padding: 12px 16px;
@@ -434,7 +438,8 @@
   /* build 72: each part of the home page carries its own space above and below (--sec), and a band keeps the same space
      outside its edge. So one part meets the next 28px apart on a phone, 40px on a wide screen, and no picture, box or
      heading sits on the edge of its own section (before, the headings' and the tiles' margins did this from outside) */
-  .home { max-width: var(--wrap); margin: 0 auto; --sec: 14px; }
+  .home { max-width: var(--wrap); margin: -22px auto 0; --sec: 14px; min-height: 100vh; }   /* it starts 22px under the photo's edge and its own top padding (22px) gives that back: the gold strip tucks into it, so the box never moves when the strip appears · at least a screen: before the menu arrives the page's last line waits under the screen's edge */
+  html.js .home:not(.ready) > section { visibility: hidden; }   /* empty until the menu is there: no band or heading shows, and none is seen moving when the parts above it fill */
   .home > section { padding: var(--sec) 0; }
   .sec { margin: 0 2px 12px; font-size: 24px; font-weight: 600; color: var(--brown); display: flex; align-items: center; gap: 10px; }
   .sec::before { content: ""; width: 26px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); }
@@ -507,7 +512,7 @@
     .hero p { font-size: 18px; }
     .openmenu { flex: 0 0 auto; padding: 18px 34px; font-size: 24px; } .ghost { padding: 18px 30px; font-size: 18px; }
     .openmenu:hover { box-shadow: 0 14px 34px rgba(46, 125, 50, .6); transform: translateY(-1px); } .ghost:hover { background: rgba(255, 255, 255, .12); }
-    .home { padding: 0 28px; --sec: 20px; }
+    .home { padding: 22px 28px 0; --sec: 20px; }
     .sec { font-size: 24px; }
     .feats { grid-template-columns: repeat(4, 1fr); gap: 18px; } .feat { padding: 22px 20px; }
     .feat:hover, .cattile:hover, .tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
@@ -859,6 +864,7 @@
   /* hero: is the kitchen open right now */
   .hero .opennow { display: inline-flex; align-self: flex-start; width: auto; align-items: center; gap: 8px; margin: 12px 0 16px; padding: 7px 14px; border-radius: 999px; background: rgba(20,16,12,.6); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; }
   .hero .opennow.hide { display: none; }
+  .hero .opennow.wait { visibility: hidden; }
   .opennow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5bd06a; }
   .opennow.shut::before { background: #e0a43a; }
   /* a member is greeted under the hero: points and the bar to the next one */
@@ -1174,6 +1180,7 @@
   }
   /* the loading screen: first visit only */
   .splash.gone { display: none; }
+  html.web .welcome { display: none; }   /* the "enter the shop" screen is Telegram's: the website opens on its own home page */
 </style>
 </head>
 <body>
@@ -1216,11 +1223,12 @@
   <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><b id="tabMap"></b></button>
   <button data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><b id="tabCard"></b><i class="tdot hide" id="tabDot"></i></button>
 </nav>
+<script>try { if (document.documentElement.classList.contains("web") && localStorage.getItem("ws_acttab") === "1") document.getElementById("tabActBtn").classList.remove("hide"); } catch (e) {}</script>   <!-- the tab this phone saw last time is there from the start (the menu file has the last word) -->
 
 <!-- ============ home ============ -->
 <main id="home">
-  <header class="hero">
-    <img class="heroimg hide" id="shopPhoto" alt="">
+  <header class="hero haslogo">   <!-- what does not depend on the menu file is here from the start (logo, photo, the kind of place, the button), so nothing moves when the menu arrives -->
+    <img class="heroimg" id="shopPhoto" alt="" src="shop.jpg" fetchpriority="high" onerror="this.classList.add('hide')">
     <div class="heroshade"></div>
     <div class="heroin">
       <div class="row1">
@@ -1228,12 +1236,12 @@
 
         <div class="lang"><button data-lang="th">ไทย</button><button data-lang="en">EN</button></div>
       </div>
-      <img class="logo hide" id="logo" alt="">
-      <h1 class="htitle"><span id="shop">Woodstock</span><span class="hkind" id="about"></span></h1>
+      <img class="logo" id="logo" alt="" src="logo.png" width="560" height="583" onerror="this.classList.add('hide')">
+      <h1 class="htitle"><span id="shop">Woodstock</span><span class="hkind" id="about">อาหารไทย กาแฟ และสมูทตี้ · เกาะพะงัน</span></h1>
 
       <div class="facts"><span id="hours"></span><span id="address"></span></div>
-      <span class="opennow hide" id="openNow"></span>
-      <div class="cta"><button class="openmenu" id="openMenu"></button></div>
+      <span class="opennow wait" id="openNow">&nbsp;</span>   <!-- its place is kept until the menu says whether the kitchen is open -->
+      <div class="cta"><button class="openmenu" id="openMenu">🍽 ดูเมนู</button></div>
     </div>
   </header>
   <div class="home">
@@ -1463,10 +1471,7 @@
 
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
-// Opened from the keyboard button, Telegram gives an EMPTY initData, so that can't
-// be the test. The platform is "unknown" only in a plain browser.
-const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
-if (!inTelegram) document.documentElement.classList.add("web");   // a normal browser: no member card, order goes out by chat app / phone
+const inTelegram = !document.documentElement.classList.contains("web");   // decided in the head, before the page is drawn (a normal browser: no member card, order goes out by chat app / phone)
 if (tg) {
   tg.ready(); tg.expand();
   try { tg.setHeaderColor("#4e342e"); tg.setBackgroundColor("#fbf5e6"); } catch (e) {}
@@ -1754,7 +1759,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 86;
+const BUILD = 87;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2032,11 +2037,11 @@ function renderHome() {
   const a = menu.about || {};
   $("shop").textContent = tr(menu.shop_name) || "Woodstock";
   $("about").textContent = tr(a.text);
-  const logo = $("logo");   // the shop's logo: webapp/<about.logo>; the header simply stays text-only without it
-  if (a.logo && !logo.dataset.done) {
+  const logo = $("logo");   // the shop's logo stands in the page from the start (logo.png); the catalog may name another file (about.logo), or none: then the header is text-only
+  if (!logo.dataset.done) {
     logo.dataset.done = "1";
-    logo.onload = () => { logo.classList.remove("hide"); document.querySelector(".hero").classList.add("haslogo"); };
-    logo.src = a.logo;
+    if (!a.logo) { logo.classList.add("hide"); document.querySelector(".hero").classList.remove("haslogo"); }
+    else if (logo.getAttribute("src") !== a.logo) logo.src = a.logo;
   }
   $("hours").textContent = "🕘 " + tr(a.hours); $("hours").classList.toggle("hide", !tr(a.hours));
   $("address").textContent = "📍 " + tr(a.address); $("address").classList.toggle("hide", !tr(a.address));
@@ -2046,9 +2051,10 @@ function renderHome() {
   $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม";
   $("pointsGo").textContent = t().pointsGo;
   drawBar("home");
-  const ph = $("shopPhoto");   // the shop's own photo: webapp/<about.photo>
-  if (a.photo && !ph.dataset.done) { ph.dataset.done = "1"; ph.onload = () => ph.classList.remove("hide"); ph.src = a.photo; }
-  $("openMenu").textContent = t().openMenu; $("heroMap").textContent = t().heroMap;
+  const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (shop.jpg; about.photo may name another file, or none)
+  if (!ph.dataset.done) { ph.dataset.done = "1"; if (!a.photo) ph.classList.add("hide"); else if (ph.getAttribute("src") !== a.photo) ph.src = a.photo; }
+  $("heroMap").textContent = t().heroMap;
+  document.querySelector(".home").classList.add("ready");   // the parts under the first screen are filled: they may show
   $("whoTitle").textContent = tr(a.intro_title) || t().whoTitle; $("howTitle").textContent = t().howTitle;   // the owner's own heading ("Our Roots") when the catalog has one
   $("whoLead").textContent = tr(a.intro) || ""; $("whoLead").classList.toggle("hide", !tr(a.intro));   // the shop's story in the owner's words (about.intro in catalog.json; an empty line parts the paragraphs)
   const sign = $("whoSign"), signed = tr(a.intro_sign) || "";   // under the story: line 1 the motto, the rest who signs (about.intro_sign)
@@ -2976,7 +2982,7 @@ function applyLang() {
   $("featsTitle").textContent = lang === "en" ? "Food categories" : "หมวดอาหาร";
   $("tabbar").setAttribute("aria-label", lang === "en" ? "Main menu" : "เมนูหลัก");
   setTimeout(a11yNames, 0);
-  $("wenter").textContent = t().enter; $("wchoose").textContent = t().chooseLang;
+  $("wenter").textContent = t().enter; $("wchoose").textContent = t().chooseLang; $("openMenu").textContent = t().openMenu;
   $("tabHome").textContent = t().tabHome; $("tabMenu").textContent = t().tabMenu; $("tabMap").textContent = t().tabMap; $("tabCard").textContent = t().tabCard; $("tabAct").textContent = t().act.tab;
   $("search").placeholder = t().search;
   $("sheetTitle").textContent = t().cart; $("sheetClose").textContent = t().close;
@@ -2992,7 +2998,7 @@ function applyLang() {
   if (!menu) return;
   $("discLabel").textContent = t().discount; $("nightLabel").textContent = t().nightFee;
   renderHome(); renderCard(); renderMenu(); renderMap(); refresh();
-  $("tabActBtn").classList.toggle("hide", !actCfg()); renderActHome(); renderAct();   // the activities page: there once the owner has switched it on
+  $("tabActBtn").classList.toggle("hide", !actCfg()); LS.set("ws_acttab", actCfg() ? 1 : 0); renderActHome(); renderAct();   // the activities page: there once the owner has switched it on
 }
 
 document.querySelectorAll(".lang button, .wlangs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; applyLang(); });
@@ -3971,7 +3977,6 @@ fetch("menu.json?t=" + Date.now(), { cache: "no-store" })
     applyLang(); show("home"); splashOff();
     if (scanGot && actCfg()) openAct("all", "home");   // opened by an event's QR (the phone's own camera): straight to the event
     if (!inTelegram) {   // the website opens on its own home page (no "enter the shop" screen); the member's name comes back
-      $("welcome").classList.add("hide");
       if (acct) member.n = member.n || acct.n;
       pollOrders();
     }
