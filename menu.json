@@ -353,6 +353,15 @@
       }
      ],
      "img": "img/seeew.jpg"
+    },
+    {
+     "id": "soyshrimp",
+     "name": {
+      "en": "Stir-fried rice vermicelli with shrimp in soy sauce",
+      "th": "ผัดหมี่กุ้งซีอิ๊ว"
+     },
+     "price": 100,
+     "img": "img/soyshrimp.jpg"
     }
    ]
   },
@@ -1150,18 +1159,6 @@
      "img": "img/curryp.jpg",
      "tags": [
       "spicy"
-     ]
-    },
-    {
-     "id": "soyshrimp",
-     "name": {
-      "en": "Stir-fried shrimp in soy sauce",
-      "th": "กุ้งผัดซีอิ๊ว"
-     },
-     "price": 100,
-     "img": "img/soyshrimp.jpg",
-     "no_mods": [
-      "sp"
      ]
     },
     {
