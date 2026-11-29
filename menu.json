@@ -1,5 +1,5 @@
 {
- "build": 91,
+ "build": 92,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4357,6 +4357,20 @@
   },
   "amenities": [
    {
+    "icon": "👨‍🍳",
+    "label": {
+     "en": "Great food",
+     "th": "อาหารอร่อย"
+    }
+   },
+   {
+    "icon": "😊",
+    "label": {
+     "en": "Friendly people",
+     "th": "คนอารมณ์ดี"
+    }
+   },
+   {
     "icon": "📶",
     "label": {
      "en": "Free Wi-Fi",
@@ -4368,6 +4382,20 @@
     "label": {
      "en": "Power outlets",
      "th": "ปลั๊กไฟ"
+    }
+   },
+   {
+    "icon": "🛵",
+    "label": {
+     "en": "Delivered to you",
+     "th": "ส่งถึงที่พัก"
+    }
+   },
+   {
+    "icon": "📅",
+    "label": {
+     "en": "Book a table",
+     "th": "จองโต๊ะได้"
     }
    }
   ]
