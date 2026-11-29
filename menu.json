@@ -4398,6 +4398,12 @@
      "th": "จองโต๊ะได้"
     }
    }
+  ],
+  "gallery": [
+   "gallery/shop1.jpg",
+   "gallery/shop2.jpg",
+   "gallery/shop3.jpg",
+   "gallery/shop4.jpg"
   ]
  },
  "delivery_rules": {
