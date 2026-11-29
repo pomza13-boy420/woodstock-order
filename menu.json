@@ -1,5 +1,5 @@
 {
- "build": 90,
+ "build": 91,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -125,6 +125,22 @@
        "price": 100
       },
       {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
        "id": "p",
        "name": {
         "en": "Pork",
@@ -167,6 +183,22 @@
        "price": 100
       },
       {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
        "id": "p",
        "name": {
         "en": "Pork",
@@ -205,6 +237,22 @@
        "name": {
         "en": "Vegetable",
         "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
        },
        "price": 80
       },
@@ -264,6 +312,22 @@
        "price": 80
       },
       {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
        "id": "p",
        "name": {
         "en": "Pork",
@@ -302,6 +366,9 @@
     "en": "Steamed rice +20 · roti +30 — add them to your order.",
     "th": "ข้าวสวย +20 · โรตี +30 — สั่งเพิ่มได้ครับ"
    },
+   "mods": [
+    "sp"
+   ],
    "addons": [
     "rice",
     "rotiside"
@@ -319,6 +386,22 @@
        "name": {
         "en": "Vegetable",
         "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
        },
        "price": 100
       },
@@ -347,7 +430,10 @@
        "price": 120
       }
      ],
-     "img": "img/tomyum.jpg"
+     "img": "img/tomyum.jpg",
+     "tags": [
+      "spicy"
+     ]
     },
     {
      "id": "massaman",
@@ -365,6 +451,22 @@
        "name": {
         "en": "Vegetable",
         "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
        },
        "price": 100
       },
@@ -415,6 +517,22 @@
        "price": 100
       },
       {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
        "id": "p",
        "name": {
         "en": "Pork",
@@ -439,7 +557,10 @@
        "price": 150
       }
      ],
-     "img": "img/green.jpg"
+     "img": "img/green.jpg",
+     "tags": [
+      "spicy"
+     ]
     },
     {
      "id": "pumpkin",
@@ -453,6 +574,22 @@
        "name": {
         "en": "Vegetable",
         "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
        },
        "price": 100
       },
@@ -499,7 +636,10 @@
       "th": "พะแนง"
      },
      "price": 80,
-     "img": "img/panang.jpg"
+     "img": "img/panang.jpg",
+     "tags": [
+      "spicy"
+     ]
     },
     {
      "id": "clearsoup",
@@ -541,7 +681,10 @@
        "price": 100
       }
      ],
-     "img": "img/clearsoup.jpg"
+     "img": "img/clearsoup.jpg",
+     "no_mods": [
+      "sp"
+     ]
     }
    ]
   },
@@ -555,6 +698,9 @@
     "en": "Steamed rice +20 — add it to your order (Pad Krapow comes with rice; fried rice needs none).",
     "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ผัดกะเพรารวมข้าวแล้ว · ข้าวผัดไม่ต้องเพิ่ม)"
    },
+   "mods": [
+    "sp"
+   ],
    "addons": [
     "rice"
    ],
@@ -571,6 +717,22 @@
        "name": {
         "en": "Vegetable",
         "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
        },
        "price": 80
       },
@@ -600,6 +762,9 @@
       }
      ],
      "img": "img/frice.jpg",
+     "no_mods": [
+      "sp"
+     ],
      "no_addons": true
     },
     {
@@ -618,6 +783,22 @@
        "price": 80
       },
       {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
        "id": "p",
        "name": {
         "en": "Pork",
@@ -642,7 +823,10 @@
        "price": 120
       }
      ],
-     "img": "img/brocc.jpg"
+     "img": "img/brocc.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "ginger",
@@ -660,6 +844,22 @@
        "price": 80
       },
       {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
        "id": "p",
        "name": {
         "en": "Pork",
@@ -684,7 +884,10 @@
        "price": 120
       }
      ],
-     "img": "img/ginger.jpg"
+     "img": "img/ginger.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "mush",
@@ -702,53 +905,10 @@
        "price": 80
       },
       {
-       "id": "p",
+       "id": "t",
        "name": {
-        "en": "Pork",
-        "th": "หมู"
-       },
-       "price": 100
-      },
-      {
-       "id": "c",
-       "name": {
-        "en": "Chicken",
-        "th": "ไก่"
-       },
-       "price": 100
-      },
-      {
-       "id": "s",
-       "name": {
-        "en": "Shrimp",
-        "th": "กุ้ง"
-       },
-       "price": 120
-      }
-     ],
-     "img": "img/mush.jpg"
-    },
-    {
-     "id": "cashew",
-     "name": {
-      "en": "Chicken with cashew nuts",
-      "th": "ไก่ผัดเม็ดมะม่วง"
-     },
-     "price": 100,
-     "img": "img/cashew.jpg"
-    },
-    {
-     "id": "kale",
-     "name": {
-      "en": "Stir-fried baby kale",
-      "th": "ผัดผักแขนง"
-     },
-     "options": [
-      {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
+        "en": "Tofu",
+        "th": "เต้าหู้"
        },
        "price": 80
       },
@@ -777,7 +937,83 @@
        "price": 120
       }
      ],
-     "img": "img/kale.jpg"
+     "img": "img/mush.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "cashew",
+     "name": {
+      "en": "Chicken with cashew nuts",
+      "th": "ไก่ผัดเม็ดมะม่วง"
+     },
+     "price": 100,
+     "img": "img/cashew.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "kale",
+     "name": {
+      "en": "Stir-fried baby kale",
+      "th": "ผัดผักแขนง"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/kale.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "larb",
@@ -826,6 +1062,9 @@
      "img": "img/larb.jpg",
      "addons": [
       "larbxl"
+     ],
+     "tags": [
+      "spicy"
      ]
     },
     {
@@ -848,6 +1087,22 @@
        "name": {
         "en": "Vegetable",
         "th": "ผัก"
+       },
+       "price": 60
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 60
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
        },
        "price": 60
       },
@@ -880,6 +1135,9 @@
      "no_addons": true,
      "addons": [
       "fegg"
+     ],
+     "tags": [
+      "spicy"
      ]
     },
     {
@@ -889,7 +1147,10 @@
       "th": "ผัดพริกแกง"
      },
      "price": 80,
-     "img": "img/curryp.jpg"
+     "img": "img/curryp.jpg",
+     "tags": [
+      "spicy"
+     ]
     },
     {
      "id": "soyshrimp",
@@ -898,7 +1159,10 @@
       "th": "กุ้งผัดซีอิ๊ว"
      },
      "price": 100,
-     "img": "img/soyshrimp.jpg"
+     "img": "img/soyshrimp.jpg",
+     "no_mods": [
+      "sp"
+     ]
     }
    ]
   },
@@ -1427,7 +1691,8 @@
    },
    "mods": [
     "s",
-    "i"
+    "i",
+    "mk"
    ],
    "items": [
     {
@@ -1437,7 +1702,10 @@
       "th": "เอสเพรสโซ"
      },
      "price": 40,
-     "img": "img/esp.jpg"
+     "img": "img/esp.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "desp",
@@ -1446,7 +1714,10 @@
       "th": "ดับเบิลเอสเพรสโซ"
      },
      "price": 60,
-     "img": "img/desp.jpg"
+     "img": "img/desp.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "amer",
@@ -1472,7 +1743,10 @@
        "price": 55
       }
      ],
-     "img": "img/amer.jpg"
+     "img": "img/amer.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "capp",
@@ -1559,7 +1833,10 @@
       "th": "คาราเมลโคโคนัท (เย็น)"
      },
      "price": 60,
-     "img": "img/carcoco.jpg"
+     "img": "img/carcoco.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "carcof",
@@ -1581,7 +1858,10 @@
       "th": "ออเรนจ์เอสเพรสโซ (เย็น)"
      },
      "price": 60,
-     "img": "img/orangeesp.jpg"
+     "img": "img/orangeesp.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "yuzu",
@@ -1594,7 +1874,10 @@
       "en": "A shot of espresso poured over yuzu and sparkling soda on ice. Bright Japanese citrus against the bitterness of coffee — very refreshing."
      },
      "price": 60,
-     "img": "img/yuzu.jpg"
+     "img": "img/yuzu.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "mochamint",
@@ -1630,7 +1913,10 @@
       "th": "เอสเพรสโซมะพร้าว (เย็น)"
      },
      "price": 60,
-     "img": "img/espcoco.jpg"
+     "img": "img/espcoco.jpg",
+     "no_mods": [
+      "mk"
+     ]
     },
     {
      "id": "hmocha",
@@ -3850,6 +4136,81 @@
      "price": 20
     }
    ]
+  },
+  "sp": {
+   "label": {
+    "en": "Spice level (optional)",
+    "th": "ระดับความเผ็ด (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "0",
+     "label": {
+      "en": "Not spicy",
+      "th": "ไม่เผ็ด"
+     },
+     "tag": {
+      "en": "NOT SPICY",
+      "th": "ไม่เผ็ด"
+     }
+    },
+    {
+     "id": "1",
+     "label": {
+      "en": "A little spicy",
+      "th": "เผ็ดน้อย"
+     },
+     "tag": {
+      "en": "a little spicy",
+      "th": "เผ็ดน้อย"
+     }
+    },
+    {
+     "id": "3",
+     "label": {
+      "en": "Thai spicy",
+      "th": "เผ็ดไทย"
+     },
+     "tag": {
+      "en": "THAI SPICY",
+      "th": "เผ็ดไทย"
+     }
+    }
+   ]
+  },
+  "mk": {
+   "label": {
+    "en": "Other milk (optional)",
+    "th": "เปลี่ยนนม (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "ot",
+     "label": {
+      "en": "Oat milk",
+      "th": "นมโอ๊ต"
+     },
+     "tag": {
+      "en": "OAT MILK",
+      "th": "นมโอ๊ต"
+     },
+     "price": 20
+    },
+    {
+     "id": "al",
+     "label": {
+      "en": "Almond milk",
+      "th": "นมอัลมอนด์"
+     },
+     "tag": {
+      "en": "ALMOND MILK",
+      "th": "นมอัลมอนด์"
+     },
+     "price": 20
+    }
+   ]
   }
  },
  "groups": [
@@ -3993,7 +4354,23 @@
   "intro_sign": {
    "th": "We Stay True • Stay Together\nป๋อม & Woodstock crew",
    "en": "We Stay True • Stay Together\nPom & the Woodstock crew"
-  }
+  },
+  "amenities": [
+   {
+    "icon": "📶",
+    "label": {
+     "en": "Free Wi-Fi",
+     "th": "Wi-Fi ฟรี"
+    }
+   },
+   {
+    "icon": "🔌",
+    "label": {
+     "en": "Power outlets",
+     "th": "ปลั๊กไฟ"
+    }
+   }
+  ]
  },
  "delivery_rules": {
   "shop": [
