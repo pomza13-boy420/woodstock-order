@@ -128,7 +128,7 @@
   .mcard .pts b { font-size: 34px; margin-right: 6px; }
   .mcard .dates { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 13px; }
   .mcard .dates b { display: block; font-size: 13px; }
-  .tiernote { font-size: 13px; color: var(--hint); margin: 10px 2px 0; }
+  .tiernote { font-size: 13px; color: var(--hint); margin: 10px 0 0; }
   .tiernote .outlink, .empty .outlink { padding: 6px 2px; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }   /* "sign out": a small text link in the line, not a button */
   .reward { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
   .reward:first-of-type { border-top: 0; }
@@ -237,7 +237,7 @@
   .tl li.bad::before { background: var(--red); border-color: var(--red); }
   .onote { font-size: 13px; color: var(--hint); margin-top: 8px; }
   #profBox p { margin: 4px 0 10px; font-size: 13px; color: var(--hint); line-height: 1.45; }
-  #profBox .txt { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); }
+  #profBox .txt, .coderow .txt { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); }
   #profBox .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
   #profBox .pbtn { flex: 1 1 140px; padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #fff; background: var(--green); }
   #profBox .ptabs { display: flex; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: #efeae1; }
@@ -611,8 +611,8 @@
     .tabbar button.on svg { stroke-width: 2; }
     /* room for the bar under every page's last line or button */
     body { padding-bottom: 0; }
-    #home, #menuView, #cardView, #mapView { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-    body:has(.bar.show) #home, body:has(.bar.show) #menuView, body:has(.bar.show) #cardView, body:has(.bar.show) #mapView {
+    #home, #menuView, #cardView, #mapView, #actView { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+    body:has(.bar.show) #home, body:has(.bar.show) #menuView, body:has(.bar.show) #cardView, body:has(.bar.show) #mapView, body:has(.bar.show) #actView {
       padding-bottom: calc(156px + env(safe-area-inset-bottom)); }   /* the cart button floats above the bar: room for it too */
     .bar { bottom: calc(74px + env(safe-area-inset-bottom)); }
   }
@@ -623,10 +623,11 @@
     .tabbar button.on b { font-weight: 700; }
   }
   /* profile page: quiet inputs, one green button, an outline for signing out */
-  .cardview > * + * { margin-top: 16px; }
+  .cardview > * + *, .actside > * + * { margin-top: 16px; }
+  .actside > :first-child { margin-top: 0; }   /* the wrapper's own space is enough */
   .cardview > .tiernote { margin-top: 10px; }
-  #profBox .txt { background: #FAF8F5; border: 1px solid #DCD6CD; border-radius: 12px; }
-  #profBox .txt:focus { outline: none; border-color: #2D5A27; }
+  #profBox .txt, .coderow .txt { background: #FAF8F5; border: 1px solid #DCD6CD; border-radius: 12px; }
+  #profBox .txt:focus, .coderow .txt:focus { outline: none; border-color: #2D5A27; }
   #profBox .pbtn { background: #2D5A27; color: #fff; border: 0; }
   #profBox .pbtn.plain { background: transparent; color: #1E1B18; border: 1px solid #1E1B18; }
   /* member card: espresso with cream type, more air, and both dates always inside the card */
@@ -730,6 +731,15 @@
   .prepay .ppbtn { width: 100%; margin-top: 10px; padding: 13px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
   .prepay .ppbtn:disabled { opacity: .6; cursor: default; }
   .paywarn { margin: 10px 0 4px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--sun); background: var(--cream); color: var(--text); font-size: 16px; line-height: 1.45; }
+  /* the two ways a delivery rides out: its name, tag and what it means on the left, its price for this pin on the right */
+  .choice.spd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; text-align: left; }
+  .spd .spdmain { flex: 1 1 auto; min-width: 0; }
+  .spd .spdhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .spd .tag { padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--green); color: #fff; }
+  .spd .tag.orange { background: var(--sun); color: var(--night); }
+  .spd .spdprice { flex: none; font-size: 18px; font-weight: 600; white-space: nowrap; }
+  .spd .spdprice s { margin-right: 6px; font-size: 13px; font-weight: 400; opacity: .7; }
+  .choice:disabled { opacity: .5; }   /* a way that cannot be chosen here: the line under it says why */
   .ipanel .shutbar { margin: 6px 0 10px; padding: 10px 12px; border-radius: 12px; background: #f3efe7; color: var(--text); font-size: 16px; font-weight: 600; }
   .ipanel .storygo { display: block; width: 100%; margin-top: 16px; padding: 14px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
   .ipanel .storyclose { display: block; width: 100%; margin-top: 14px; padding: 13px; border-radius: 999px; border: 1px solid var(--text); background: transparent; color: var(--text); font-size: 16px; font-weight: 600; }
@@ -852,11 +862,11 @@
   .opennow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5bd06a; }
   .opennow.shut::before { background: #e0a43a; }
   /* a member is greeted under the hero: points and the bar to the next one */
-  .hello { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font-size: 16px; text-align: left; cursor: pointer; }
+  .hello, .arow { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font-size: 16px; text-align: left; cursor: pointer; }
   .hello .hm { font-weight: 600; white-space: nowrap; }
   .hello .hbar { flex: 1 1 auto; height: 6px; border-radius: 999px; background: #ece6db; overflow: hidden; min-width: 40px; }
   .hello .hbar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
-  .hello .hgo { color: var(--green); font-size: 13px; font-weight: 600; white-space: nowrap; margin-left: auto; }   /* stays right also without the bar */
+  .hello .hgo, .arow .hgo { color: var(--green); font-size: 13px; font-weight: 600; white-space: nowrap; margin-left: auto; }   /* stays right also without the bar */
   /* "earlier orders" / "all rewards": quiet, not a main action */
   #orderList .morebtn, #rewards .morebtn { width: 100%; margin-top: 10px; padding: 11px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--green); font-size: 16px; font-weight: 600; box-shadow: none; }
   /* the strip: one still line, no running text */
@@ -875,6 +885,7 @@
     .bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
   }
   nav#tabbar.tabbar button:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 12px; }
+  @media (max-width: 359px) { nav#tabbar.tabbar button svg { padding: 4px 12px; } }   /* build 83: five tabs on a 320px phone */
   /* the small signs on the tabs */
   .tabbar .tcount, .tabbar .tdot { position: absolute; font-style: normal; pointer-events: none; }
   .tabbar .tcount { top: 4px; left: calc(50% + 8px); min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--green); color: #fff; font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; border: 2px solid #fff; }
@@ -1058,6 +1069,109 @@
   .cardview .box > h3 { font-family: var(--script); font-weight: 400; font-size: 22px; letter-spacing: 0; line-height: 1.2; }
   .mcard, .mcard.silver, .mcard.gold { background: var(--night); }
   .mcard .shop { font-family: var(--script); font-size: 30px; line-height: 1; letter-spacing: 0; text-transform: none; opacity: 1; color: var(--cream); }
+  /* ---- build 83: the activities page (the check-in board, the mini-events, the tickets) ----
+     It is a member page like the card: the same column, the same boxes, the page's name in the sign's script.
+     The board is seven small boxes (4 + 3 on a phone, the seventh double; one row on a computer): done = green
+     line, today's = the night colour of the member card, the rest wait in grey. */
+  #actTitle { font-family: var(--script); font-weight: 400; font-size: 30px; letter-spacing: 0; line-height: 1.15; margin: 0 0 4px; color: var(--brown); }
+  .cigrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+  .ciday { display: grid; gap: 2px; align-content: start; justify-items: center; min-height: 100px; padding: 10px 2px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--bg); color: var(--text); text-align: center; font-size: 13px; line-height: 1.3; }
+  .ciday:last-child { grid-column: span 2; }
+  .ciday .cid { font-weight: 500; color: var(--hint); }
+  .ciday .cit { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .ciday .cis { margin-top: 2px; font-weight: 600; color: var(--hint); }
+  .ciday.done { background: var(--card); border-color: var(--green); }
+  .ciday.done .cis { color: var(--green); }
+  .ciday.now { background: var(--night); border-color: var(--night); color: var(--cream); }
+  .ciday.now .cid, .ciday.now .cis { color: var(--sun); }
+  .ciday.sel { box-shadow: 0 0 0 2px var(--text); }
+  .ciday.now.sel { box-shadow: 0 0 0 2px var(--sun); }
+  .cinow { margin: 14px 0 0; font-size: 16px; line-height: 1.45; }
+  .cinow b { font-weight: 600; }
+  .cinow small { display: block; font-size: 16px; color: var(--hint); }
+  .cibtns { display: grid; gap: 8px; margin-top: 12px; }
+  .cibtns .morebtn { margin-top: 0; }
+  .cibtns .wait { padding: 13px 14px; border-radius: 14px; background: var(--bg); text-align: center; font-size: 16px; }
+  .cibtns .wait b, .cirule b, .evtag b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .box p.cirule { margin: 10px 0 0; }   /* the rule is a sentence to read: the box's own 16px, in ink */
+  .evrow { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .evrow:first-child { border-top: 0; padding-top: 6px; }
+  .evrow:last-child { padding-bottom: 2px; }
+  .evhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px; font-weight: 600; }
+  .evtag { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; }
+  .evtag.live { border-color: var(--green); background: var(--green); color: #fff; }
+  .evtag.vip { border-color: var(--sun); background: var(--sun); color: var(--night); }
+  .evrow p { margin: 0; color: var(--hint); }
+  .evrow p.evgive { font-weight: 600; color: var(--text); }
+  .evrow p.slipmsg { margin-top: 4px; color: var(--text); } .evrow p.slipmsg.ok { color: var(--green); } .evrow p.slipmsg.bad { color: var(--red); }
+  .evcta { display: grid; gap: 8px; margin-top: 6px; }
+  .evbtn { min-height: 46px; padding: 11px 18px; border-radius: 999px; background: var(--green); color: #fff; font-size: 16px; font-weight: 600; }
+  .evbtn.plain { background: transparent; color: var(--text); border: 1px solid var(--text); }
+  .evbtn:disabled, .cibtns .morebtn:disabled { opacity: .5; }
+  .evstate, .evrow p.evstate { font-size: 16px; font-weight: 600; color: var(--green); }
+  .stamps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .pips { display: block; flex: none; color: var(--text); }
+  .box ul.wallet { list-style: none; margin: 0; padding: 0; font-size: 16px; }
+  .box ul.wallet li { margin: 0; border-top: 1px solid var(--line); }
+  .box ul.wallet li:first-child { border-top: 0; }
+  .box ul.wallet li.more { padding: 12px 0; font-weight: 600; }   /* "and N more": a line, nothing to press */
+  .wallet .wline { display: block; font-weight: 400; }             /* a ticket's terms and its last day: lines to read, 16px */
+  .wallet .wline.dim { color: var(--hint); }
+  .wallet .wline.soon { font-weight: 600; color: var(--red); }
+  .codebox { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .codebox label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+  .coderow { display: grid; gap: 8px; }
+  .coderow .txt { min-width: 0; margin: 0; text-transform: uppercase; }
+  .mlinks { display: grid; gap: 8px; margin-top: 14px; }
+  .mlinks .arow { margin-top: 0; }
+  .arow .hm { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+  .arow .hm small { display: block; font-size: 13px; font-weight: 400; color: var(--hint); }
+  .arow .hm small.live { font-weight: 600; color: var(--green); }
+  .arow .hm .pips { margin: 6px 0 4px; }
+  .acthome { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .acthome .arow, .wallet .arow { margin: 0; border: 0; border-radius: 0; background: none; }   /* a flat row to press: the words, and where it leads at the right */
+  .acthome .arow { min-height: 44px; padding: 0; }
+  .wallet .arow { min-height: 64px; padding: 12px 0; }
+  .scanview { position: fixed; inset: 0; z-index: 85; display: grid; grid-template-rows: 1fr auto; background: #000; }
+  .scanview video { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .scanview .scanbar { display: grid; gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); font-size: 16px; text-align: center; }
+  .choice.tixnow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px; text-align: left; }
+  .choice.tixnow:disabled { opacity: 1; }   /* nothing to pick between: the row only says what is on */
+  .tixnow b { flex: none; font-size: 13px; font-weight: 600; color: var(--green); white-space: nowrap; }
+  #tixFree { margin-top: 8px; } #tixBtns { margin-top: 8px; }
+  .sheettip { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--green); font-size: 13px; font-weight: 600; }
+  .sheettip p { margin: 0; } .sheettip p + p { margin-top: 4px; }
+  .toast { position: fixed; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto; max-width: 480px; padding: 12px 16px; border-radius: 14px;
+    background: var(--night); color: var(--cream); font-size: 16px; text-align: center; }
+  .acthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .acthead .tlogo { flex: none; width: 40px; height: auto; }
+  .spd.on .tag:not(.orange) { background: var(--cream); color: var(--night); }   /* on the chosen (dark) card the green tag had no edge */
+  .reward button { min-height: 44px; }
+  @media (max-width: 359px) { .cigrid { grid-template-columns: repeat(3, 1fr); } .ciday:last-child { grid-column: span 3; } }   /* a 320px phone: three wider boxes a row, the seventh a row of its own */
+  @media (min-width: 900px) { .acthead .tlogo { display: none; } }
+  @media (hover: hover) {
+    .evbtn:not(.plain):not(:disabled):hover { background: #244A20; }
+    .evbtn.plain:hover { background: rgba(30, 27, 24, .06); }
+    .mlinks .arow:hover { transform: translateY(-2px); }
+    .acthome .arow:hover .hgo, .wallet .arow:hover .hgo { text-decoration: underline; text-underline-offset: 3px; }
+    .ciday:not(.now):hover { border-color: #CFC9BF; }
+  }
+  @media (min-width: 900px) {
+    .cigrid { grid-template-columns: repeat(7, 1fr); } .ciday:last-child { grid-column: auto; }
+    .cibtns, .evcta { grid-auto-flow: column; justify-content: start; }
+    .cibtns .morebtn { width: auto; padding-left: 28px; padding-right: 28px; }
+    .cibtns .wait { text-align: start; }
+    .coderow { grid-template-columns: minmax(0, 1fr) auto; }
+    .acthome { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+  }
+  @media (min-width: 1100px) {   /* a wide screen: the whole content width; the board and the events left, the wallet and what is coming right (the last row takes up what a long wallet needs) */
+    .cardview.wide { max-width: var(--wrap); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 20px; align-items: start; }
+    .cardview.wide > * { grid-column: 1; }
+    .cardview.wide > .back, .cardview.wide > .acthead, .cardview.wide > #actLead { grid-column: 1 / -1; }
+    .cardview.wide > .back { justify-self: start; }
+    .cardview.wide > .actside { grid-column: 2; grid-row: 4 / -1; }
+  }
   /* the loading screen: first visit only */
   .splash.gone { display: none; }
 </style>
@@ -1098,6 +1212,7 @@
   <span class="brand"><img src="logo.png" alt="" onerror="this.remove()"><span><b>Wood</b><i>stock</i></span></span>
   <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><b id="tabHome"></b></button>
   <button data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-2 1.5-3 4-3 7v3h3"/><path d="M17 3v18"/></svg><b id="tabMenu"></b><i class="tcount hide" id="tabCount"></i></button>
+  <button data-tab="act" class="hide" id="tabActBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.500 8a2.500 2.500 0 0 1 0-5C10 3 12 8 12 8s2-5 4.500-5a2.500 2.500 0 0 1 0 5"/></svg><b id="tabAct"></b><i class="tdot hide" id="tabActDot"></i></button>   <!-- build 83: the activities page; shown once the owner has switched it on (website only) -->
   <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><b id="tabMap"></b></button>
   <button data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><b id="tabCard"></b><i class="tdot hide" id="tabDot"></i></button>
 </nav>
@@ -1130,6 +1245,10 @@
     <section id="catsSec" aria-labelledby="featsTitle">
       <h2 class="sronly" id="featsTitle">หมวดอาหาร</h2>
       <div class="feats" id="feats"></div>
+    </section>
+    <section class="hide" id="actHome" aria-labelledby="actHomeTitle">   <!-- build 83: what is on now on the activities page (today's check-in, events open or coming) -->
+      <h2 class="sec" id="actHomeTitle"></h2>
+      <ul class="acthome" id="actHomeList"></ul>
     </section>
     <section class="hide" id="pickBox">
       <h2 class="sec" id="pickTitle"></h2>
@@ -1191,9 +1310,39 @@
     </div>
   </div>
   <p class="tiernote" id="tierNote"></p>
+  <div class="mlinks hide" id="mLinks">   <!-- build 83: into the wallet (every ticket the member holds), and for a VVIP member into their own events -->
+    <button class="arow" id="mWallet"><span class="hm" id="mWalletText"></span><span class="hgo" id="mWalletGo"></span></button>
+    <button class="arow hide" id="mVip"><span class="hm" id="mVipText"></span><span class="hgo" id="mVipGo"></span></button>
+  </div>
   <div class="box hide" id="vouchersBox"><h3 id="vouchersTitle"></h3><ul id="vouchers"></ul></div>
   <div class="box" id="rewardsBox"><h3 id="rewardsTitle"></h3><div id="rewards"></div><p class="zonehint" id="redeemMsg"></p></div>
   <p class="tiernote hide" id="acctLine"></p>
+</div>
+
+<!-- ============ activities (build 83): the check-in board, the mini-events, my tickets ============ -->
+<div id="actView" class="cardview hide">
+  <button class="back" id="actBack"></button>
+  <div class="acthead"><h2 id="actTitle"></h2><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>   <!-- on a phone the page says whose it is, like the menu page -->
+  <p class="tiernote hide" id="actLead"></p>
+  <div class="box" id="ciBox"><h3 id="ciTitle"></h3>
+    <div class="cigrid" id="ciGrid"></div>
+    <p class="cinow" id="ciNow"></p>
+    <div class="cibtns" id="ciBtns"></div>
+    <p class="slipmsg hide" id="ciMsg" role="status" aria-live="polite"></p>
+    <p class="cirule" id="ciRule"></p>
+  </div>
+  <div class="box hide" id="vipBox"><h3 id="vipTitle"></h3><div id="vipList"></div><p class="onote hide" id="vipNone"></p></div>
+  <div class="box hide" id="evBox"><h3 id="evTitle"></h3><div id="evList"></div></div>
+  <div class="actside" id="actSide">   <!-- the wallet and what is coming: one column of their own on a wide screen -->
+  <div class="box" id="walBox"><h3 id="walTitle"></h3><ul class="wallet" id="walList"></ul><p class="onote hide" id="walNone"></p>
+    <div class="codebox hide" id="pcBox">   <!-- a promo code of the shop: it becomes a ticket in this wallet -->
+      <label for="pcIn" id="pcLabel"></label>
+      <div class="coderow"><input class="txt" id="pcIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="evbtn plain" id="pcGo" type="button"></button></div>
+      <p class="slipmsg hide" id="pcMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="box hide" id="soonBox"><h3 id="soonTitle"></h3><div id="soonList"></div></div>
+  </div>
 </div>
 
 <!-- ============ menu ============ -->
@@ -1217,6 +1366,7 @@
 <div class="sheet" id="sheet">
   <header><h2 id="sheetTitle"></h2><button class="close" id="sheetClose"></button></header>
   <div class="lines" id="lines"></div>
+  <div class="sheettip hide" id="sheetTip" role="status"></div>   <!-- the ticket picked in the wallet, and what a little more food would bring -->
   <div class="total"><span id="totalLabel"></span><span id="totalValue"></span></div>
   <p class="next" id="next"></p>
   <button class="confirm" id="confirm"></button>
@@ -1247,11 +1397,6 @@
       <input class="txt" id="eatWhen" maxlength="60" autocomplete="off">
     </div>
     <div id="addrBox" class="hide">
-      <div id="zoneBox">
-        <h3 id="zoneLabel"></h3>
-        <div class="choices col" id="zones"></div>
-        <p class="zonehint" id="zoneHint"></p>
-      </div>
       <h3 id="placeLabel"></h3>
       <input id="placeQ" class="placeq" type="search" autocomplete="off" maxlength="80">
       <div id="placeHits" class="placehits"></div>
@@ -1261,14 +1406,29 @@
       <p class="zonehint" id="locLater"></p>
       <button class="locbtn hide" id="locBtn"></button>
       <button class="locbtn" id="mapBtn"></button>
+      <div id="speedBox" class="hide">   <!-- a pin the shop's rules price: the two ways the order can ride out, each with its fee -->
+        <h3 id="speedLabel"></h3>
+        <div class="choices col" id="speedBtns"></div>
+        <p class="zonehint" id="speedHint"></p>
+        <p class="zonehint hide" id="upsell"></p>   <!-- a little more food brings money off the delivery -->
+        <div class="paywarn hide" id="outNote" role="status"></div>   <!-- a spot the shop quotes itself -->
+      </div>
+    </div>
+    <div id="tixBox" class="hide">   <!-- the right in use on this order (one for an order, the best one by itself): one row; "change" opens the list -->
+      <h3 id="tixLabel"></h3>
+      <button class="choice tixnow" id="tixRow" type="button"><span id="tixNowText"></span><b id="tixNowGo"></b></button>
+      <div class="choices hide" id="tixFree"></div>
+      <p class="onote hide" id="tixHint"></p>
+      <div class="choices col hide" id="tixBtns"></div>
     </div>
     <h3 id="noteLabel"></h3>
     <textarea id="note" rows="2" maxlength="300"></textarea>
     <h3 id="payLabel"></h3>
     <div class="choices"><button class="choice" id="payQ" data-pay="q"></button><button class="choice" id="payC" data-pay="c"></button></div>
-    <div id="tixBox" class="hide">
-      <h3 id="tixLabel"></h3>
-      <div class="choices col" id="tixBtns"></div>
+    <p class="onote hide" id="payWhy"></p>   <!-- why cash cannot be chosen for this delivery -->
+    <div id="changeBox" class="hide">   <!-- cash to the rider: what the customer will pay with, so the rider brings the change -->
+      <h3 id="changeLabel"></h3>
+      <div class="choices" id="changeBtns"></div>
     </div>
     <div class="sums">
     <div><span id="foodLabel"></span><span id="foodTotal"></span></div>
@@ -1289,6 +1449,7 @@
     <div class="paywarn hide" id="payWarn" role="alert"></div>
   </div>
   <p class="hint2" id="dHint" role="status" aria-live="polite"></p>
+  <div class="paywarn hide" id="minBar" role="status"><span id="minText"></span><button class="morebtn" id="minBack" type="button"></button></div>   <!-- under the distance's smallest order: this bar stands where the send button was -->
   <button class="confirm" id="send"></button>
   <div class="testnote" id="testnote"></div>
 </div>
@@ -1312,13 +1473,46 @@ if (tg) {
 }
 
 const TEXT = {
-  th: { incTitle: p => "รวมในราคา" + (p ? " " + p : ""), moreTitle: "เพิ่มเติม (คิดเงินเพิ่ม)",
+  th: { act: { tab: "กิจกรรม", title: "กิจกรรม", lead: "เช็กอินทุกวัน รับตั๋วไว้ใช้ตอนสั่งอาหาร", backCard: "← บัตรสมาชิก", open: "ดู →",
+               vipTitle: "อีเว้น VVIP", vipLead: "เฉพาะสมาชิก VVIP ของร้าน", vipRow: "อีเว้นเฉพาะ VVIP", vip: "VVIP", noVip: "ตอนนี้ยังไม่มีอีเว้น VVIP",
+               ciTitle: "เช็กอิน 7 วัน", day: n => `วันที่ ${n}`, done: "รับแล้ว", today: "กดรับวันนี้", lock: "รอปลดล็อก",
+               kind: { discount: "ค่าอาหาร", percent: "ค่าอาหาร", shipoff: "ค่าส่ง", free: "ของแถม", random: "กล่องสุ่ม", choose: "ตั๋วทอง" }, tok: { free: "ฟรี", random: "สุ่ม" },
+               give: { discount: a => `ลดค่าอาหาร ${a}`, percent: (p, a) => `ลดค่าอาหาร ${p}% สูงสุด ${a}`, shipoff: a => `ลดค่าส่ง ${a} (ส่งปกติ)`, free: w => `ฟรี ${w}` },
+               or: " หรือ ", min: m => `สั่งขั้นต่ำ ${m}`, hours: h => `ใช้ใน ${h} ชม.`, tillEnd: x => `ใช้ได้ถึง ${x} น. ของวันนั้น`, tillDay: "ใช้ได้ภายในวันนั้น",
+               ciGo: n => `เช็กอินวันที่ ${n}`, ciPick: "เลือกรับ 1 อย่าง", ciRandom: "สุ่มรับ 1 อย่าง", take: w => `รับ ${w}`, ciNext: "รับวันถัดไปได้ในอีก",
+               ciReset: "วันใหม่เริ่มในอีก", ciRule: "ลืม 1 วัน เริ่มวันที่ 1 ใหม่", ciSaver: "· คุณมีออเดอร์สำเร็จในรอบนี้ ลืมได้ 1 วัน",
+               ciKept: "ระบบรักษาวันต่อเนื่องให้ 1 ครั้ง", ciKeptNow: "เมื่อวานคุณไม่ได้เช็กอิน แต่มีออเดอร์ที่สำเร็จแล้ว ระบบจึงรักษาวันต่อเนื่องให้ 1 ครั้ง",
+               join: "สมัครสมาชิกเพื่อเช็กอิน", joinEv: "สมัครสมาชิกเพื่อรับสิทธิ์", sending: "กำลังส่ง…", locating: "กำลังเช็กตำแหน่ง…",
+               got: c => `ได้ตั๋ว #${c} แล้ว อยู่ในตั๋วของฉัน`, gift: c => ` · ครบแล้ว รับของที่ระลึก #${c} ที่ร้าน`,
+               err: { had: "วันนี้รับไปแล้ว", dev: "เครื่องนี้ใช้รับสิทธิ์ของวันนี้ไปแล้ว", time: "ยังไม่ถึงเวลา หรือหมดเวลาแล้ว", off: "กิจกรรมนี้ปิดอยู่", qr: "QR นี้ใช้ไม่ได้ สแกน QR ที่ร้านอีกครั้ง",
+                      gps: "เปิดตำแหน่งของโทรศัพท์ เพื่อยืนยันว่าอยู่ที่ร้าน", far: "รับสิทธิ์นี้ได้เมื่ออยู่ที่ร้านเท่านั้น", pick: "เลือกของที่จะรับก่อน", vvip: "เฉพาะสมาชิก VVIP", mem: "สมัครสมาชิกก่อน", db: "ระบบขัดข้อง ลองใหม่อีกครั้ง" },
+               fail: "ส่งไม่สำเร็จ ลองใหม่อีกครั้ง", late: "ร้านยังไม่ตอบ ลองใหม่อีกครั้งในอีกสักครู่",
+               evTitle: "มินิอีเว้น", liveNow: x => `เปิดอยู่ถึง ${x} น.`, startsIn: "เริ่มในอีก", opens: x => `เริ่ม ${x}`, everyDay: "ทุกวัน", days: ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."],
+               at: (d, a, b) => `${d} ${a}–${b} น.`, todayAt: "วันนี้", tomorrow: "พรุ่งนี้", oclock: x => `${x} น.`, dleft: (d, h) => `${d} วัน ${h} ชม.`,
+               claim: "กดรับสิทธิ์", claimed: "รับแล้ววันนี้", scan: "สแกน QR ที่ร้าน", scanned: "สแกน QR แล้ว", scanHint: "ส่องกล้องไปที่ QR ของกิจกรรมที่ร้าน",
+               scanNoCam: "เปิดกล้องไม่ได้ ใช้กล้องของโทรศัพท์สแกน QR ที่ร้านแทนได้", scanWrong: "ไม่ใช่ QR ของกิจกรรมนี้",
+               stamps: (n, need) => `ตราประทับ ${n}/${need}`, stampGift: w => `ครบแล้วรับ${w}`, soonTitle: "เร็ว ๆ นี้", notify: "ลงชื่อสนใจ", notified: "ลงชื่อแล้ว",
+               walTitle: "ตั๋วของฉัน", walNone: "ยังไม่มีตั๋ว เช็กอินวันนี้เพื่อรับใบแรก", walJoin: "สมัครสมาชิกแล้วตั๋วที่ได้จะอยู่ที่นี่", walUse: "ใช้ตั๋ว →", walTill: x => `หมดอายุ ${x}`,
+               leftH: h => `เหลือ ${h} ชม.`, leftM: m => `เหลือ ${m} นาที`, walMore: n => `และอีก ${n} ใบ`, walShop: "รับที่ร้าน", walSeeAll: n => `ตั๋วของฉัน ${n} ใบ`, walOpen: "ดูตั๋ว →",
+               homeTitle: "กิจกรรมตอนนี้", homeCi: "เช็กอินวันนี้ รับตั๋ว", pipsCi: (n, all) => `เช็กอินแล้ว ${n} จาก ${all} วัน`,
+               tix: w => `ใช้ตั๋ว: ${w}`, tixOn: w => `ใช้อยู่: ${w} ✓`, tixWait: n => `มีตั๋วอีก ${n} ใบที่ยังใช้กับออเดอร์นี้ไม่ได้ ดูเงื่อนไขได้ที่ “ตั๋วของฉัน”`, tixFree: "เลือกของฟรี",
+               tixHead: "ตั๋วส่วนลด", tixChange: "เปลี่ยน", tixShut: "ปิดรายการ", tixNone: "ไม่ใช้ตั๋ว", tixPoints: "ใช้ตั๋วแลกแต้ม", tixPointsHead: "ตั๋วแลกแต้ม (ใช้แทนสิทธิ์ด้านบน)",
+               tixWaitOnly: n => `มีตั๋ว ${n} ใบ ยังใช้กับออเดอร์นี้ไม่ได้`, tixAuto: "ระบบเลือกสิทธิ์ที่ลดมากที่สุดให้แล้ว กด “เปลี่ยน” เพื่อเลือกเอง",
+               welShort: a => `ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a}`, autoText: "ส่วนลดค่าส่งอัตโนมัติ", tagUsed: "ใช้ส่วนลดแล้ว",
+               autoMore: (need, off) => `สั่งอาหารเพิ่มอีก ${need} รับส่วนลดค่าส่ง ${off} (ส่งปกติ)`, autoHave: off => `ค่าอาหารถึงแล้ว ส่งปกติลดค่าส่ง ${off}`,
+               picked: w => `เลือกตั๋ว “${w}” ไว้แล้ว เลือกอาหารได้เลย ตั๋วจะใช้ให้ตอนสั่ง`, pickedOk: w => `ตั๋ว “${w}” พร้อมใช้กับออเดอร์นี้`, pickedNeed: (w, need) => `ตั๋ว “${w}”: สั่งอาหารเพิ่มอีก ${need} ถึงจะใช้ได้`,
+               walShow: "แสดงตั๋ว →", srcReorder: "ตั๋วสั่งซ้ำ", srcCode: "โค้ดส่วนลด", srcPoints: "แลกแต้ม", srcMember: "ตั๋วสมาชิกใหม่", walDisc: a => `ลดค่าอาหาร ${a}`, walWel: a => `ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, walShip: (n, a) => `ลดค่าส่งสูงสุด ${a} ต่อใบ · ${n} ใบ`,
+               codeLabel: "มีโค้ดส่วนลดของร้าน? ใส่ที่นี่", codeGo: "ใช้โค้ด", codeNeed: "ใส่โค้ดก่อน",
+               codeErr: { code: "ไม่พบโค้ดนี้ หรือโค้ดหมดเวลาแล้ว", used: "โค้ดนี้มีคนใช้ครบจำนวนแล้ว", had: "เบอร์นี้ใช้โค้ดนี้ไปแล้ว", dev: "เครื่องนี้ใช้โค้ดนี้ไปแล้ว" },
+               goCi: "เช็กอิน →", goClaim: "รับสิทธิ์ →", changeNote: "ทอนจากแบงก์", tixBetter: "มีสิทธิ์ที่ลดได้มากกว่านี้ กด “เปลี่ยน” เพื่อดู", hleft: (h, m) => `${h} ชม. ${m} นาที`, shut: "ปิด",
+               codWhy: { km: k => `ระยะเกิน ${k} กม.`, speed: "เลือกส่งด่วนอยู่", late: h => `สั่งหลัง ${h} น.`, total: m => `ยอดรวมเกิน ${m}` } },
+        incTitle: p => "รวมในราคา" + (p ? " " + p : ""), moreTitle: "เพิ่มเติม (คิดเงินเพิ่ม)",
         site: { storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ",
           ordersTitle: "ติดตามออเดอร์", trackBar: n => `📦 ติดตามออเดอร์${n ? " #" + n : ""} →`, track: "ติดตามออเดอร์",
           noOrders: "ยังไม่มีออเดอร์ที่กำลังติดตาม — เมื่อสั่งอาหารแล้ว สถานะออเดอร์จะขึ้นที่นี่", orderNow: "สั่งอาหารเลย", saving: "กำลังบันทึก…",
           tick: (n, s) => `📦 ออเดอร์${n ? " #" + n : ""} · ${s} · แตะเพื่อดูรายละเอียด`, hello: "ยินดีต้อนรับสู่ Woodstock 🌿",
           st: { new: "ส่งออเดอร์แล้ว · รอร้านรับ", acc: "รับออเดอร์แล้ว", prep: "กำลังจัดเตรียม", pack: "ออเดอร์เสร็จแล้ว · เตรียมจัดส่ง", out: "อยู่ระหว่างจัดส่ง", rdy: "ออเดอร์เสร็จแล้ว · พร้อมรับที่ร้าน", rdy_e: "ออเดอร์เสร็จแล้ว · พร้อมเสิร์ฟที่ร้าน", done_d: "จัดส่งสำเร็จ", done_p: "รับสินค้าแล้ว", done_e: "เสร็จเรียบร้อย", cancelled: "ออเดอร์ถูกยกเลิก" },
-          payAmt: m => `ยอดโอน ${m}`, payFee: "ยอดนี้ยังไม่รวมค่าส่ง — ถ้ามีค่าส่ง ร้านจะแจ้งยอดสุดท้ายให้", payHint: "สแกน QR นี้ด้วยแอปธนาคาร (แตะรูปเพื่อขยาย) แล้วส่งสลิปให้ร้าน", paySlip: "ส่งสลิปทาง WhatsApp", paySave: "บันทึกรูป QR",
+          payAmt: m => `ยอดโอน ${m}`, payFee: "ยอดนี้ยังไม่รวมค่าส่ง — ร้านจะแจ้งค่าส่งและยอดสุดท้ายให้ทางแชท", payHint: "สแกน QR นี้ด้วยแอปธนาคาร (แตะรูปเพื่อขยาย) แล้วส่งสลิปให้ร้าน", paySlip: "ส่งสลิปทาง WhatsApp", paySave: "บันทึกรูป QR",
           payHint2: "สแกน QR นี้ด้วยแอปธนาคาร (แตะรูปเพื่อขยาย) โอนแล้วกด “ส่งสลิป” — ระบบตรวจให้ทันที ไม่ต้องรอร้าน",
           slipSend: "📎 ส่งสลิป (ระบบตรวจให้ทันที)", slipBusy: "กำลังตรวจสลิป…",
           slip: { reading: "กำลังอ่านสลิป…", sending: "กำลังส่งให้ร้านตรวจ…", checking: "กำลังตรวจกับธนาคาร ใช้เวลาประมาณ 10–20 วินาที…",
@@ -1329,7 +1523,7 @@ const TEXT = {
             limit: "ส่งสลิปหลายครั้งแล้ว — กรุณาส่งสลิปให้ร้านทาง WhatsApp", busy: "กำลังตรวจสลิปใบก่อนหน้าอยู่ — รอสักครู่", gone: "ออเดอร์นี้ไม่ได้รอชำระเงินแล้ว — ถ้าโอนเงินมาแล้ว กรุณาติดต่อร้าน",
             off: "ตอนนี้ระบบตรวจสลิปปิดอยู่ — กรุณาส่งสลิปให้ร้านทาง WhatsApp", late: "ร้านยังไม่ตอบกลับ — ลองกดส่งสลิปอีกครั้ง หรือส่งทาง WhatsApp", fail: "ส่งไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่",
             noqr: "❌ อ่าน QR บนสลิปไม่ได้ — ใช้รูปสลิปต้นฉบับจากแอปธนาคาร (ไม่ครอบตัด ไม่ถ่ายจากหน้าจอ) หรือส่งสลิปให้ร้านทาง WhatsApp", payqr: "❌ รูปนี้คือ QR สำหรับจ่ายเงิน ไม่ใช่สลิป — เลือกรูปสลิปที่ได้หลังโอนเงินแล้ว" },
-          paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", payCash: "จ่ายเงินสดที่ร้าน", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", payHow: "วิธีจ่าย: ", howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
+          paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
           regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", loginHint: "สมาชิกเก่าหรือเคยสั่งแล้ว: ใส่เบอร์โทรที่เคยใช้ แต้มและออเดอร์จะกลับมาที่เครื่องนี้", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังค้นหาสมาชิก…", loginNf: "ไม่พบเบอร์นี้ — สมัครสมาชิกใหม่ได้เลย (กดสมัครสมาชิกด้านบน)", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", needPhoneOnly: "กรุณาใส่เบอร์โทร", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบผู้มาชม — ใส่ชื่อและเบอร์โทรตอนสั่ง",
           acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saveBtn: "บันทึก", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, needBoth: "กรุณาใส่ชื่อและเบอร์โทรให้ครบ", memberTag: "สมาชิก", guestTag: "ผู้มาชม" },
         sending: "กำลังส่งออเดอร์…", locChecking: "📍 กำลังเช็คตำแหน่ง…",
@@ -1343,8 +1537,8 @@ const TEXT = {
         stepsTg: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "ยืนยันและชำระเงินในแชท ร้านแจ้งสถานะให้ตลอด"],
         stepsWeb: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "โอน: โอนตาม QR แล้วแนบสลิป ออเดอร์เข้าร้านทันทีเมื่อสลิปผ่าน · เงินสด: ส่งออเดอร์แล้วจ่ายที่เคาน์เตอร์"],
         who: "ชื่อและเบอร์ติดต่อ", namePh: "ชื่อของคุณ", phonePh: "เบอร์โทร / WhatsApp", needName: "กรุณาใส่ชื่อ", needPhone: "กรุณาใส่เบอร์โทรที่ติดต่อได้",
-        webSend: "✅ ส่งออเดอร์ให้ร้าน", webHint: "ขั้นต่อไป: เลือกช่องทางส่งออเดอร์ให้ร้าน", qrWeb: "เมื่อร้านรับออเดอร์แล้ว QR จะขึ้นในหน้าติดตามออเดอร์ — โอนก่อนจัดส่งหรือมารับของ", payWeb: "📱 โอนเงิน (QR) เมื่อร้านยืนยันรายการ", payWebPlain: "📱 โอนเงิน (QR)", manyOk: "เลือกได้หลายอย่าง", addonTitle: "เพิ่มกับจานนี้", forDish: n => "สำหรับ" + n, dishFirst: "เพิ่มจานก่อน", payWebFirst: "📱 โอนเงิน (QR) ก่อนส่งออเดอร์", cashWeb: "💵 เงินสด จ่ายที่ร้าน", cashWebHint: "จ่ายเงินสดที่ร้านตอนมารับหรือทานที่ร้าน — ร้านจะติดต่อกลับเพื่อยืนยันรายการ", webCardNone: "สั่งผ่านเว็บได้แต้มทุกออเดอร์ — แต้มจะขึ้นที่หน้านี้เองเมื่อออเดอร์เสร็จ", webCardHas: "แต้มอัปเดตที่หน้านี้เองหลังแต่ละออเดอร์เสร็จ", feeStaff: "ร้านจะแจ้งค่าส่ง",
-        webContact: z => `${z}: กรุณาโทรหาร้านก่อน หรือเลือกรับที่ร้าน`, webLoc: "📍 แนบตำแหน่งช่วยให้ร้านบอกค่าส่งได้เร็วขึ้น",
+        webSend: "✅ ส่งออเดอร์ให้ร้าน", webHint: "ขั้นต่อไป: เลือกช่องทางส่งออเดอร์ให้ร้าน", qrWeb: "เมื่อร้านรับออเดอร์แล้ว QR จะขึ้นในหน้าติดตามออเดอร์ — โอนก่อนจัดส่งหรือมารับของ", payWeb: "📱 โอนเงิน (QR) เมื่อร้านยืนยันรายการ", payWebPlain: "📱 โอนเงิน (QR)", manyOk: "เลือกได้หลายอย่าง", addonTitle: "เพิ่มกับจานนี้", forDish: n => "สำหรับ" + n, dishFirst: "เพิ่มจานก่อน", payWebFirst: "📱 โอนเงิน (QR) ก่อนส่งออเดอร์", cashWeb: "💵 เงินสด จ่ายที่ร้าน", cashWebHint: "จ่ายเงินสดที่ร้านตอนมารับหรือทานที่ร้าน — ร้านจะติดต่อกลับเพื่อยืนยันรายการ", cashWebD: "💵 เงินสด จ่ายกับคนส่ง", cashWebHintD: "ร้านจะติดต่อกลับเพื่อยืนยันรายการ", warnCashD: "💵 เก็บเงินปลายทาง — จ่ายเงินสดกับคนส่งตอนรับอาหาร", sentHintCashD: "ร้านจะติดต่อกลับทาง WhatsApp หรือโทรตามเบอร์ที่ให้ไว้ เพื่อยืนยันรายการ — ชำระเงินสดกับคนส่งตอนรับอาหาร ไม่ต้องส่งซ้ำ", webCardNone: "สั่งผ่านเว็บได้แต้มทุกออเดอร์ — แต้มจะขึ้นที่หน้านี้เองเมื่อออเดอร์เสร็จ", webCardHas: "แต้มอัปเดตที่หน้านี้เองหลังแต่ละออเดอร์เสร็จ", feeStaff: "ร้านจะแจ้งค่าส่ง",
+        webLoc: "📍 ปักหมุดหรือเลือกสถานที่ของคุณ เพื่อดูค่าส่งของจุดนั้น",
         viaTitle: "ส่งออเดอร์ให้ร้าน", viaHint: "เลือกช่องทางด้านล่าง แอปแชทจะเปิดพร้อมข้อความออเดอร์นี้ — กด “ส่ง” ในแชทอีกครั้ง แล้วรอร้านตอบยืนยัน",
         viaNone: "คัดลอกข้อความออเดอร์ แล้วส่งให้ร้าน หรือโทรสั่งได้เลย", wa: "ส่งทาง WhatsApp", lineBtn: "ส่งทาง LINE", copy: "📋 คัดลอกข้อความออเดอร์", copied: "✓ คัดลอกแล้ว",
         callShop: "📞 โทรสั่งกับร้าน", viaDone: "✓ ส่งแล้ว — ล้างตะกร้า", viaBack: "← กลับไปแก้ไข", again: n => `🔁 สั่งเหมือนครั้งล่าสุด (${n} รายการ)`, shopShut: "🚪 ตอนนี้ร้านปิดรับออเดอร์ชั่วคราว", openMenu: "🍽 ดูเมนู", enter: "▶  เข้าร้าน", chooseLang: "🌐 เลือกภาษา", tabHome: "หน้าแรก", tabMenu: "เมนู", tabMap: "แผนที่", tabCard: "สมาชิก",
@@ -1355,32 +1549,31 @@ const TEXT = {
         fail: "โหลดเมนูไม่สำเร็จ กรุณาปิดแล้วเปิดใหม่อีกครั้ง",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
-        rulesTitle: "🛵 จัดส่งฟรี", rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา", ruleMin: (z, m) => `${z}: สั่งครบ ${m} ส่งฟรี`,
-        ruleFlat: f => ` (ไม่ถึง ค่าส่ง ${f})`, ruleQuote: k => ` (ไม่ถึง ค่าส่ง กม.ละ ${k})`, freeFrom: m => `สั่งครบ ${m} ส่งฟรี`,
-        feeVoucher: "🎟 คูปองส่งฟรี", feeQuote: k => `พนักงานแจ้ง (กม.ละ ${k})`,
+        rulesTitle: "🛵 ค่าจัดส่ง", rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา",
+        feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
+        speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `อัตราหลัง ${h} น.`,
+        tixWel: a => `🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, tixWelOn: a => `✅ ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} แล้ว (แตะเพื่อไม่ใช้)`,
+        tixWelMin: (a, m) => `🎟 ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} — ใช้ได้เมื่อค่าอาหาร ${m} ขึ้นไป`, tixCan: "ใช้ตั๋วลดค่าส่งได้",
+        welT: (a, m, x) => `ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} — ใช้กับส่งปกติ เมื่อค่าอาหาร ${m} ขึ้นไป` + (x ? ` (ใช้ได้ถึง ${x})` : ""), costFree: "ไม่ใช้แต้ม", take: "รับตั๋ว", takeSure: "ยืนยันรับ?",
+        rateSoon: h => `เรตกลางวันถึง ${h} น. (สั่งหลัง ${h} น. ค่าส่งปรับเป็นเรตกลางคืน)`, outArea: "พื้นที่นี้อยู่นอกระยะคำนวณอัตโนมัติ กด “ส่งออเดอร์เพื่อเช็กค่าส่ง” ร้านจะแจ้งค่าส่งทางแชทภายใน 3–5 นาที ก่อนเริ่มทำอาหาร (ชำระด้วยการโอน)", sendQuote: "✅ ส่งออเดอร์เพื่อเช็กค่าส่ง",
+        needMore: (d, b, m) => `สั่งอาหารเพิ่มอีก ${d} เพื่อจัดส่ง${b} (ขั้นต่ำ ${m})`, addMore: "← เลือกเมนูเพิ่ม",
+        codOnly: (k, m, h) => `เงินสดปลายทางใช้ได้เฉพาะส่งปกติ ระยะไม่เกิน ${k} กม. ยอดรวมไม่เกิน ${m} (ก่อน ${h} น.)`,
+        changeLabel: "ให้คนส่งเตรียมเงินทอนไหม?", changeExact: "จ่ายเงินพอดี", changeFrom: n => `ทอนจากแบงก์ ${n}`, needChange: "เลือกก่อนว่าให้คนส่งเตรียมเงินทอนไหม",
         feeLater: "คำนวณจากตำแหน่งของคุณ", addrOpt: "ที่อยู่ / ชื่อที่พัก / จุดสังเกต (ไม่บังคับ)",
         locLater: "📍 หลังกดยืนยัน บอทจะขอตำแหน่งของคุณในแชท แล้วบอกค่าส่งก่อนส่งออเดอร์",
         laterHint: "ขั้นต่อไป: ส่งตำแหน่งในแชท บอทจะบอกค่าส่งให้ยืนยันก่อน", sendLater: "✅ ยืนยัน แล้วส่งตำแหน่งในแชท",
-        zFree: "✓ ยอดถึงแล้ว ส่งฟรี", zVoucher: "🎟 ใช้คูปองส่งฟรีกับออเดอร์นี้",
-        zFlat: (f, s) => `ค่าส่ง ${f} — สั่งเพิ่มอีก ${s} ส่งฟรี`,
-        zQuote: (k, s) => `มีค่าส่ง กม.ละ ${k} พนักงานจะแจ้งยอดในแชท ชำระตอนรับของ — สั่งเพิ่มอีก ${s} ส่งฟรี`,
-        shipV: km => "ส่งฟรี 1 ออเดอร์" + (km ? ` (ไม่เกิน ${km} กม.)` : "") + " — ใช้อัตโนมัติเมื่อออเดอร์มีค่าส่ง",
-        ruleContact: z => `${z}: กรุณาติดต่อร้านก่อนสั่ง`,
-        ruleNight: (a, b, f, o) => `รอบดึก ${a}–${b} น.: ค่าบริการรอบดึก +${f}` + (o ? ` (บิล ${o} ขึ้นไป ไม่คิด)` : ""),
-        pickupFree: "รับที่ร้าน: ไม่มีขั้นต่ำ",
-        needContact: z => `${z}: กรุณาติดต่อร้านก่อน (พิมพ์ "พนักงาน" ในแชท) หรือเลือกรับที่ร้าน`, contactUs: "ติดต่อร้านก่อนสั่ง", nightFee: "ค่าบริการรอบดึก", maps: "📍 แผนที่", call: "📞 โทร",
+        nightFee: "ค่าบริการรอบดึก", maps: "📍 แผนที่", call: "📞 โทร",
         dTitle: "รายละเอียดการสั่ง", back: "← แก้รายการ", how: "รับอาหารแบบไหน?", pickup: "🏪 รับที่ร้าน", delivery: "🛵 จัดส่ง", dinein: "🍽 ทานที่ร้าน / จองโต๊ะ", eatLabel: "โต๊ะที่นั่ง หรือเวลาที่จะมา (ไม่บังคับ)", eatPh: "เช่น โต๊ะ 3 · หรือ จอง 19:30 สำหรับ 2 คน",
         tableAt: n => `🍽 โต๊ะ ${n} — เลือกเมนูแล้วกดสั่งได้เลย เราเสิร์ฟให้ที่โต๊ะ`, tableMine: n => `โต๊ะ ${n}`, tableLabel: "โต๊ะของคุณ", tableChange: "ไม่ใช่โต๊ะนี้",
-        zone: "อยู่ห่างจากร้านแค่ไหน?", min: "ขั้นต่ำ ",
         placeLabel: "ค้นหาที่พักหรือสถานที่ของคุณ", placePh: "พิมพ์ชื่อโรงแรม ที่พัก ร้าน หรือหาด", placeNone: "ไม่พบชื่อนี้ในแผนที่ — พิมพ์ที่อยู่ด้านล่าง หรือแนบตำแหน่งแทนได้", placeOk: n => `✓ ${n} (แตะเพื่อเอาออก)`, placeKm: k => `~${k} กม.`,
         addr: "ที่อยู่จัดส่ง", addrPh: "บ้านเลขที่ / ชื่อที่พัก / จุดสังเกต", useLoc: "📍 แนบตำแหน่งปัจจุบันของฉัน",
         locOk: "✓ แนบตำแหน่งแล้ว (แตะเพื่อเอาออก)", locFail: "แนบตำแหน่งไม่ได้ กรุณาพิมพ์ที่อยู่แทนครับ",
         note: "หมายเหตุถึงครัว (ไม่บังคับ)", notePh: "เช่น ไม่เผ็ด ไม่ใส่ถั่ว", pay: "ชำระเงินแบบไหน?",
         qr: "📱 QR / พร้อมเพย์", cash: "💵 เงินสด ตอนรับอาหาร", sendCash: "✅ ส่งออเดอร์", sendQr: "✅ ยืนยัน แล้วรับ QR ในแชท",
         qrHint: "หลังยืนยัน บอทจะส่ง QR ในแชท โอนแล้วส่งรูปสลิปในแชทได้เลยครับ", cashHint: "กดแล้วออเดอร์จะถูกส่งให้ร้านทันที",
-        needHow: "กรุณาเลือกวิธีรับอาหาร", needZone: "กรุณาเลือกระยะทางจากร้าน", needAddr: "กรุณาใส่ที่อยู่ หรือแนบตำแหน่ง",
-        needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งโซนนี้ขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, ppAmt: a => `โอนก่อนสั่ง: ${a}`, ppHint: "สแกน QR นี้ด้วยแอปธนาคาร โอนยอดนี้ แล้วแนบสลิป — ร้านได้รับออเดอร์เมื่อสลิปผ่าน", ppSave: "⬇ บันทึกรูป QR", ppHint2: "โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR → เปิดแอปธนาคาร → สแกน → เลือกรูปจากอัลบั้ม → โอน แล้วแนบสลิปด้านล่าง", ppAttach: "📎 แนบสลิป (หลังโอนแล้ว)", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} น. · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnQr: "⚠️ ต้องจ่ายเงินก่อน — เมื่อร้านกดรับออเดอร์ QR จะขึ้นในหน้าออเดอร์ โอนแล้วส่งสลิป ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว",
-        food: "ค่าอาหาร", fee: "ค่าส่ง", free: "ฟรี", grand: "ยอดชำระ", discount: "🎟 คูปองส่วนลด",
+        needHow: "กรุณาเลือกวิธีรับอาหาร", needAddr: "กรุณาใส่ที่อยู่ หรือแนบตำแหน่ง",
+        needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งระยะนี้สั่งขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, ppAmt: a => `โอนก่อนสั่ง: ${a}`, ppHint: "สแกน QR นี้ด้วยแอปธนาคาร โอนยอดนี้ แล้วแนบสลิป — ร้านได้รับออเดอร์เมื่อสลิปผ่าน", ppSave: "⬇ บันทึกรูป QR", ppHint2: "โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR → เปิดแอปธนาคาร → สแกน → เลือกรูปจากอัลบั้ม → โอน แล้วแนบสลิปด้านล่าง", ppAttach: "📎 แนบสลิป (หลังโอนแล้ว)", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} น. · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnQr: "⚠️ ต้องจ่ายเงินก่อน — เมื่อร้านกดรับออเดอร์ QR จะขึ้นในหน้าออเดอร์ โอนแล้วส่งสลิป ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว",
+        food: "ค่าอาหาร", fee: "ค่าส่ง", free: "ฟรี", grand: "ยอดชำระ", discount: "🎟 ส่วนลดจากตั๋ว",
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b} น.`,
         closedBanner: (n, a, b) => `🌙 ${n}ปิดรับออเดอร์ ${a}–${b} น. เปิดอีกครั้ง ${b} น. (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
         needRemove: (n, b) => `${n}ปิดแล้ว (เปิด ${b} น.) กรุณาเอารายการ${n}ออกจากตะกร้า`,
@@ -1388,13 +1581,13 @@ const TEXT = {
         noSince: "หลังออเดอร์แรกเสร็จ", noName: "สมาชิก Woodstock",
         tierNext: (d, l) => `อีก ${d} วัน เลื่อนเป็นระดับ ${l}`, tierTop: "คุณอยู่ระดับสูงสุดแล้ว 🎉",
         tierStart: "ระดับสมาชิกเริ่มนับเมื่อออเดอร์แรกเสร็จเรียบร้อย",
-        vouchers: "🎟 คูปองของคุณ", discV: (a, x) => `ส่วนลด ฿${a} ออเดอร์ถัดไป — ใช้ได้ถึง ${x}`,
+        vouchers: "🎟 ตั๋วของฉัน", discV: (a, x) => `ส่วนลด ฿${a} ออเดอร์ถัดไป — ใช้ได้ถึง ${x}`,
         rewards: "🎁 แลกแต้ม", costW: n => `${n} แต้ม`, redeem: "แลก", sure: "ยืนยันแลก?",
         rdSending: "กำลังส่งคำขอแลกแต้ม… รอสักครู่", rdOk: c => `แลกสำเร็จ ✓ คูปอง #${c} อยู่ที่ “คูปองของคุณ” ด้านบนแล้ว`, rdFail: "ส่งคำขอไม่สำเร็จ ยังไม่ได้หักแต้ม กรุณาลองใหม่",
         rdLate: "ร้านยังไม่ตอบกลับ — ถ้าแต้มยังไม่ลด ลองกดแลกใหม่อีกครั้ง", rdNeedAcct: "สมัครสมาชิกด้านล่างก่อน แล้วจึงแลกแต้มได้",
-        rdErr: { pts: "แต้มไม่พอสำหรับของรางวัลนี้", has: "คุณมีคูปองส่วนลดที่ยังไม่ได้ใช้อยู่แล้ว ใช้กับออเดอร์ถัดไปก่อนนะครับ", gone: "ของรางวัลนี้ไม่มีแล้ว", shop: "ติดต่อร้านไม่ได้ในขณะนี้ ยังไม่ได้หักแต้ม กรุณาลองใหม่", db: "ระบบขัดข้อง ยังไม่ได้หักแต้ม กรุณาลองใหม่", lim: "แลกครบตามสิทธิ์แล้ว", full: "มีตั๋วนี้ครบจำนวนที่เก็บได้แล้ว ใช้ก่อนแล้วค่อยแลกใหม่" },
+        rdErr: { pts: "แต้มไม่พอสำหรับของรางวัลนี้", has: "คุณมีคูปองส่วนลดที่ยังไม่ได้ใช้อยู่แล้ว ใช้กับออเดอร์ถัดไปก่อนนะครับ", gone: "ของรางวัลนี้ไม่มีแล้ว", shop: "ติดต่อร้านไม่ได้ในขณะนี้ ยังไม่ได้หักแต้ม กรุณาลองใหม่", db: "ระบบขัดข้อง ยังไม่ได้หักแต้ม กรุณาลองใหม่", lim: "แลกครบตามสิทธิ์แล้ว", full: "มีตั๋วนี้ครบจำนวนที่เก็บได้แล้ว ใช้ก่อนแล้วค่อยแลกใหม่", dev: "เครื่องนี้รับตั๋วสมาชิกใหม่ไปแล้ว (เครื่องละ 1 ใบ)" },
         itemV: (c, l, x) => `#${c} ${l} — เปิดหน้านี้ให้พนักงานดูที่ร้านเพื่อรับของ` + (x ? ` (ใช้ได้ถึง ${x})` : ""),
-        limW: { day: "แลกได้วันละ 1 ครั้ง", week: "แลกได้สัปดาห์ละ 1 ใบ", month: "1 เดือนแลกได้ 1 ครั้ง" }, limBtn: { day: "วันละ 1 ครั้ง", week: "สัปดาห์ละ 1 ใบ", month: "เต็มแล้ว" },
+        limW: { day: "แลกได้วันละ 1 ครั้ง", week: "แลกได้สัปดาห์ละ 1 ใบ", month: "1 เดือนแลกได้ 1 ครั้ง", ever: "เบอร์ละ 1 ใบ รับได้ครั้งเดียว" }, limBtn: { day: "วันละ 1 ครั้ง", week: "สัปดาห์ละ 1 ใบ", month: "เต็มแล้ว", ever: "รับแล้ว" },
         holdW: (h, n) => `เก็บได้สูงสุด ${h} ใบ · ใช้ได้ ${n} ใบต่อออเดอร์`, rdAgain: d => `แลกได้อีกครั้ง ${d}`, rdFull: "เต็มแล้ว", rdLim: d => `แลกครบตามสิทธิ์แล้ว — แลกได้อีกครั้ง ${d}`,
         useAtOrder: "กดใช้ได้ตอนสั่ง", useTix: "ใช้ตั๋ว", shipT: (n, a, x) => `ตั๋วส่วนลดค่าส่ง ${n} ใบ — ลดสูงสุด ฿${a} ต่อใบ` + (x ? ` (ใบแรกหมดอายุ ${x})` : ""),
         tixTill: x => `ใช้ได้ถึง ${x}`, tixHint: "ให้พนักงานดูหน้านี้ที่ร้าน แล้วพนักงานจะกดยืนยันในระบบให้",
@@ -1403,13 +1596,46 @@ const TEXT = {
         feeTix: a => `(หักตั๋วสูงสุด ${a})`,
         pinBtn: "🗺 ปักหมุดบนแผนที่เอง", pinSet: "✅ ปักหมุดแล้ว (แตะเพื่อแก้ตำแหน่ง)", pinTitle: "ปักหมุดจุดส่ง", pinBack: "← กลับ", pinOk: "✅ ใช้ตำแหน่งนี้",
         pinHint: "เลื่อนแผนที่ให้หมุดอยู่ตรงจุดส่ง แล้วกด “ใช้ตำแหน่งนี้” (เลือกได้เฉพาะบนเกาะพะงัน)", pinOut: "จุดนี้อยู่นอกเกาะพะงัน — เลื่อนกลับเข้ามาในเกาะก่อน", pinLoading: "กำลังโหลดแผนที่…", pinFail: "โหลดแผนที่ไม่ได้ กรุณาค้นชื่อสถานที่หรือพิมพ์ที่อยู่แทน", todayOnly: "รับที่ร้าน · กดแลกในวันที่มารับเท่านั้น (ใช้ได้ถึง 23:59)", need: n => `ขาด ${n} แต้ม` },
-  en: { incTitle: p => "Included in the price" + (p ? " · " + p : ""), moreTitle: "Add extras (charged)",
+  en: { act: { tab: "Events", title: "Events", lead: "Check in every day and collect tickets for your next order", backCard: "← Member card", open: "Open →",
+               vipTitle: "VVIP events", vipLead: "For the shop's VVIP members only", vipRow: "VVIP-only events", vip: "VVIP", noVip: "No VVIP event right now",
+               ciTitle: "7-day check-in", day: n => `Day ${n}`, done: "Claimed", today: "Claim", lock: "Locked",
+               kind: { discount: "food", percent: "food", shipoff: "delivery", free: "free item", random: "surprise", choose: "gold ticket" }, tok: { free: "Free", random: "?" },
+               give: { discount: a => `${a} off food`, percent: (p, a) => `${p}% off food (up to ${a})`, shipoff: a => `${a} off normal delivery`, free: w => `Free: ${w}` },
+               or: " or ", min: m => `food of ${m} or more`, hours: h => `valid ${h} h`, tillEnd: x => `valid until ${x} that day`, tillDay: "valid that day only",
+               ciGo: n => `Check in: day ${n}`, ciPick: "Pick one", ciRandom: "One of these, by chance", take: w => `Take: ${w}`, ciNext: "Next day opens in",
+               ciReset: "A new day starts in", ciRule: "Miss a day and it is day 1 again", ciSaver: "· you have a finished order: one missed day is forgiven",
+               ciKept: "one missed day was forgiven", ciKeptNow: "You missed yesterday, but you have a finished order, so your streak is kept this once.",
+               join: "Sign up to check in", joinEv: "Sign up to claim", sending: "Sending…", locating: "Checking your position…",
+               got: c => `Ticket #${c} is yours. It is in My tickets.`, gift: c => ` · Card full: collect gift #${c} at the shop`,
+               err: { had: "Already claimed today", dev: "This device has claimed today's already", time: "Not open yet, or over", off: "This event is off", qr: "This QR does not work. Scan the QR at the shop again.",
+                      gps: "Turn on your phone's location to confirm you are at the shop", far: "You can claim this at the shop only", pick: "Pick what to take first", vvip: "VVIP members only", mem: "Sign up first", db: "Something went wrong. Please try again." },
+               fail: "Could not send. Please try again.", late: "No answer from the shop yet. Please try again in a moment.",
+               evTitle: "Mini-events", liveNow: x => `Open until ${x}`, startsIn: "Starts in", opens: x => `Starts ${x}`, everyDay: "Every day", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+               at: (d, a, b) => `${d} ${a}–${b}`, todayAt: "today", tomorrow: "tomorrow", oclock: x => x, dleft: (d, h) => `${d} d ${h} h`,
+               claim: "Claim", claimed: "Claimed today", scan: "Scan the shop's QR", scanned: "QR scanned", scanHint: "Point the camera at the event's QR at the shop",
+               scanNoCam: "The camera cannot be opened. Your phone's own camera can scan the QR at the shop instead.", scanWrong: "This is not the QR of this event",
+               stamps: (n, need) => `Stamps ${n}/${need}`, stampGift: w => `full card: ${w}`, soonTitle: "Coming soon", notify: "Notify Me", notified: "You are on the list",
+               walTitle: "My tickets", walNone: "No tickets yet. Check in today for your first one.", walJoin: "Sign up and your tickets will be here.", walUse: "Use →", walTill: x => `expires ${x}`,
+               leftH: h => `${h} h left`, leftM: m => `${m} min left`, walMore: n => `and ${n} more`, walShop: "collect at the shop", walSeeAll: n => `My tickets (${n})`, walOpen: "Open →",
+               homeTitle: "On now", homeCi: "Check in today for a ticket", pipsCi: (n, all) => `${n} of ${all} days checked in`,
+               tix: w => `Use ticket: ${w}`, tixOn: w => `In use: ${w} ✓`, tixWait: n => `${n} more ticket${n === 1 ? "" : "s"} cannot be used on this order yet: see “My tickets”`, tixFree: "Pick your free item",
+               tixHead: "Discount ticket", tixChange: "Change", tixShut: "Close list", tixNone: "No ticket", tixPoints: "Using tickets bought with points", tixPointsHead: "Tickets bought with points (in place of the above)",
+               tixWaitOnly: n => `${n} ticket${n === 1 ? "" : "s"} cannot be used on this order yet`, tixAuto: "The one that saves most is on. Press “Change” to pick yourself.",
+               welShort: a => `New-member ticket: up to ${a} off delivery`, autoText: "Automatic delivery discount", tagUsed: "Discount on",
+               autoMore: (need, off) => `Add ${need} more food for ${off} off normal delivery`, autoHave: off => `Your food reaches it: ${off} off normal delivery`,
+               picked: w => `Ticket “${w}” is picked. Choose your food: it comes off at checkout.`, pickedOk: w => `Ticket “${w}” is ready for this order`, pickedNeed: (w, need) => `Ticket “${w}”: add ${need} more food to use it`,
+               walShow: "Show →", srcReorder: "re-order ticket", srcCode: "promo code", srcPoints: "bought with points", srcMember: "new-member ticket", walDisc: a => `${a} off food`, walWel: a => `up to ${a} off normal delivery`, walShip: (n, a) => `up to ${a} off delivery each · ${n} ticket${n === 1 ? "" : "s"}`,
+               codeLabel: "Have a promo code from the shop? Enter it here", codeGo: "Use code", codeNeed: "Type the code first",
+               codeErr: { code: "No such code, or it is over", used: "This code has been used up", had: "This number has used this code", dev: "This device has used this code" },
+               goCi: "Check in →", goClaim: "Claim →", changeNote: "Change from", tixBetter: "Another one saves more: press “Change” to see", hleft: (h, m) => `${h} h ${m} min`, shut: "Close",
+               codWhy: { km: k => `Over ${k} km.`, speed: "Express is chosen.", late: h => `Ordered after ${h}.`, total: m => `Total over ${m}.` } },
+        incTitle: p => "Included in the price" + (p ? " · " + p : ""), moreTitle: "Add extras (charged)",
         site: { storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact",
           ordersTitle: "Track my order", trackBar: n => `📦 Track order${n ? " #" + n : ""} →`, track: "Track my order",
           noOrders: "No order to track yet — once you order, its status shows up here.", orderNow: "Order now", saving: "Saving…",
           tick: (n, s) => `📦 Order${n ? " #" + n : ""} · ${s} · tap for details`, hello: "Welcome to Woodstock 🌿",
           st: { new: "Order sent · waiting for the shop", acc: "Order accepted", prep: "Being prepared", pack: "Order ready · getting it out for delivery", out: "Out for delivery", rdy: "Order ready · pick up at the shop", rdy_e: "Order ready · served at the shop", done_d: "Delivered", done_p: "Picked up", done_e: "Completed", cancelled: "Order cancelled" },
-          payAmt: m => `Amount to pay ${m}`, payFee: "Delivery is not included yet — if there is a delivery fee, the shop will tell you the final amount.", payHint: "Scan this QR with your banking app (tap the picture to enlarge), then send the slip to the shop.", paySlip: "Send the slip on WhatsApp", paySave: "Save the QR picture",
+          payAmt: m => `Amount to pay ${m}`, payFee: "Delivery is not included yet — the shop will tell you the fee and the final amount by chat.", payHint: "Scan this QR with your banking app (tap the picture to enlarge), then send the slip to the shop.", paySlip: "Send the slip on WhatsApp", paySave: "Save the QR picture",
           payHint2: "Scan this QR with your banking app (tap the picture to enlarge). After paying, tap “Send slip” — it is checked right away, no waiting for the shop.",
           slipSend: "📎 Send slip (checked right away)", slipBusy: "Checking your slip…",
           slip: { reading: "Reading the slip…", sending: "Sending it to the shop…", checking: "Checking with the bank — about 10–20 seconds…",
@@ -1420,7 +1646,7 @@ const TEXT = {
             limit: "Too many slips were sent. Please send your slip to the shop on WhatsApp.", busy: "Your previous slip is still being checked — one moment.", gone: "This order is no longer waiting for payment. If you already paid, please contact the shop.",
             off: "Slip checking is off right now. Please send your slip to the shop on WhatsApp.", late: "No answer from the shop yet. Try sending the slip again, or send it on WhatsApp.", fail: "Could not send. Check your internet and try again.",
             noqr: "❌ The QR code on this slip could not be read. Use the original slip image from your banking app (not cropped, not a photo of a screen), or send it to the shop on WhatsApp.", payqr: "❌ This is the QR code for paying, not a slip. Choose the slip you got after the transfer." },
-          paid: "Paid ✓", unpaid: "Waiting for payment", payCash: "Pay cash at the shop", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", payHow: "Payment: ", howQr: "📱 Transfer", howCash: "💵 Cash at the shop", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
+          paid: "Paid ✓", unpaid: "Waiting for payment", feeWait: "Waiting for the delivery fee", payCash: "Pay cash at the shop", payCashD: "Pay cash to the rider", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", toCashD: "💵 Pay cash to the rider instead", payHow: "Payment: ", howQr: "📱 Transfer", howCash: "💵 Cash at the shop", howCashD: "💵 Cash to the rider", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
           regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", loginHint: "Already a member or ordered before: enter the phone number you used — your points and orders come back to this phone.", loginBtn: "Sign in", loginWait: "Looking you up…", loginNf: "This number is not a member yet — sign up above.", loginFail: "Could not reach the shop — please try again.", needPhoneOnly: "Please enter your phone number", guest: "You can also order as a guest — just add your name and number when you order.",
           acctTitle: "My details", nameL: "Name", phoneL: "Phone", saveBtn: "Save", saved: "Saved ✓", outBtn: "Sign out", acctAs: (n, p) => `Signed in: ${n} · ${p}`, needBoth: "Please enter both your name and phone number", memberTag: "Member", guestTag: "Guest" },
         sending: "Sending your order…", locChecking: "📍 Checking your location…",
@@ -1434,8 +1660,8 @@ const TEXT = {
         stepsTg: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Confirm and pay in the chat — we keep you posted"],
         stepsWeb: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Transfer: pay with the QR and attach the slip — the order reaches the shop once the slip passes · Cash: send the order and pay at the counter"],
         who: "Your name and contact number", namePh: "Your name", phonePh: "Phone / WhatsApp number", needName: "Please enter your name", needPhone: "Please enter a phone number we can reach",
-        webSend: "✅ Send order to the shop", webHint: "Next: choose how to send your order to the shop", qrWeb: "Once the shop accepts your order, the QR appears on your order page — pay before delivery or pickup.", payWeb: "📱 Bank transfer (QR) once the shop confirms", payWebPlain: "📱 Bank transfer (QR)", manyOk: "Pick as many as you like", addonTitle: "Add to this dish", forDish: n => "for " + n, dishFirst: "Add the dish first", payWebFirst: "📱 Bank transfer (QR) before sending", cashWeb: "💵 Cash at the shop", cashWebHint: "Pay in cash at the shop when you pick up or dine in — the shop will contact you to confirm.", webCardNone: "Website orders earn points — they show up on this page once an order is completed.", webCardHas: "Your points update on this page after each completed order.", feeStaff: "the shop will confirm",
-        webContact: z => `${z}: please call us first, or choose pick up`, webLoc: "📍 Attaching your location lets the shop quote the delivery fee faster",
+        webSend: "✅ Send order to the shop", webHint: "Next: choose how to send your order to the shop", qrWeb: "Once the shop accepts your order, the QR appears on your order page — pay before delivery or pickup.", payWeb: "📱 Bank transfer (QR) once the shop confirms", payWebPlain: "📱 Bank transfer (QR)", manyOk: "Pick as many as you like", addonTitle: "Add to this dish", forDish: n => "for " + n, dishFirst: "Add the dish first", payWebFirst: "📱 Bank transfer (QR) before sending", cashWeb: "💵 Cash at the shop", cashWebHint: "Pay in cash at the shop when you pick up or dine in — the shop will contact you to confirm.", cashWebD: "💵 Cash to the rider", cashWebHintD: "The shop will contact you to confirm.", warnCashD: "💵 Cash on delivery — pay the rider in cash when your food arrives.", sentHintCashD: "The shop will contact you on WhatsApp or by phone at the number you gave, to confirm. Pay the rider in cash when your food arrives — no need to send the order again.", webCardNone: "Website orders earn points — they show up on this page once an order is completed.", webCardHas: "Your points update on this page after each completed order.", feeStaff: "the shop will confirm",
+        webLoc: "📍 Pin your spot or pick your place to see its delivery price",
         viaTitle: "Send your order to the shop", viaHint: "Choose a channel below. Your chat app opens with this order typed in — press Send there, then wait for the shop to confirm.",
         viaNone: "Copy the order text and send it to the shop, or call us.", wa: "Send by WhatsApp", lineBtn: "Send by LINE", copy: "📋 Copy the order text", copied: "✓ Copied",
         callShop: "📞 Call the shop", viaDone: "✓ Sent — clear my cart", viaBack: "← Back to edit", again: n => `🔁 Order the same as last time (${n} item${n === 1 ? "" : "s"})`, shopShut: "🚪 We are not taking orders right now", openMenu: "🍽 See the menu", enter: "▶  ENTER", chooseLang: "🌐 Choose language", tabHome: "Home", tabMenu: "Menu", tabMap: "Map", tabCard: "Member",
@@ -1446,31 +1672,30 @@ const TEXT = {
         fail: "Couldn't load the menu. Please close and open again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
-        rulesTitle: "🛵 Free delivery", rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less", ruleMin: (z, m) => `${z}: free from ${m}`,
-        ruleFlat: f => ` (below that: ${f} delivery)`, ruleQuote: k => ` (below that: ${k} per km)`, freeFrom: m => `Free delivery from ${m}`,
-        feeVoucher: "🎟 Free-delivery voucher", feeQuote: k => `staff will confirm (${k}/km)`,
+        rulesTitle: "🛵 Delivery fees", rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less",
+        feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
+        speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `rates after ${h}`,
+        tixWel: a => `🎟 Use my new-member ticket: up to ${a} off delivery (normal delivery)`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
+        tixWelMin: (a, m) => `🎟 New-member ticket, ${a} off delivery — for food of ${m} or more`, tixCan: "Ticket: money off delivery",
+        welT: (a, m, x) => `New-member ticket: up to ${a} off delivery — normal delivery, food of ${m} or more` + (x ? ` (valid until ${x})` : ""), costFree: "no points", take: "Get ticket", takeSure: "Confirm?",
+        rateSoon: h => `Day rates until ${h} (orders placed after ${h} pay the night rate)`, outArea: "This spot is outside the area we price automatically. Press “Request delivery quote”: the shop tells you the delivery fee by chat within 3–5 minutes, before it starts cooking (paid by transfer).", sendQuote: "✅ Request delivery quote",
+        needMore: (d, b, m) => `Add ${d} more food to deliver to ${b} (minimum ${m})`, addMore: "← Add more dishes",
+        codOnly: (k, m, h) => `Cash to the rider is only for normal delivery within ${k} km and a total of up to ${m} (before ${h})`,
+        changeLabel: "Should the rider bring change?", changeExact: "Exact amount", changeFrom: n => `Change from a ${n} note`, needChange: "First say whether the rider should bring change",
         feeLater: "worked out from your location", addrOpt: "Address / place name / landmark (optional)",
         locLater: "📍 After you confirm, the bot asks for your location in the chat and tells you the delivery fee before the order is sent.",
         laterHint: "Next: send your location in the chat — the bot shows the delivery fee for you to confirm.", sendLater: "✅ Confirm, then send location",
-        zFree: "✓ Free delivery on this order", zVoucher: "🎟 Your free-delivery voucher covers this order",
-        zFlat: (f, s) => `Delivery ${f} — add ${s} more for free delivery`,
-        zQuote: (k, s) => `Delivery fee ${k} per km — our staff will confirm it in the chat, paid on delivery. Add ${s} more for free delivery`,
-        shipV: km => "Free delivery for 1 order" + (km ? ` (up to ${km} km)` : "") + " — used automatically when there is a delivery fee",
-        ruleContact: z => `${z}: please contact us first`,
-        ruleNight: (a, b, f, o) => `Late night (${a}–${b}): +${f} night surcharge` + (o ? ` (waived for bills of ${o} or more)` : ""),
-        pickupFree: "Pick up at the shop: no minimum",
-        needContact: z => `${z}: please contact us first (type "staff" in the chat), or choose pick up`, contactUs: "contact us before ordering", nightFee: "Night surcharge", maps: "📍 Map", call: "📞 Call",
+        nightFee: "Night surcharge", maps: "📍 Map", call: "📞 Call",
         dTitle: "Order details", back: "← Edit items", how: "How would you like to get it?", pickup: "🏪 Pick up", delivery: "🛵 Delivery", dinein: "🍽 Dine in / book a table", eatLabel: "Your table, or the time you will come (optional)", eatPh: "e.g. table 3 · or book 19:30 for 2",
         tableAt: n => `🍽 Table ${n} — choose your food and order here, we bring it to your table`, tableMine: n => `Table ${n}`, tableLabel: "Your table", tableChange: "Not this table",
-        zone: "How far are you from the shop?", min: "minimum ",
         placeLabel: "Find your hotel or place", placePh: "Type a hotel, bungalow, restaurant or beach name", placeNone: "We couldn't find that name on the map — type your address below or attach your location instead.", placeOk: n => `✓ ${n} (tap to remove)`, placeKm: k => `~${k} km`,
         addr: "Delivery address", addrPh: "House no. / hotel name / landmark", useLoc: "📍 Attach my current location",
         locOk: "✓ Location attached (tap to remove)", locFail: "Couldn't get your location. Please type the address.",
         note: "Note for the kitchen (optional)", notePh: "e.g. not spicy, no peanuts", pay: "How would you like to pay?",
         qr: "📱 QR / PromptPay", cash: "💵 Cash on pickup/delivery", sendCash: "✅ Send order", sendQr: "✅ Confirm, get QR in chat",
         qrHint: "After confirming, the bot sends the QR in the chat. Pay, then send your slip photo there.", cashHint: "Your order goes to the shop right away.",
-        needHow: "Please choose pickup, dine-in or delivery", needZone: "Please choose your distance from the shop", needAddr: "Please enter an address or attach your location",
-        needPay: "Please choose how to pay", needMin: (m, d) => `Minimum for this area is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, ppAmt: a => `Pay first: ${a}`, ppHint: "Scan this QR with your banking app, transfer this amount, then attach the slip — the shop gets the order once the slip passes.", ppSave: "⬇ Save the QR picture", ppHint2: "Paying from this phone: save the QR → open your banking app → Scan → choose the picture from your photos → pay, then attach the slip below", ppAttach: "📎 Attach the slip (after paying)", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnQr: "⚠️ Please pay first — once the shop accepts the order, the QR shows on your order page. Transfer and send the slip; the shop starts once it is paid.",
+        needHow: "Please choose pickup, dine-in or delivery", needAddr: "Please enter an address or attach your location",
+        needPay: "Please choose how to pay", needMin: (m, d) => `Minimum order for this distance is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, ppAmt: a => `Pay first: ${a}`, ppHint: "Scan this QR with your banking app, transfer this amount, then attach the slip — the shop gets the order once the slip passes.", ppSave: "⬇ Save the QR picture", ppHint2: "Paying from this phone: save the QR → open your banking app → Scan → choose the picture from your photos → pay, then attach the slip below", ppAttach: "📎 Attach the slip (after paying)", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnQr: "⚠️ Please pay first — once the shop accepts the order, the QR shows on your order page. Transfer and send the slip; the shop starts once it is paid.",
         food: "Food", fee: "Delivery", free: "free", grand: "To pay", discount: "🎟 Points voucher",
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, a, b) => `🌙 ${n} is closed ${a}–${b} and opens again at ${b}. (You can browse, but not order yet.)`,
@@ -1483,9 +1708,9 @@ const TEXT = {
         rewards: "🎁 Rewards", costW: n => `${n} point${n === 1 ? "" : "s"}`, redeem: "Redeem", sure: "Confirm?",
         rdSending: "Sending your request… one moment", rdOk: c => `Done ✓ Voucher #${c} is now under “Your vouchers” above`, rdFail: "The request could not be sent. No points were used — please try again.",
         rdLate: "The shop has not answered yet — if your points are unchanged, try again.", rdNeedAcct: "Sign up as a member below first, then you can redeem.",
-        rdErr: { pts: "Not enough points for this reward.", has: "You already have a discount voucher waiting. Use it on your next order first.", gone: "That reward is no longer available.", shop: "Couldn't reach the shop right now. No points were used — please try again.", db: "Something went wrong. No points were used — please try again.", lim: "You have already redeemed this.", full: "You already hold as many of these tickets as allowed. Use one first." },
+        rdErr: { pts: "Not enough points for this reward.", has: "You already have a discount voucher waiting. Use it on your next order first.", gone: "That reward is no longer available.", shop: "Couldn't reach the shop right now. No points were used — please try again.", db: "Something went wrong. No points were used — please try again.", lim: "You have already redeemed this.", full: "You already hold as many of these tickets as allowed. Use one first.", dev: "This device has already had its new-member ticket (one per device)." },
         itemV: (c, l, x) => `#${c} ${l} — show this page to staff at the shop to collect it` + (x ? ` (valid until ${x})` : ""),
-        limW: { day: "Once a day", week: "One a week", month: "Once a month" }, limBtn: { day: "Once a day", week: "One a week", month: "Used up" },
+        limW: { day: "Once a day", week: "One a week", month: "Once a month", ever: "One per phone number, once only" }, limBtn: { day: "Once a day", week: "One a week", month: "Used up", ever: "Taken" },
         holdW: (h, n) => `hold up to ${h} · use ${n} on one order`, rdAgain: d => `available again ${d}`, rdFull: "Used up", rdLim: d => `Already redeemed — available again ${d}`,
         useAtOrder: "use it when you order", useTix: "Use ticket", shipT: (n, a, x) => `${n} delivery discount ticket${n === 1 ? "" : "s"} — up to ฿${a} off each` + (x ? ` (the first runs out ${x})` : ""),
         tixTill: x => `Valid until ${x}`, tixHint: "Show this page to staff at the shop — they confirm it in their system.",
@@ -1529,15 +1754,16 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 81;
+const BUILD = 85;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
 const prices = {}, names = {};   // by the same key
 let placeName = "";   // set when loc came from a place picked by name, not from GPS
-let how = null, pay = null, loc = null, zone = null;   // "p"|"d"|"e" (pick up, delivery, eat in), "q"|"c", [lat, lon], zone id
+let how = null, pay = null, loc = null, speed = "normal";   // "p"|"d"|"e" (pick up, delivery, eat in), "q"|"c", [lat, lon], "normal"|"express" (how a delivery rides out)
 let redeemWait = null, redeemNote = "";   // website member card: the "redeem" this page is waiting to hear about { ts, id }, and what to say under the rewards
-let useDisc = false, useShip = 0;         // tickets bought with points that the customer pressed "use" on at checkout: the discount, and how many delivery tickets
+let useDisc = false, useShip = 0, useWel = false;   // tickets in use at checkout: the points discount, how many points delivery tickets, the new member's ticket (drawDetails works it out: one right for one order)
+let cashNote = null;                      // cash to the rider: what the customer will pay with (0 = the exact sum, or a note), so the rider brings the change
 let pinned = false;                       // loc was set by hand on the map (not by GPS, not by a place name)
 let payPicked = false;                    // the customer tapped a way to pay themselves (eating in starts on cash until they do)
 const $ = id => document.getElementById(id);
@@ -1553,7 +1779,7 @@ const waUrl = text => {   // the shop's WhatsApp chat, with a message ready when
 };
 const opt = () => (menu && menu.options) || { pickup: true, delivery: true, qr: true, cash: true };
 const rules = () => (menu && menu.delivery_rules) || {};
-const zones = () => rules().zones || [];
+const speeds = () => rules().speeds || [];   // the ways a delivery rides out (normal, express): a tier of the price list has a rate for each
 const groups = () => (menu && menu.groups && menu.groups.length) ? menu.groups
   : [{ id: "all", label: { th: "เมนู", en: "Menu" }, icon: "🍽", categories: menu ? menu.categories.map(c => c.id) : [] }];
 // A menu picture that is not at img/<name> is tried once more next to index.html (pictures uploaded without their folder).
@@ -1606,28 +1832,55 @@ function shutNow(g) {            // the group's {from_hour, to_hour} if it is cl
 const groupOf = key => groups().find(g => g.id === groupOfKey[baseKey(key)]);
 const shutGroupInCart = () => Object.keys(cart).map(groupOf).find(g => shutNow(g)) || null;
 
-// Same rules as the bot (which has the final say). Reaching the zone's minimum makes delivery
-// free; below it there is a flat fee, or a per-km fee the staff quote. The night surcharge is separate.
+// Same rules as the bot (orders.delivery_plan, which has the final say). The pin gives the distance and the zone; the
+// zone's price list gives a tier; a tier with a rate has a fee for each speed, a tier without one is quoted by the shop
+// before it cooks. No bill is large enough for free delivery. The night surcharge is separate.
+const inHours = w => { const h = new Date(Date.now() + 7 * 3600e3).getUTCHours(), a = w.from_hour || 0, b = w.to_hour || 0; return a <= b ? (h >= a && h < b) : (h >= a || h < b); };   // Bangkok time
+function pinInfo(p) {   // a pin [lat, lon] → its road distance from the shop (estimated, to 0.1 km) and the zone's settings
+  const R = rules(), shop = R.shop, rad = x => x * Math.PI / 180;
+  if (!shop || !p) return null;
+  const h = Math.sin(rad(p[0] - shop[0]) / 2) ** 2 + Math.cos(rad(shop[0])) * Math.cos(rad(p[0])) * Math.sin(rad(p[1] - shop[1]) / 2) ** 2;
+  const side = l => (l[1][1] - l[0][1]) * (p[0] - l[0][0]) - (l[1][0] - l[0][0]) * (p[1] - l[0][1]) > 0;   // which side of a line the pin is on
+  const area = R.line_a && R.line_b ? (side(R.line_b) ? (side(R.line_a) ? "3" : "4") : (side(R.line_a) ? "1" : "2")) : null;
+  return { km: Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * (R.road_factor || 1) * 10) / 10, cfg: (R.areas || {})[area] || {} };
+}
+const feeUp = raw10 => { const step = Math.max(1, rules().round_to || 1); return Math.ceil(raw10 / (step * 10)) * step; };   // tenths of a baht → baht, rounded up (whole numbers all the way)
+function tripFee(tier, km, s, late) {   // a tier's fee for a trip at speed s (orders.trip_fee); null: no rate, the shop quotes
+  const rate = (tier.rate || {})[s]; if (!rate) return null;
+  const i = late && rate.length > 1 ? 1 : 0, t = Math.round(km * 10), first = (tier.first || {})[s] || [0];
+  return feeUp(tier.first_km ? first[Math.min(i, first.length - 1)] * 10 + Math.max(0, t - Math.round(tier.first_km * 10)) * rate[i]
+    : Math.max(t, Math.round((rules().min_km || 0) * 10)) * rate[i]);
+}
 function deliveryPlan(total) {
-  const p = { ship: 0, quote: false, voucher: false, night: 0, zone: null, short: 0, later: false };
+  const p = { ship: 0, quote: false, known: false, fees: {}, night: 0, later: false, km: null, band: null, late: false, min: 0, need: 0, auto: 0, autoNext: null };
   if (how !== "d") return p;
-  p.later = inTelegram && !!rules().shop;   // the bot prices delivery from the location the customer sends in the chat
-  const z = p.zone = zones().find(x => x.id === zone) || null;
-  if (z && total < (z.min || 0)) {
-    p.short = (z.min || 0) - total;
-    if (typeof z.fee_below === "number") p.ship = z.fee_below;
-    else if (z.fee_below === "quote") p.quote = true;
-    if ((p.ship || p.quote) && member.fs) { p.voucher = true; p.ship = 0; p.quote = false; }   // free-delivery voucher
+  const R = rules();
+  p.later = inTelegram && !!R.shop;   // the bot prices delivery from the location the customer sends in the chat
+  const at = p.later ? null : pinInfo(loc);
+  if (at) {
+    const tier = (((R.pricing || {})[at.cfg.pricing || "normal"]) || []).find(x => !("max_km" in x) || at.km <= x.max_km);
+    p.km = at.km; p.late = !!R.late && inHours(R.late);
+    if (tier) {
+      p.band = tier.label || null; p.min = tier.order_min || 0; p.need = Math.max(0, p.min - total);   // the smallest order the shop delivers that far
+      for (const x of speeds()) { const f = tripFee(tier, at.km, x.id, p.late); if (f != null) p.fees[x.id] = f; }
+      if (p.fees[speed] != null) { p.ship = p.fees[speed]; p.known = true; } else p.quote = true;
+      // money off a normal delivery from a food sum up, by itself (delivery_rules.auto_discount; the bot gives the same: orders.auto_off)
+      const up = autoTiers(), hit = up.filter(x => total >= x.min_food).pop(), nx = up.find(x => total < x.min_food);
+      if (p.fees.normal != null) { p.auto = hit ? Math.min(hit.off, p.fees.normal) : 0; p.autoNext = nx ? { need: nx.min_food - total, off: nx.off } : null; }
+    }
   }
-  const n = rules().night || {};
-  if (n.fee) {
-    const h = new Date(Date.now() + 7 * 3600e3).getUTCHours(), a = n.from_hour || 0, b = n.to_hour || 0;   // Bangkok time
-    const night = a <= b ? (h >= a && h < b) : (h >= a || h < b);
-    if (night && !(rules().free_over && total >= rules().free_over)) p.night = n.fee;
-  }
+  if ((R.night || {}).fee && inHours(R.night)) p.night = R.night.fee;
   return p;
 }
-const perKm = z => { const k = (z && z.per_km) || [40, 100]; return `฿${k[0]}–${k[1]}`; };
+// What the tickets in use take off a delivery fee the rules priced, at speed s (the bot works out the same): the new
+// member's ticket takes up to its amount off a normal delivery; points tickets take their baht off.
+const autoTiers = () => (((rules().auto_discount || {}).tiers) || []).filter(x => x.min_food > 0 && x.off > 0).sort((a, b) => a.min_food - b.min_food);
+function ticketCut(fee, s) {
+  if (tixNow) return tixNow.k === "s" && s === "normal" ? Math.min(fee, tixNow.a) : 0;   // a ticket of the activities page goes alone
+  if (autoNow) return s === "normal" ? Math.min(fee, autoNow) : 0;   // the automatic money off, when no ticket is on
+  if (useWel) return s === "normal" ? Math.min(fee, member.swa || 0) : 0;
+  return Math.min(fee, useShip * (member.sa || 0));
+}
 
 function change(key, delta) {
   const q = Math.max(0, Math.min(99, (cart[key] || 0) + delta));
@@ -1816,19 +2069,7 @@ function renderHome() {
   $("again").textContent = t().again(again.reduce((n, k) => n + member.r[k], 0));
   $("again").onclick = () => { for (const k of again) cart[k] = Math.min(99, member.r[k]); refresh(); openSheet(true); };
   const list = $("rules"); list.textContent = "";
-  if (opt().delivery && rules().rules_text) {   // the shop's own wording of its delivery rules
-    for (const line of rules().rules_text) list.append(el("li", "", tr(line)));
-  } else if (opt().delivery) {
-    for (const z of zones()) list.append(el("li", "", z.contact ? t().ruleContact(tr(z.label))
-      : t().ruleMin(tr(z.label), money(z.min || 0)) + (typeof z.fee_below === "number" ? t().ruleFlat(money(z.fee_below))
-        : z.fee_below === "quote" ? t().ruleQuote(perKm(z)) : "")));
-    const n = rules().night;
-    if (n && n.fee) {
-      const hh = h => String(h).padStart(2, "0") + ":00";
-      list.append(el("li", "", t().ruleNight(hh(n.from_hour || 0), hh(n.to_hour || 0), money(n.fee), rules().free_over ? money(rules().free_over) : "")));
-    }
-  }
-  if (opt().pickup && !rules().rules_text) list.append(el("li", "", t().pickupFree));
+  if (opt().delivery) for (const line of rules().rules_text || []) list.append(el("li", "", tr(line)));   // the shop's own wording of its delivery rules
   if (opt().delivery && tr(rules().note)) list.append(el("li", "fine", tr(rules().note)));
   // the home page shows the first rule only; the rest open on request
   const box = $("rulesBox"), more = list.children.length - 1;
@@ -1842,7 +2083,8 @@ function renderHome() {
   $("rulesTitle").textContent = t().rulesTitle;
   $("rulesBox").classList.toggle("hide", !list.children.length);
   $("mapsLink").textContent = t().maps; $("mapsLink").classList.toggle("hide", !a.maps);
-  $("phoneLink").textContent = t().call;   // the number itself is in the box above $("phoneLink").classList.toggle("hide", !a.phone);
+  $("phoneLink").textContent = t().call;   // the number itself is in the box above
+  $("phoneLink").classList.toggle("hide", !a.phone);
   if (a.phone) $("phoneLink").href = "tel:" + a.phone.replace(/[^0-9+]/g, "");
   $("waLink").classList.toggle("hide", !waUrl());
   $("igLink").classList.toggle("hide", !a.instagram);
@@ -1881,20 +2123,21 @@ function renderMap() {
 }
 $("mapRoute").onclick = () => openUrl(menu.about.maps);
 
-function show(view) {   // "home" | "menu" | "card" | "map"
+function show(view) {   // "home" | "menu" | "card" | "map" | "act"
   $("mapView").classList.toggle("hide", view !== "map");
   if (view === "map" && menu) renderMap();
   document.querySelectorAll("#tabbar button").forEach(b => { b.classList.toggle("on", b.dataset.tab === view); if (b.dataset.tab === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   $("home").classList.toggle("hide", view !== "home");
   $("menuView").classList.toggle("hide", view !== "menu");
   $("cardView").classList.toggle("hide", view !== "card");
+  $("actView").classList.toggle("hide", view !== "act");
   window.scrollTo(0, 0);
 }
 
 // ---------------- member card ----------------
 // The bar toward the next point: baht of food carried over from earlier orders (member.b), 0 … baht_per_point.
 function drawBar(where) {
-  const per = parseInt((menu.points || {}).baht_per_point, 10) || 0, b = Math.max(0, Math.min(per, parseInt(member.b, 10) || 0));
+  const per = parseInt((menu.points || {}).baht_per_point, 10) || 0, b = per ? Math.max(0, parseInt(member.b, 10) || 0) % per : 0;   // % per: baht left from before the rate changed
   const show = per > 0 && !!(member.s || myPoints || b);   // only for a member
   $(where + "Bar").classList.toggle("hide", !show); $(where + "BarText").classList.toggle("hide", !show);
   if (!show) return;
@@ -1908,7 +2151,7 @@ function renderCard() {
   const cur = tiers.filter(x => days >= (x.after_days || 0)).pop(), next = tiers.find(x => days < (x.after_days || 0));
   $("mcard").className = "mcard" + (cur ? " " + cur.id : "");
   $("cardShop").textContent = tr(menu.shop_name) || "Woodstock";
-  $("cardLevel").textContent = cur ? tr(cur.label).toUpperCase() : t().member;
+  $("cardLevel").textContent = (cur ? tr(cur.label).toUpperCase() : t().member) + (actCfg() && act.vv ? " · VVIP" : "");
   $("cardName").textContent = member.n || t().noName;
   $("cardPoints").textContent = myPoints.toLocaleString("en-US"); $("cardPointsLabel").textContent = t().ptsWord;
   drawBar("card");
@@ -1927,38 +2170,39 @@ function renderCard() {
   }
   const vs = $("vouchers"); vs.textContent = "";
   if (member.d) vs.append(el("li", "", t().discV(member.d, member.dx || "—") + (inTelegram ? "" : " · " + t().useAtOrder)));
-  if (member.fs) vs.append(el("li", "", t().shipV(member.fk)));
+  if (member.sw) vs.append(el("li", "", t().welT(money(member.swa || 0), money(((P.rewards || []).find(r => r.type === "welcome") || {}).min_food || 0), member.swx || "") + " · " + t().useAtOrder));   // the new member's ticket
   if (member.sn) vs.append(el("li", "", t().shipT(member.sn, member.sa || 0, member.sx || "") + " · " + t().useAtOrder));   // delivery tickets (website members)
   for (const v of member.v || []) vs.append(el("li", "", v));
   // website members: shop rewards redeemed here and waiting to be collected (the bot's note lists them)
   for (const v of member.wv || []) {
-    const li = el("li", "", t().itemV(v.c, tr(((P.rewards || []).find(r => r.id === v.r) || {}).label) || v.r, v.x)), use = el("button", "tixuse", t().useTix);
+    const li = el("li", "", t().itemV(v.c, rewardName(v.r), v.x)), use = el("button", "tixuse", t().useTix);
     use.onclick = () => showTicket(v);
     li.append(use); vs.append(li);
   }
-  $("vouchersTitle").textContent = t().vouchers; $("vouchersBox").classList.toggle("hide", !vs.children.length);
+  $("vouchersTitle").textContent = t().vouchers; $("vouchersBox").classList.toggle("hide", !vs.children.length || !!actCfg());   // with the activities page on, every ticket is in the wallet (the row below)
+  drawMemberLinks();
   const box = $("rewards"); box.textContent = "";
   const offered = (P.rewards || []).filter(r => !((r.only === "web" && inTelegram) || (r.only === "tg" && !inTelegram)));   // some rewards are offered in one place only
   const guest = !inTelegram && !acct && !showAllRewards;   // a visitor sees the first goal, not a list of "points missing"
   for (const r of guest ? offered.slice(0, 1) : offered) {
     const row = el("div", "reward"), what = el("div", "what", tr(r.label));
-    what.append(el("span", "cost", t().costW(r.cost)));
+    what.append(el("span", "cost", r.cost ? t().costW(r.cost) : t().costFree));
     if (r.valid === "today") what.append(el("span", "when", t().todayOnly));
     // how often it may be redeemed (reward.limit), and whether this member has used that up (the bot tells: u = until which day, uf = holds the most allowed)
     const per = r.limit && r.limit.per, again = (member.u || {})[r.id], full = (member.uf || []).includes(r.id);
     if (t().limW[per]) what.append(el("span", "when", t().limW[per] + (r.hold ? " · " + t().holdW(r.hold, r.per_order || 1) : "")));
-    if (again && !full) what.append(el("span", "when", t().rdAgain(again)));
+    if (again && !full && per !== "ever") what.append(el("span", "when", t().rdAgain(again)));
     const b = el("button");
     if (redeemWait) { b.className = "no"; b.textContent = "…"; }   // one redemption at a time: wait for the shop's answer
     else if (full) { b.className = "no"; b.textContent = t().rdFull; }
     else if (again) { b.className = "no"; b.textContent = t().limBtn[per] || t().rdFull; }
     else if (myPoints < r.cost) { b.className = "no"; b.textContent = t().need(r.cost - myPoints); }
     else {
-      b.textContent = t().redeem;
+      b.textContent = b.dataset.say = r.cost ? t().redeem : t().take;   // a ticket for no points is taken, not bought
       b.onclick = () => {
         if (!b.classList.contains("sure")) {   // first tap asks, second tap spends the points
-          document.querySelectorAll(".reward .sure").forEach(x => { x.classList.remove("sure"); x.textContent = t().redeem; });
-          b.classList.add("sure"); b.textContent = t().sure; return;
+          document.querySelectorAll(".reward .sure").forEach(x => { x.classList.remove("sure"); x.textContent = x.dataset.say; });
+          b.classList.add("sure"); b.textContent = r.cost ? t().sure : t().takeSure; return;
         }
         const data = JSON.stringify({ redeem: r.id, lang });
         if (inTelegram) tg.sendData(data); else redeemWeb(r);
@@ -1980,8 +2224,8 @@ function drawRulesFold() {
 }
 // A shop reward as a ticket to show at the counter (staff then confirm it in the shop's own system).
 function showTicket(v) {
-  const P = menu.points || {}, name = tr(((P.rewards || []).find(r => r.id === v.r) || {}).label) || v.r;
-  const shade = el("div", "tixview"), cardBox = el("div", "tixcard"), shut = el("button", "viabtn", t().close);
+  const name = rewardName(v.r);
+  const shade = el("div", "tixview"), cardBox = el("div", "tixcard"), shut = el("button", "viabtn", t().act.shut);
   cardBox.append(el("div", "tixshop", tr(menu.shop_name) || "Woodstock"), el("div", "tixcode", "#" + v.c), el("div", "tixname", name));
   if (v.x) cardBox.append(el("div", "tixtill", t().tixTill(v.x)));
   cardBox.append(el("div", "tixhint", t().tixHint), shut);
@@ -2111,6 +2355,7 @@ function drawLines() {
     line.append(what, stepper(k));
     lines.append(line);
   }
+  drawSheetTip();
 }
 function openSheet(on) {
   sheetKeys = on ? cartKeys() : null;
@@ -2122,7 +2367,6 @@ function openSheet(on) {
 function payload() {
   const d = { cart: cartSorted(), method: how, pay, lang, cname: $("cname").value.trim().slice(0, 60), phone: $("cphone").value.trim().slice(0, 20) };
   const addr = $("addr").value.trim(), note = $("note").value.trim();
-  if (how === "d" && zone) d.zone = zone;
   if (how === "d" && addr) d.address = addr;
   if (how === "d" && loc) d.loc = loc;
   if (how === "d" && loc && placeName) d.place = placeName;
@@ -2143,15 +2387,14 @@ function problem() {
   if ($("cphone").value.replace(/\D/g, "").length < 8) return t().needPhone;
   if (!how) return t().needHow;
   if (how === "d") {
-    if (zones().length && !zone) return t().needZone;
-    const z = zones().find(x => x.id === zone), total = foodTotal();
-    if (z && z.contact) return (inTelegram ? t().needContact : t().webContact)(tr(z.label));
-    if (z && total < (z.min || 0) && z.fee_below == null) return t().needMin(money(z.min), money(z.min - total));   // only zones with no small-order fee refuse
     if ((!inTelegram || !rules().shop) && !$("addr").value.trim() && !loc) return t().needAddr;   // with a shop pin set, the bot asks for the location in the chat
+    const pl = deliveryPlan(foodTotal());
+    if (pl.need) return t().needMin(money(pl.min), money(pl.need));   // the smallest order the shop delivers that far
   }
   const sm = opt().shop_min || 0;   // pickup / eating in: the shop's own small minimum (catalog.json "shop_min")
   if (how !== "d" && sm && foodTotal() < sm) return t().needShopMin(money(sm), money(sm - foodTotal()));
   if (!pay) return t().needPay;
+  if (!inTelegram && how === "d" && pay === "c" && cashNote == null) return t().needChange;   // cash to the rider: say what you will pay with
   if (prepayOn() && !preSlip) return t().needSlip;
   return "";
 }
@@ -2162,72 +2405,158 @@ function drawDetails() {
   const ways = [o.pickup && "p", o.delivery && "d", o.dinein && "e"].filter(Boolean);
   if (!how && tableNo()) how = "e";               // came in through a table's QR: eating in, at that table
   if (!how && ways.length === 1) how = ways[0];   // only one way offered: preselect it
-  const atShop = how === "p" || how === "e";   // paid at the shop's counter, so cash is possible
-  if (how === "e" && o.cash && !payPicked) pay = "c";   // eating in: cash at the shop is chosen first (owner, 2026-11-21); transfer is one tap away
-  if (!inTelegram && !(atShop && o.cash && pay === "c")) pay = "q";   // website: by transfer once the shop confirms; cash only when picking up or eating in
-  if (!pay && o.qr !== o.cash) pay = o.qr ? "q" : "c";
+  const total = foodTotal(), p = deliveryPlan(total);
   $("howP").classList.toggle("hide", !o.pickup); $("howD").classList.toggle("hide", !o.delivery); $("howE").classList.toggle("hide", !o.dinein);
-  $("payQ").classList.toggle("hide", !o.qr); $("payC").classList.toggle("hide", !o.cash || (!inTelegram && !atShop));
-  $("payQ").textContent = inTelegram ? t().qr : !how ? t().payWebPlain : how !== "d" && o.slip && inboxUrl() ? t().payWebFirst : t().payWeb;   // no way chosen yet: no "when" either $("payC").textContent = inTelegram ? t().cash : t().cashWeb;
   $("eatBox").classList.toggle("hide", how !== "e");
   const atTable = how === "e" ? tableNo() : 0;   // the table is known: shown as it is, nothing to type ("not this table" brings the box back)
   $("eatLabel").textContent = atTable ? t().tableLabel : t().eatLabel;
   $("tableFix").classList.toggle("hide", !atTable); $("eatWhen").classList.toggle("hide", !!atTable);
   $("tableFixText").textContent = atTable ? "🍽 " + t().tableMine(atTable) : ""; $("tableChange").textContent = t().tableChange;
   document.querySelectorAll("[data-how]").forEach(b => b.classList.toggle("on", b.dataset.how === how));
-  document.querySelectorAll("[data-pay]").forEach(b => b.classList.toggle("on", b.dataset.pay === pay));
-  document.querySelectorAll("[data-zone]").forEach(b => b.classList.toggle("on", b.dataset.zone === zone));
   $("addrBox").classList.toggle("hide", how !== "d");
-  $("zoneBox").classList.toggle("hide", !zones().length);
   if (!loc) { placeName = ""; pinned = false; }
   $("locBtn").textContent = loc && !placeName && !pinned ? t().locOk : t().useLoc;
   $("mapBtn").textContent = loc && pinned ? t().pinSet : t().pinBtn;
   $("placeLabel").textContent = t().placeLabel; $("placeQ").placeholder = t().placePh;
   $("placePick").textContent = placeName ? t().placeOk(placeName) : ""; $("placePick").classList.toggle("hide", !placeName);
   $("placeQ").classList.toggle("hide", !!placeName);
-  const total = foodTotal(), p = deliveryPlan(total);
-  const web = !inTelegram, ask = web && how === "d" && !p.zone;   // in a browser the shop quotes the delivery fee in the chat
+  const web = !inTelegram, ask = web && how === "d" && !p.known;   // the rules give no price (no pin yet, or a place the shop quotes): the shop tells the fee
   $("webBox").classList.remove("hide");   // name and number: asked on the website and in Telegram alike
   $("foodTotal").textContent = money(total);
   $("feeRow").classList.toggle("hide", how !== "d");
-  $("feeValue").textContent = ask ? t().feeStaff : p.later ? t().feeLater : p.voucher ? t().feeVoucher : p.quote ? t().feeQuote(perKm(p.zone)) : p.ship ? money(p.ship) : t().free;
   $("locLater").textContent = p.later ? t().locLater : ask && !loc ? t().webLoc : "";
   $("addrLabel").textContent = p.later ? t().addrOpt : t().addr;
   $("nightRow").classList.toggle("hide", !p.night);
   $("nightValue").textContent = money(p.night);
-  // Tickets bought with points. In Telegram the discount comes off by itself (the bot decides). On the website the
-  // member presses the tickets to use here: the discount, and up to "per_order" delivery tickets on a delivery.
-  const shipRule = ((menu.points || {}).rewards || []).find(r => r.type === "ship") || {};
-  const canDisc = web && (member.d || 0) > 0, shipMax = web && how === "d" ? Math.min(member.sn || 0, shipRule.per_order || 1) : 0;
+  // Tickets. In Telegram the discount comes off by itself (the bot decides). On the website the member presses the
+  // tickets to use here: the discount, and on a delivery either the new member's ticket (a normal
+  // delivery the rules price) or up to "per_order" delivery tickets bought with points.
+  const rewards = (menu.points || {}).rewards || [], shipRule = rewards.find(r => r.type === "ship") || {}, welRule = rewards.find(r => r.type === "welcome");
+  // the new member's ticket: on a normal delivery the rules price, when the food comes to its smallest sum; it goes on by itself
+  const welMin = (welRule || {}).min_food || 0, hasWel = web && how === "d" && !!member.sw && !!welRule && p.known && p.fees.normal != null, canWel = hasWel && total >= welMin;
+  const canDisc = web && (member.d || 0) > 0;
   if (!canDisc) useDisc = false;
+  // One right for one order (owner, 2026-11-29), and the best one goes on by itself. The rights this order can take:
+  // the wallet's tickets that fit it (the food reaches the ticket's smallest sum; a delivery ticket: a normal delivery
+  // the rules price), the new member's ticket, and the automatic money off a normal delivery from a food sum up — each
+  // with the baht it saves; a delivery right counts only while the delivery rides normal. useTix: "" = the best by
+  // itself, "-" = no ticket (the automatic one still applies), else the right picked (a ticket's code, "w", "a").
+  // Tickets bought with points are pressed apart (in the list) and stand in for any right.
+  const S = t().act, mine = web ? tixList() : [], tkWhy = x => total < x.m ? "min" : x.k === "s" && !(how === "d" && p.known && p.fees.normal != null) ? "ship" : "";
+  const normalFee = how === "d" && p.known && p.fees.normal != null ? p.fees.normal : 0, rights = [];
+  for (const x of mine) if (!tkWhy(x)) rights.push({ id: x.c, tk: x, ship: x.k === "s", save: x.k === "s" ? Math.min(normalFee, x.a) : x.k === "g" ? (prices[tixFreeKey(x)] || 1) : tixFood(x, total), text: x.k === "g" ? S.give.free(tixFreeName(x)) : tixText(x) });
+  if (canWel) rights.push({ id: "w", ship: true, save: Math.min(normalFee, member.swa || 0), text: S.welShort(money(member.swa || 0)) });
+  if (web && normalFee && p.auto) rights.push({ id: "a", ship: true, save: p.auto, text: S.autoText });
+  const points = useDisc || useShip > 0, usable = rights.filter(r => !r.ship || speed === "normal");
+  let right = null;
+  if (!points) {
+    // the right picked, while it counts; else the one that takes the most money off (a free thing only when picked: it changes what is delivered)
+    const picked = usable.find(r => r.id === useTix), own = usable.filter(r => useTix === "-" ? r.id === "a" : !(r.tk && r.tk.k === "g"));
+    right = picked || own.slice().sort((a, b) => b.save - a.save)[0] || null;
+  }
+  tixNow = right && right.tk || null; autoNow = right && right.id === "a" ? right.save : 0;
+  useWel = !!right && right.id === "w";
+  const shipMax = web && how === "d" ? Math.min(member.sn || 0, shipRule.per_order || 1) : 0;
   if (useShip > shipMax) useShip = shipMax;
+  const cutOf = x => p.known && p.fees[x] != null ? ticketCut(p.fees[x], x) : 0, shipCut = cutOf(speed);   // what the tickets in use take off each speed's fee
+  // the two ways it can ride out: each a card with its tag, what it means, and its price for this pin (the old price struck out under a ticket)
+  const sb = $("speedBtns"), now = speeds().find(x => x.id === speed); sb.textContent = "";
+  if (web && how === "d" && p.known) for (const x of speeds()) if (p.fees[x.id] != null) {
+    const cut = cutOf(x.id), net = p.fees[x.id] - cut, b = el("button", "choice spd" + (speed === x.id ? " on" : ""));
+    const main = el("span", "spdmain"), head = el("span", "spdhead", `${x.icon || ""} ${tr(x.label)}`.trim()), price = el("span", "spdprice");
+    // one tag a card: on the normal one the delivery right that is on ("discount on"), or — while express is chosen — that one would count here; else the card's own badge
+    const used = x.id === "normal" && speed === "normal" && !!right && right.ship, could = x.id === "normal" && speed !== "normal" && !points && rights.some(r => r.ship);
+    if (used || could) head.append(el("span", "tag", used ? S.tagUsed : t().tixCan));
+    else if (x.badge) head.append(el("span", "tag" + (x.tone === "orange" ? " orange" : ""), tr(x.badge)));
+    main.append(head, el("small", "", tr(x.hint)));
+    if (cut) price.append(el("s", "", money(p.fees[x.id])));
+    price.append(net ? money(net) : t().free);
+    b.append(main, price);
+    b.onclick = () => { speed = x.id; drawDetails(); }; sb.append(b);
+  }
+  const quoteHere = web && how === "d" && !!loc && p.quote, lateAt = hh((rules().late || {}).from_hour || 0);   // quoteHere: a pin the shop prices itself (too far, or zones 3–4)
+  const bkk = new Date(Date.now() + 7 * 3600e3), toLate = ((rules().late || {}).from_hour || 0) * 60 - bkk.getUTCHours() * 60 - bkk.getUTCMinutes();   // minutes until the late rate starts
+  $("speedLabel").textContent = t().speedLabel; $("speedLabel").classList.toggle("hide", !sb.children.length);
+  $("speedBox").classList.toggle("hide", !sb.children.length && !quoteHere);
+  $("speedHint").textContent = sb.children.length ? [t().speedKm(p.km.toFixed(1), tr(p.band)), p.late ? t().lateRate(lateAt) : rules().late && toLate > 0 && toLate <= 30 ? t().rateSoon(lateAt) : ""].filter(Boolean).join(" · ") : "";
+  $("outNote").textContent = quoteHere ? t().outArea : ""; $("outNote").classList.toggle("hide", !quoteHere);
+  const more = web && how === "d" && p.known && p.autoNext && speed === "normal" && !points && (!right || right.id === "a") && Math.min(normalFee, p.autoNext.off) > (p.auto || 0)
+    ? S.autoMore(money(p.autoNext.need), money(Math.min(normalFee, p.autoNext.off))) : "";   // a little more food would take (more) money off this delivery's fee
+  $("upsell").textContent = more; $("upsell").classList.toggle("hide", !more);
+  $("feeLabel").textContent = t().fee + (p.known && now ? " · " + tr(now.label) : "");
+  $("feeValue").textContent = p.later ? t().feeLater : ask ? (p.quote ? t().feeQuote : t().feeStaff) : p.ship - shipCut ? money(p.ship - shipCut) : useWel ? t().feeFreeTix : t().free;
+  // The row says which right is on; "change" opens the list: the rights, "no ticket", then the tickets bought with points.
   const tb = $("tixBtns"); tb.textContent = "";
-  if (canDisc) {
-    const b = el("button", "choice" + (useDisc ? " on" : ""), useDisc ? t().tixDiscOn(member.d) : t().tixDisc(member.d));
-    b.onclick = () => { useDisc = !useDisc; drawDetails(); }; tb.append(b);
+  const shows = r => r.text + (r.tk && r.tk.k === "g" ? "" : " · −" + money(r.save));
+  const choices = rights.filter(r => r.id !== "a").length + (canDisc ? 1 : 0) + (shipMax ? 1 : 0);   // things the member can pick between
+  const waiting = mine.length - rights.filter(r => r.tk).length;   // tickets that do not fit this order yet
+  if (!choices) tixOpen = false;
+  $("tixNowText").textContent = right ? "✓ " + shows(right) : points ? "✓ " + S.tixPoints : rights.length ? S.tixNone : waiting > 0 && how ? S.tixWaitOnly(waiting) : "";
+  $("tixNowGo").textContent = choices ? (tixOpen ? S.tixShut : S.tixChange) : "";
+  $("tixRow").disabled = !choices; $("tixRow").setAttribute("aria-expanded", tixOpen ? "true" : "false");
+  const fr = $("tixFree"); fr.textContent = "";   // something free: which one
+  if (tixNow && tixNow.k === "g" && tixItems(tixNow).length > 1) for (const k of tixItems(tixNow)) {
+    const c = el("button", "choice" + (tixFreeKey(tixNow) === k ? " on" : ""), tr(names[k])); c.onclick = () => { tixPick = k; drawDetails(); }; fr.append(c);
   }
-  if (shipMax) {
-    const b = el("button", "choice" + (useShip ? " on" : ""), useShip ? t().tixShipOn(useShip, money(useShip * (member.sa || 0)), shipMax) : t().tixShip(member.sn, money(member.sa || 0)));
-    b.onclick = () => { useShip = (useShip + 1) % (shipMax + 1); drawDetails(); }; tb.append(b);
+  fr.classList.toggle("hide", !fr.children.length);
+  if (tixOpen) {
+    const pick = (label, on, fn) => { const c = el("button", "choice" + (on ? " on" : ""), label); c.setAttribute("aria-pressed", on ? "true" : "false"); c.onclick = fn; tb.append(c); };
+    for (const r of rights) pick(shows(r), !!right && right.id === r.id, () => { useTix = r.id; tixPick = ""; useDisc = false; useShip = 0; if (r.ship) speed = "normal"; tixOpen = false; drawDetails(); });
+    if (rights.some(r => r.id !== "a")) pick(S.tixNone, !points && useTix === "-", () => { useTix = "-"; useDisc = false; useShip = 0; tixOpen = false; drawDetails(); });
+    if (canDisc || shipMax) tb.append(el("p", "onote", S.tixPointsHead));
+    if (canDisc) pick(useDisc ? t().tixDiscOn(member.d) : t().tixDisc(member.d), useDisc, () => { useDisc = !useDisc; drawDetails(); });
+    if (shipMax) pick(useShip ? t().tixShipOn(useShip, money(useShip * (member.sa || 0)), shipMax) : t().tixShip(member.sn, money(member.sa || 0)), useShip > 0, () => { useShip = (useShip + 1) % (shipMax + 1); drawDetails(); });
+    if (hasWel && !canWel) tb.append(el("p", "onote", t().tixWelMin(money(member.swa || 0), money(welMin))));
+    if (waiting > 0) tb.append(el("p", "onote", S.tixWait(waiting)));
   }
-  $("tixLabel").textContent = t().tixLabel; $("tixBox").classList.toggle("hide", !tb.children.length);
-  const shipOff = useShip * (member.sa || 0), shipCut = useShip && !ask && !p.quote && !p.later ? Math.min(p.ship, shipOff) : 0;
-  if (how === "d" && useShip) $("feeValue").textContent = (shipCut ? money(p.ship - shipCut) : $("feeValue").textContent) + " " + t().feeTix(money(shipOff));
-  const disc = Math.min(member.d || 0, total) * (web && !useDisc ? 0 : 1);
+  tb.classList.toggle("hide", !tixOpen);
+  const best = usable.filter(r => !(r.tk && r.tk.k === "g")).reduce((m, r) => Math.max(m, r.save), 0);
+  const said = points || !right ? "" : useTix && right.id === useTix && !(right.tk && right.tk.k === "g") && best > right.save ? S.tixBetter   // the member's own pick takes less off than another would
+    : !useTix && rights.filter(r => r.id !== "a").length > 1 ? S.tixAuto : "";   // several to pick from, and the page picked: say so
+  $("tixHint").textContent = said; $("tixHint").classList.toggle("hide", !said);
+  $("tixLabel").textContent = S.tixHead; $("tixBox").classList.toggle("hide", !web || !$("tixNowText").textContent);
+  if (how === "d" && useShip && !p.known) $("feeValue").textContent += " " + t().feeTix(money(useShip * (member.sa || 0)));   // a fee the shop still has to tell: what the tickets will take off it
+  const disc = tixNow ? tixFood(tixNow, total) : Math.min(member.d || 0, total) * (web && !useDisc ? 0 : 1);
   $("discRow").classList.toggle("hide", !disc);
   $("discValue").textContent = "-" + money(disc);
-  $("dTotal").textContent = money(total + p.ship - shipCut + p.night - disc) + (p.quote || p.later || ask ? " +" : "");
-  // Under the zones: what this bill means for delivery, and how much more makes it free.
-  const zh = $("zoneHint"), z = p.zone;
-  zh.textContent = how !== "d" || !z || z.contact ? "" : !p.short ? t().zFree
-    : p.voucher ? t().zVoucher : p.ship ? t().zFlat(money(p.ship), money(p.short))
-    : p.quote ? t().zQuote(perKm(z), money(p.short)) : "";
+  const grand = total + p.ship - shipCut + p.night - disc;   // what the customer pays (delivery in it when the rules price it)
+  $("dTotal").textContent = money(grand) + (p.later || ask ? " +" : "");
+  // Cash on the website: at the shop's counter (pick up, eat in), or to the rider under the shop's conditions
+  // (options.cash_delivery: a normal delivery near enough, a bill small enough, before the late rate). Outside them the
+  // button stays, greyed, and the line under it says why.
+  const cod = o.cash_delivery || null;
+  const riderOk = how === "d" && !!cod && p.known && (!cod.max_km || p.km <= cod.max_km) && (!cod.speeds || cod.speeds.includes(speed)) && (cod.late !== false || !p.late) && (!cod.max_total || grand <= cod.max_total);
+  const cashOk = how === "p" || how === "e" || riderOk;
+  if (how === "e" && o.cash && !payPicked) pay = "c";   // eating in: cash at the shop is chosen first (owner, 2026-11-21); transfer is one tap away
+  if (!inTelegram && !(cashOk && o.cash && pay === "c")) pay = "q";   // website: by transfer, unless cash is possible here and chosen
+  if (!pay && o.qr !== o.cash) pay = o.qr ? "q" : "c";
+  $("payQ").classList.toggle("hide", !o.qr); $("payC").classList.toggle("hide", !o.cash || (!inTelegram && !cashOk && !(how === "d" && cod)));
+  $("payC").disabled = !inTelegram && !cashOk;
+  $("payQ").textContent = inTelegram ? t().qr : !how ? t().payWebPlain : how !== "d" && o.slip && inboxUrl() ? t().payWebFirst : t().payWeb;   // no way chosen yet: no "when" either
+  $("payC").textContent = inTelegram ? t().cash : how === "d" ? t().cashWebD : t().cashWeb;
+  const codWhy = !cod || !p.known ? "" : cod.max_km && p.km > cod.max_km ? S.codWhy.km(cod.max_km) : cod.speeds && !cod.speeds.includes(speed) ? S.codWhy.speed : cod.late === false && p.late ? S.codWhy.late(lateAt) : cod.max_total && grand > cod.max_total ? S.codWhy.total(money(cod.max_total)) : "";
+  $("payWhy").textContent = web && how === "d" && cod && o.cash && !riderOk ? (codWhy ? codWhy + " — " : "") + t().codOnly(cod.max_km, money(cod.max_total), lateAt) : "";
+  $("payWhy").classList.toggle("hide", !$("payWhy").textContent);
+  document.querySelectorAll("[data-pay]").forEach(b => b.classList.toggle("on", b.dataset.pay === pay));
+  // cash to the rider: the customer says what they will pay with (the exact sum, or a note), so the rider brings the change
+  const notes = web && how === "d" && pay === "c" ? [0].concat(((cod || {}).change || []).filter(n => n > grand)) : [];
+  if (!notes.includes(cashNote)) cashNote = null;
+  const cb = $("changeBtns"); cb.textContent = "";
+  for (const n of notes) {
+    const b = el("button", "choice" + (cashNote === n ? " on" : ""), n ? "" : t().changeExact);
+    if (n) b.append(el("small", "", S.changeNote), money(n));   // two short lines: "change from a note of" / ฿500
+    b.onclick = () => { cashNote = n; drawDetails(); }; cb.append(b);
+  }
+  $("changeLabel").textContent = t().changeLabel; $("changeBox").classList.toggle("hide", !notes.length);
   const bad = problem();
-  $("dHint").textContent = bad || (web ? (pay === "c" ? t().cashWebHint : t().qrWeb) : p.later ? t().laterHint : pay === "q" ? t().qrHint : t().cashHint);
-  $("dHint").classList.toggle("warn", !!bad);
-  $("send").textContent = web ? t().webSend : p.later ? t().sendLater : pay === "q" ? t().sendQr : t().sendCash;
+  const short = web && how === "d" && p.need > 0;   // the food is under this distance's smallest order: a bar that says what is missing stands in for the send button
+  $("minText").textContent = short ? t().needMore(money(p.need), tr(p.band), money(p.min)) : ""; $("minBack").textContent = t().addMore;
+  $("minBar").classList.toggle("hide", !short); $("send").classList.toggle("hide", short);
+  $("dHint").textContent = short ? "" : bad || (web ? (pay === "c" ? (how === "d" ? t().cashWebHintD : t().cashWebHint) : t().qrWeb) : p.later ? t().laterHint : pay === "q" ? t().qrHint : t().cashHint);
+  $("dHint").classList.toggle("warn", !!bad && !short);
+  $("send").textContent = web ? (quoteHere ? t().sendQuote : t().webSend) : p.later ? t().sendLater : pay === "q" ? t().sendQr : t().sendCash;
   const noPts = menu.points && menu.points.cash_earns === false;   // the shop gives points for transfers only
-  const warn = !how ? "" : pay === "c" ? t().warnCash + (noPts ? " " + t().cashNoPts : "") : pay === "q" ? t().warnQr : "";   // pay first: the note above the send button
+  const warn = !how ? "" : pay === "c" ? (how === "d" ? t().warnCashD : t().warnCash) + (noPts ? " " + t().cashNoPts : "") : pay === "q" ? t().warnQr : "";   // pay first: the note above the send button
   const pw = $("payWarn"), cut = warn.indexOf(" — ");
   if (pw.dataset.said !== warn) {   // written again only when it says something else; "ต้องจ่ายเงินก่อน" in bold, what follows in plain weight
     pw.dataset.said = warn; pw.textContent = "";
@@ -2246,16 +2575,6 @@ function drawDetails() {
   }
   $("send").classList.toggle("off", !!bad);
   $("testnote").textContent = inTelegram || !params.has("debug") ? "" : t().test + payload();
-}
-
-function drawZones() {
-  const box = $("zones"); box.textContent = "";
-  for (const z of zones()) {
-    const b = el("button", "choice", tr(z.label)); b.dataset.zone = z.id;
-    b.append(el("small", "", z.contact ? t().contactUs : t().freeFrom(money(z.min || 0))));
-    b.onclick = () => { zone = z.id; drawDetails(); };
-    box.append(b);
-  }
 }
 
 function openDetails(on) {
@@ -2324,12 +2643,7 @@ function placeSearch(text) {
   }
   return top;
 }
-function placeKm(r) {
-  const shop = rules().shop, rad = x => x * Math.PI / 180;
-  if (!shop) return "";
-  const h = Math.sin(rad(r.lat - shop[0]) / 2) ** 2 + Math.cos(rad(shop[0])) * Math.cos(rad(r.lat)) * Math.sin(rad(r.lon - shop[1]) / 2) ** 2;
-  return t().placeKm((2 * 6371 * Math.asin(Math.sqrt(h)) * (rules().road_factor || 1.4)).toFixed(1));
-}
+function placeKm(r) { const at = pinInfo([r.lat, r.lon]); return at ? t().placeKm(at.km.toFixed(1)) : ""; }
 function drawPlaceHits() {
   const box = $("placeHits"), text = $("placeQ").value; box.textContent = "";
   if (placeNorm(text).replace(/ /g, "").length < 3) return;
@@ -2418,6 +2732,7 @@ $("tableChange").onclick = () => { tableOff = true; drawDetails(); drawTable(); 
 document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => { pay = b.dataset.pay; payPicked = true; drawDetails(); });
 $("addr").oninput = $("note").oninput = drawDetails;
 $("dBack").onclick = () => { openDetails(false); openSheet(true); };
+$("minBack").onclick = () => { openDetails(false); const tab = document.querySelector('#tabbar [data-tab="menu"]'); if (tab) tab.click(); };   // under the smallest order: back to the menu for more
 $("send").onclick = () => {
   if (prepayOn() && !preSlip && problem() === t().needSlip) { drawDetails(); return $("prepay").scrollIntoView({ behavior: "smooth", block: "start" }); }
   if (!Object.keys(cart).length || problem()) return drawDetails();
@@ -2519,11 +2834,12 @@ async function sendAuto() {
   box.textContent = "";
   $("viaTitle").textContent = t().sentTitle;
   $("viaHint").textContent = pre ? (pre_r === "ok" ? t().ppPaid : pre_r === "late" ? t().site.slip.late : t().site.slip.manual)
-    : pay === "c" && how !== "d" ? t().sentHintCash : t().sentHint;
+    : pay === "c" ? (how === "d" ? t().sentHintCashD : t().sentHintCash) : t().sentHint;
   $("viaText").textContent = text.split("\n").filter(l => !l.startsWith("🔑")).join("\n").replace(/^\/web /, "");
   if (useDisc) member.d = 0;   // the tickets used on this order are spent (the bot's note confirms it a moment later)
   if (how === "d" && useShip) member.sn = Math.max(0, (member.sn || 0) - useShip);
-  useDisc = false; useShip = 0;
+  if (how === "d" && useWel) member.sw = 0;
+  useDisc = false; useShip = 0; useWel = false; cashNote = null; speed = "normal"; useTix = ""; tixPick = ""; tixNow = null;
   member.r = cartSorted();   // "order the same as last time" on the home page (a dish before what was added to it)
   if (acct && acct.auto) { delete acct.auto; LS.set("ws_acct", acct); member.n = member.n || acct.n; }   // kept only once the order went
   myOrders.unshift({ k: lastK, ts: Date.now(), sum: foodTotal(), m: how, v: pre ? pre_v : null, c: member.r, ...(pre && pre_r === "ok" ? { sr: { r: "ok", a: 0 } } : {}) }); myOrders = myOrders.slice(0, 10); LS.set("ws_orders", myOrders);
@@ -2549,34 +2865,37 @@ function orderText() {
     const total = foodTotal(), p = deliveryPlan(total), L = ["/web 🧾 ออเดอร์จากเว็บ Woodstock"];
     const addr = $("addr").value.trim(), note = $("note").value.trim();
     const atTable = how === "e" ? tableNo() : 0;   // the table whose QR opened the page
-    const when = atTable ? "โต๊ะ " + atTable : how === "e" ? $("eatWhen").value.trim().slice(0, 60) : "", cash = pay === "c" && how !== "d";
+    const when = atTable ? "โต๊ะ " + atTable : how === "e" ? $("eatWhen").value.trim().slice(0, 60) : "", cash = pay === "c";   // drawDetails lets "c" stand only where cash is possible
+    const sp = speeds().find(x => x.id === speed) || {};   // how a delivery rides out
     L.push(`👤 ${$("cname").value.trim()} · 📞 ${$("cphone").value.trim()}`);
     for (const k of cartKeys()) L.push(`• ${nameOf(k)} × ${cart[k]} = ${money(priceOf(k) * cart[k])}`);
     L.push(`💰 ค่าอาหาร ${money(total)}`);
     let plus = "";
     if (how === "d") {
-      L.push("🛵 จัดส่ง" + (p.zone ? ` (${tr(p.zone.label)})` : ""));
+      L.push("🛵 จัดส่ง" + (p.known && sp.label ? ` · ${tr(sp.label)}` : ""));
       if (addr) L.push("🏠 " + addr);
       if (loc && placeName) L.push("📌 " + placeName + " (เลือกจากชื่อสถานที่)");
       if (loc) {
-        const shop = rules().shop, rad = x => x * Math.PI / 180;
-        if (shop) {
-          const h = Math.sin(rad(loc[0] - shop[0]) / 2) ** 2 + Math.cos(rad(shop[0])) * Math.cos(rad(loc[0])) * Math.sin(rad(loc[1] - shop[1]) / 2) ** 2;
-          L.push(`📏 ประมาณ ${(2 * 6371 * Math.asin(Math.sqrt(h)) * (rules().road_factor || 1.4)).toFixed(1)} กม. จากร้าน`);
-        }
+        if (p.km != null) L.push(`📏 ประมาณ ${p.km.toFixed(1)} กม. จากร้าน`);
         L.push(`📍 https://maps.google.com/?q=${loc[0]},${loc[1]}`);
       }
-      if (!p.zone || p.quote) { L.push("🛵 ค่าส่ง: รอร้านแจ้ง"); plus = " + ค่าส่ง"; }
-      else L.push("🛵 ค่าส่ง: " + (p.ship ? money(p.ship) : "ฟรี"));
+      if (!p.known) { L.push("🛵 ค่าส่ง: รอร้านแจ้ง"); plus = " + ค่าส่ง"; }
+      else L.push(`${sp.icon || "🛵"} ค่าส่ง` + (sp.label ? ` (${tr(sp.label)})` : "") + ": " + money(p.ship));
       if (p.night) L.push(`🌙 ค่าบริการรอบดึก ${money(p.night)}`);
     } else L.push(how === "e" ? "🍽 ทานที่ร้าน" + (when ? " · " + when : "") : "🏪 รับที่ร้าน");
     // tickets bought with points that the customer pressed "use" on: the bot takes them off, shown here so both see one total
-    const disc = useDisc ? Math.min(member.d || 0, total) : 0, tix = how === "d" ? useShip : 0, tixOff = tix * (member.sa || 0);
-    const cut = tix && p.zone && !p.quote ? Math.min(p.ship, tixOff) : 0;
+    const welRule = ((menu.points || {}).rewards || []).find(r => r.type === "welcome");
+    const wel = how === "d" && useWel && p.known && speed === "normal" && !!welRule;   // the new member's ticket is on this order
+    const disc = useDisc ? Math.min(member.d || 0, total) : 0, tix = how === "d" && !wel ? useShip : 0, tixOff = tix * (member.sa || 0);
+    const tkc = tixNow, tkOff = tkc ? tixFood(tkc, total) : 0;   // the activities page's ticket on this order (drawDetails set it): baht off the food
+    const cut = p.known && (wel || tix || autoNow || (tkc && tkc.k === "s")) ? ticketCut(p.ship, speed) : 0;
     if (disc) L.push(`🎟 ใช้ตั๋วส่วนลด (แลกแต้ม) -${money(disc)}`);
+    if (wel) L.push(`🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง -${money(cut)}`);
     if (tix) L.push(`🎟 ใช้ตั๋วส่วนลดค่าส่ง ${tix} ใบ (ลดค่าส่งสูงสุด ${money(tixOff)})`);
-    L.push(`💵 ยอดรวม ${money(total + p.ship - cut + p.night - disc)}${plus}`);
-    L.push(cash ? "💵 ชำระ: เงินสดที่ร้าน" : "💳 ชำระ: โอนก่อน — รอร้านยืนยันและส่ง QR");
+    if (autoNow && cut && !tkc && !wel) L.push(`🏷 ส่วนลดค่าส่งอัตโนมัติ -${money(cut)}`);
+    if (tkc) L.push(tkc.k === "g" ? `🎁 ใช้ตั๋วกิจกรรม: ฟรี ${tixFreeName(tkc)}` : tkc.k === "s" ? `🎟 ใช้ตั๋วกิจกรรม ลดค่าส่ง -${money(cut)}` : `🎟 ใช้ตั๋วกิจกรรม ${tixText(tkc)} -${money(tkOff)}`);
+    L.push(`💵 ยอดรวม ${money(total + p.ship - cut + p.night - disc - tkOff)}${plus}`);
+    L.push(cash ? (how === "d" ? "💵 ชำระ: เงินสดกับคนส่ง" + (cashNote ? ` — ทอนจากแบงก์ ${money(cashNote)}` : cashNote === 0 ? " — จ่ายพอดี" : "") : "💵 ชำระ: เงินสดที่ร้าน") : "💳 ชำระ: โอนก่อน — รอร้านยืนยันและส่ง QR");
     if (note) L.push("📝 " + note);
     if (keep !== "th") L.push("🌐 ลูกค้าใช้ภาษา: " + keep.toUpperCase());
     // The same order for the shop's system: staff paste this whole message into the shop's Telegram group.
@@ -2585,11 +2904,16 @@ function orderText() {
     if (how === "d" && loc) code.l = loc;
     if (how === "d" && loc && placeName) code.p = placeName.slice(0, 80);
     if (note) code.o = note;
-    if (cash) code.y = "c";                   // pays in cash at the shop (pickup / eating in); without it the bot takes it as a transfer
+    if (cash) code.y = "c";                   // pays in cash (at the shop, or to the rider where the page offers it); without it the bot takes it as a transfer
     if (when) code.w = when;                  // eating in: the table, or the time booked
     if (atTable) code.tb = atTable;           // the table's number, from its QR (the bot shows it at the top of the order)
     if (disc) code.ud = 1;                    // use the discount ticket on this order
     if (tix) code.us = tix;                   // use this many delivery tickets on this order
+    if (wel) code.uw = 1;                     // use the new member's ticket on this order
+    if (tkc) { code.ut = tkc.c; if (tkc.k === "g" && tixFreeKey(tkc)) code.uo = tixFreeKey(tkc); }   // use this ticket of the activities page (and which of its free things)
+    if (cash && how === "d" && cashNote != null) code.ch = cashNote;   // cash to the rider: 0 = the exact sum, else the note to bring change for
+    code.dv = devId();                        // this browser's own id (a new member's ticket is given once per device)
+    if (how === "d" && p.known && speed === "express") code.sp = "x";   // rides out express (the bot prices it again itself)
     if (how === "d" && loc && pinned) code.lm = 1;   // the pin was placed by hand on the map
     // where the phone is now (on the island): the bot only takes orders sent from there. Before k: the bot tells
     // orders apart by the code's last characters, which must stay the random k (+ mk), not a spot that repeats.
@@ -2652,12 +2976,12 @@ function applyLang() {
   $("tabbar").setAttribute("aria-label", lang === "en" ? "Main menu" : "เมนูหลัก");
   setTimeout(a11yNames, 0);
   $("wenter").textContent = t().enter; $("wchoose").textContent = t().chooseLang;
-  $("tabHome").textContent = t().tabHome; $("tabMenu").textContent = t().tabMenu; $("tabMap").textContent = t().tabMap; $("tabCard").textContent = t().tabCard;
+  $("tabHome").textContent = t().tabHome; $("tabMenu").textContent = t().tabMenu; $("tabMap").textContent = t().tabMap; $("tabCard").textContent = t().tabCard; $("tabAct").textContent = t().act.tab;
   $("search").placeholder = t().search;
   $("sheetTitle").textContent = t().cart; $("sheetClose").textContent = t().close;
   $("totalLabel").textContent = t().total; $("next").textContent = t().next; $("confirm").textContent = t().confirm;
   $("dTitle").textContent = t().dTitle; $("dBack").textContent = t().back; $("howLabel").textContent = t().how;
-  $("howP").textContent = t().pickup; $("howD").textContent = t().delivery; $("zoneLabel").textContent = t().zone;
+  $("howP").textContent = t().pickup; $("howD").textContent = t().delivery;
   $("howE").textContent = t().dinein; $("eatLabel").textContent = t().eatLabel; $("eatWhen").placeholder = t().eatPh;
   $("addrLabel").textContent = t().addr; $("addr").placeholder = t().addrPh;
   $("noteLabel").textContent = t().note; $("note").placeholder = t().notePh;
@@ -2666,7 +2990,8 @@ function applyLang() {
   $("foodLabel").textContent = t().food; $("feeLabel").textContent = t().fee; $("dTotalLabel").textContent = t().grand;
   if (!menu) return;
   $("discLabel").textContent = t().discount; $("nightLabel").textContent = t().nightFee;
-  renderHome(); renderCard(); renderMenu(); renderMap(); drawZones(); refresh();
+  renderHome(); renderCard(); renderMenu(); renderMap(); refresh();
+  $("tabActBtn").classList.toggle("hide", !actCfg()); renderActHome(); renderAct();   // the activities page: there once the owner has switched it on
 }
 
 document.querySelectorAll(".lang button, .wlangs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; applyLang(); });
@@ -2676,6 +3001,7 @@ document.querySelectorAll("#tabbar button").forEach(b => b.onclick = () => {
   if (!menu) return;
   const tab = b.dataset.tab;
   if (tab === "menu") openGroup(group || groups()[0].id);
+  else if (tab === "act") openAct("all", "home");
   else { if (tab === "card") renderCard(); show(tab); }
 });
 const started = Date.now();
@@ -2698,6 +3024,8 @@ const LS = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
 const rnd = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); };
+// this browser's own id: a reward given once per device (the new member's ticket) is counted by it; it outlives signing out
+const devId = () => { let v = LS.get("ws_dev"); if (!/^[a-z0-9]{12,40}$/.test(v || "")) { v = rnd(20); LS.set("ws_dev", v); } return v; };
 const b64u = o => { let bin = ""; for (const b of new TextEncoder().encode(JSON.stringify(o))) bin += String.fromCharCode(b); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 let myOrders = LS.get("ws_orders") || [];   // newest first: { k, ts, sum, v: what the shop last said }
 let acct = LS.get("ws_acct");                // { mk, n, t } once signed up on this phone
@@ -2723,10 +3051,10 @@ function drawOrders() {
   const shown = myOrders.slice(0, 5).filter(o => showOlder || recent(o)), older = myOrders.slice(0, 5).length - shown.length;
   for (const o of shown) {
     const v = o.v, card = el("div", "ocard"), d = new Date(o.ts), two = n => String(n).padStart(2, "0");
-    const head = el("div", "ohead"); head.append(el("span", "", v && v.o ? "#" + v.o : S.waiting), el("span", "", money(v && v.t != null ? v.t : o.sum) + (v && v.m === "d" && !v.f && !finalState(v) ? "+" : "")));
+    const head = el("div", "ohead"); head.append(el("span", "", v && v.o ? "#" + v.o : S.waiting), el("span", "", money(v && v.t != null ? v.t : o.sum) + (v && v.m === "d" && v.fw && !finalState(v) ? "+" : "")));
     const sub = el("div", "osub"); sub.append(document.createTextNode(`${two(d.getDate())}/${two(d.getMonth() + 1)} ${two(d.getHours())}:${two(d.getMinutes())}`));
     // paid / waiting for payment — but never "waiting for payment" on a cancelled order: nothing is owed any more
-    if (v && (v.p || (v.s !== "cancelled" && v.s !== "void"))) sub.append(document.createTextNode(" · "), el("span", v.p ? "ok" : "no", v.p ? S.paid : v.y === "c" ? S.payCash : S.unpaid));
+    if (v && (v.p || (v.s !== "cancelled" && v.s !== "void"))) sub.append(document.createTextNode(" · "), el("span", v.p ? "ok" : "no", v.p ? S.paid : v.y === "c" ? (v.m === "d" ? S.payCashD : S.payCash) : v.fw ? S.feeWait : S.unpaid));
     card.append(head, sub);
     const steps = (v ? v.m : o.m) === "d" ? ["new", "acc", "prep", "pack", "out", "done"] : ["new", "acc", "prep", "rdy", "done"];
     const tl = el("ul", "tl"), at = v ? steps.indexOf(v.s) : 0;
@@ -2734,13 +3062,13 @@ function drawOrders() {
     else steps.forEach((s, i) => tl.append(el("li", i < at || (i === at && s === "done") ? "did" : i === at ? "now" : "", S.st[stKey(s, v ? v.m : o.m)])));
     card.append(tl);
     if (v && !v.p && !finalState(v) && inboxUrl()) {   // how it is paid, and "pay the other way" (transfer ↔ cash at the shop) until it is paid
-      const cash = v.y === "c", can = cash ? !!opt().qr : (v.m !== "d" && !!opt().cash), w = payUi[o.k], ui = slipUi[o.k];
+      const cash = v.y === "c", can = cash ? !!opt().qr : ((v.m !== "d" || !!v.cd) && !!opt().cash), w = payUi[o.k], ui = slipUi[o.k];
       if (w && w.busy && (w.want === "c") === cash) delete payUi[o.k];                    // the shop's note now says the new way
       else if (w && w.busy && Date.now() - w.at > 90e3) payUi[o.k] = { fail: true };      // no answer in time
       const row = el("div", "payhow"), now = payUi[o.k];
-      row.append(el("span", "", S.payHow + (cash ? S.howCash : S.howQr)));
+      row.append(el("span", "", S.payHow + (cash ? (v.m === "d" ? S.howCashD : S.howCash) : S.howQr)));
       if (now && now.busy) row.append(el("span", "onote", S.payBusy));
-      else if (can && !(ui && ui.busy)) { const b = el("button", "paychg", cash ? S.toQr : S.toCash); b.onclick = () => changePay(o, cash ? "q" : "c"); row.append(b); }
+      else if (can && !(ui && ui.busy)) { const b = el("button", "paychg", cash ? S.toQr : v.m === "d" ? S.toCashD : S.toCash); b.onclick = () => changePay(o, cash ? "q" : "c"); row.append(b); }
       if (now && now.fail) row.append(el("div", "slipmsg bad", S.payFailed));
       card.append(row);
       if (!cash && v.s === "new") card.append(el("div", "onote", S.qrSoon));
@@ -2749,7 +3077,7 @@ function drawOrders() {
       const pay = el("div", "payqr"), img = el("img", ""), wa = waUrl("Slip #" + (v.o || ""));
       img.src = "pay_qr.jpg"; img.alt = "PromptPay QR"; img.onclick = () => pay.classList.toggle("big");
       pay.append(el("div", "payamt", S.payAmt(money(v.t))));
-      if (v.m === "d" && !v.f) pay.append(el("div", "onote", S.payFee));
+      if (v.m === "d" && v.fw) pay.append(el("div", "onote", S.payFee));
       const canSlip = !!(menu.options || {}).slip && !!inboxUrl(), ui = slipUi[o.k];   // the shop's bot checks slips: send it right here
       pay.append(img, el("div", "onote", canSlip ? S.payHint2 : S.payHint));
       const row = el("div", "payrow");
@@ -2805,6 +3133,8 @@ function drawTabBadges() {
   const n = Object.values(cart).reduce((a, q) => a + q, 0), c = $("tabCount"), d = $("tabDot");
   if (c) { c.textContent = n > 99 ? "99+" : String(n); c.classList.toggle("hide", !n); }
   if (d) d.classList.toggle("hide", inTelegram || !liveOrders().length);
+  const a = $("tabActDot");   // a dot on the activities tab while today's check-in is still to claim
+  if (a) a.classList.toggle("hide", !(actCfg() && acct && acct.mk && !(actLive.off || []).includes("checkin") && ciNow().claim));
 }
 setInterval(drawTabBadges, 3000);
 let showOlder = false;  // the member page shows finished / cancelled orders older than 3 hours only when asked
@@ -2896,8 +3226,8 @@ async function pollOrders() {
     const mine = u && u.rr && redeemWait && u.rr.ts === redeemWait.ts;   // the shop's answer to the "redeem" just pressed here
     if (u && (!redeemWait || mine)) {   // while a redemption is on its way, an older note must not put the old points back
       member.n = u.n || acct.n; member.p = u.p || 0; member.s = u.s || 0; member.x = u.x || ""; member.b = u.b || 0; myPoints = Math.max(0, parseInt(u.p, 10) || 0);
-      // tickets bought with points: a discount (da, until dx), delivery tickets (sn of them, each up to sa baht, the first runs out on sx), shop rewards to collect (v)
-      member.d = u.da || 0; member.dx = u.dx || ""; member.sn = u.sn || 0; member.sa = u.sa || 0; member.sx = u.sx || ""; member.wv = Array.isArray(u.v) ? u.v : [];
+      // tickets: a discount (da, until dx), delivery tickets (sn of them, each up to sa baht, the first runs out on sx), the new member's ticket (sw, until swx), shop rewards to collect (v)
+      member.d = u.da || 0; member.dx = u.dx || ""; member.sn = u.sn || 0; member.sa = u.sa || 0; member.sx = u.sx || ""; member.sw = u.sw || 0; member.swa = u.swa || 0; member.swx = u.swx || ""; member.wv = Array.isArray(u.v) ? u.v : [];
       member.u = u.u || {}; member.uf = Array.isArray(u.uf) ? u.uf : [];   // rewards that cannot be redeemed right now: until which day / holding the most allowed
       loadAlc(u.ak || "");   // the alcohol menu: only on the cards of members the shop allows
       if (mine) {
@@ -2911,6 +3241,31 @@ async function pollOrders() {
     pollOrders.shopAt = Date.now();
     const s = await ask("track=shopstatus0000");
     if (s) { member.c = s.c ? 1 : 0; member.cm = s.c && s.msg ? String(s.msg) : ""; drawShut(); }
+  }
+  if (actCfg()) {   // the activities page: this member's own note (the board, the tickets, the answer to a claim), and what the owner switched
+    let moved = changed;
+    if (acct && acct.mk && (changed || !pollOrders.actAt || Date.now() - pollOrders.actAt > 120e3)) {
+      pollOrders.actAt = Date.now();
+      const a = await ask("member=" + acct.mk + "a"), mine = !!(a && a.rr && actWait && a.rr.ts === actWait.ts);
+      if (a && (!actWait || mine)) {
+        if (mine) {
+          const w = actWait.what, S = t().act;
+          actMsg[w] = a.rr.ok ? [w.slice(0, 3) === "nt:" ? S.notified : S.got(a.rr.c || "") + (a.rr.g ? S.gift(a.rr.g) : "") + (a.rr.k ? " · " + S.ciKept : ""), "ok"] : [(w === "pc" && S.codeErr[a.rr.e]) || S.err[a.rr.e] || S.fail, "bad"];
+          if (w === "pc" && a.rr.ok) $("pcIn").value = "";
+          actWait = null;
+          if (w === "ci") ciSel = 0;
+          if (w.slice(0, 3) === "ev:") scanGot = null;
+          if (a.rr.g) pollOrders.memberAt = 0;   // a gift from the shop: it shows with the shop rewards on the card
+        }
+        delete a.rr; act = a; LS.set("ws_act", act); moved = true;
+      }
+    }
+    if (!pollOrders.liveAt || Date.now() - pollOrders.liveAt > 60e3) {
+      pollOrders.liveAt = Date.now();
+      const s = await ask("track=eventsnow0000");
+      if (s) { actLive = { off: s.off || [], vip: s.vip || [], x: s.x || {} }; moved = true; }
+    }
+    if (moved) { renderActHome(); drawTabBadges(); if (!$("actView").classList.contains("hide")) renderAct(); if (!$("cardView").classList.contains("hide")) drawMemberLinks(); }
   }
   pollBusy = false;
   if (viaFor && $("via").classList.contains("show")) {
@@ -2928,7 +3283,7 @@ async function redeemWeb(r) {
   redeemWait = { ts, id: r.id }; redeemNote = t().rdSending; renderCard();
   let ok = false;
   try {
-    const res = await fetch(inboxUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code: b64u({ rd: r.id, mk: acct.mk, g: lang, ts }) }) });
+    const res = await fetch(inboxUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code: b64u({ rd: r.id, mk: acct.mk, dv: devId(), g: lang, ts }) }) });
     ok = !!(await res.json()).ok;
   } catch (e) {}
   if (!ok) { redeemWait = null; redeemNote = t().rdFail; renderCard(); return; }
@@ -2944,8 +3299,9 @@ async function redeemWeb(r) {
 }
 function logout() {   // this phone forgets the member; the points stay with the phone number at the shop
   acct = null; LS.set("ws_acct", null); try { localStorage.removeItem("ws_card"); } catch (e) {}
-  Object.assign(member, { n: "", p: 0, s: 0, x: "", d: 0, dx: "", sn: 0, sa: 0, sx: "", wv: [], u: {}, uf: [] });
-  myPoints = 0; useDisc = false; useShip = 0; redeemNote = "";
+  Object.assign(member, { n: "", p: 0, s: 0, x: "", d: 0, dx: "", sn: 0, sa: 0, sx: "", sw: 0, swa: 0, swx: "", wv: [], u: {}, uf: [] });
+  myPoints = 0; useDisc = false; useShip = 0; useWel = false; redeemNote = "";
+  act = {}; LS.set("ws_act", null); actMsg = {}; useTix = ""; tixNow = null;   // the activities page forgets the member too
   $("pointsValue").textContent = "0"; renderCard();
 }
 function drawProfile() {
@@ -2977,8 +3333,9 @@ function drawProfile() {
     acct = { mk: acct && acct.mk || rnd(20), n, t: ph }; LS.set("ws_acct", acct);
     $("cname").value = n; $("cphone").value = ph; try { localStorage.setItem("ws_name", n); localStorage.setItem("ws_phone", ph); } catch (e) {}
     member.n = n;
-    if (inboxUrl()) { try { await fetch(inboxUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code: b64u({ reg: 1, n, t: ph, mk: acct.mk, g: lang, ts: Math.floor(Date.now() / 1000) }) }) }); } catch (e) {} }
+    if (inboxUrl()) { try { await fetch(inboxUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code: b64u({ reg: 1, n, t: ph, mk: acct.mk, dv: devId(), g: lang, ts: Math.floor(Date.now() / 1000) }) }) }); } catch (e) {} }
     renderCard();
+    if (joinBack && actCfg()) { joinBack = false; openAct("all", "home"); }   // came from "sign up to check in": back to the board, signed up
     // The shop keeps the member under the phone number (whatever name is typed): its points and tickets arrive a moment later.
     for (const ms of [5000, 10000, 16000, 25000]) setTimeout(() => { pollOrders.memberAt = 0; pollOrders(); }, ms);
   };
@@ -3028,7 +3385,7 @@ function drawNow() {
   const hi = $("hello"), signed = !inTelegram && acct;
   hi.classList.toggle("hide", !signed);
   if (signed) {
-    const per = parseInt((menu.points || {}).baht_per_point, 10) || 0, b = Math.max(0, parseInt(member.b, 10) || 0);
+    const per = parseInt((menu.points || {}).baht_per_point, 10) || 0, b = per ? Math.max(0, parseInt(member.b, 10) || 0) % per : 0;
     hi.textContent = "";
     // "สวัสดี คุณ… · ⭐ 0 แต้ม": the star, the number and the unit stay on one line together (.hp), also when the name is long
     const hm = el("span", "hm"), txt = t().helloM((member.n || acct.n || "").split(" ")[0], myPoints || 0), cut = txt.indexOf("⭐");
@@ -3158,6 +3515,417 @@ function dropAlc(quiet) {   // the card no longer has the key: the alcohol menu 
   if (!quiet) { applyLang(); refresh(); }
 }
 
+// ---------------- activities (build 83): the check-in board, the mini-events, the tickets they give ----------------
+// The rules come with the menu (menu.activities: only once the owner has switched the page on). The member's own state
+// is a note the bot keeps (u_<member code>a: the board, the tickets, events claimed, stamps, badges, VVIP); what the
+// owner switched is a note every page reads (events off, VVIP-only, extras running). A claim goes to the shop's inbox
+// the way an order does, and the bot answers on the member's note. Website only.
+const actCfg = () => (!inTelegram && menu && menu.activities && menu.activities.on) ? menu.activities : null;
+const AT = () => t().act;
+let act = LS.get("ws_act") || {};            // the member's activities note: ci [last day claimed, its date, 1 = a missed day would be forgiven], tx, ev, st, bd, in, vv
+let actLive = { off: [], vip: [], x: {} };   // what the owner switched: ids off, ids for VVIP members only, extras running (id → [from, until] in epoch seconds)
+let actWait = null, actMsg = {};             // a claim on its way { ts, what }; what each part says about its last claim: what → [words, "ok" | "bad" | ""]
+let actMode = "all", actFrom = "home";       // what the page shows: "all", "vip" (the VVIP events), "wallet" (the tickets); and where "back" leads
+let useTix = "", tixPick = "", tixNow = null;   // checkout: the activity ticket chosen (its code), which of its free things, and the ticket as it applies to the order drawn last
+let ciSel = 0;                               // the board: the day whose details are shown (0 = the day in play)
+let autoNow = 0, tixOpen = false;            // checkout: the automatic money off a normal delivery as it applies to the order drawn last; the list of rights is open
+let joinBack = false;                        // "sign up to check in" was pressed on the board: once signed up, the visitor comes back to it
+const evCode = text => { const m = /[?&]ev=([a-z0-9]{1,12})\.([a-z0-9]{6,40})(?:[&#]|$)/.exec(String(text || "")); return m ? { id: m[1], q: m[2] } : null; };
+let scanGot = evCode(location.search);       // an event's QR as read: by the phone's own camera (the link opened this page) or by the page's scanner
+
+// Bangkok time, whatever the phone is set to
+const bkkOf = ms => new Date(ms + 7 * 3600e3);
+const bkkDay = ms => bkkOf(ms).toISOString().slice(0, 10);
+const bkkMidnight = (ms, plus) => { const d = bkkOf(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + (plus || 0)) - 7 * 3600e3; };
+const dayGap = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400e3);
+const hmOf = s => { const p = String(s || "0:00").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); };
+const two = n => String(n).padStart(2, "0");
+const clock = ms => { const d = bkkOf(ms); return two(d.getUTCHours()) + ":" + two(d.getUTCMinutes()); };
+const dateTime = ms => { const d = bkkOf(ms); return two(d.getUTCDate()) + "/" + two(d.getUTCMonth() + 1) + " " + clock(ms); };
+function leftText(ms) {   // time left: in the last hour by the second ("12:45"); before that in hours and minutes; from a day on in days and hours
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600);
+  if (s < 3600) return two(Math.floor(s / 60)) + ":" + two(s % 60);
+  return d ? AT().dleft(d, h) : AT().hleft(h, Math.floor(s % 3600 / 60));
+}
+function toast(text) {   // a word that an action was taken, above the tab bar, for a few seconds
+  document.querySelectorAll(".toast").forEach(n => n.remove());
+  const n = el("p", "toast", text); n.setAttribute("role", "status"); document.body.append(n);
+  setTimeout(() => n.remove(), 5000);
+}
+function drawSheetTip() {   // the cart: the ticket picked in the wallet (and what it still needs), and what a little more food would bring
+  const box = $("sheetTip"), S = AT(), total = foodTotal(), lines = [];
+  box.textContent = "";
+  if (actCfg() && useTix && useTix.length > 1) {
+    const x = tixList().find(v => v.c === useTix);
+    if (x) lines.push(total < x.m ? S.pickedNeed(tixText(x), money(x.m - total)) : S.pickedOk(tixText(x)));
+  }
+  if (!lines.length && !inTelegram && opt().delivery && how !== "p" && how !== "e" && total > 0 && !(useDisc || useShip > 0)) {   // (one right for one order: with a ticket picked, the automatic one is not promised beside it)
+    const up = autoTiers(), hit = up.filter(v => total >= v.min_food).pop(), nx = up.find(v => total < v.min_food);
+    const p = how === "d" ? deliveryPlan(total) : null, fee = p && p.known && p.fees.normal != null ? p.fees.normal : null;   // with a pin the fee is known: no more is promised than it can take off
+    const cap = v => fee == null ? v : Math.min(fee, v);
+    if (nx && cap(nx.off) > (hit ? cap(hit.off) : 0)) lines.push(S.autoMore(money(nx.min_food - total), money(cap(nx.off))));
+    else if (hit && cap(hit.off) > 0) lines.push(S.autoHave(money(cap(hit.off))));
+  }
+  for (const l of lines) box.append(el("p", "", l));
+  box.classList.toggle("hide", !lines.length);
+}
+function pipsNode(n, total, label) {   // a row of dots, the first n filled: one picture, named for a screen reader
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), w = Math.max(1, total) * 20 - 6;
+  svg.setAttribute("viewBox", "0 0 " + w + " 14"); svg.setAttribute("width", w); svg.setAttribute("height", 14);
+  svg.setAttribute("class", "pips"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label);
+  for (let i = 0; i < total; i++) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", 7 + i * 20); c.setAttribute("cy", 7); c.setAttribute("r", 6); c.setAttribute("stroke", "currentColor"); c.setAttribute("stroke-width", 1.5); c.setAttribute("fill", i < n ? "currentColor" : "none");
+    svg.append(c);
+  }
+  return svg;
+}
+function cdNode(until) { const b = el("b", "", leftText(until - Date.now())); b.dataset.until = until; return b; }   // a countdown; the ticker below keeps it running
+
+// The board's move for a claim today — the bot works out the same (activities.step). d = the last day claimed, l = its
+// date, sv = a missed day would be forgiven. → null: today is claimed; else the day to claim, kept = a missed day forgiven.
+function ciStep(d, l, sv, today, n) {
+  if (l === today) return null;
+  const fresh = { day: 1, kept: false };
+  if (!d || !l || d >= n) return fresh;
+  const gap = dayGap(l, today);
+  return gap === 1 ? { day: d + 1, kept: false } : gap === 2 && sv ? { day: d + 1, kept: true } : fresh;
+}
+function ciNow() {   // the board as this member sees it now: done = days claimed in this round, claim = the day to claim (0: today is done), kept, n = days on the board
+  const n = ((((actCfg() || {}).checkin || {}).days) || []).length, ci = act.ci || [0, "", 0], st = ciStep(ci[0] || 0, ci[1] || "", !!ci[2], bkkDay(Date.now()), n);
+  return st ? { done: st.day - 1, claim: st.day, kept: st.kept, n } : { done: ci[0] || 0, claim: 0, kept: false, n };
+}
+
+// a thing given, in words (the bot's give_text says the same in the shop's message)
+function giveText(g) {
+  const S = AT().give, own = g.type !== "free" && tr(g.label);
+  if (own) return own;
+  if (g.type === "discount") return S.discount(money(g.amount || 0));
+  if (g.type === "percent") return S.percent(g.pct || 0, money(g.amount || 0));
+  if (g.type === "shipoff") return S.shipoff(money(g.amount || 0));
+  return S.free(tr(g.label) || (g.items || []).filter(k => names[k]).map(k => tr(names[k])).join(AT().or));
+}
+function giveCond(g, e) {   // its terms: the smallest food sum, and how long it lasts
+  const S = AT(), till = g.until === "window" && e && e.when ? S.tillEnd(e.when.to) : g.until === "window" || g.until === "day" ? S.tillDay : S.hours(g.hours || 48);
+  return [g.min_food ? S.min(money(g.min_food)) : "", till].filter(Boolean).join(" · ");
+}
+const giveTok = g => g.type === "discount" ? money(g.amount || 0) : g.type === "percent" ? (g.pct || 0) + "%" : g.type === "shipoff" ? "−" + money(g.amount || 0) : AT().tok.free;
+
+// the member's tickets from this page (the note's rows: code, kind, baht, percent, smallest food sum, runs out, where from)
+const tixOf = x => ({ c: x[0], k: x[1], a: x[2] || 0, q: x[3] || 0, m: x[4] || 0, x: x[5] || 0, r: String(x[6] || "") });
+const tixList = () => actCfg() ? (act.tx || []).map(tixOf).filter(x => !x.x || x.x * 1000 > Date.now()) : [];
+const actHolders = () => { const C = actCfg() || {}; return (C.events || []).concat(C.extras || []); };
+function tixGive(x) {   // the menu's own entry the ticket came from ("ci3.0" = day 3's first thing, "ev:happy.0"), while it is still there
+  const m = /^(?:ci(\d+)|ev:([a-z0-9]+))\.(\d+)$/.exec(x.r);
+  if (!m) return null;
+  const holder = m[1] ? ((((actCfg() || {}).checkin || {}).days) || [])[m[1] - 1] : actHolders().find(e => e.id === m[2]);
+  return holder ? (holder.give || [])[+m[3]] || null : null;
+}
+const tixItems = x => ((tixGive(x) || {}).items || []).filter(k => prices[k] != null);   // a free ticket's things that are on the menu now
+const tixFreeKey = x => { const it = tixItems(x); return it.includes(tixPick) ? tixPick : it[0] || ""; };
+function tixFreeName(x, all) {   // all: everything it can be ("herbal drink or fried egg"); else the one chosen
+  const g = tixGive(x) || {}, it = tixItems(x);
+  return all || !it.length ? (tr(g.label) || it.map(k => tr(names[k])).join(AT().or) || AT().tok.free) : tr(names[tixFreeKey(x)]);
+}
+function tixText(x) {
+  const S = AT().give, g = tixGive(x), own = g && g.type !== "free" && tr(g.label);
+  if (x.k === "g") return S.free(tixFreeName(x, true));
+  return own || (x.k === "f" ? S.discount(money(x.a)) : x.k === "p" ? S.percent(x.q, money(x.a)) : S.shipoff(money(x.a)));
+}
+function tixSrc(x) { const d = /^ci(\d+)\./.exec(x.r), e = /^ev:([a-z0-9]+)\./.exec(x.r), ev = e && actHolders().find(v => v.id === e[1]); return d ? AT().ciTitle + " · " + AT().day(d[1]) : ev ? tr(ev.title) : /^re\./.test(x.r) ? AT().srcReorder : /^pc:/.test(x.r) ? AT().srcCode : ""; }
+const tixFood = (x, total) => x.k === "f" ? Math.min(x.a, total) : x.k === "p" ? Math.min(x.a || 1e9, Math.floor(total * x.q / 100)) : 0;   // baht off the food (the bot rounds a percent down too)
+const rewardName = rid => {   // a shop reward's name: one bought with points, or a mini-event's gift ("st:<event>")
+  const r = ((menu.points || {}).rewards || []).find(v => v.id === rid), e = /^st:/.test(rid || "") && actHolders().find(v => v.id === rid.slice(3));
+  return tr((r || {}).label) || (e ? tr(((e.stamps || {}).gift || {}).label) : "") || rid;
+};
+
+// the mini-events
+function evWindow(e, now) {   // live: it can be claimed now (until `to`); else next: when it opens again (0: not known)
+  if (e.extra) { const r = (actLive.x || {})[e.id] || [0, 0]; return { live: r[0] * 1000 <= now && now < r[1] * 1000, to: r[1] * 1000, next: 0, run: r[0] }; }
+  const w = e.when || {}, day0 = bkkMidnight(now);
+  for (let i = 0; i < 8; i++) {
+    const a = day0 + i * 86400e3 + hmOf(w.from) * 60e3, b = day0 + i * 86400e3 + hmOf(w.to || "24:00") * 60e3, iso = (bkkOf(a).getUTCDay() + 6) % 7 + 1;   // 1 = Monday
+    if (w.days && !w.days.includes(iso)) continue;
+    if (now < a) return { live: false, to: b, next: a };
+    if (now < b) return { live: true, to: b, next: 0 };
+  }
+  return { live: false, to: 0, next: 0 };
+}
+function actEvents() {   // every event this visitor may see: the menu's, and the extras the owner is running; VVIP-only ones for VVIP members
+  const C = actCfg();
+  if (!C) return [];
+  return (C.events || []).concat((C.extras || []).map(e => Object.assign({ extra: 1 }, e)))
+    .filter(e => !(actLive.off || []).includes(e.id))
+    .map(e => Object.assign({}, e, { vipOnly: e.for === "vvip" || (actLive.vip || []).includes(e.id) }))
+    .filter(e => (!e.vipOnly || !!act.vv) && (!e.extra || evWindow(e, Date.now()).live));
+}
+const evClaimed = (e, w) => { const d = (act.ev || {})[e.id]; return !!d && (e.extra ? d === "x" + w.run : d === bkkDay(Date.now())); };
+function nextText(ms) {   // when something opens: "วันนี้ 16:00 น." / "พรุ่งนี้ 09:00 น." / "ส. 08:30 น."
+  const S = AT(), gap = dayGap(bkkDay(Date.now()), bkkDay(ms));
+  return (gap === 0 ? S.todayAt : gap === 1 ? S.tomorrow : S.days[(bkkOf(ms).getUTCDay() + 6) % 7]) + " " + S.oclock(clock(ms));
+}
+
+// A claim ("ci" the board, "ev:<id>" a mini-event, "nt:<id>" tell me when it starts) goes to the shop's inbox the way an
+// order does; the bot answers on the member's activities note (rr), which pollOrders reads.
+async function actSend(what, data) {
+  if (actWait) return;
+  if (!acct || !acct.mk || !inboxUrl()) { show("card"); return; }
+  const ts = Math.floor(Date.now() / 1000);
+  actWait = { ts, what }; actMsg[what] = [AT().sending, ""]; renderAct();
+  let ok = false;
+  try {
+    const res = await fetch(inboxUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code: b64u(Object.assign({}, data, { mk: acct.mk, dv: devId(), g: lang, ts })) }) });
+    ok = !!(await res.json()).ok;
+  } catch (e) {}
+  if (!ok) { actWait = null; actMsg[what] = [AT().fail, "bad"]; renderAct(); return; }
+  const mine = () => actWait && actWait.ts === ts;
+  for (const ms of [3000, 6000, 10000, 15000, 24000, 40000, 65000]) setTimeout(() => { if (mine()) { pollOrders.actAt = 0; pollOrders(); } }, ms);
+  setTimeout(() => { if (mine()) { actWait = null; actMsg[what] = [AT().late, "bad"]; pollOrders.actAt = 0; renderAct(); } }, 90000);
+}
+async function evClaim(e, pk) {
+  const data = { ev: e.id }, key = "ev:" + e.id;
+  if (pk != null) data.pk = pk;
+  if (e.claim === "scan") {   // the shop's QR for this event, and (where the event asks) the phone's own position: the bot checks both
+    if (!scanGot || scanGot.id !== e.id) return openScan(e);
+    data.q = scanGot.q;
+    if (e.near_m) {
+      actMsg[key] = [AT().locating, ""]; renderAct();
+      const g = await whereNow();
+      if (g.err) { actMsg[key] = [AT().err.gps, "bad"]; renderAct(); return; }
+      data.gl = [g.la, g.lo, Math.round(g.acc)];
+    }
+  }
+  actSend(key, data);
+}
+// The scanner: the phone's camera reads the event's QR here on the page. (The phone's own camera app works too: the QR
+// is a link to this page, which then opens with the event already read.)
+async function openScan(e) {
+  const S = AT(), shade = el("div", "scanview"), video = el("video"), bar = el("div", "scanbar"), msg = el("div", "", S.scanHint), shut = el("button", "evbtn plain", S.shut);
+  video.setAttribute("playsinline", ""); video.muted = true;
+  shade.setAttribute("role", "dialog"); shade.setAttribute("aria-label", S.scan);
+  bar.append(msg, shut); shade.append(video, bar); document.body.append(shade);
+  let stream = null, over = false;
+  const close = () => { over = true; if (stream) stream.getTracks().forEach(x => x.stop()); shade.remove(); document.removeEventListener("keydown", esc); };
+  const esc = ev => { if (ev.key === "Escape") close(); };
+  document.addEventListener("keydown", esc); shut.onclick = close; shut.focus();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    if (over) { stream.getTracks().forEach(x => x.stop()); return; }
+    video.srcObject = stream; await video.play();
+  } catch (err) { close(); actMsg["ev:" + e.id] = [S.scanNoCam, "bad"]; renderAct(); return; }   // no camera: back on the page, with what to do instead
+  let det = null;
+  try { if ("BarcodeDetector" in window && (await BarcodeDetector.getSupportedFormats()).includes("qr_code")) det = new BarcodeDetector({ formats: ["qr_code"] }); } catch (err) {}
+  if (!det) { try { await loadQrLib(); } catch (err) { close(); actMsg["ev:" + e.id] = [S.scanNoCam, "bad"]; renderAct(); return; } }
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+  const look = async () => {
+    if (over) return;
+    let text = "";
+    try {
+      if (det) text = ((await det.detect(video))[0] || {}).rawValue || "";
+      else if (video.videoWidth) {
+        const k = Math.min(1, 720 / video.videoWidth); cv.width = Math.round(video.videoWidth * k); cv.height = Math.round(video.videoHeight * k);
+        cx.drawImage(video, 0, 0, cv.width, cv.height);
+        const got = window.jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: "dontInvert" });
+        text = got ? got.data : "";
+      }
+    } catch (err) {}
+    const hit = evCode(text);
+    if (hit && hit.id === e.id) { scanGot = hit; close(); renderAct(); return; }
+    if (text) msg.textContent = S.scanWrong;
+    setTimeout(look, 250);
+  };
+  look();
+}
+
+function openAct(mode, from) { if (!actCfg()) return; actMode = mode || "all"; actFrom = from || "home"; renderAct(); show("act"); }
+const goOrder = () => { if (Object.keys(cart).length) openDetails(true); else { const tab = document.querySelector('#tabbar [data-tab="menu"]'); if (tab) tab.click(); } };
+function useTicket(code) {   // "use this ticket": it is the order's right from now on; with an empty cart the menu comes first, and a word says the ticket is picked
+  const x = tixList().find(v => v.c === code), empty = !Object.keys(cart).length;
+  useTix = code; tixPick = ""; useDisc = false; useShip = 0; goOrder();
+  if (x && empty) toast(AT().picked(tixText(x)));
+}
+
+function drawBoard(days) {
+  const S = AT(), st = ciNow(), signed = !!(acct && acct.mk), grid = $("ciGrid"), sel = Math.min(ciSel || st.claim || st.done + 1, st.n);
+  grid.textContent = "";
+  days.forEach((d, i) => {
+    const n = i + 1, g = (d.give || [])[0] || {}, state = n <= st.done ? "done" : n === st.claim ? "now" : "lock";
+    const ring = ciSel ? ciSel === n : st.claim === n, b = el("button", "ciday " + state + (ring ? " sel" : ""));   // the ring: the box tapped, else the one to claim (never a locked one by itself)
+    b.append(el("span", "cid", S.day(n)), el("span", "cit", d.mode === "random" ? S.tok.random : giveTok(g)),
+             el("span", "cik", d.mode ? S.kind[d.mode] : S.kind[g.type] || ""),
+             el("span", "cis", state === "done" ? "✓ " + S.done : state === "now" ? S.today : S.lock));
+    b.setAttribute("aria-pressed", sel === n ? "true" : "false");
+    b.onclick = () => { ciSel = n; renderAct(); };
+    grid.append(b);
+  });
+  const d = days[sel - 1] || {}, gives = d.give || [], info = $("ciNow");
+  info.textContent = "";
+  info.append(el("b", "", S.day(sel) + " · " + (d.mode === "random" ? S.ciRandom : d.mode === "choose" ? S.ciPick : giveText(gives[0] || {}))));
+  if (d.mode) info.append(el("small", "", gives.map(giveText).join(" / ")));
+  info.append(el("small", "", giveCond(gives[0] || {})));
+  const btns = $("ciBtns"); btns.textContent = "";
+  if (!signed) { const b = el("button", "morebtn", S.join); b.onclick = () => { joinBack = true; show("card"); }; btns.append(b); }
+  else if (st.claim && sel === st.claim) {
+    const press = (label, data) => { const b = el("button", "morebtn", label); b.disabled = !!actWait; b.onclick = () => actSend("ci", data); btns.append(b); };
+    if (d.mode === "choose") gives.forEach((g, i) => press(S.take(giveText(g)), { ci: 1, pk: i }));   // the member picks one
+    else press(S.ciGo(st.claim), { ci: 1 });
+  } else if (!st.claim) { const w = el("div", "wait", S.ciNext + " "); w.append(cdNode(bkkMidnight(Date.now(), 1))); btns.append(w); }
+  const rule = $("ciRule"); rule.textContent = "";
+  if (st.kept && signed) rule.textContent = S.ciKeptNow;
+  else {
+    if (st.claim) rule.append(S.ciReset + " ", cdNode(bkkMidnight(Date.now(), 1)), " · ");
+    rule.append(S.ciRule + ((act.ci || [])[2] ? " " + S.ciSaver : ""));
+  }
+  const m = actMsg.ci; $("ciMsg").textContent = m ? m[0] : ""; $("ciMsg").className = "slipmsg" + (m && m[1] ? " " + m[1] : "") + (m && m[0] ? "" : " hide");
+}
+function evRow(e) {
+  const S = AT(), now = Date.now(), w = evWindow(e, now), signed = !!(acct && acct.mk), row = el("div", "evrow"), head = el("div", "evhead", ((e.icon || "") + " " + tr(e.title)).trim());
+  row.dataset.ev = e.id;
+  if (e.vipOnly) head.append(el("span", "evtag vip", S.vip));
+  if (e.soon) head.append(el("span", "evtag", tr(e.soon)));
+  else if (w.live) head.append(el("span", "evtag live", S.liveNow(clock(w.to))));
+  else if (w.next) { const tag = el("span", "evtag", S.startsIn + " "); tag.append(cdNode(w.next)); head.append(tag); }   // not open yet: a countdown (by the second in its last hour)
+  row.append(head);
+  const wh = e.when, gives = e.give || [], about = tr(e.text) && tr(e.text) !== tr(e.title) ? tr(e.text) : "";
+  const sched = wh && !e.extra ? S.at(wh.days ? wh.days.map(d => S.days[d - 1]).join(" ") : S.everyDay, wh.from, wh.to) : "";
+  if (about || sched) { const line = el("p", "", about + (about && sched ? " · " : "")); if (sched) line.append(el("span", "nb", sched)); row.append(line); }   // the days and hours stay on one line
+  if (gives.length) row.append(el("p", "evgive", gives.map(giveText).join(e.mode === "choose" ? S.or : " / ")), el("p", "", giveCond(gives[0], e)));
+  if (e.stamps) {   // the stamp card: a dot for each claim, a gift from the shop when it is full
+    const n = (act.st || {})[e.id] || 0, need = e.stamps.need || 0, st = el("p", "stamps");
+    st.append(pipsNode(n, need, S.stamps(n, need)), el("span", "", S.stamps(n, need) + " · " + S.stampGift(tr((e.stamps.gift || {}).label)))); row.append(st);
+  }
+  if (e.badge && (act.bd || []).includes(e.id)) row.append(el("p", "evstate", "✓ " + tr(e.badge.label)));
+  const cta = el("div", "evcta"), key = (e.soon ? "nt:" : "ev:") + e.id;
+  const press = (label, fn, plain) => { const b = el("button", "evbtn" + (plain ? " plain" : ""), label); b.disabled = !!actWait; b.onclick = fn; cta.append(b); };
+  if (e.soon) {
+    if ((act.in || []).includes(e.id)) cta.append(el("span", "evstate", "✓ " + S.notified));
+    else press(S.notify, () => { if (signed) actSend(key, { nt: e.id }); else { joinBack = true; show("card"); } }, true);
+  } else if (evClaimed(e, w)) cta.append(el("span", "evstate", "✓ " + S.claimed));
+  else if (w.live) {
+    const scanned = e.claim !== "scan" || (scanGot && scanGot.id === e.id);
+    if (!signed) press(S.joinEv, () => { joinBack = true; show("card"); });
+    else if (!scanned) press(S.scan, () => openScan(e));
+    else {
+      if (e.claim === "scan") cta.append(el("span", "evstate", "✓ " + S.scanned));
+      if (e.mode === "choose") gives.forEach((g, i) => press(S.take(giveText(g)), () => evClaim(e, i)));
+      else press(S.claim, () => evClaim(e, null));
+    }
+  }
+  if (cta.children.length) row.append(cta);
+  const m = actMsg[key];
+  if (m && m[0]) { const say = el("p", "slipmsg" + (m[1] ? " " + m[1] : ""), m[0]); say.setAttribute("role", "status"); row.append(say); }
+  return row;
+}
+// The wallet: every ticket the member holds — the ones from this page first (the soonest to run out on top), then the
+// ones of the member card (bought with points, the new member's), then shop rewards waiting to be collected.
+function walletItems() {
+  const S = AT(), P = menu.points || {}, out = [];
+  for (const x of tixList()) {
+    const left = x.x * 1000 - Date.now(), h = Math.floor(left / 3600e3);
+    out.push({ title: tixText(x), sub: [tixSrc(x), x.m ? S.min(money(x.m)) : ""].filter(Boolean).join(" · "),
+               till: x.x ? S.walTill(dateTime(x.x * 1000)) + " · " + (h >= 1 ? S.leftH(h) : S.leftM(Math.max(1, Math.ceil(left / 60e3)))) : "", soon: !!x.x && left < 6 * 3600e3, btn: S.walUse, go: () => useTicket(x.c) });
+  }
+  if (act.tm) out.push({ title: S.walMore(act.tm) });
+  const welMin = ((P.rewards || []).find(r => r.type === "welcome") || {}).min_food || 0, till = x => x ? S.walTill(x) : "";
+  if (member.sw) out.push({ title: S.walWel(money(member.swa || 0)), sub: [S.srcMember, welMin ? S.min(money(welMin)) : ""].filter(Boolean).join(" · "), till: till(member.swx), btn: S.walUse, go: () => { useTix = "w"; useDisc = false; useShip = 0; goOrder(); } });
+  if (member.d) out.push({ title: S.walDisc(money(member.d)), sub: S.srcPoints, till: till(member.dx), btn: S.walUse, go: () => { useTix = "-"; useDisc = true; goOrder(); } });
+  if (member.sn) out.push({ title: S.walShip(member.sn, money(member.sa || 0)), sub: S.srcPoints, till: till(member.sx), btn: S.walUse, go: () => { useTix = "-"; useShip = 1; goOrder(); } });
+  for (const v of member.wv || []) out.push({ title: rewardName(v.r), sub: "#" + v.c + " · " + S.walShop, till: till(v.x), btn: S.walShow, go: () => showTicket(v) });
+  return out;
+}
+function drawWallet(ul) {
+  const items = walletItems(); ul.textContent = "";
+  for (const it of items) {
+    const li = el("li"), what = el("span", "hm", it.title);
+    if (it.sub) what.append(el("span", "wline dim", it.sub));
+    if (it.till) what.append(el("span", "wline" + (it.soon ? " soon" : ""), it.till));
+    if (it.go) { const b = el("button", "arow"); b.append(what, el("span", "hgo", it.btn)); b.onclick = it.go; li.append(b); }   // the whole row is the button
+    else { li.className = "more"; li.append(what); }
+    ul.append(li);
+  }
+  return items.length;
+}
+function renderAct() {
+  const C = actCfg();
+  if (!C) return;
+  const S = AT(), all = actMode === "all", signed = !!(acct && acct.mk);
+  $("actBack").textContent = actFrom === "card" ? S.backCard : t().home;
+  $("actView").classList.toggle("wide", all);
+  $("actTitle").textContent = actMode === "vip" ? S.vipTitle : actMode === "wallet" ? S.walTitle : S.title;
+  const lead = actMode === "vip" ? S.vipLead : all ? S.lead : "";
+  $("actLead").textContent = lead; $("actLead").classList.toggle("hide", !lead);
+  const days = (C.checkin || {}).days || [], boardOn = all && days.length > 0 && !(actLive.off || []).includes("checkin");
+  $("ciBox").classList.toggle("hide", !boardOn); $("ciTitle").textContent = S.ciTitle;
+  if (boardOn) drawBoard(days);
+  const evs = actEvents(), fill = (id, list) => { const box = $(id); box.textContent = ""; list.forEach(e => box.append(evRow(e))); return list.length; };
+  const nVip = actMode !== "wallet" && act.vv ? fill("vipList", evs.filter(e => e.vipOnly && !e.soon)) : 0;   // the VVIP members' own events
+  $("vipTitle").textContent = S.vipTitle; $("vipTitle").classList.toggle("hide", actMode === "vip"); $("vipNone").textContent = S.noVip; $("vipNone").classList.toggle("hide", !!nVip);
+  $("vipBox").classList.toggle("hide", !(act.vv && (nVip || actMode === "vip")));
+  const nEv = all ? fill("evList", evs.filter(e => !e.vipOnly && !e.soon)) : 0;
+  $("evTitle").textContent = S.evTitle; $("evBox").classList.toggle("hide", !nEv);
+  const nWal = actMode !== "vip" ? drawWallet($("walList")) : 0;
+  $("walTitle").textContent = S.walTitle; $("walTitle").classList.toggle("hide", actMode === "wallet"); $("walBox").classList.toggle("hide", actMode === "vip"); $("actSide").classList.toggle("hide", actMode === "vip");
+  $("walNone").textContent = signed ? S.walNone : S.walJoin; $("walNone").classList.toggle("hide", !!nWal);
+  $("pcBox").classList.toggle("hide", !signed || actMode === "vip"); $("pcLabel").textContent = S.codeLabel; $("pcGo").textContent = S.codeGo; $("pcGo").disabled = !!actWait;
+  const pm = actMsg.pc; $("pcMsg").textContent = pm ? pm[0] : ""; $("pcMsg").className = "slipmsg" + (pm && pm[1] ? " " + pm[1] : "") + (pm && pm[0] ? "" : " hide");
+  const nSoon = all ? fill("soonList", evs.filter(e => e.soon)) : 0;
+  $("soonTitle").textContent = S.soonTitle; $("soonBox").classList.toggle("hide", !nSoon);
+}
+function drawMemberLinks() {   // the member page: a row into the wallet, and for a VVIP member a row into their events
+  const on = !!actCfg(), S = AT();
+  const signed = !!(acct && acct.mk);
+  $("mLinks").classList.toggle("hide", !on || !signed);
+  if (!on || !signed) return;
+  $("mWalletText").textContent = S.walSeeAll(walletItems().filter(x => x.go).length); $("mWalletGo").textContent = S.walOpen;
+  $("mVip").classList.toggle("hide", !act.vv); $("mVipText").textContent = S.vipRow; $("mVipGo").textContent = S.open;
+}
+// The home page: what is on now (today's check-in still to claim, events open or switched on), what opens next, what is coming.
+function renderActHome() {
+  const C = actCfg(), box = $("actHome");
+  if (!C) { box.classList.add("hide"); return; }
+  const S = AT(), now = Date.now(), rows = [], days = (C.checkin || {}).days || [];
+  if (days.length && !(actLive.off || []).includes("checkin")) {
+    const st = ciNow(), d = days[st.claim - 1];
+    if (d) rows.push({ title: S.homeCi, sub: S.day(st.claim) + " · " + (d.mode === "random" ? S.ciRandom : d.mode === "choose" ? S.ciPick : giveText((d.give || [])[0] || {})), live: true, rank: 0, pips: [st.done, st.n], go: S.goCi });
+  }
+  for (const e of actEvents()) {
+    const w = evWindow(e, now), name = ((e.icon || "") + " " + tr(e.title)).trim(), had = evClaimed(e, w);
+    if (e.soon) rows.push({ title: name, sub: tr(e.soon), rank: 4e15, ev: e.id, vip: e.vipOnly });
+    else if (w.live) rows.push({ title: name, sub: had ? S.claimed : S.liveNow(clock(w.to)), live: !had, rank: had ? 2e15 : 1, ev: e.id, vip: e.vipOnly, go: had ? "" : S.goClaim });
+    else if (w.next) rows.push({ title: name, sub: S.opens(nextText(w.next)), rank: w.next, ev: e.id, vip: e.vipOnly });
+  }
+  rows.sort((a, b) => a.rank - b.rank);
+  const list = $("actHomeList"); list.textContent = "";
+  for (const r of rows.slice(0, 3)) {
+    const li = el("li"), b = el("button", "arow"), m = el("span", "hm", r.title);
+    if (r.pips) m.append(pipsNode(r.pips[0], r.pips[1], S.pipsCi(r.pips[0], r.pips[1])));   // the round so far: a dot a day
+    m.append(el("small", r.live ? "live" : "", (r.vip ? S.vip + " · " : "") + r.sub)); b.append(m, el("span", "hgo", r.go || S.open));
+    b.onclick = () => { openAct("all", "home"); if (r.ev) setTimeout(() => { const n = document.querySelector('#actView [data-ev="' + r.ev + '"]'); if (n) n.scrollIntoView({ block: "center" }); }, 60); };
+    li.append(b); list.append(li);
+  }
+  $("actHomeTitle").textContent = S.homeTitle;
+  box.classList.toggle("hide", !rows.length);
+}
+$("actBack").onclick = () => show(actFrom === "card" ? "card" : "home");
+$("tixRow").onclick = () => { tixOpen = !tixOpen; drawDetails(); };
+$("pcGo").onclick = () => {   // a promo code: the shop answers with its ticket (or why not) on the member's note
+  const code = $("pcIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!code) { actMsg.pc = [AT().codeNeed, "bad"]; renderAct(); return; }
+  actSend("pc", { pc: code });
+};
+$("pcIn").onkeydown = e => { if (e.key === "Enter") $("pcGo").click(); };
+$("mWallet").onclick = () => openAct("wallet", "card");
+$("mVip").onclick = () => openAct("vip", "card");
+// The ticker: countdowns run every second; the page is drawn again only when something flips (a new day, an event opening or closing).
+let actSigWas = "";
+setInterval(() => {
+  if (!actCfg() || document.hidden) return;
+  const now = Date.now();
+  document.querySelectorAll("[data-until]").forEach(n => { const left = leftText(+n.dataset.until - now); if (n.textContent !== left) n.textContent = left; });   // written only when the words change
+  const sig = bkkDay(now) + "|" + actEvents().map(e => e.id + (evWindow(e, now).live ? 1 : 0)).join(",");
+  if (sig !== actSigWas) { actSigWas = sig; renderActHome(); drawTabBadges(); if (!$("actView").classList.contains("hide")) renderAct(); }
+}, 1000);
+
 applyLang();
 fetch("menu.json?t=" + Date.now(), { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -3169,6 +3937,7 @@ fetch("menu.json?t=" + Date.now(), { cache: "no-store" })
     menu = data;
     indexMenu(menu.categories);
     applyLang(); show("home"); splashOff();
+    if (scanGot && actCfg()) openAct("all", "home");   // opened by an event's QR (the phone's own camera): straight to the event
     if (!inTelegram) {   // the website opens on its own home page (no "enter the shop" screen); the member's name comes back
       $("welcome").classList.add("hide");
       if (acct) member.n = member.n || acct.n;
@@ -3294,7 +4063,7 @@ fetch("menu.json?t=" + Date.now(), { cache: "no-store" })
     "❤": "Heart", "💚": "Heart", "🎵": "Music", "🎶": "Music", "📅": "Calendar", "🗓": "Calendar", "🎉": "PartyPopper", "🍷": "Wine", "🍺": "Beer", "🍻": "Beer",
     "🥪": "Sandwich", "🍕": "Pizza", "🐟": "Fish", "🔥": "Flame", "☀": "Sun", "🌴": "TreePalm", "🏝": "TreePalm", "🌅": "Sunset", "🍌": "Banana", "🍗": "Drumstick",
     "🥥": "Nut", "🥜": "Nut", "🍊": "Citrus", "🍋": "Citrus", "🥭": "Citrus", "🍎": "Apple", "🧊": "Snowflake", "❄": "Snowflake", "💧": "Droplet", "📊": "ChartColumn",
-    "🆕": "BadgePlus", "🔔": "Bell", "📣": "Megaphone", "🎂": "Cake", "🧑": "User", "👥": "Users", "🏷": "Tag", "💸": "Banknote", "🪙": "Coins", "🎫": "Ticket",
+    "🆕": "BadgePlus", "🔔": "Bell", "📣": "Megaphone", "🎂": "Cake", "🧑": "User", "👥": "Users", "🏷": "Tag", "💸": "Banknote", "🪙": "Coins", "🎫": "Ticket", "🎲": "Dices", "🏆": "Trophy", "🌧": "CloudRain", "🎨": "Palette",
   };
   const KEEP = /^[✓✔★✦←→↑↓©®™]/;
   const RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
