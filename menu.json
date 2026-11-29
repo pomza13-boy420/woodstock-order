@@ -1153,18 +1153,6 @@
      ]
     },
     {
-     "id": "soyshrimp",
-     "name": {
-      "en": "Stir-fried shrimp in soy sauce",
-      "th": "กุ้งผัดซีอิ๊ว"
-     },
-     "price": 100,
-     "img": "img/soyshrimp.jpg",
-     "no_mods": [
-      "sp"
-     ]
-    },
-    {
      "id": "tamshrimp",
      "name": {
       "en": "Fried shrimp with tamarind sauce",
