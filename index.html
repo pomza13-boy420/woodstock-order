@@ -839,7 +839,7 @@
      opening hours, address and "map & contact" live in the "hours & location" part further down */
   .hero .facts, .hero .est { display: none; }
   .hero .row1 { justify-content: flex-end; }
-  .heroshade { background: linear-gradient(180deg, rgba(20, 18, 16, .28) 0%, rgba(20, 18, 16, .08) 38%, rgba(20, 18, 16, .78) 100%); }
+  .heroshade { background: linear-gradient(180deg, rgba(20, 18, 16, .28) 0%, rgba(20, 18, 16, .1) 34%, rgba(20, 18, 16, .62) 60%, rgba(20, 18, 16, .86) 100%); }   /* phone: the roof and the lights stay bright; the name and its line sit on the darker lower part (the lit door was under them) */
   .hero.haslogo p, .hero p { margin: 8px 0 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: .95; }
   .hero .cta { margin-top: 20px; }
   .hero .openmenu { flex: 0 1 320px; }
@@ -1034,8 +1034,10 @@
   .points b.pv small { font-size: 13px; font-weight: 600; color: #6F6860; opacity: 1; }   /* 5:1 on white (the lighter hint grey is 3.6:1) */
   /* the order form on a tablet: one centred column, not lines across the whole screen */
   @media (min-width: 700px) { .details { padding-left: max(16px, calc(50vw - 300px)); padding-right: max(16px, calc(50vw - 300px)); } }
-  /* computer: the shop name on a calm, dark left side of the photo (not over the neon signs) */
+  /* computer: the shop name on the calm, dark left; the shop-front photo (upright) stands whole at the right and fades into the dark */
   @media (min-width: 900px) {
+    .heroimg { left: auto; right: 0; width: auto; aspect-ratio: 17 / 20; object-position: 50% 40%;
+               -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
     .heroshade { background: linear-gradient(90deg, rgba(20, 18, 16, .9) 0%, rgba(20, 18, 16, .8) 40%, rgba(20, 18, 16, .35) 58%, rgba(20, 18, 16, 0) 78%),
                              linear-gradient(180deg, rgba(20, 18, 16, .2) 0%, rgba(20, 18, 16, 0) 40%, rgba(20, 18, 16, .55) 100%); }
     .hero h1.htitle .hkind { font-size: 20px; }
@@ -1286,7 +1288,7 @@
 <!-- ============ home ============ -->
 <main id="home">
   <header class="hero haslogo">   <!-- what does not depend on the menu file is here from the start (logo, photo, the kind of place, the button), so nothing moves when the menu arrives -->
-    <img class="heroimg" id="shopPhoto" alt="" src="shop.jpg" fetchpriority="high" onerror="this.classList.add('hide')">
+    <img class="heroimg" id="shopPhoto" alt="" src="shopfront.jpg" fetchpriority="high" onerror="this.classList.add('hide')">
     <div class="heroshade"></div>
     <div class="heroin">
       <div class="row1">
@@ -1602,7 +1604,7 @@ const TEXT = {
         autoFail: "⚠️ ส่งอัตโนมัติไม่สำเร็จ — ส่งออเดอร์ให้ร้านทางช่องทางด้านล่างแทนได้เลย",
         pickFirst: "เลือกให้ครบก่อน แล้วปุ่ม + เพิ่ม จะขึ้นตรงนี้", pickN: (a, b) => b > a ? `เลือก ${a}–${b} อย่าง` : `เลือก ${a} อย่าง`,
         whoTitle: "เราคือใคร", howTitle: "แต้มสะสมและการจัดส่ง", heroMap: "📍 แผนที่และติดต่อ",
-        feats: [["img/green.jpg", "อาหารไทย", "tc"], ["img/pancake.jpg", "อาหารเช้า", "bf"], ["img/latte.jpg", "กาแฟ & สมูทตี้", "cf"], ["img/banoffee.jpg", "ของหวาน", "ds"]],
+        feats: [["img/home-curry.jpg", "อาหารไทย", "tc"], ["img/yogurt.jpg", "อาหารเช้า", "bf"], ["img/latte.jpg", "กาแฟ & สมูทตี้", "cf"], ["img/home-dessert.jpg", "ของหวาน", "ds"]],
         stepsTg: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "ยืนยันและชำระเงินในแชท ร้านแจ้งสถานะให้ตลอด"],
         stepsWeb: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "โอน: โอนตาม QR แล้วแนบสลิป ออเดอร์เข้าร้านทันทีเมื่อสลิปผ่าน · เงินสด: ส่งออเดอร์แล้วจ่ายที่เคาน์เตอร์"],
         who: "ชื่อและเบอร์ติดต่อ", namePh: "ชื่อของคุณ", phonePh: "เบอร์โทร / WhatsApp", needName: "กรุณาใส่ชื่อ", needPhone: "กรุณาใส่เบอร์โทรที่ติดต่อได้",
@@ -1726,7 +1728,7 @@ const TEXT = {
         autoFail: "⚠️ Could not send automatically — please send the order to the shop with one of the options below.",
         pickFirst: "Finish choosing above — the + Add button appears here", pickN: (a, b) => b > a ? `pick ${a}–${b}` : `pick ${a}`,
         whoTitle: "Who we are", howTitle: "Points & delivery", heroMap: "📍 Map & contact",
-        feats: [["img/green.jpg", "Thai food", "tc"], ["img/pancake.jpg", "Breakfast", "bf"], ["img/latte.jpg", "Coffee & smoothies", "cf"], ["img/banoffee.jpg", "Desserts", "ds"]],
+        feats: [["img/home-curry.jpg", "Thai food", "tc"], ["img/yogurt.jpg", "Breakfast", "bf"], ["img/latte.jpg", "Coffee & smoothies", "cf"], ["img/home-dessert.jpg", "Desserts", "ds"]],
         stepsTg: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Confirm and pay in the chat — we keep you posted"],
         stepsWeb: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Transfer: pay with the QR and attach the slip — the order reaches the shop once the slip passes · Cash: send the order and pay at the counter"],
         who: "Your name and contact number", namePh: "Your name", phonePh: "Phone / WhatsApp number", needName: "Please enter your name", needPhone: "Please enter a phone number we can reach",
@@ -1825,7 +1827,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 95;
+const BUILD = 96;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2136,7 +2138,7 @@ function renderHome() {
   $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม";
   $("pointsGo").textContent = t().pointsGo;
   drawBar("home");
-  const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (shop.jpg; about.photo may name another file, or none)
+  const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (shopfront.jpg; about.photo may name another file, or none)
   if (!ph.dataset.done) { ph.dataset.done = "1"; if (!a.photo) ph.classList.add("hide"); else if (ph.getAttribute("src") !== a.photo) ph.src = a.photo; }
   $("heroMap").textContent = t().heroMap;
   document.querySelector(".home").classList.add("ready");   // the parts under the first screen are filled: they may show
@@ -2415,8 +2417,8 @@ function renderMenu() {
       const prices = (it.options && it.options.length) ? it.options.map(o => o.price) : [it.price];
       const low = Math.min(...prices);
       const badge = el("span", "badge"); badge.dataset.item = it.id;
-      tile.append(document.createTextNode(tr(it.name)), el("span", "price", money(low) + (Math.max(...prices) > low ? "+" : "")), badge);
-      const chips = tagChips(it); if (chips) tile.append(chips);
+      const chips = tagChips(it);   // under the name; the price stays at the card's foot, so prices line up across a row
+      tile.append(document.createTextNode(tr(it.name)), ...(chips ? [chips] : []), el("span", "price", money(low) + (Math.max(...prices) > low ? "+" : "")), badge);
       tile.onclick = () => openItem(it, cat);
       tiles.append(tile);
     }
