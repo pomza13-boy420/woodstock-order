@@ -4380,7 +4380,248 @@
    }
   }
  },
- "activities": {},
+ "activities": {
+  "on": true,
+  "checkin": {
+   "saver": {
+    "orders": 1,
+    "per_round": 1
+   },
+   "days": [
+    {
+     "icon": "🎫",
+     "give": [
+      {
+       "type": "discount",
+       "amount": 10,
+       "min_food": 120,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎫",
+     "give": [
+      {
+       "type": "percent",
+       "pct": 12,
+       "amount": 25,
+       "min_food": 180,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎁",
+     "give": [
+      {
+       "type": "free",
+       "items": [
+        "herb",
+        "fegg"
+       ],
+       "min_food": 180,
+       "hours": 48,
+       "label": {
+        "en": "a herbal drink or a fried egg",
+        "th": "เครื่องดื่มสมุนไพร หรือ ไข่ดาว 1 อย่าง"
+       }
+      }
+     ]
+    },
+    {
+     "icon": "🛵",
+     "give": [
+      {
+       "type": "shipoff",
+       "amount": 15,
+       "min_food": 150,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎫",
+     "give": [
+      {
+       "type": "percent",
+       "pct": 15,
+       "amount": 30,
+       "min_food": 220,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎲",
+     "mode": "random",
+     "give": [
+      {
+       "type": "discount",
+       "amount": 15,
+       "min_food": 200,
+       "hours": 48
+      },
+      {
+       "type": "shipoff",
+       "amount": 20,
+       "min_food": 200,
+       "hours": 48
+      },
+      {
+       "type": "free",
+       "min_food": 200,
+       "hours": 48,
+       "label": {
+        "en": "a small snack",
+        "th": "ของทานเล่น 1 ชุดเล็ก"
+       }
+      }
+     ]
+    },
+    {
+     "icon": "🏆",
+     "mode": "choose",
+     "give": [
+      {
+       "type": "discount",
+       "amount": 40,
+       "min_food": 280,
+       "hours": 72
+      },
+      {
+       "type": "shipoff",
+       "amount": 40,
+       "min_food": 280,
+       "hours": 72
+      }
+     ]
+    }
+   ]
+  },
+  "reorder": {
+   "on": true,
+   "after": [
+    "delivery"
+   ],
+   "hold": 1,
+   "give": {
+    "type": "discount",
+    "amount": 30,
+    "min_food": 250,
+    "hours": 120
+   }
+  },
+  "events": [
+   {
+    "id": "happy",
+    "icon": "🍹",
+    "title": {
+     "en": "Happy Hour Mon–Tue",
+     "th": "Happy Hour จันทร์–อังคาร"
+    },
+    "when": {
+     "days": [
+      1,
+      2
+     ],
+     "from": "16:00",
+     "to": "17:00"
+    },
+    "claim": "tap",
+    "give": [
+     {
+      "type": "percent",
+      "pct": 15,
+      "amount": 25,
+      "min_food": 160,
+      "until": "window"
+     }
+    ]
+   },
+   {
+    "id": "island",
+    "icon": "🏝",
+    "title": {
+     "en": "For Our Island",
+     "th": "เพื่อเกาะของเรา"
+    },
+    "text": {
+     "en": "A volunteer morning for the island",
+     "th": "กิจกรรมบำเพ็ญสาธารณประโยชน์"
+    },
+    "soon": {
+     "en": "Launching Feb 2027",
+     "th": "เริ่มจริง ก.พ. 2027"
+    },
+    "when": {
+     "days": [
+      6
+     ],
+     "from": "08:30",
+     "to": "10:00"
+    },
+    "claim": "scan",
+    "give": [
+     {
+      "type": "free",
+      "until": "day",
+      "label": {
+       "en": "a cold drink and a snack",
+       "th": "เครื่องดื่มเย็น + ขนมว่าง 1 ชุด"
+      }
+     }
+    ]
+   },
+   {
+    "id": "tee",
+    "icon": "🎨",
+    "title": {
+     "en": "Art & Custom Tee Workshop",
+     "th": "คัสตอมเสื้อ & สกรีนลายของร้าน"
+    },
+    "text": {
+     "en": "Art & Custom Tee Workshop",
+     "th": "Art & Custom Tee Workshop"
+    },
+    "soon": {
+     "en": "Launching Feb 2027",
+     "th": "เริ่มจริง ก.พ. 2027"
+    },
+    "badge": {
+     "checkins": 3,
+     "ordered": true,
+     "label": {
+      "en": "You have ฿50 off the tee and the workshop",
+      "th": "คุณมีสิทธิ์ส่วนลดค่าเสื้อและเวิร์กชอป ฿50"
+     }
+    }
+   }
+  ],
+  "extras": [
+   {
+    "id": "rain",
+    "icon": "🌧",
+    "title": {
+     "en": "Rainy day",
+     "th": "อีเว้นวันฝนตก"
+    },
+    "text": {
+     "en": "It is raining: a little something for today's order",
+     "th": "ฝนตกแบบนี้ สั่งวันนี้มีส่วนลดให้"
+    },
+    "claim": "tap",
+    "give": [
+     {
+      "type": "discount",
+      "amount": 10,
+      "min_food": 150,
+      "until": "day"
+     }
+    ]
+   }
+  ]
+ },
  "options": {
   "pickup": true,
   "delivery": true,
