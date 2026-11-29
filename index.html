@@ -907,7 +907,19 @@
   /* computer: five dishes a row, bigger photos */
   @media (min-width: 900px) { .tiles { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
   /* home: delivery rules folded to their first line */
-  #rulesBox.folded #rules li:nth-child(n+2) { display: none; }
+  #rulesBox.folded #rules li:nth-child(n+2), #rulesBox.folded.tabled #rules li, #rulesBox.folded .fees .late { display: none; }   /* with the price table: folded = the table's daytime rows; the rest opens on request */
+  .fees { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+  .fees caption { caption-side: top; text-align: start; padding-bottom: 8px; }
+  .fees th, .fees td { padding: 9px 0; text-align: start; vertical-align: top; border-top: 1px solid var(--line); font-weight: 400; }
+  .fees thead th { border-top: 0; padding-top: 0; font-size: 13px; font-weight: 600; color: var(--hint); }
+  .fees thead th + th { padding-left: 10px; }   /* on the prices' own line */
+  .fees tbody th { padding-right: 10px; font-weight: 600; }
+  .fees tbody th small { display: block; font-size: 16px; font-weight: 400; color: var(--hint); }
+  @media (min-width: 1100px) { .fees tbody th small { display: inline; white-space: nowrap; } .fees tbody th small::before { content: " · "; } }   /* a computer has room for it beside the distance: one line a row */
+  .fees td { width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 10px; }   /* (1%: a price column is as wide as its prices, the first column takes the rest) */
+  .fees td.wide { white-space: normal; color: var(--hint); }
+  .fees th.when { padding-top: 16px; border-top: 0; font-size: 13px; color: var(--hint); }
+  #rulesBox.tabled:not(.folded) #rules { margin-top: 10px; }
   #rulesBox .rulesmore { display: inline-block; margin-top: 8px; padding: 8px 0; min-height: 44px; border: 0; background: none; color: var(--green); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   /* ---- design check fixes (taste kit, 2026-11-22) ---- */
@@ -1276,7 +1288,7 @@
       <button class="points" id="pointsBox">
         <span><span id="pointsLabel"></span><small id="pointsRule"></small><span class="pbar hide" id="homeBar"><i id="homeBarFill"></i></span><small class="pbarnote hide" id="homeBarText"></small><span class="go" id="pointsGo"></span></span><b class="pv"><span id="pointsValue">0</span><small id="pointsUnit">แต้ม</small></b>
       </button>
-      <div class="box" id="rulesBox"><h3 id="rulesTitle"></h3><ul id="rules"></ul></div>
+      <div class="box" id="rulesBox"><h3 id="rulesTitle"></h3><div id="feeTable"></div><ul id="rules"></ul></div>
     </div>
     </section>
     <section id="visitSec">
@@ -1554,7 +1566,7 @@ const TEXT = {
         fail: "โหลดเมนูไม่สำเร็จ กรุณาปิดแล้วเปิดใหม่อีกครั้ง",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
-        rulesTitle: "🛵 ค่าจัดส่ง", rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา",
+        rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `อัตราหลัง ${h} น.`,
         tixWel: a => `🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, tixWelOn: a => `✅ ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} แล้ว (แตะเพื่อไม่ใช้)`,
@@ -1677,7 +1689,7 @@ const TEXT = {
         fail: "Couldn't load the menu. Please close and open again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
-        rulesTitle: "🛵 Delivery fees", rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less",
+        rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `rates after ${h}`,
         tixWel: a => `🎟 Use my new-member ticket: up to ${a} off delivery (normal delivery)`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
@@ -1759,7 +1771,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 87;
+const BUILD = 88;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2076,10 +2088,12 @@ function renderHome() {
   $("again").textContent = t().again(again.reduce((n, k) => n + member.r[k], 0));
   $("again").onclick = () => { for (const k of again) cart[k] = Math.min(99, member.r[k]); refresh(); openSheet(true); };
   const list = $("rules"); list.textContent = "";
-  if (opt().delivery) for (const line of rules().rules_text || []) list.append(el("li", "", tr(line)));   // the shop's own wording of its delivery rules
+  const tabled = drawFees();   // the price table takes the first rule as its heading
+  if (opt().delivery) for (const line of (rules().rules_text || []).slice(tabled ? 1 : 0)) list.append(el("li", "", tr(line)));   // the shop's own wording of its delivery rules
   if (opt().delivery && tr(rules().note)) list.append(el("li", "fine", tr(rules().note)));
-  // the home page shows the first rule only; the rest open on request
-  const box = $("rulesBox"), more = list.children.length - 1;
+  // the home page shows the price table (without one: the first rule) only; the rest opens on request
+  const box = $("rulesBox"), more = list.children.length - (tabled ? 0 : 1);
+  box.classList.toggle("tabled", tabled);
   box.classList.toggle("folded", more > 0 && !rulesOpen);
   let tg = box.querySelector(".rulesmore"); if (tg) tg.remove();
   if (more > 0) {
@@ -2224,8 +2238,39 @@ function renderCard() {
 }
 let showAllRewards = false;
 let rulesOpen = false;
+// The delivery card's price table: for each distance from the shop what a normal and an express delivery cost, from the
+// nearest to the farthest point of that stretch, in the daytime and at the late rate — worked out with the order form's
+// own tripFee from the same price list, so the two can never say different things. → true when a table was drawn.
+function drawFees() {
+  const box = $("feeTable"), R = rules(), tiers = (R.pricing || {}).normal || [], sp = speeds(), S = t().fees;
+  box.textContent = "";
+  if (!opt().delivery || !sp.length || !tiers.some(x => x.rate)) return false;
+  const span = (tier, from, s, late) => { const lo = tripFee(tier, from, s, late), hi = tripFee(tier, tier.max_km, s, late); return lo == null || hi == null ? "" : lo === hi ? money(lo) : money(lo) + "–" + hi.toLocaleString("en-US"); };
+  const part = late => {
+    const tb = el("tbody", late ? "late" : "");
+    if (late) { const row = el("tr"), th = el("th", "when", S.late(hh(R.late.from_hour || 0))); th.colSpan = sp.length + 1; th.scope = "colgroup"; row.append(th); tb.append(row); }
+    let from = R.min_km || 0;
+    for (const tier of tiers) {
+      const row = el("tr"), th = el("th", "", tr(tier.label).split(" · ").pop().replace(/ (กม\.|km)/g, "\u00a0$1").replace(/–/g, "\u2060–\u2060")); th.scope = "row";   // the label is "zone · distance": the column is the distance (which breaks between its words only: never "3" / "km" or "3–" / "6")
+      if (tier.order_min && !late) th.append(el("small", "", S.min(money(tier.order_min))));
+      row.append(th);
+      if (tier.rate && tier.max_km) for (const s of sp) row.append(el("td", "", span(tier, from, s.id, late)));
+      else if (late) continue;
+      else { const td = el("td", "wide", S.quote); td.colSpan = sp.length; row.append(td); }
+      tb.append(row);
+      if (tier.max_km) from = tier.max_km + 0.1;
+    }
+    return tb;
+  };
+  const table = el("table", "fees"), head = el("thead"), hr = el("tr"), first = el("th", "", S.far); first.scope = "col";
+  hr.append(first); for (const s of sp) { const th = el("th", "", S.col[s.id] || tr(s.label)); th.scope = "col"; hr.append(th); }
+  head.append(hr); table.append(el("caption", "", tr((R.rules_text || [])[0] || "")), head, part(false));
+  if (R.late && tiers.some(x => x.rate && Object.values(x.rate).some(r => r.length > 1))) table.append(part(true));
+  box.append(table);
+  return true;
+}
 function drawRulesFold() {
-  const box = $("rulesBox"), list = $("rules"), more = list.children.length - 1, tg = box.querySelector(".rulesmore");
+  const box = $("rulesBox"), list = $("rules"), more = list.children.length - (box.classList.contains("tabled") ? 0 : 1), tg = box.querySelector(".rulesmore");
   box.classList.toggle("folded", more > 0 && !rulesOpen);
   if (tg) tg.textContent = rulesOpen ? t().rulesLess : t().rulesMore(more);
 }
@@ -4089,7 +4134,7 @@ fetch("menu.json?t=" + Date.now(), { cache: "no-store" })
   const L = window.lucide;
   if (!L || !L.createElement) return;
   const MAP = {
-    "🌿": "Leaf", "🍽": "Utensils", "📍": "MapPin", "🕒": "Clock", "🕘": "Clock", "🕗": "Clock", "⏰": "Clock", "🛵": "Bike", "📷": "Instagram", "📘": "Facebook", "💪": "Dumbbell", "🥛": "Milk", "🌙": "Moon",
+    "🌿": "Leaf", "🍽": "Utensils", "📍": "MapPin", "🕒": "Clock", "🕘": "Clock", "🕗": "Clock", "⏰": "Clock", "🛵": "Bike", "⚡": "Zap", "📷": "Instagram", "📘": "Facebook", "💪": "Dumbbell", "🥛": "Milk", "🌙": "Moon",
     "🍶": "Milk", "🫧": "GlassWater", "🍦": "IceCreamCone", "🍬": "Candy",   // bottled drinks, kefir, ice cream, snack packs (their headings had no icon)
     "🛒": "ShoppingCart", "📦": "Package", "⭐": "Star", "🌟": "Star", "🍹": "Martini", "🍸": "Martini", "🥤": "CupSoda", "🍰": "CakeSlice", "🍳": "EggFried",
     "🍜": "Soup", "🍲": "Soup", "🍛": "Soup", "🥘": "CookingPot", "🍟": "Popcorn", "🍨": "IceCreamBowl", "☕": "Coffee", "🍵": "Coffee", "🍓": "Cherry",
