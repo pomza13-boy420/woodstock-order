@@ -1,5 +1,5 @@
 {
- "build": 70,
+ "build": 85,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -3934,23 +3934,23 @@
   "promos": [
    {
     "type": "promo",
-    "icon": "🛵",
+    "icon": "🎟",
     "title": {
-     "th": "สั่งครบ ฿200 ส่งฟรี",
-     "en": "Free delivery from ฿200"
+     "en": "New members: ฿50 off delivery",
+     "th": "สมาชิกใหม่ รับตั๋วลดค่าส่ง ฿50"
     },
     "text": {
-     "th": "โซน 1–2 ไม่เกิน 3 กม.",
-     "en": "zones 1–2"
+     "en": "one per number · valid 7 days",
+     "th": "เบอร์ละ 1 ใบ · ใช้ใน 7 วัน"
     },
-    "go": "menu"
+    "go": "card"
    },
    {
     "type": "promo",
     "icon": "⭐",
     "title": {
-     "th": "ทุก ฿100 รับ 1 แต้ม",
-     "en": "1 point for every ฿100"
+     "th": "ทุก ฿50 รับ 1 แต้ม",
+     "en": "1 point for every ฿50"
     },
     "text": {
      "th": "เฉพาะโอนจ่าย",
@@ -4024,30 +4024,30 @@
   "areas": {
    "1": {
     "label": {
-     "en": "Zone 1 · north",
-     "th": "โซน 1 · เหนือ"
+     "en": "North side",
+     "th": "ฝั่งเหนือ"
     },
     "pricing": "normal"
    },
    "2": {
     "label": {
-     "en": "Zone 2 · west",
-     "th": "โซน 2 · ตะวันตก"
+     "en": "West side",
+     "th": "ฝั่งตะวันตก"
     },
     "pricing": "normal"
    },
    "3": {
     "label": {
-     "en": "Zone 3 · east",
-     "th": "โซน 3 · ตะวันออก"
+     "en": "East side",
+     "th": "ฝั่งตะวันออก"
     },
     "pricing": "remote",
-    "alert": "⚠️ โซน 3: ไกลและทางเปลี่ยว — ตรวจสอบเส้นทางและคนส่งก่อนกดรับ"
+    "alert": "⚠️ ฝั่งตะวันออก: ไกลและทางเปลี่ยว — ตรวจสอบเส้นทางและคนส่งก่อนกดรับ"
    },
    "4": {
     "label": {
-     "en": "Zone 4 · south",
-     "th": "โซน 4 · ใต้"
+     "en": "South side",
+     "th": "ฝั่งใต้"
     },
     "pricing": "remote"
    }
@@ -4056,63 +4056,202 @@
    "normal": [
     {
      "max_km": 3,
-     "min": 200,
-     "fee_below": 30
+     "order_min": 80,
+     "label": {
+      "en": "Zone 1 · up to 3 km",
+      "th": "โซน 1 · ไม่เกิน 3 กม."
+     },
+     "rate": {
+      "normal": [
+       16,
+       25
+      ],
+      "express": [
+       30,
+       45
+      ]
+     }
     },
     {
-     "min": 500,
-     "fee_below": "quote",
-     "per_km": [
-      40,
-      100
-     ]
+     "max_km": 6,
+     "order_min": 150,
+     "label": {
+      "en": "Zone 2 · over 3–6 km",
+      "th": "โซน 2 · เกิน 3–6 กม."
+     },
+     "first_km": 3,
+     "first": {
+      "normal": [
+       48,
+       75
+      ],
+      "express": [
+       90,
+       135
+      ]
+     },
+     "rate": {
+      "normal": [
+       22,
+       35
+      ],
+      "express": [
+       40,
+       60
+      ]
+     }
+    },
+    {
+     "max_km": 9,
+     "order_min": 220,
+     "label": {
+      "en": "Zone 3 · over 6–9 km",
+      "th": "โซน 3 · เกิน 6–9 กม."
+     },
+     "first_km": 3,
+     "first": {
+      "normal": [
+       48,
+       75
+      ],
+      "express": [
+       90,
+       135
+      ]
+     },
+     "rate": {
+      "normal": [
+       25,
+       40
+      ],
+      "express": [
+       45,
+       70
+      ]
+     }
+    },
+    {
+     "label": {
+      "en": "Zone 4 · over 9 km",
+      "th": "โซน 4 · เกิน 9 กม."
+     }
     }
    ],
    "remote": [
     {
-     "order_min": 600,
-     "min": 1500,
-     "no_free": {
-      "from_hour": 18,
-      "to_hour": 5
-     },
-     "fee_below": "quote",
-     "per_km": [
-      40,
-      100
-     ]
+     "label": {
+      "en": "Zone 4 · east & south sides",
+      "th": "โซน 4 · ฝั่งตะวันออก/ใต้"
+     }
     }
    ]
   },
+  "speeds": [
+   {
+    "id": "normal",
+    "icon": "🛵",
+    "label": {
+     "en": "Normal delivery",
+     "th": "ส่งปกติ"
+    },
+    "badge": {
+     "en": "Saver",
+     "th": "ประหยัด"
+    },
+    "tone": "green",
+    "hint": {
+     "en": "Goes out in the shop's delivery rounds",
+     "th": "จัดส่งตามรอบคิวของร้าน"
+    }
+   },
+   {
+    "id": "express",
+    "icon": "⚡",
+    "label": {
+     "en": "Express delivery",
+     "th": "ส่งด่วน"
+    },
+    "badge": {
+     "en": "Straight to you",
+     "th": "ส่งตรงทันที"
+    },
+    "tone": "orange",
+    "hint": {
+     "en": "Leaves as soon as it is ready — no other stop first",
+     "th": "อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน"
+    }
+   }
+  ],
+  "late": {
+   "from_hour": 21,
+   "to_hour": 5
+  },
+  "min_km": 1,
+  "round_to": 10,
   "night": {
    "from_hour": 0,
    "to_hour": 5,
    "fee": 100
   },
+  "auto_discount": {
+   "speeds": [
+    "normal"
+   ],
+   "tiers": [
+    {
+     "min_food": 350,
+     "off": 30
+    },
+    {
+     "min_food": 600,
+     "off": 60
+    }
+   ]
+  },
   "rules_text": [
    {
-    "en": "Zones 1–2 (north & west), within 3 km: free from ฿200 — below that ฿30",
-    "th": "โซน 1–2 (เหนือ/ตะวันตก) ไม่เกิน 3 กม.: สั่งครบ ฿200 ส่งฟรี — ไม่ถึง ค่าส่ง ฿30"
+    "en": "Delivery is priced by the distance from the shop, two ways: 🛵 Normal (in the shop's delivery rounds) or ⚡ Express (leaves as soon as it is ready, no other stop first) — the order form shows the price for your spot",
+    "th": "ค่าส่งคิดตามระยะทางจากร้าน เลือกได้ 2 แบบ: 🛵 ส่งปกติ (จัดส่งตามรอบคิวของร้าน) หรือ ⚡ ส่งด่วน (อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน) — ตอนสั่งจะเห็นราคาของจุดส่งคุณเลย"
    },
    {
-    "en": "Zones 1–2, beyond 3 km: free from ฿500 — below that ฿40–100 per km",
-    "th": "โซน 1–2 เกิน 3 กม.: สั่งครบ ฿500 ส่งฟรี — ไม่ถึง ค่าส่ง กม.ละ ฿40–100"
+    "en": "Zone 1 · up to 3 km (minimum order ฿80): normal ฿16 per km · express ฿30 per km",
+    "th": "โซน 1 · ไม่เกิน 3 กม. (สั่งขั้นต่ำ ฿80): ส่งปกติ กม.ละ ฿16 · ส่งด่วน กม.ละ ฿30"
    },
    {
-    "en": "Zones 3–4 (east & south, remote): minimum order ฿600 — delivery ฿40–100 per km — free from ฿1,500 (orders before 18:00 only)",
-    "th": "โซน 3–4 (ตะวันออก/ใต้ พื้นที่ห่างไกล): สั่งขั้นต่ำ ฿600 — ค่าส่ง กม.ละ ฿40–100 — สั่งครบ ฿1,500 ส่งฟรี (เฉพาะก่อน 18:00 น.)"
+    "en": "Zone 2 · over 3 to 6 km (minimum order ฿150): normal ฿48 for the first 3 km + ฿22 per km after · express ฿90 + ฿40 per km",
+    "th": "โซน 2 · เกิน 3 ถึง 6 กม. (สั่งขั้นต่ำ ฿150): ส่งปกติ 3 กม.แรก ฿48 + ส่วนที่เกิน กม.ละ ฿22 · ส่งด่วน ฿90 + กม.ละ ฿40"
    },
    {
-    "en": "Zones 3–4 from 18:00 to 05:00: no free delivery — the delivery fee applies to every order",
-    "th": "โซน 3–4 ตั้งแต่ 18:00–05:00 น.: งดส่งฟรี คิดค่าส่งทุกยอด"
+    "en": "Zone 3 · over 6 to 9 km (minimum order ฿220): normal ฿48 for the first 3 km + ฿25 per km after · express ฿90 + ฿45 per km",
+    "th": "โซน 3 · เกิน 6 ถึง 9 กม. (สั่งขั้นต่ำ ฿220): ส่งปกติ 3 กม.แรก ฿48 + ส่วนที่เกิน กม.ละ ฿25 · ส่งด่วน ฿90 + กม.ละ ฿45"
    },
    {
-    "en": "Late night (00:00–05:00): +฿100 night surcharge, on top of any delivery fee",
-    "th": "รอบดึก 00:00–05:00 น.: ค่าบริการรอบดึก +฿100 แยกจากค่าส่งปกติ"
+    "en": "Orders placed after 21:00: zone 1 normal ฿25 per km · express ฿45 — zone 2 normal ฿75 + ฿35 per km · express ฿135 + ฿60 — zone 3 normal ฿75 + ฿40 per km · express ฿135 + ฿70",
+    "th": "สั่งหลัง 21:00 น.: โซน 1 ปกติ กม.ละ ฿25 · ด่วน ฿45 — โซน 2 ปกติ ฿75 + กม.ละ ฿35 · ด่วน ฿135 + ฿60 — โซน 3 ปกติ ฿75 + กม.ละ ฿40 · ด่วน ฿135 + ฿70"
    },
    {
-    "en": "⭐ 3 points = free delivery for 1 order in zones 1–2 (up to 10 km), or ฿100 off the delivery fee in zones 3–4 — we ask when your bill is ready",
-    "th": "⭐ 3 แต้ม = ส่งฟรี 1 ออเดอร์ในโซน 1–2 (ไม่เกิน 10 กม.) หรือลดค่าส่ง ฿100 ในโซน 3–4 — ถามตอนสรุปบิล"
+    "en": "Zone 4 · over 9 km, or the east & south sides of the island: the shop tells you the delivery fee by chat before cooking (paid by transfer)",
+    "th": "โซน 4 · เกิน 9 กม. หรือฝั่งตะวันออก/ใต้ของเกาะ: ร้านแจ้งค่าส่งทางแชทก่อนทำอาหาร (ชำระด้วยการโอน)"
+   },
+   {
+    "en": "Less than 1 km counts as 1 km · fees are rounded up to the next ฿10 · late night 00:00–05:00: +฿100",
+    "th": "ระยะทางต่ำกว่า 1 กม. คิดเป็น 1 กม. · ค่าส่งปัดขึ้นเป็นหลักสิบ · รอบดึก 00:00–05:00 น. ค่าบริการ +฿100"
+   },
+   {
+    "en": "🎁 Food of ฿350 or more: ฿30 off normal delivery · ฿600 or more: ฿60 off — by itself, one discount per order (not together with a ticket)",
+    "th": "🎁 สั่งอาหาร ฿350 ขึ้นไป ลดค่าส่ง ฿30 · ฿600 ขึ้นไป ลด ฿60 (ส่งปกติ) — ลดให้เอง ออเดอร์ละ 1 สิทธิ์ ใช้ร่วมกับตั๋วไม่ได้"
+   },
+   {
+    "en": "🎟 New members: one ticket for up to ฿50 off delivery (one per phone number) — for normal delivery with food of ฿120 or more, within 7 days",
+    "th": "🎟 สมาชิกใหม่: ได้ตั๋วลดค่าส่งสูงสุด ฿50 จำนวน 1 ใบ (เบอร์ละ 1 ใบ) — ใช้กับส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป ภายใน 7 วัน"
+   },
+   {
+    "en": "⭐ 3 points = up to ฿100 off the delivery fee of one order",
+    "th": "⭐ 3 แต้ม = ลดค่าส่งสูงสุด ฿100 ต่อออเดอร์"
+   },
+   {
+    "en": "💵 Cash to the rider when: normal delivery · zone 1 (up to 3 km) · total up to ฿400 · ordered before 21:00 — otherwise transfer before we cook",
+    "th": "💵 จ่ายเงินสดกับคนส่งได้เมื่อ: ส่งปกติ · โซน 1 (ไม่เกิน 3 กม.) · ยอดรวมไม่เกิน ฿400 · สั่งก่อน 21:00 น. — นอกนั้นโอนก่อนทำอาหาร"
    },
    {
     "en": "Pick up or eat in at the shop: minimum ฿20",
@@ -4120,12 +4259,12 @@
    }
   ],
   "note": {
-   "en": "When you order delivery, pin where you are staying on the map — the delivery fee comes from that spot. Steep mountain / villa access may cost extra; the per-km fee depends on time, access and season.",
-   "th": "ตอนสั่งแบบจัดส่ง ให้ปักหมุดที่พักบนแผนที่ — ค่าส่งคิดจากจุดนั้น พื้นที่ขึ้นเขาชันหรือวิลล่าบนเขาอาจมีค่าบริการเพิ่ม ค่าส่งต่อกิโลเมตรขึ้นกับช่วงเวลา ความยากของสถานที่ และฤดูกาล"
+   "en": "When you order delivery, pin where you are staying on the map — the delivery fee comes from that spot. Steep mountain / villa access may cost extra; the shop tells you before cooking.",
+   "th": "ตอนสั่งแบบจัดส่ง ให้ปักหมุดที่พักบนแผนที่ — ค่าส่งคิดจากจุดนั้น พื้นที่ขึ้นเขาชันหรือวิลล่าบนเขาอาจมีค่าบริการเพิ่ม ร้านจะแจ้งก่อนทำอาหาร"
   }
  },
  "points": {
-  "baht_per_point": 100,
+  "baht_per_point": 50,
   "cash_earns": false,
   "expire_days": 180,
   "card_image": "member.png",
@@ -4148,6 +4287,25 @@
    }
   ],
   "rewards": [
+   {
+    "id": "welcome",
+    "cost": 0,
+    "type": "welcome",
+    "amount": 50,
+    "min_food": 120,
+    "valid_days": 7,
+    "only": "web",
+    "per_device": 1,
+    "auto": 1,
+    "limit": {
+     "per": "ever",
+     "max": 1
+    },
+    "label": {
+     "en": "New member: ฿50 off delivery — normal delivery, food of ฿120 or more (valid 7 days)",
+     "th": "สมาชิกใหม่: ตั๋วลดค่าส่ง ฿50 — ส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป (ใช้ใน 7 วัน)"
+    }
+   },
    {
     "id": "disc20",
     "cost": 2,
@@ -4212,16 +4370,17 @@
   ],
   "free_delivery": {
    "cost": 3,
-   "max_km": 10,
    "limit": {
     "per": "week",
     "max": 1
    },
    "partial": {
+    "normal": 100,
     "remote": 100
    }
   }
  },
+ "activities": {},
  "options": {
   "pickup": true,
   "delivery": true,
@@ -4230,6 +4389,18 @@
   "shop_min": 20,
   "qr": true,
   "cash": true,
+  "cash_delivery": {
+   "max_km": 3,
+   "max_total": 400,
+   "speeds": [
+    "normal"
+   ],
+   "late": false,
+   "change": [
+    500,
+    1000
+   ]
+  },
   "slip": true
  }
 }
