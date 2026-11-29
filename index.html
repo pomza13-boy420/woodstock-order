@@ -81,8 +81,8 @@
   .group.g3 { background: var(--yellow); color: var(--brown); }
   .catgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 14px; }
   .cattile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0 0 8px; text-align: center; font-size: 13px; font-weight: 700; color: var(--brown); }
-  .cattile img, .cattile .emo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 6px; }
-  .cattile .emo { display: flex; align-items: center; justify-content: center; font-size: 44px; background: #f1e6cd; }
+  .cattile img, .cattile .emo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 6px; background: #f1e6cd; }   /* (the ground shows while a photo loads, and behind the sign of a category without one) */
+  .cattile .emo { display: flex; align-items: center; justify-content: center; font-size: 44px; }
   .cattile small { display: block; font-size: 13px; font-weight: 500; color: var(--hint); }
   .group:active, .link:active { opacity: .8; }
   .group.shut { background: #9a8f86; box-shadow: none; }
@@ -181,12 +181,12 @@
   .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(30, 18, 10, .86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
   .zoom img { width: min(92vw, 440px); aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
   .zoom span { color: #fff; font-weight: 700; font-size: 18px; text-align: center; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-top: 8px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; margin-top: 8px; }   /* a phone: two dishes a row (three were too small to read) */
   .tile { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0 6px 8px;
-          text-align: center; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--text); display: flex; flex-direction: column; align-items: center; }
-  .tile img, .tile .emo { display: block; width: calc(100% + 12px); aspect-ratio: 1; object-fit: cover; margin: 0 -6px 6px; flex: none; }
-  .tile .emo { display: flex; align-items: center; justify-content: center; font-size: 40px; background: #f1e6cd; }
-  .tile .price { margin-top: auto; padding-top: 3px; font-size: 13px; }
+          text-align: center; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--text); display: flex; flex-direction: column; align-items: center; }
+  .tile img, .tile .emo { display: block; width: calc(100% + 12px); aspect-ratio: 1; object-fit: cover; margin: 0 -6px 6px; flex: none; background: #f1e6cd; }
+  .tile .emo { display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .tile .price { margin-top: auto; padding-top: 3px; }
   .tile .badge { position: absolute; top: 6px; right: 6px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--green);
                  color: #fff; font-size: 13px; font-weight: 700; line-height: 24px; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
   .tile .badge:empty { display: none; }
@@ -525,7 +525,7 @@
     main { padding: 0 28px; } section { scroll-margin-top: 250px; }
     .catgrid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
     .tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
-    .tile, .cattile { font-size: 16px; } .tile .price { font-size: 16px; }
+    .cattile { font-size: 16px; }
     .cardview { max-width: 760px; padding: 28px; margin-left: max(0px, calc(50% - 560px)); } .mapbox { height: 420px; }   /* the map and member pages start on the same left line as the logo, the home page and the menu (they stood in the middle) */
     .bar { left: auto; right: 28px; bottom: 28px; width: 400px; }
     .sheet { left: 50%; right: auto; bottom: 50%; transform: translate(-50%, 50%); width: 540px; border-radius: 26px; padding: 22px; }
@@ -916,7 +916,8 @@
   .fees tbody th { padding-right: 10px; font-weight: 600; }
   .fees tbody th small { display: block; font-size: 16px; font-weight: 400; color: var(--hint); }
   @media (min-width: 1100px) { .fees tbody th small { display: inline; white-space: nowrap; } .fees tbody th small::before { content: " · "; } }   /* a computer has room for it beside the distance: one line a row */
-  .fees td { width: 1%; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 10px; }   /* (1%: a price column is as wide as its prices, the first column takes the rest) */
+  .fees td { white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 10px; }
+  @media (max-width: 479px) { .fees td { width: 1%; } }   /* a phone: a price column is as wide as its prices, the first column takes the rest (wider, that would push the prices away from their distances) */
   .fees td.wide { white-space: normal; color: var(--hint); }
   .fees th.when { padding-top: 16px; border-top: 0; font-size: 13px; color: var(--hint); }
   #rulesBox.tabled:not(.folded) #rules { margin-top: 10px; }
@@ -1183,12 +1184,13 @@
     .coderow { grid-template-columns: minmax(0, 1fr) auto; }
     .acthome { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
   }
-  @media (min-width: 1100px) {   /* a wide screen: the whole content width; the board and the events left, the wallet and what is coming right (the last row takes up what a long wallet needs) */
+  @media (min-width: 1100px) {   /* a wide screen: the whole content width in two columns. Activities: the board and the events left, the wallet and what is coming right. Member: the card and the orders left, the rewards right. (The last row takes up what a long right column needs.) */
     .cardview.wide { max-width: var(--wrap); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 20px; align-items: start; }
     .cardview.wide > * { grid-column: 1; }
-    .cardview.wide > .back, .cardview.wide > .acthead, .cardview.wide > #actLead { grid-column: 1 / -1; }
+    .cardview.wide > .back, .cardview.wide > .acthead, .cardview.wide > #actLead, .cardview.wide > h2 { grid-column: 1 / -1; }
     .cardview.wide > .back { justify-self: start; }
     .cardview.wide > .actside { grid-column: 2; grid-row: 4 / -1; }
+    .cardview.wide > #rewardsBox { grid-column: 2; grid-row: 3 / -1; }   /* (the member page has no line under its title: one row higher) */
   }
   /* the loading screen: first visit only */
   .splash.gone { display: none; }
@@ -1308,7 +1310,7 @@
 </main>
 
 <!-- ============ member card ============ -->
-<div id="cardView" class="cardview hide">
+<div id="cardView" class="cardview wide hide">
   <button class="back" id="cardBack"></button>
   <h2 id="cardTitle"></h2>   <!-- the page's name, like the menu's and the map's -->
   <div class="box hide" id="ordersBox"><h3 id="ordersTitle"></h3><div id="orderList"></div></div>
@@ -1497,7 +1499,7 @@ const TEXT = {
                give: { discount: a => `ลดค่าอาหาร ${a}`, percent: (p, a) => `ลดค่าอาหาร ${p}% สูงสุด ${a}`, shipoff: a => `ลดค่าส่ง ${a} (ส่งปกติ)`, free: w => `ฟรี ${w}` },
                or: " หรือ ", min: m => `สั่งขั้นต่ำ ${m}`, only: w => `ลดเฉพาะหมวด ${w}`, pickedOnly: (w, c) => `ตั๋ว “${w}”: ใช้ได้เมื่อมีเมนูหมวด ${c} ในออเดอร์`, hours: h => `ใช้ใน ${h} ชม.`, tillEnd: x => `ใช้ได้ถึง ${x} น. ของวันนั้น`, tillDay: "ใช้ได้ภายในวันนั้น",
                ciGo: n => `เช็กอินวันที่ ${n}`, ciPick: "เลือกรับ 1 อย่าง", ciRandom: "สุ่มรับ 1 อย่าง", take: w => `รับ ${w}`, ciNext: "รับวันถัดไปได้ในอีก",
-               ciReset: "วันใหม่เริ่มในอีก", ciRule: "ลืม 1 วัน เริ่มวันที่ 1 ใหม่", ciSaver: "· คุณมีออเดอร์สำเร็จในรอบนี้ ลืมได้ 1 วัน",
+               ciReset: "วันใหม่เริ่มในอีก", ciRule: "ลืม 1 วัน เริ่มวันที่ 1 ใหม่", ciSaver: "ลืมได้ 1 วันในรอบนี้ เพราะมีออเดอร์สำเร็จแล้ว · ลืมอีกวัน เริ่มวันที่ 1 ใหม่",
                ciKept: "ระบบรักษาวันต่อเนื่องให้ 1 ครั้ง", ciKeptNow: "เมื่อวานคุณไม่ได้เช็กอิน แต่มีออเดอร์ที่สำเร็จแล้ว ระบบจึงรักษาวันต่อเนื่องให้ 1 ครั้ง",
                join: "สมัครสมาชิกเพื่อเช็กอิน", joinEv: "สมัครสมาชิกเพื่อรับสิทธิ์", sending: "กำลังส่ง…", locating: "กำลังเช็กตำแหน่ง…",
                got: c => `ได้ตั๋ว #${c} แล้ว อยู่ในตั๋วของฉัน`, gift: c => ` · ครบแล้ว รับของที่ระลึก #${c} ที่ร้าน`,
@@ -1566,7 +1568,7 @@ const TEXT = {
         fail: "โหลดเมนูไม่สำเร็จ กรุณาปิดแล้วเปิดใหม่อีกครั้ง",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
-        rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา",
+        giftAny: "ของรางวัลจากร้าน", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `อัตราหลัง ${h} น.`,
         tixWel: a => `🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, tixWelOn: a => `✅ ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} แล้ว (แตะเพื่อไม่ใช้)`,
@@ -1620,7 +1622,7 @@ const TEXT = {
                give: { discount: a => `${a} off food`, percent: (p, a) => `${p}% off food (up to ${a})`, shipoff: a => `${a} off normal delivery`, free: w => `Free: ${w}` },
                or: " or ", min: m => `food of ${m} or more`, only: w => `off ${w} dishes only`, pickedOnly: (w, c) => `Ticket “${w}”: add a ${c} dish to use it`, hours: h => `valid ${h} h`, tillEnd: x => `valid until ${x} that day`, tillDay: "valid that day only",
                ciGo: n => `Check in: day ${n}`, ciPick: "Pick one", ciRandom: "One of these, by chance", take: w => `Take: ${w}`, ciNext: "Next day opens in",
-               ciReset: "A new day starts in", ciRule: "Miss a day and it is day 1 again", ciSaver: "· you have a finished order: one missed day is forgiven",
+               ciReset: "A new day starts in", ciRule: "Miss a day and it is day 1 again", ciSaver: "One missed day is forgiven this round (you have a finished order) · miss another and it is day 1 again",
                ciKept: "one missed day was forgiven", ciKeptNow: "You missed yesterday, but you have a finished order, so your streak is kept this once.",
                join: "Sign up to check in", joinEv: "Sign up to claim", sending: "Sending…", locating: "Checking your position…",
                got: c => `Ticket #${c} is yours. It is in My tickets.`, gift: c => ` · Card full: collect gift #${c} at the shop`,
@@ -1689,7 +1691,7 @@ const TEXT = {
         fail: "Couldn't load the menu. Please close and open again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
-        rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less",
+        giftAny: "A gift from the shop", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `rates after ${h}`,
         tixWel: a => `🎟 Use my new-member ticket: up to ${a} off delivery (normal delivery)`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
@@ -1771,7 +1773,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 88;
+const BUILD = 89;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -3719,7 +3721,7 @@ const tixFood = (x, total) => { const s = tixScope(x, total); return x.k === "f"
 const catNames = ids => (menu.categories || []).filter(c => ids.includes(c.id)).map(c => tr(c.label).replace(/^[^\p{L}\p{N}]+/u, "")).join(", ");   // their names, without the picture in front
 const rewardName = rid => {   // a shop reward's name: one bought with points, or a mini-event's gift ("st:<event>")
   const r = ((menu.points || {}).rewards || []).find(v => v.id === rid), e = /^st:/.test(rid || "") && actHolders().find(v => v.id === rid.slice(3));
-  return tr((r || {}).label) || (e ? tr(((e.stamps || {}).gift || {}).label) : "") || rid;
+  return tr((r || {}).label) || (e ? tr(((e.stamps || {}).gift || {}).label) : "") || t().giftAny;   // a reward the catalog no longer names: never its code
 };
 
 // the mini-events
@@ -3857,7 +3859,7 @@ function drawBoard(days) {
   if (st.kept && signed) rule.textContent = S.ciKeptNow;
   else {
     if (st.claim) rule.append(S.ciReset + " ", cdNode(bkkMidnight(Date.now(), 1)), " · ");
-    rule.append(S.ciRule + ((act.ci || [])[2] ? " " + S.ciSaver : ""));
+    rule.append((act.ci || [])[2] ? S.ciSaver : S.ciRule);   // one rule, the one that holds for this member now
   }
   const m = actMsg.ci; $("ciMsg").textContent = m ? m[0] : ""; $("ciMsg").className = "slipmsg" + (m && m[1] ? " " + m[1] : "") + (m && m[0] ? "" : " hide");
 }
