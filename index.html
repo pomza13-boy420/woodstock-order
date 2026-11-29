@@ -102,6 +102,7 @@
   /* ---- member card ---- */
   .points { width: 100%; text-align: left; }
   .points .go { display: block; font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .pladder { display: none; }   /* what the points buy: shown where the card has the room (a computer, beside the delivery card) */
   .cardview { padding: 14px 16px; }
   .cardview .back { color: var(--green); font-weight: 700; font-size: 16px; padding: 6px 0 12px; }
   .mcard {
@@ -518,6 +519,10 @@
     .feat:hover, .cattile:hover, .tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
     .steps { grid-template-columns: repeat(3, 1fr); gap: 18px; } .steps li { padding: 18px; }
     .duo { grid-template-columns: 1fr 1.4fr; gap: 18px; align-items: start; } .duo .box { margin-top: 0; }
+    .duo:has(> #rulesBox.folded) { align-items: stretch; }   /* while the delivery card is folded the points card beside it is as tall (opened, that card is long: each keeps its own height) */
+    .duo .points { align-items: flex-start; } .duo .points > span { align-self: stretch; display: flex; flex-direction: column; } .duo .points .go { margin-top: auto; padding-top: 14px; }   /* the card's link stands at its foot */
+    .duo .pladder { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+    .pladder .prow { display: contents; } .pladder .pn { font-weight: 600; color: var(--green); white-space: nowrap; }
     .links { max-width: 720px; }
     .top { top: 68px; border-radius: 0; padding: 14px max(28px, calc(50% - 532px)) 0; }   /* the menu's title, search and category row on the same lines as the dishes under them */
     .gtabs, .chips { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; flex-wrap: wrap; }
@@ -555,6 +560,7 @@
   /* primary buttons: the one accent, flat */
   .openmenu, .morebtn, .confirm, .ipanel .done, #profBox .pbtn, .stepper .add, .viabtn.main, .bar, .mapbtns .route, .reward button, .gtabs button.on {
     background: var(--green); color: #fff; box-shadow: none; border: 0; }
+  .ipanel .done.quiet { background: transparent; color: var(--text); border: 1px solid var(--text); }   /* nothing of this dish in the cart yet: the "+ add" buttons lead */
   .openmenu:hover { box-shadow: none; transform: none; }
   #profBox .pbtn.ok { background: #1F3F1B; }
   .bar .sum { background: rgba(255, 255, 255, .16); color: #fff; }
@@ -684,7 +690,7 @@
     .openmenu:hover, .morebtn:hover, .confirm:hover, #profBox .pbtn:hover, .mapbtns .route:hover, .viabtn.main:hover, .stepper button:not(.minus):hover,
     .ipanel .done:hover, .ipanel .storygo:hover, .prepay .ppbtn:hover, .bar:hover, .reward button:not(.sure):hover { background: #244A20; }
     .links .link:hover, .viabtn:hover, #profBox .pbtn.plain:hover, .mapbtns .call:hover, .choice:not(.on):hover,   /* (.links .link, not .link: the green-outline rule further down has the same weight and came last, so the tint never showed) */
-    .again:hover, .stepper .minus:hover, .modchips button:not(.on):hover, .modmore:hover, .ipanel .storyclose:hover, .reward button.sure:hover, .locbtn:hover { background: rgba(30, 27, 24, .06); }
+    .again:hover, .stepper .minus:hover, .modchips button:not(.on):hover, .modmore:hover, .ipanel .storyclose:hover, .ipanel .done.quiet:hover, .reward button.sure:hover, .locbtn:hover { background: rgba(30, 27, 24, .06); }
     .hero .lang button:not(.on):hover { background: rgba(255, 255, 255, .16); }
     #profBox .pbtn.plain:hover, .mapbtns .call:hover { color: #1E1B18; }
     .back:hover, .title .nav:hover, .sheet .close:hover, .contact:hover b, #home .trackbar:hover .still { text-decoration: underline; text-underline-offset: 3px; }
@@ -759,6 +765,7 @@
   .catall .catshut { margin: 4px 0 0; font-size: 13px; color: var(--hint); }
   .catall .catgrid { margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
   .catall .cattile { font-size: 13px; line-height: 1.3; padding: 0 6px 10px; }
+  @media (min-width: 360px) { .catall .cattile { font-size: 15px; } }   /* the largest size at which the longest name still fits a tile of three a row (narrower phones keep 13px) */
   .catall .cattile img, .catall .cattile .emo { width: calc(100% + 12px); margin: 0 -6px 8px; aspect-ratio: 4 / 3; }
   .catbar .allcats { color: var(--green); font-weight: 600; }
   @media (min-width: 700px) { .catall .catgrid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } .catall .cattile { font-size: 16px; } }   /* wide tiles: the category's name at reading size */
@@ -1288,7 +1295,7 @@
     <ol class="steps" id="steps"></ol>
     <div class="duo">
       <button class="points" id="pointsBox">
-        <span><span id="pointsLabel"></span><small id="pointsRule"></small><span class="pbar hide" id="homeBar"><i id="homeBarFill"></i></span><small class="pbarnote hide" id="homeBarText"></small><span class="go" id="pointsGo"></span></span><b class="pv"><span id="pointsValue">0</span><small id="pointsUnit">แต้ม</small></b>
+        <span><span id="pointsLabel"></span><small id="pointsRule"></small><span class="pbar hide" id="homeBar"><i id="homeBarFill"></i></span><small class="pbarnote hide" id="homeBarText"></small><span class="pladder" id="pointsLadder"></span><span class="go" id="pointsGo"></span></span><b class="pv"><span id="pointsValue">0</span><small id="pointsUnit">แต้ม</small></b>
       </button>
       <div class="box" id="rulesBox"><h3 id="rulesTitle"></h3><div id="feeTable"></div><ul id="rules"></ul></div>
     </div>
@@ -1561,7 +1568,7 @@ const TEXT = {
         viaTitle: "ส่งออเดอร์ให้ร้าน", viaHint: "เลือกช่องทางด้านล่าง แอปแชทจะเปิดพร้อมข้อความออเดอร์นี้ — กด “ส่ง” ในแชทอีกครั้ง แล้วรอร้านตอบยืนยัน",
         viaNone: "คัดลอกข้อความออเดอร์ แล้วส่งให้ร้าน หรือโทรสั่งได้เลย", wa: "ส่งทาง WhatsApp", lineBtn: "ส่งทาง LINE", copy: "📋 คัดลอกข้อความออเดอร์", copied: "✓ คัดลอกแล้ว",
         callShop: "📞 โทรสั่งกับร้าน", viaDone: "✓ ส่งแล้ว — ล้างตะกร้า", viaBack: "← กลับไปแก้ไข", again: n => `🔁 สั่งเหมือนครั้งล่าสุด (${n} รายการ)`, shopShut: "🚪 ตอนนี้ร้านปิดรับออเดอร์ชั่วคราว", openMenu: "🍽 ดูเมนู", enter: "▶  เข้าร้าน", chooseLang: "🌐 เลือกภาษา", tabHome: "หน้าแรก", tabMenu: "เมนู", tabMap: "แผนที่", tabCard: "สมาชิก",
-        mapTitle: "📍 แผนที่และติดต่อ", cardTitle: "💳 บัตรสมาชิก", route: "เส้นทาง", callBtn: "โทร", contact: "ติดต่อ", phone: "โทรศัพท์", modHint: "เลือกความหวาน/น้ำแข็งก่อน แล้วกด + เพิ่ม", price: "ราคา", done: "เสร็จ กลับไปเลือกต่อ", nItems: n => n + " รายการ", search: "🔍 ค้นหาเมนู…", add: "+ เพิ่ม", home: "← หน้าหลัก",
+        mapTitle: "📍 แผนที่และติดต่อ", cardTitle: "💳 บัตรสมาชิก", route: "เส้นทาง", callBtn: "โทร", contact: "ติดต่อ", phone: "โทรศัพท์", modHint: "เลือกความหวาน/น้ำแข็งก่อน แล้วกด + เพิ่ม", price: "ราคา", done: "เสร็จ กลับไปเลือกต่อ", doneNone: "กลับไปเลือกต่อ", nItems: n => n + " รายการ", search: "🔍 ค้นหาเมนู…", add: "+ เพิ่ม", home: "← หน้าหลัก",
         items: n => `🧺 ${n} รายการ`, view: "แตะเพื่อดูตะกร้าและสั่ง", cart: "🧺 ตะกร้าของคุณ", close: "เลือกเพิ่ม",
         total: "รวม", confirm: "ถัดไป ➜", none: "ไม่พบเมนูที่ค้นหา", noneClear: "ล้างคำค้น",
         next: "ขั้นต่อไป: เลือกรับที่ร้านหรือจัดส่ง และวิธีชำระเงิน",
@@ -1684,7 +1691,7 @@ const TEXT = {
         viaTitle: "Send your order to the shop", viaHint: "Choose a channel below. Your chat app opens with this order typed in — press Send there, then wait for the shop to confirm.",
         viaNone: "Copy the order text and send it to the shop, or call us.", wa: "Send by WhatsApp", lineBtn: "Send by LINE", copy: "📋 Copy the order text", copied: "✓ Copied",
         callShop: "📞 Call the shop", viaDone: "✓ Sent — clear my cart", viaBack: "← Back to edit", again: n => `🔁 Order the same as last time (${n} item${n === 1 ? "" : "s"})`, shopShut: "🚪 We are not taking orders right now", openMenu: "🍽 See the menu", enter: "▶  ENTER", chooseLang: "🌐 Choose language", tabHome: "Home", tabMenu: "Menu", tabMap: "Map", tabCard: "Member",
-        mapTitle: "📍 Map & contact", cardTitle: "💳 Member card", route: "Directions", callBtn: "Call", contact: "Contact", phone: "Phone", modHint: "Choose sweetness / ice first, then tap + Add", price: "Price", done: "Done — back to the menu", nItems: n => n + (n === 1 ? " item" : " items"), search: "🔍 Search the menu…", add: "+ Add", home: "← Home",
+        mapTitle: "📍 Map & contact", cardTitle: "💳 Member card", route: "Directions", callBtn: "Call", contact: "Contact", phone: "Phone", modHint: "Choose sweetness / ice first, then tap + Add", price: "Price", done: "Done — back to the menu", doneNone: "Back to the menu", nItems: n => n + (n === 1 ? " item" : " items"), search: "🔍 Search the menu…", add: "+ Add", home: "← Home",
         items: n => `🧺 ${n} item${n === 1 ? "" : "s"}`, view: "Tap to view cart and order", cart: "🧺 Your cart", close: "Add more",
         total: "Total", confirm: "Next ➜", none: "No dishes found", noneClear: "Clear search",
         next: "Next: choose pickup or delivery, and how to pay.",
@@ -1773,7 +1780,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 89;
+const BUILD = 90;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2023,6 +2030,9 @@ function openItem(it, cat) {   // details of one item: picture, description, opt
   }
   rows();
   const done = el("button", "done", t().done);
+  // quiet (an outline, "back to the menu") until this dish is in the cart, whatever its option or choices; then the green "done"
+  const paint = () => { const has = Object.keys(cart).some(k => cart[k] > 0 && k.split(/[~@]/)[0] === it.id); done.classList.toggle("quiet", !has); done.textContent = has ? t().done : t().doneNone; };
+  panel.addEventListener("click", paint); paint();
   panel.append(card);
   if (extras.length) {   // each add-on is its own line in the cart, the same one the Add-ons category makes
     const box = el("div", "item addons");
@@ -2061,6 +2071,10 @@ function renderHome() {
   $("address").textContent = "📍 " + tr(a.address); $("address").classList.toggle("hide", !tr(a.address));
   const per = (menu.points || {}).baht_per_point;
   $("pointsBox").classList.toggle("hide", !per);
+  const lad = $("pointsLadder"); lad.textContent = "";   // what the points buy (the rewards that cost points, cheapest first)
+  for (const r of ((menu.points || {}).rewards || []).filter(r => r.cost > 0).sort((a, b) => a.cost - b.cost).slice(0, 4)) {
+    const row = el("span", "prow"); row.append(el("span", "pn", r.cost + " " + (lang === "en" ? (r.cost === 1 ? "point" : "points") : "แต้ม")), el("span", "", tr(r.label))); lad.append(row);
+  }
   $("pointsLabel").textContent = t().points; $("pointsRule").textContent = per ? t().pointsRule(per, (menu.points || {}).expire_days, (menu.points || {}).cash_earns === false) : "";
   $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม";
   $("pointsGo").textContent = t().pointsGo;
