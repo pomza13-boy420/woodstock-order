@@ -1163,6 +1163,18 @@
      "no_mods": [
       "sp"
      ]
+    },
+    {
+     "id": "tamshrimp",
+     "name": {
+      "en": "Fried shrimp with tamarind sauce",
+      "th": "กุ้งทอดราดซอสมะขาม"
+     },
+     "price": 150,
+     "img": "img/tamshrimp.jpg",
+     "no_mods": [
+      "sp"
+     ]
     }
    ]
   },
