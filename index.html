@@ -1478,7 +1478,7 @@ const TEXT = {
                ciTitle: "เช็กอิน 7 วัน", day: n => `วันที่ ${n}`, done: "รับแล้ว", today: "กดรับวันนี้", lock: "รอปลดล็อก",
                kind: { discount: "ค่าอาหาร", percent: "ค่าอาหาร", shipoff: "ค่าส่ง", free: "ของแถม", random: "กล่องสุ่ม", choose: "ตั๋วทอง" }, tok: { free: "ฟรี", random: "สุ่ม" },
                give: { discount: a => `ลดค่าอาหาร ${a}`, percent: (p, a) => `ลดค่าอาหาร ${p}% สูงสุด ${a}`, shipoff: a => `ลดค่าส่ง ${a} (ส่งปกติ)`, free: w => `ฟรี ${w}` },
-               or: " หรือ ", min: m => `สั่งขั้นต่ำ ${m}`, hours: h => `ใช้ใน ${h} ชม.`, tillEnd: x => `ใช้ได้ถึง ${x} น. ของวันนั้น`, tillDay: "ใช้ได้ภายในวันนั้น",
+               or: " หรือ ", min: m => `สั่งขั้นต่ำ ${m}`, only: w => `ลดเฉพาะหมวด ${w}`, pickedOnly: (w, c) => `ตั๋ว “${w}”: ใช้ได้เมื่อมีเมนูหมวด ${c} ในออเดอร์`, hours: h => `ใช้ใน ${h} ชม.`, tillEnd: x => `ใช้ได้ถึง ${x} น. ของวันนั้น`, tillDay: "ใช้ได้ภายในวันนั้น",
                ciGo: n => `เช็กอินวันที่ ${n}`, ciPick: "เลือกรับ 1 อย่าง", ciRandom: "สุ่มรับ 1 อย่าง", take: w => `รับ ${w}`, ciNext: "รับวันถัดไปได้ในอีก",
                ciReset: "วันใหม่เริ่มในอีก", ciRule: "ลืม 1 วัน เริ่มวันที่ 1 ใหม่", ciSaver: "· คุณมีออเดอร์สำเร็จในรอบนี้ ลืมได้ 1 วัน",
                ciKept: "ระบบรักษาวันต่อเนื่องให้ 1 ครั้ง", ciKeptNow: "เมื่อวานคุณไม่ได้เช็กอิน แต่มีออเดอร์ที่สำเร็จแล้ว ระบบจึงรักษาวันต่อเนื่องให้ 1 ครั้ง",
@@ -1601,7 +1601,7 @@ const TEXT = {
                ciTitle: "7-day check-in", day: n => `Day ${n}`, done: "Claimed", today: "Claim", lock: "Locked",
                kind: { discount: "food", percent: "food", shipoff: "delivery", free: "free item", random: "surprise", choose: "gold ticket" }, tok: { free: "Free", random: "?" },
                give: { discount: a => `${a} off food`, percent: (p, a) => `${p}% off food (up to ${a})`, shipoff: a => `${a} off normal delivery`, free: w => `Free: ${w}` },
-               or: " or ", min: m => `food of ${m} or more`, hours: h => `valid ${h} h`, tillEnd: x => `valid until ${x} that day`, tillDay: "valid that day only",
+               or: " or ", min: m => `food of ${m} or more`, only: w => `off ${w} dishes only`, pickedOnly: (w, c) => `Ticket “${w}”: add a ${c} dish to use it`, hours: h => `valid ${h} h`, tillEnd: x => `valid until ${x} that day`, tillDay: "valid that day only",
                ciGo: n => `Check in: day ${n}`, ciPick: "Pick one", ciRandom: "One of these, by chance", take: w => `Take: ${w}`, ciNext: "Next day opens in",
                ciReset: "A new day starts in", ciRule: "Miss a day and it is day 1 again", ciSaver: "· you have a finished order: one missed day is forgiven",
                ciKept: "one missed day was forgiven", ciKeptNow: "You missed yesterday, but you have a finished order, so your streak is kept this once.",
@@ -1754,7 +1754,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 85;
+const BUILD = 86;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -1823,6 +1823,7 @@ function dropOrphans() {   // an add-on that goes into a dish leaves the cart wi
 
 // Opening hours per menu group (e.g. the kitchen closes at night, drinks don't). The bot checks again.
 const groupOfKey = {};           // cart key -> group id
+const catOfItem = {};            // item id -> its category
 const hh = h => String(h).padStart(2, "0") + ":00";
 function shutNow(g) {            // the group's {from_hour, to_hour} if it is closed right now, else null
   const c = g && g.closed; if (!c) return null;
@@ -2442,7 +2443,7 @@ function drawDetails() {
   // with the baht it saves; a delivery right counts only while the delivery rides normal. useTix: "" = the best by
   // itself, "-" = no ticket (the automatic one still applies), else the right picked (a ticket's code, "w", "a").
   // Tickets bought with points are pressed apart (in the list) and stand in for any right.
-  const S = t().act, mine = web ? tixList() : [], tkWhy = x => total < x.m ? "min" : x.k === "s" && !(how === "d" && p.known && p.fees.normal != null) ? "ship" : "";
+  const S = t().act, mine = web ? tixList() : [], tkWhy = x => total < x.m ? "min" : x.k === "s" && !(how === "d" && p.known && p.fees.normal != null) ? "ship" : tixCats(x).length && !tixScope(x, total) ? "cats" : "";
   const normalFee = how === "d" && p.known && p.fees.normal != null ? p.fees.normal : 0, rights = [];
   for (const x of mine) if (!tkWhy(x)) rights.push({ id: x.c, tk: x, ship: x.k === "s", save: x.k === "s" ? Math.min(normalFee, x.a) : x.k === "g" ? (prices[tixFreeKey(x)] || 1) : tixFood(x, total), text: x.k === "g" ? S.give.free(tixFreeName(x)) : tixText(x) });
   if (canWel) rights.push({ id: "w", ship: true, save: Math.min(normalFee, member.swa || 0), text: S.welShort(money(member.swa || 0)) });
@@ -3265,6 +3266,7 @@ async function pollOrders() {
       const s = await ask("track=eventsnow0000");
       if (s) { actLive = { off: s.off || [], vip: s.vip || [], x: s.x || {} }; moved = true; }
     }
+    if (await loadPriv(act.pk)) moved = true;   // events kept for regulars: only a member they are for has the key
     if (moved) { renderActHome(); drawTabBadges(); if (!$("actView").classList.contains("hide")) renderAct(); if (!$("cardView").classList.contains("hide")) drawMemberLinks(); }
   }
   pollBusy = false;
@@ -3301,7 +3303,7 @@ function logout() {   // this phone forgets the member; the points stay with the
   acct = null; LS.set("ws_acct", null); try { localStorage.removeItem("ws_card"); } catch (e) {}
   Object.assign(member, { n: "", p: 0, s: 0, x: "", d: 0, dx: "", sn: 0, sa: 0, sx: "", sw: 0, swa: 0, swx: "", wv: [], u: {}, uf: [] });
   myPoints = 0; useDisc = false; useShip = 0; useWel = false; redeemNote = "";
-  act = {}; LS.set("ws_act", null); actMsg = {}; useTix = ""; tixNow = null;   // the activities page forgets the member too
+  act = {}; LS.set("ws_act", null); actMsg = {}; useTix = ""; tixNow = null; actPriv = []; privKey = "";   // the activities page forgets the member too
   $("pointsValue").textContent = "0"; renderCard();
 }
 function drawProfile() {
@@ -3471,7 +3473,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) poll
 function indexMenu(cats) {   // prices, names and the group of every cart key in these categories
   for (const cat of cats) for (const it of cat.items) {
     const gid = (groups().find(g => g.categories.includes(cat.id)) || {}).id;
-    groupOfKey[it.id] = gid; dishNames[it.id] = it.name;
+    groupOfKey[it.id] = gid; dishNames[it.id] = it.name; catOfItem[it.id] = cat.id;
     for (const o of it.options || []) groupOfKey[it.id + "~" + o.id] = gid;
     if (it.options && it.options.length) for (const o of it.options) {
       const k = it.id + "~" + o.id; prices[k] = o.price;
@@ -3531,6 +3533,33 @@ let ciSel = 0;                               // the board: the day whose details
 let autoNow = 0, tixOpen = false;            // checkout: the automatic money off a normal delivery as it applies to the order drawn last; the list of rights is open
 let joinBack = false;                        // "sign up to check in" was pressed on the board: once signed up, the visitor comes back to it
 const evCode = text => { const m = /[?&]ev=([a-z0-9]{1,12})\.([a-z0-9]{6,40})(?:[&#]|$)/.exec(String(text || "")); return m ? { id: m[1], q: m[2] } : null; };
+// Events kept for regulars are not in menu.json. A member they are for gets the key to them on the activities note
+// ("pk"); the events then come in pieces u_<key>0 … from the inbox, the way the alcohol menu does. Nothing of them is
+// kept on the phone: without the key on the note they are gone with the next page load.
+let actPriv = [], privKey = "", privAt = 0, privBusy = false;
+async function loadPriv(keys) {   // → true when the events this member may see changed
+  const want = (Array.isArray(keys) ? keys : []).filter(k => /^[a-z0-9]{30}$/.test(k)).join(",");
+  if (!want) { const had = actPriv.length > 0; actPriv = []; privKey = ""; return had; }
+  if (privBusy || (want === privKey && Date.now() - privAt < 600e3)) return false;
+  privBusy = true;
+  let list = null;
+  try {
+    const out = [];
+    for (const k of want.split(",")) {
+      const first = await ask("member=" + k + "0"), n = first ? (parseInt(first.n, 10) || 0) : 0;
+      if (!(n > 0 && n < 12)) throw 0;
+      const rest = await Promise.all(Array.from({ length: n - 1 }, (_, i) => ask("member=" + k + (i + 1))));
+      if (!rest.every(x => x && typeof x.d === "string")) throw 0;
+      for (const e of JSON.parse([first, ...rest].map(x => x.d).join(""))) if (e && typeof e.id === "string") out.push(e);
+    }
+    list = out;
+  } catch (e) {}
+  privBusy = false;
+  if (!list) return false;   // not readable right now: what was there stays
+  const was = JSON.stringify(actPriv);
+  actPriv = list; privKey = want; privAt = Date.now();
+  return JSON.stringify(actPriv) !== was;
+}
 let scanGot = evCode(location.search);       // an event's QR as read: by the phone's own camera (the link opened this page) or by the page's scanner
 
 // Bangkok time, whatever the phone is set to
@@ -3557,7 +3586,7 @@ function drawSheetTip() {   // the cart: the ticket picked in the wallet (and wh
   box.textContent = "";
   if (actCfg() && useTix && useTix.length > 1) {
     const x = tixList().find(v => v.c === useTix);
-    if (x) lines.push(total < x.m ? S.pickedNeed(tixText(x), money(x.m - total)) : S.pickedOk(tixText(x)));
+    if (x) lines.push(total < x.m ? S.pickedNeed(tixText(x), money(x.m - total)) : tixCats(x).length && !tixScope(x, total) ? S.pickedOnly(tixText(x), catNames(tixCats(x))) : S.pickedOk(tixText(x)));
   }
   if (!lines.length && !inTelegram && opt().delivery && how !== "p" && how !== "e" && total > 0 && !(useDisc || useShip > 0)) {   // (one right for one order: with a ticket picked, the automatic one is not promised beside it)
     const up = autoTiers(), hit = up.filter(v => total >= v.min_food).pop(), nx = up.find(v => total < v.min_food);
@@ -3607,14 +3636,14 @@ function giveText(g) {
 }
 function giveCond(g, e) {   // its terms: the smallest food sum, and how long it lasts
   const S = AT(), till = g.until === "window" && e && e.when ? S.tillEnd(e.when.to) : g.until === "window" || g.until === "day" ? S.tillDay : S.hours(g.hours || 48);
-  return [g.min_food ? S.min(money(g.min_food)) : "", till].filter(Boolean).join(" · ");
+  return [g.min_food ? S.min(money(g.min_food)) : "", g.cats && g.cats.length ? S.only(catNames(g.cats)) : "", till].filter(Boolean).join(" · ");
 }
 const giveTok = g => g.type === "discount" ? money(g.amount || 0) : g.type === "percent" ? (g.pct || 0) + "%" : g.type === "shipoff" ? "−" + money(g.amount || 0) : AT().tok.free;
 
 // the member's tickets from this page (the note's rows: code, kind, baht, percent, smallest food sum, runs out, where from)
 const tixOf = x => ({ c: x[0], k: x[1], a: x[2] || 0, q: x[3] || 0, m: x[4] || 0, x: x[5] || 0, r: String(x[6] || "") });
 const tixList = () => actCfg() ? (act.tx || []).map(tixOf).filter(x => !x.x || x.x * 1000 > Date.now()) : [];
-const actHolders = () => { const C = actCfg() || {}; return (C.events || []).concat(C.extras || []); };
+const actHolders = () => { const C = actCfg() || {}; return (C.events || []).concat(actPriv, C.extras || []); };
 function tixGive(x) {   // the menu's own entry the ticket came from ("ci3.0" = day 3's first thing, "ev:happy.0"), while it is still there
   const m = /^(?:ci(\d+)|ev:([a-z0-9]+))\.(\d+)$/.exec(x.r);
   if (!m) return null;
@@ -3633,7 +3662,10 @@ function tixText(x) {
   return own || (x.k === "f" ? S.discount(money(x.a)) : x.k === "p" ? S.percent(x.q, money(x.a)) : S.shipoff(money(x.a)));
 }
 function tixSrc(x) { const d = /^ci(\d+)\./.exec(x.r), e = /^ev:([a-z0-9]+)\./.exec(x.r), ev = e && actHolders().find(v => v.id === e[1]); return d ? AT().ciTitle + " · " + AT().day(d[1]) : ev ? tr(ev.title) : /^re\./.test(x.r) ? AT().srcReorder : /^pc:/.test(x.r) ? AT().srcCode : ""; }
-const tixFood = (x, total) => x.k === "f" ? Math.min(x.a, total) : x.k === "p" ? Math.min(x.a || 1e9, Math.floor(total * x.q / 100)) : 0;   // baht off the food (the bot rounds a percent down too)
+const tixCats = x => (tixGive(x) || {}).cats || [];   // a ticket for part of the menu: the categories it counts
+const tixScope = (x, total) => { const cs = tixCats(x); return cs.length ? Object.keys(cart).reduce((n, k) => n + (cs.includes(catOfItem[baseKey(k).split("~")[0]]) ? cart[k] * priceOf(k) : 0), 0) : total; };   // the food its money can come off
+const tixFood = (x, total) => { const s = tixScope(x, total); return x.k === "f" ? Math.min(x.a, s) : x.k === "p" ? Math.min(x.a || 1e9, Math.floor(s * x.q / 100)) : 0; };   // baht off the food (the bot rounds a percent down too)
+const catNames = ids => (menu.categories || []).filter(c => ids.includes(c.id)).map(c => tr(c.label).replace(/^[^\p{L}\p{N}]+/u, "")).join(", ");   // their names, without the picture in front
 const rewardName = rid => {   // a shop reward's name: one bought with points, or a mini-event's gift ("st:<event>")
   const r = ((menu.points || {}).rewards || []).find(v => v.id === rid), e = /^st:/.test(rid || "") && actHolders().find(v => v.id === rid.slice(3));
   return tr((r || {}).label) || (e ? tr(((e.stamps || {}).gift || {}).label) : "") || rid;
@@ -3654,7 +3686,7 @@ function evWindow(e, now) {   // live: it can be claimed now (until `to`); else 
 function actEvents() {   // every event this visitor may see: the menu's, and the extras the owner is running; VVIP-only ones for VVIP members
   const C = actCfg();
   if (!C) return [];
-  return (C.events || []).concat((C.extras || []).map(e => Object.assign({ extra: 1 }, e)))
+  return (C.events || []).concat(actPriv, (C.extras || []).map(e => Object.assign({ extra: 1 }, e)))
     .filter(e => !(actLive.off || []).includes(e.id))
     .map(e => Object.assign({}, e, { vipOnly: e.for === "vvip" || (actLive.vip || []).includes(e.id) }))
     .filter(e => (!e.vipOnly || !!act.vv) && (!e.extra || evWindow(e, Date.now()).live));
@@ -3822,7 +3854,7 @@ function walletItems() {
   const S = AT(), P = menu.points || {}, out = [];
   for (const x of tixList()) {
     const left = x.x * 1000 - Date.now(), h = Math.floor(left / 3600e3);
-    out.push({ title: tixText(x), sub: [tixSrc(x), x.m ? S.min(money(x.m)) : ""].filter(Boolean).join(" · "),
+    out.push({ title: tixText(x), sub: [tixSrc(x), x.m ? S.min(money(x.m)) : "", tixCats(x).length ? S.only(catNames(tixCats(x))) : ""].filter(Boolean).join(" · "),
                till: x.x ? S.walTill(dateTime(x.x * 1000)) + " · " + (h >= 1 ? S.leftH(h) : S.leftM(Math.max(1, Math.ceil(left / 60e3)))) : "", soon: !!x.x && left < 6 * 3600e3, btn: S.walUse, go: () => useTicket(x.c) });
   }
   if (act.tm) out.push({ title: S.walMore(act.tm) });
