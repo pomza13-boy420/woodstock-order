@@ -456,8 +456,18 @@
   .home { max-width: var(--wrap); margin: -22px auto 0; --sec: 14px; min-height: 100vh; }   /* it starts 22px under the photo's edge and its own top padding (22px) gives that back: the gold strip tucks into it, so the box never moves when the strip appears · at least a screen: before the menu arrives the page's last line waits under the screen's edge */
   html.js .home:not(.ready) > section { visibility: hidden; }   /* empty until the menu is there: no band or heading shows, and none is seen moving when the parts above it fill */
   .home > section { padding: var(--sec) 0; }
-  .amen { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 16px; font-weight: 500; color: var(--text); }
-  .amen span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  /* what the shop is like and has: every item in a cell with a gold icon, the cells parted by fine gold dividers (two columns on a phone, one row on a computer) */
+  .amen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 12px; color: var(--text); }
+  .amen span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 6px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .amen span:nth-child(even) { border-left: 1px solid rgba(242, 182, 43, .45); }
+  .amen span:nth-child(n+3) { border-top: 1px solid rgba(242, 182, 43, .45); }
+  .amen .ico-l { flex: none; width: 20px; height: 20px; color: #A87B12; }   /* a deep gold the cream ground carries (3.5:1) */
+  @media (min-width: 900px) {
+    .amen { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .amen { margin-bottom: 18px; }
+    .amen span { min-height: 60px; border-top: 0 !important; border-left: 1px solid rgba(242, 182, 43, .45); }
+    .amen span:first-child { border-left: 0; }
+  }
   .sec { margin: 0 2px 12px; font-size: 24px; font-weight: 600; color: var(--brown); display: flex; align-items: center; gap: 10px; }
   .sec::before { content: ""; width: 26px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); }
   .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1289,9 +1299,9 @@
     <p class="shutbanner tablenote hide" id="tableNote"></p>
     <button class="hello hide" id="hello"></button>
     <button class="again hide" id="again"></button>
-    <p class="amen hide" id="amen"></p>   <!-- what the shop has (about.amenities: free Wi-Fi, power outlets) -->
     <section id="catsSec" aria-labelledby="featsTitle">
       <h2 class="sronly" id="featsTitle">หมวดอาหาร</h2>
+      <p class="amen hide" id="amen"></p>   <!-- what the shop is like and has (about.amenities): the first thing under the opening hours -->
       <div class="feats" id="feats"></div>
     </section>
     <section class="hide" id="actHome" aria-labelledby="actHomeTitle">   <!-- build 83: what is on now on the activities page (today's check-in, events open or coming) -->
@@ -1806,7 +1816,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 91;
+const BUILD = 92;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -4207,7 +4217,7 @@ fetch("menu.json?t=" + Date.now(), { cache: "no-store" })
   const L = window.lucide;
   if (!L || !L.createElement) return;
   const MAP = {
-    "🌿": "Leaf", "🍽": "Utensils", "📍": "MapPin", "🕒": "Clock", "🕘": "Clock", "🕗": "Clock", "⏰": "Clock", "🛵": "Bike", "⚡": "Zap", "📶": "Wifi", "🔌": "Plug", "🌶": "Flame", "📷": "Instagram", "📘": "Facebook", "💪": "Dumbbell", "🥛": "Milk", "🌙": "Moon",
+    "🌿": "Leaf", "🍽": "Utensils", "📍": "MapPin", "🕒": "Clock", "🕘": "Clock", "🕗": "Clock", "⏰": "Clock", "🛵": "Bike", "⚡": "Zap", "📶": "Wifi", "🔌": "Plug", "🌶": "Flame", "😊": "Smile", "📷": "Instagram", "📘": "Facebook", "💪": "Dumbbell", "🥛": "Milk", "🌙": "Moon",
     "🍶": "Milk", "🫧": "GlassWater", "🍦": "IceCreamCone", "🍬": "Candy",   // bottled drinks, kefir, ice cream, snack packs (their headings had no icon)
     "🛒": "ShoppingCart", "📦": "Package", "⭐": "Star", "🌟": "Star", "🍹": "Martini", "🍸": "Martini", "🥤": "CupSoda", "🍰": "CakeSlice", "🍳": "EggFried",
     "🍜": "Soup", "🍲": "Soup", "🍛": "Soup", "🥘": "CookingPot", "🍟": "Popcorn", "🍨": "IceCreamBowl", "☕": "Coffee", "🍵": "Coffee", "🍓": "Cherry",
