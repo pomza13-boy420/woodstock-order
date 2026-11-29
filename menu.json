@@ -1,5 +1,5 @@
 {
- "build": 94,
+ "build": 95,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4823,8 +4823,8 @@
        "min_food": 180,
        "hours": 48,
        "label": {
-        "en": "a herbal drink or a fried egg",
-        "th": "เครื่องดื่มสมุนไพร หรือ ไข่ดาว 1 อย่าง"
+        "en": "one of 4 herbal teas or a fried egg",
+        "th": "ชาสมุนไพร (เลือกได้ 4 แบบ) หรือ ไข่ดาว 1 อย่าง"
        }
       }
      ]
