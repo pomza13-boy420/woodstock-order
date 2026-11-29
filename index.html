@@ -211,9 +211,12 @@
   .ipanel .pic { display: block; width: calc(100% + 32px); margin: 0 -16px; max-height: 300px; object-fit: cover; border-radius: 20px 20px 0 0; }
   .ipanel h2 { margin: 14px 0 2px; font-size: 24px; color: var(--brown); }
   .ipanel .item { margin-top: 12px; }
+  .ipanel .row .what { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; }   /* a dish's choices: name and price on one line, the price next to its add button */
+  .ipanel .row .what .desc { order: 3; flex-basis: 100%; }
   .modrow { margin-top: 12px; }
   .modlabel { font-size: 13px; font-weight: 700; color: var(--brown); margin-bottom: 6px; }
   .modchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .modchips.off { opacity: .45; pointer-events: none; }
   .modchips button { padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font-size: 13px; font-weight: 600; color: var(--text); }
   .modchips button.on { background: var(--yellow); border-color: var(--yellow); color: var(--brown); }
   .modhint { margin-top: 10px; font-size: 13px; color: var(--hint); }
@@ -1559,7 +1562,7 @@ const TEXT = {
                tixHead: "ตั๋วส่วนลด", tixChange: "เปลี่ยน", tixShut: "ปิดรายการ", tixNone: "ไม่ใช้ตั๋ว", tixPoints: "ใช้ตั๋วแลกแต้ม", tixPointsHead: "ตั๋วแลกแต้ม (ใช้แทนสิทธิ์ด้านบน)",
                tixWaitOnly: n => `มีตั๋ว ${n} ใบ ยังใช้กับออเดอร์นี้ไม่ได้`, tixAuto: "ระบบเลือกสิทธิ์ที่ลดมากที่สุดให้แล้ว กด “เปลี่ยน” เพื่อเลือกเอง",
                welShort: a => `ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a}`, autoText: "ส่วนลดค่าส่งอัตโนมัติ", tagUsed: "ใช้ส่วนลดแล้ว",
-               autoMore: (need, off) => `สั่งอาหารเพิ่มอีก ${need} รับส่วนลดค่าส่ง ${off} (ส่งปกติ)`, autoHave: off => `ค่าอาหารถึงแล้ว ส่งปกติลดค่าส่ง ${off}`,
+               ifDeliver: "ถ้าให้จัดส่ง: ", autoMore: (need, off) => `สั่งอาหารเพิ่มอีก ${need} รับส่วนลดค่าส่ง ${off} (ส่งปกติ)`, autoHave: off => `ค่าอาหารถึงแล้ว ส่งปกติลดค่าส่ง ${off}`,
                picked: w => `เลือกตั๋ว “${w}” ไว้แล้ว เลือกอาหารได้เลย ตั๋วจะใช้ให้ตอนสั่ง`, pickedOk: w => `ตั๋ว “${w}” พร้อมใช้กับออเดอร์นี้`, pickedNeed: (w, need) => `ตั๋ว “${w}”: สั่งอาหารเพิ่มอีก ${need} ถึงจะใช้ได้`,
                walShow: "แสดงตั๋ว →", srcReorder: "ตั๋วสั่งซ้ำ", srcCode: "โค้ดส่วนลด", srcPoints: "แลกแต้ม", srcMember: "ตั๋วสมาชิกใหม่", walDisc: a => `ลดค่าอาหาร ${a}`, walWel: a => `ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, walShip: (n, a) => `ลดค่าส่งสูงสุด ${a} ต่อใบ · ${n} ใบ`,
                codeLabel: "มีโค้ดส่วนลดของร้าน? ใส่ที่นี่", codeGo: "ใช้โค้ด", codeNeed: "ใส่โค้ดก่อน",
@@ -1683,7 +1686,7 @@ const TEXT = {
                tixHead: "Discount ticket", tixChange: "Change", tixShut: "Close list", tixNone: "No ticket", tixPoints: "Using tickets bought with points", tixPointsHead: "Tickets bought with points (in place of the above)",
                tixWaitOnly: n => `${n} ticket${n === 1 ? "" : "s"} cannot be used on this order yet`, tixAuto: "The one that saves most is on. Press “Change” to pick yourself.",
                welShort: a => `New-member ticket: up to ${a} off delivery`, autoText: "Automatic delivery discount", tagUsed: "Discount on",
-               autoMore: (need, off) => `Add ${need} more food for ${off} off normal delivery`, autoHave: off => `Your food reaches it: ${off} off normal delivery`,
+               ifDeliver: "For delivery: ", autoMore: (need, off) => `Add ${need} more food for ${off} off normal delivery`, autoHave: off => `Your food reaches it: ${off} off normal delivery`,
                picked: w => `Ticket “${w}” is picked. Choose your food: it comes off at checkout.`, pickedOk: w => `Ticket “${w}” is ready for this order`, pickedNeed: (w, need) => `Ticket “${w}”: add ${need} more food to use it`,
                walShow: "Show →", srcReorder: "re-order ticket", srcCode: "promo code", srcPoints: "bought with points", srcMember: "new-member ticket", walDisc: a => `${a} off food`, walWel: a => `up to ${a} off normal delivery`, walShip: (n, a) => `up to ${a} off delivery each · ${n} ticket${n === 1 ? "" : "s"}`,
                codeLabel: "Have a promo code from the shop? Enter it here", codeGo: "Use code", codeNeed: "Type the code first",
@@ -1816,7 +1819,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 92;
+const BUILD = 93;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2045,7 +2048,7 @@ function openItem(it, cat) {   // details of one item: picture, description, opt
   for (const m of mods) {   // sweetness, ice: choose first, then add
     const max = defs[m].max || 1, must = least(m);
     const wrap = el("div", "modrow"); wrap.dataset.mod = m; wrap.append(el("div", "modlabel", tr(defs[m].label) + (must ? " — " + t().pickN(must, max) : "")));
-    const line = el("div", "modchips");
+    const line = el("div", "modchips" + (shutG ? " off" : ""));   // (closed now: the choices rest like the add buttons)
     for (const ch of defs[m].choices) {
       const b = el("button", ch.id === pick[m] ? "on" : "", tr(ch.label) + (ch.price ? " +" + money(ch.price) : ""));
       b.onclick = () => {
@@ -2670,7 +2673,7 @@ function drawDetails() {
   $("minText").textContent = short ? t().needMore(money(p.need), tr(p.band), money(p.min)) : ""; $("minBack").textContent = t().addMore;
   $("minBar").classList.toggle("hide", !short); $("send").classList.toggle("hide", short);
   $("dHint").textContent = short ? "" : bad || (web ? (pay === "c" ? (how === "d" ? t().cashWebHintD : t().cashWebHint) : t().qrWeb) : p.later ? t().laterHint : pay === "q" ? t().qrHint : t().cashHint);
-  $("dHint").classList.toggle("warn", !!bad && !short);
+  $("dHint").classList.toggle("warn", !!bad && !short && sendTried);
   $("send").textContent = web ? (quoteHere ? t().sendQuote : t().webSend) : p.later ? t().sendLater : pay === "q" ? t().sendQr : t().sendCash;
   const noPts = menu.points && menu.points.cash_earns === false;   // the shop gives points for transfers only
   const warn = !how ? "" : pay === "c" ? (how === "d" ? t().warnCashD : t().warnCash) + (noPts ? " " + t().cashNoPts : "") : pay === "q" ? t().warnQr : "";   // pay first: the note above the send button
@@ -2694,7 +2697,9 @@ function drawDetails() {
   $("testnote").textContent = inTelegram || !params.has("debug") ? "" : t().test + payload();
 }
 
+let sendTried = false;   // the order form: what is still missing turns red only after the send button was pressed once
 function openDetails(on) {
+  if (on) sendTried = false;
   $("details").classList.toggle("show", on);
   if (on && !$("ppQr").getAttribute("src")) $("ppQr").src = "pay_qr.jpg";   // the payment QR (166 KB) comes with the order form: a visitor who only looks at the menu never loads it
   if (on) { openSheet(false); drawDetails(); }
@@ -2852,7 +2857,7 @@ $("dBack").onclick = () => { openDetails(false); openSheet(true); };
 $("minBack").onclick = () => { openDetails(false); const tab = document.querySelector('#tabbar [data-tab="menu"]'); if (tab) tab.click(); };   // under the smallest order: back to the menu for more
 $("send").onclick = () => {
   if (prepayOn() && !preSlip && problem() === t().needSlip) { drawDetails(); return $("prepay").scrollIntoView({ behavior: "smooth", block: "start" }); }
-  if (!Object.keys(cart).length || problem()) return drawDetails();
+  if (!Object.keys(cart).length || problem()) { sendTried = true; return drawDetails(); }
   if (inTelegram) tg.sendData(payload());   // closes the app; the bot sends the order or the QR
   else if ((menu.about || {}).order_inbox) sendAuto();
   else openVia();
@@ -3723,8 +3728,9 @@ function drawSheetTip() {   // the cart: the ticket picked in the wallet (and wh
     const up = autoTiers(), hit = up.filter(v => total >= v.min_food).pop(), nx = up.find(v => total < v.min_food);
     const p = how === "d" ? deliveryPlan(total) : null, fee = p && p.known && p.fees.normal != null ? p.fees.normal : null;   // with a pin the fee is known: no more is promised than it can take off
     const cap = v => fee == null ? v : Math.min(fee, v);
-    if (nx && cap(nx.off) > (hit ? cap(hit.off) : 0)) lines.push(S.autoMore(money(nx.min_food - total), money(cap(nx.off))));
-    else if (hit && cap(hit.off) > 0) lines.push(S.autoHave(money(cap(hit.off))));
+    const pre = how === "d" ? "" : S.ifDeliver;   // not chosen yet: the discount is for delivery only
+    if (nx && cap(nx.off) > (hit ? cap(hit.off) : 0)) lines.push(pre + S.autoMore(money(nx.min_food - total), money(cap(nx.off))));
+    else if (hit && cap(hit.off) > 0) lines.push(pre + S.autoHave(money(cap(hit.off))));
   }
   for (const l of lines) box.append(el("p", "", l));
   box.classList.toggle("hide", !lines.length);
