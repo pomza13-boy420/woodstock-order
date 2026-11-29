@@ -663,9 +663,10 @@
     .tabbar button.on b { font-weight: 700; }
   }
   /* profile page: quiet inputs, one green button, an outline for signing out */
-  .cardview > * + *, .actside > * + * { margin-top: 16px; }
-  .actside > :first-child { margin-top: 0; }   /* the wrapper's own space is enough */
+  .cardview > * + *, .actside > * + *, .mapside > * + * { margin-top: 16px; }
+  .actside > :first-child, .mapside > :first-child { margin-top: 0; }   /* the wrapper's own space is enough */
   .cardview > .tiernote { margin-top: 10px; }
+  #actLead { font-size: 16px; }   /* the activities page's line under its title: a sentence to read */
   #profBox .txt, .coderow .txt { background: #FAF8F5; border: 1px solid #DCD6CD; border-radius: 12px; }
   #profBox .txt:focus, .coderow .txt:focus { outline: none; border-color: #2D5A27; }
   #profBox .pbtn { background: #2D5A27; color: #fff; border: 0; }
@@ -1229,7 +1230,9 @@
     .cardview.wide > .back, .cardview.wide > .acthead, .cardview.wide > #actLead, .cardview.wide > h2 { grid-column: 1 / -1; }
     .cardview.wide > .back { justify-self: start; }
     .cardview.wide > .actside { grid-column: 2; grid-row: 4 / -1; }
-    .cardview.wide > #rewardsBox { grid-column: 2; grid-row: 3 / -1; }   /* (the member page has no line under its title: one row higher) */
+    .cardview.wide > #rewardsBox { grid-column: 2; grid-row: 3 / -1; }
+    .cardview.wide > .mapside { grid-column: 2; grid-row: 2 / -1; margin-top: 16px; }   /* the map page: beside the map (which keeps its own 16px above) */
+    .cardview.wide > .mapbox { height: 386px; }   /* the map and its buttons end on the line where the right column ends */   /* (the member page has no line under its title: one row higher) */
   }
   /* the loading screen: first visit only */
   .splash.gone { display: none; }
@@ -1260,12 +1263,14 @@
 </div>
 
 <!-- ============ map & contact ============ -->
-<div id="mapView" class="cardview hide">
+<div id="mapView" class="cardview wide hide">
   <h2 id="mapTitle" style="margin:0;color:var(--brown)"></h2>
   <iframe class="mapbox" id="mapFrame" title="map" loading="lazy" referrerpolicy="no-referrer"></iframe>
   <div class="mapbtns"><button class="route" id="mapRoute"></button><a class="call" id="mapCall"></a></div>
+  <div class="mapside">   <!-- the shop and its contacts: the right column on a wide screen -->
   <div class="box"><h3 id="mapShopTitle"></h3><p id="mapAddress" style="margin:0"></p><p id="mapHours" style="margin:6px 0 0;font-weight:600"></p></div>
   <div class="box"><h3 id="contactTitle"></h3><div id="contacts"></div></div>
+  </div>
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก">
@@ -1820,7 +1825,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 94;
+const BUILD = 95;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
