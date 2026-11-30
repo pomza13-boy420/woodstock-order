@@ -2,6 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<!-- security (2026-11-30): what this page may load and call; a new outside script, font or API must be added here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="6-v8LOyANHemiK_ylWWox0335zMLMU1qKMbOW40oGZw">
 <title>Woodstock Chaloklum, Koh Phangan — Thai Food, Coffee, Breakfast &amp; Food Delivery</title>
@@ -1845,7 +1848,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 104;
+const BUILD = 105;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2854,7 +2857,9 @@ function loadLeaflet() {   // the map library comes only when the map is first o
   if (window.L && window.L.map) return Promise.resolve();
   return leafletLoad || (leafletLoad = new Promise((res, rej) => {
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    css.integrity = "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"; css.crossOrigin = "anonymous";   // Leaflet 1.9.4, exactly these files
     const js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.integrity = "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"; js.crossOrigin = "anonymous";
     js.onload = () => res(); js.onerror = () => { leafletLoad = null; rej(new Error("map")); };
     document.head.append(css, js);
   }));
@@ -4284,7 +4289,7 @@ window.addEventListener("online", () => loadMenu(true));
 <!-- ============ looks only: line icons (Lucide) where the texts carry an emoji ============
      The texts, the menu and the order message keep their emoji (the shop's Telegram messages use them);
      this only changes how they are DRAWN on the page. No icons library → the emoji simply stay. -->
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
 <script>
 (function () {
   const L = window.lucide;
