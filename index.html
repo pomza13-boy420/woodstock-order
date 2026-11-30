@@ -1034,10 +1034,8 @@
   .points b.pv small { font-size: 13px; font-weight: 600; color: #6F6860; opacity: 1; }   /* 5:1 on white (the lighter hint grey is 3.6:1) */
   /* the order form on a tablet: one centred column, not lines across the whole screen */
   @media (min-width: 700px) { .details { padding-left: max(16px, calc(50vw - 300px)); padding-right: max(16px, calc(50vw - 300px)); } }
-  /* computer: the shop name on the calm, dark left; the shop-front photo (upright) stands whole at the right and fades into the dark */
+  /* computer: the wide night photo (shop.jpg) across the whole top, the shop name on its calm, dark left side (not over the neon signs) */
   @media (min-width: 900px) {
-    .heroimg { left: auto; right: 0; width: auto; aspect-ratio: 17 / 20; object-position: 50% 40%;
-               -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
     .heroshade { background: linear-gradient(90deg, rgba(20, 18, 16, .9) 0%, rgba(20, 18, 16, .8) 40%, rgba(20, 18, 16, .35) 58%, rgba(20, 18, 16, 0) 78%),
                              linear-gradient(180deg, rgba(20, 18, 16, .2) 0%, rgba(20, 18, 16, 0) 40%, rgba(20, 18, 16, .55) 100%); }
     .hero h1.htitle .hkind { font-size: 20px; }
@@ -1288,7 +1286,7 @@
 <!-- ============ home ============ -->
 <main id="home">
   <header class="hero haslogo">   <!-- what does not depend on the menu file is here from the start (logo, photo, the kind of place, the button), so nothing moves when the menu arrives -->
-    <img class="heroimg" id="shopPhoto" alt="" src="shopfront.jpg" fetchpriority="high" onerror="this.classList.add('hide')">
+    <picture><source media="(min-width: 900px)" srcset="shop.jpg"><img class="heroimg" id="shopPhoto" alt="" src="shopfront.jpg" fetchpriority="high" onerror="this.classList.add('hide')"></picture>   <!-- computer: the wide night photo; phone: the upright shop front -->
     <div class="heroshade"></div>
     <div class="heroin">
       <div class="row1">
@@ -1827,7 +1825,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 96;
+const BUILD = 97;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2138,7 +2136,7 @@ function renderHome() {
   $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม";
   $("pointsGo").textContent = t().pointsGo;
   drawBar("home");
-  const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (shopfront.jpg; about.photo may name another file, or none)
+  const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (phone: shopfront.jpg, computer: shop.jpg from the <picture>; about.photo may name another phone file, or none)
   if (!ph.dataset.done) { ph.dataset.done = "1"; if (!a.photo) ph.classList.add("hide"); else if (ph.getAttribute("src") !== a.photo) ph.src = a.photo; }
   $("heroMap").textContent = t().heroMap;
   document.querySelector(".home").classList.add("ready");   // the parts under the first screen are filled: they may show
