@@ -199,6 +199,7 @@
   .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot { flex: none; aspect-ratio: auto; min-height: 0; }
   .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot:nth-child(1) { grid-column: span 2; grid-row: span 2; }
   .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot:is(:nth-child(2), :nth-child(5)) { grid-column: span 2; }
+  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot:nth-child(1) img { object-position: 22% 50%; }   /* the big one is the cat (owner, 2026-11-30): its face sits at the left, keep it in the square */
   @media (min-width: 900px) {
     .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); aspect-ratio: 16 / 10; gap: 16px; }
   }
@@ -1837,7 +1838,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 101;
+const BUILD = 102;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
