@@ -1,5 +1,5 @@
 {
- "build": 106,
+ "build": 107,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -5001,10 +5001,6 @@
     "title": {
      "en": "Art & Custom Tee Workshop",
      "th": "คัสตอมเสื้อ & สกรีนลายของร้าน"
-    },
-    "text": {
-     "en": "Art & Custom Tee Workshop",
-     "th": "Art & Custom Tee Workshop"
     },
     "soon": {
      "en": "Launching Feb 2027",
