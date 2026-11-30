@@ -424,6 +424,8 @@
   .sums { margin: 10px 2px 2px; font-size: 16px; }
   .sums div { display: flex; justify-content: space-between; padding: 2px 0; }
   .sums .grand { font-size: 24px; font-weight: 700; color: var(--brown); border-top: 1px solid var(--line); margin-top: 4px; padding-top: 6px; }
+  .ptsearn, .ocard .opts { margin: 6px 0 0; font-size: 16px; font-weight: 600; color: var(--green); }   /* the points: in the order form, on an order card */
+  .ocard .opts:not(.ok) { color: #6F6860; }   /* waiting: grey (5:1 on white), received: green */
   .hint2 { font-size: 13px; color: var(--hint); margin: 4px 2px 10px; min-height: 18px; }
   .hint2.warn { color: var(--red); font-weight: 700; }
   /* ---- opened in a normal browser (no Telegram): name + phone, and the "send to the shop" sheet ---- */
@@ -1525,6 +1527,7 @@
     <div id="nightRow" class="hide"><span id="nightLabel"></span><span id="nightValue"></span></div>
     <div id="discRow" class="hide"><span id="discLabel"></span><span id="discValue"></span></div>
     <div class="grand"><span id="dTotalLabel"></span><span id="dTotal"></span></div>
+    <p class="ptsearn hide" id="ptsEarn"></p>   <!-- the points this order gives, and when -->
     </div>
     <div class="prepay hide" id="prepay">   <!-- transfer, pickup / eat in: pay first, attach the slip, then send -->
     <div class="ppamt" id="ppAmt"></div>
@@ -1609,7 +1612,7 @@ const TEXT = {
             limit: "ส่งสลิปหลายครั้งแล้ว — กรุณาส่งสลิปให้ร้านทาง WhatsApp", busy: "กำลังตรวจสลิปใบก่อนหน้าอยู่ — รอสักครู่", gone: "ออเดอร์นี้ไม่ได้รอชำระเงินแล้ว — ถ้าโอนเงินมาแล้ว กรุณาติดต่อร้าน",
             off: "ตอนนี้ระบบตรวจสลิปปิดอยู่ — กรุณาส่งสลิปให้ร้านทาง WhatsApp", late: "ร้านยังไม่ตอบกลับ — ลองกดส่งสลิปอีกครั้ง หรือส่งทาง WhatsApp", fail: "ส่งไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่",
             noqr: "❌ อ่าน QR บนสลิปไม่ได้ — ใช้รูปสลิปต้นฉบับจากแอปธนาคาร (ไม่ครอบตัด ไม่ถ่ายจากหน้าจอ) หรือส่งสลิปให้ร้านทาง WhatsApp", payqr: "❌ รูปนี้คือ QR สำหรับจ่ายเงิน ไม่ใช่สลิป — เลือกรูปสลิปที่ได้หลังโอนเงินแล้ว" },
-          paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
+          paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", ptsWait: n => `⭐ รอรับ ${n} แต้ม (หลังชำระเงิน)`, ptsWaitDone: n => `⭐ รอรับ ${n} แต้ม (เมื่อออเดอร์เสร็จ)`, ptsGot: n => `⭐ ได้รับแล้ว ${n} แต้ม`, howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
           regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", loginHint: "สมาชิกเก่าหรือเคยสั่งแล้ว: ใส่เบอร์โทรและชื่อที่เคยใช้ แต้มและออเดอร์จะกลับมาที่เครื่องนี้", loginNm: "ชื่อไม่ตรงกับบัตรสมาชิกของเบอร์นี้ — ใส่ชื่อที่ใช้ตอนสมัครหรือตอนสั่งครั้งก่อน", loginLk: "ลองหลายครั้งเกินไปแล้ว — ลองใหม่พรุ่งนี้ หรือทักร้านทาง WhatsApp", regTaken: "เบอร์นี้เป็นสมาชิกอยู่แล้วในชื่ออื่น — กด “มีบัญชีแล้ว” แล้วใส่ชื่อที่ใช้ตอนสมัคร", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังค้นหาสมาชิก…", loginNf: "ไม่พบเบอร์นี้ — สมัครสมาชิกใหม่ได้เลย (กดสมัครสมาชิกด้านบน)", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", needPhoneOnly: "กรุณาใส่เบอร์โทรและชื่อ", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบผู้มาชม — ใส่ชื่อและเบอร์โทรตอนสั่ง",
           acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saveBtn: "บันทึก", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, needBoth: "กรุณาใส่ชื่อและเบอร์โทรให้ครบ", memberTag: "สมาชิก", guestTag: "ผู้มาชม" },
         sending: "กำลังส่งออเดอร์…", locChecking: "📍 กำลังเช็คตำแหน่ง…",
@@ -1660,7 +1663,7 @@ const TEXT = {
         qrHint: "หลังยืนยัน บอทจะส่ง QR ในแชท โอนแล้วส่งรูปสลิปในแชทได้เลยครับ", cashHint: "กดแล้วออเดอร์จะถูกส่งให้ร้านทันที",
         needHow: "กรุณาเลือกวิธีรับอาหาร", needAddr: "กรุณาใส่ที่อยู่ หรือแนบตำแหน่ง",
         needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งระยะนี้สั่งขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, ppAmt: a => `โอนก่อนสั่ง: ${a}`, ppHint: "สแกน QR นี้ด้วยแอปธนาคาร โอนยอดนี้ แล้วแนบสลิป — ร้านได้รับออเดอร์เมื่อสลิปผ่าน", ppSave: "⬇ บันทึกรูป QR", ppHint2: "โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR → เปิดแอปธนาคาร → สแกน → เลือกรูปจากอัลบั้ม → โอน แล้วแนบสลิปด้านล่าง", ppAttach: "📎 แนบสลิป (หลังโอนแล้ว)", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} น. · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnQr: "⚠️ ต้องจ่ายเงินก่อน — เมื่อร้านกดรับออเดอร์ QR จะขึ้นในหน้าออเดอร์ โอนแล้วส่งสลิป ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว",
-        food: "ค่าอาหาร", fee: "ค่าส่ง", free: "ฟรี", grand: "ยอดชำระ", discount: "🎟 ส่วนลดจากตั๋ว",
+        food: "ค่าอาหาร", fee: "ค่าส่ง", earnCash: n => `⭐ จะได้รับ ${n} แต้ม เมื่อชำระเงินเรียบร้อย`, earnQr: n => `⭐ จะได้รับ ${n} แต้ม เมื่อออเดอร์เสร็จ`, free: "ฟรี", grand: "ยอดชำระ", discount: "🎟 ส่วนลดจากตั๋ว",
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b} น.`,
         closedBanner: (n, a, b) => `🌙 ${n}ปิดรับออเดอร์ ${a}–${b} น. เปิดอีกครั้ง ${b} น. (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
         needRemove: (n, b) => `${n}ปิดแล้ว (เปิด ${b} น.) กรุณาเอารายการ${n}ออกจากตะกร้า`,
@@ -1733,7 +1736,7 @@ const TEXT = {
             limit: "Too many slips were sent. Please send your slip to the shop on WhatsApp.", busy: "Your previous slip is still being checked — one moment.", gone: "This order is no longer waiting for payment. If you already paid, please contact the shop.",
             off: "Slip checking is off right now. Please send your slip to the shop on WhatsApp.", late: "No answer from the shop yet. Try sending the slip again, or send it on WhatsApp.", fail: "Could not send. Check your internet and try again.",
             noqr: "❌ The QR code on this slip could not be read. Use the original slip image from your banking app (not cropped, not a photo of a screen), or send it to the shop on WhatsApp.", payqr: "❌ This is the QR code for paying, not a slip. Choose the slip you got after the transfer." },
-          paid: "Paid ✓", unpaid: "Waiting for payment", feeWait: "Waiting for the delivery fee", payCash: "Pay cash at the shop", payCashD: "Pay cash to the rider", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", toCashD: "💵 Pay cash to the rider instead", payHow: "Payment: ", howQr: "📱 Transfer", howCash: "💵 Cash at the shop", howCashD: "💵 Cash to the rider", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
+          paid: "Paid ✓", unpaid: "Waiting for payment", feeWait: "Waiting for the delivery fee", payCash: "Pay cash at the shop", payCashD: "Pay cash to the rider", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", toCashD: "💵 Pay cash to the rider instead", payHow: "Payment: ", ptsWait: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (after payment)`, ptsWaitDone: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (when the order is complete)`, ptsGot: n => `⭐ ${n} point${n === 1 ? "" : "s"} received`, howQr: "📱 Transfer", howCash: "💵 Cash at the shop", howCashD: "💵 Cash to the rider", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
           regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", loginHint: "Already a member or ordered before: enter the phone number and the name you used — your points and orders come back to this phone.", loginNm: "The name does not match this number's member card — use the name you signed up or last ordered with.", loginLk: "Too many tries — please try again tomorrow, or message the shop on WhatsApp.", regTaken: "This number is already a member under another name — tap “I have an account” and enter the name you signed up with.", loginBtn: "Sign in", loginWait: "Looking you up…", loginNf: "This number is not a member yet — sign up above.", loginFail: "Could not reach the shop — please try again.", needPhoneOnly: "Please enter your phone number and name", guest: "You can also order as a guest — just add your name and number when you order.",
           acctTitle: "My details", nameL: "Name", phoneL: "Phone", saveBtn: "Save", saved: "Saved ✓", outBtn: "Sign out", acctAs: (n, p) => `Signed in: ${n} · ${p}`, needBoth: "Please enter both your name and phone number", memberTag: "Member", guestTag: "Guest" },
         sending: "Sending your order…", locChecking: "📍 Checking your location…",
@@ -1784,7 +1787,7 @@ const TEXT = {
         qrHint: "After confirming, the bot sends the QR in the chat. Pay, then send your slip photo there.", cashHint: "Your order goes to the shop right away.",
         needHow: "Please choose pickup, dine-in or delivery", needAddr: "Please enter an address or attach your location",
         needPay: "Please choose how to pay", needMin: (m, d) => `Minimum order for this distance is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, ppAmt: a => `Pay first: ${a}`, ppHint: "Scan this QR with your banking app, transfer this amount, then attach the slip — the shop gets the order once the slip passes.", ppSave: "⬇ Save the QR picture", ppHint2: "Paying from this phone: save the QR → open your banking app → Scan → choose the picture from your photos → pay, then attach the slip below", ppAttach: "📎 Attach the slip (after paying)", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnQr: "⚠️ Please pay first — once the shop accepts the order, the QR shows on your order page. Transfer and send the slip; the shop starts once it is paid.",
-        food: "Food", fee: "Delivery", free: "free", grand: "To pay", discount: "🎟 Points voucher",
+        food: "Food", fee: "Delivery", earnCash: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} once you have paid`, earnQr: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} when the order is complete`, free: "free", grand: "To pay", discount: "🎟 Points voucher",
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, a, b) => `🌙 ${n} is closed ${a}–${b} and opens again at ${b}. (You can browse, but not order yet.)`,
         needRemove: (n, b) => `${n} is closed now (opens ${b}). Please remove the ${n.toLowerCase()} items from your cart.`,
@@ -1842,7 +1845,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 103;
+const BUILD = 104;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2702,6 +2705,11 @@ function drawDetails() {
   $("minBar").classList.toggle("hide", !short); $("send").classList.toggle("hide", short);
   $("dHint").textContent = short ? "" : bad || (web ? (pay === "c" ? (how === "d" ? t().cashWebHintD : t().cashWebHint) : t().qrWeb) : p.later ? t().laterHint : pay === "q" ? t().qrHint : t().cashHint);
   $("dHint").classList.toggle("warn", !!bad && !short && sendTried);
+  // the points this order gives (food paid after discounts, with the member's baht toward the next point), and when:
+  // cash once paid, a transfer once the order is done (owner, 2026-11-30)
+  { const P = menu.points || {}, per = parseInt(P.baht_per_point, 10) || 0, cashPay = pay === "c";
+    const n = per && how && !(cashPay && P.cash_earns === false) ? Math.floor((Math.max(0, total - disc) + (acct ? Math.max(0, parseInt(member.b, 10) || 0) : 0)) / per) : 0;
+    $("ptsEarn").textContent = n ? (cashPay ? t().earnCash(n) : t().earnQr(n)) : ""; $("ptsEarn").classList.toggle("hide", !n); }
   $("send").textContent = web ? (quoteHere ? t().sendQuote : t().webSend) : p.later ? t().sendLater : pay === "q" ? t().sendQr : t().sendCash;
   const noPts = menu.points && menu.points.cash_earns === false;   // the shop gives points for transfers only
   const warn = !how ? "" : pay === "c" ? (how === "d" ? t().warnCashD : t().warnCash) + (noPts ? " " + t().cashNoPts : "") : pay === "q" ? t().warnQr : "";   // pay first: the note above the send button
@@ -3211,6 +3219,8 @@ function drawOrders() {
     if (v && (v.s === "cancelled" || v.s === "void")) tl.append(el("li", "bad", S.st.cancelled));
     else steps.forEach((s, i) => tl.append(el("li", i < at || (i === at && s === "done") ? "did" : i === at ? "now" : "", S.st[stKey(s, v ? v.m : o.m)])));
     card.append(tl);
+    if (v && (v.pt || (v.pe && !finalState(v))))   // the order's points: received, or waiting for the payment / the order's end
+      card.append(el("div", "opts" + (v.pt ? " ok" : ""), v.pt ? S.ptsGot(v.pt) : v.y === "c" ? S.ptsWait(v.pe) : S.ptsWaitDone(v.pe)));
     if (v && v.s === "done" && (menu.about || {}).maps) {   // a finished order: one quiet line to the shop's page on Google Maps
       const rv = el("a", "outlink revlink", t().reviewAsk); rv.href = menu.about.maps; rv.target = "_blank"; rv.rel = "noopener";
       card.append(rv);
