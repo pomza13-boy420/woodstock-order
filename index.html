@@ -191,6 +191,17 @@
     .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; overflow: visible; }   /* a computer: all in view, four a row */
     .gal .shot:hover img { transform: scale(1.03); }
   }
+  /* exactly seven photos: a collage of the shop (owner, 2026-11-30, "ทำภาพตัดปะ"): the 1st large, the 2nd and 5th wide,
+     the rest small, in a fixed frame (phone 2 × 6 cells, computer 4 × 3), so nothing depends on the photos' own sizes.
+     Other counts keep the swipe row / four a row above. The bot's /gallery keeps the order. */
+  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, 1fr); aspect-ratio: 1 / 3;
+    gap: 8px; margin: 0; padding: 0; overflow: visible; }
+  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot { flex: none; aspect-ratio: auto; min-height: 0; }
+  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot:is(:nth-child(2), :nth-child(5)) { grid-column: span 2; }
+  @media (min-width: 900px) {
+    .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); aspect-ratio: 16 / 10; gap: 16px; }
+  }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; margin-top: 8px; }   /* a phone: two dishes a row (three were too small to read) */
   .tile { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0 6px 8px;
           text-align: center; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--text); display: flex; flex-direction: column; align-items: center; }
@@ -1826,7 +1837,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 100;
+const BUILD = 101;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
