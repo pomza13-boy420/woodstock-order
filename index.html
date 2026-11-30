@@ -101,7 +101,7 @@
 
   /* ---- member card ---- */
   .points { width: 100%; text-align: left; }
-  .points .go { display: block; font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .points .go { display: block; font-size: 16px; font-weight: 600; margin-top: 2px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }   /* like the delivery card's link beside it */
   .pladder { display: none; }   /* what the points buy: shown where the card has the room (a computer, beside the delivery card) */
   .cardview { padding: 14px 16px; }
   .cardview .back { color: var(--green); font-weight: 700; font-size: 16px; padding: 6px 0 12px; }
@@ -723,8 +723,8 @@
     .again:hover, .stepper .minus:hover, .modchips button:not(.on):hover, .modmore:hover, .ipanel .storyclose:hover, .ipanel .done.quiet:hover, .reward button.sure:hover, .locbtn:hover { background: rgba(30, 27, 24, .06); }
     .hero .lang button:not(.on):hover { background: rgba(255, 255, 255, .16); }
     #profBox .pbtn.plain:hover, .mapbtns .call:hover { color: #1E1B18; }
-    .back:hover, .title .nav:hover, .sheet .close:hover, .contact:hover b, #home .trackbar:hover .still { text-decoration: underline; text-underline-offset: 3px; }
-    #rulesBox .rulesmore:hover, .outlink:hover { text-decoration-thickness: 2px; }   /* these two are underlined already: the line grows thicker */
+    .back:hover, .title .nav:hover, .sheet .close:hover, .contact:hover b, #home .trackbar:hover .part { text-decoration: underline; text-underline-offset: 3px; }
+    #rulesBox .rulesmore:hover, .outlink:hover, .points:hover .go { text-decoration-thickness: 2px; }   /* these are underlined already: the line grows thicker */
     .catbar button:hover { color: var(--text); }
     .points:hover, .hello:hover { transform: translateY(-2px); }
     .pick:hover, .feat:hover { border-color: #CFC9BF; transform: none; box-shadow: none; }
@@ -1000,6 +1000,7 @@
   .hero h1.htitle .hkind { font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.4; opacity: .92; }
   /* the promo line: wraps to a second line instead of being cut */
   .trackbar .still { white-space: normal; text-overflow: clip; line-height: 1.4; padding: 10px 0; }
+  .trackbar .still .part { display: inline-block; }   /* each part of the line (cut after " — " and " · ") stays whole, so a phone never leaves one word alone on the second line; a part longer than the line still wraps inside itself */
   nav ~ #home .trackbar, .trackbar { height: auto !important; line-height: normal !important; }
   /* the three steps: a plain numbered list, not three more cards */
   ol.steps li, .steps li { background: none; border: 0; box-shadow: none; padding: 8px 0; border-radius: 0; }
@@ -1825,7 +1826,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 97;
+const BUILD = 98;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2646,7 +2647,7 @@ function drawDetails() {
   $("discRow").classList.toggle("hide", !disc);
   $("discValue").textContent = "-" + money(disc);
   const grand = total + p.ship - shipCut + p.night - disc;   // what the customer pays (delivery in it when the rules price it)
-  $("dTotal").textContent = money(grand) + (p.later || ask ? " +" : "");
+  $("dTotal").textContent = money(grand) + (p.later || ask ? " + " + t().fee : "");   // the fee is still to be told: "฿100 + ค่าส่ง" (the send button repeats this total)
   // Cash on the website: at the shop's counter (pick up, eat in), or to the rider under the shop's conditions
   // (options.cash_delivery: a normal delivery near enough, a bill small enough, before the late rate). Outside them the
   // button stays, greyed, and the line under it says why.
@@ -2689,7 +2690,7 @@ function drawDetails() {
     if (warn) pw.append(el("b", "", cut > 0 ? warn.slice(0, cut) : warn), cut > 0 ? warn.slice(cut) : "");
   }
   pw.classList.toggle("hide", !warn);
-  if (!web || $("dTotal").textContent) $("send").textContent += "  ·  " + $("dTotal").textContent;
+  if (!web || $("dTotal").textContent) $("send").append("  ·  ", el("span", "nb", $("dTotal").textContent));   // the total stays whole on a narrow phone ("฿1,300 + ค่าส่ง" never splits)
   const pp = prepayOn(), ppWas = !$("prepay").classList.contains("hide"); $("prepay").classList.toggle("hide", !pp);
   if (pp && !ppWas) setTimeout(() => $("prepay").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   if (pp && !preSlip && bad === t().needSlip) $("send").textContent = t().ppGo;
@@ -3230,17 +3231,23 @@ function drawOrders() {
   if (older) { const more = el("button", "morebtn", t().olderOrders(older)); more.onclick = () => { showOlder = true; drawOrders(); }; box.append(more); }   // under the current orders
   if (liveOrders().length) box.append(el("div", "onote", S.auto));
   // the running strip on the home page: the order being followed, or else the shop's promos
-  // (about.promos in catalog.json: { icon, title, text, from, until }; from / until = "YYYY-MM-DD", the promo shows only inside those days)
+  // (about.promos in catalog.json: { icon, title, text, from, until, go }; from / until = "YYYY-MM-DD", the promo shows only inside those days;
+  // go: "card" opens the member page, where the tickets and the points are, anything else the menu)
   const live = inTelegram ? null : liveOrders()[0], bar = $("trackBar"), lv = live && live.v;
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
-  const promos = ((menu.about || {}).promos || []).filter(p => p && tr(p.title) && (!p.from || p.from <= today) && (!p.until || p.until >= today))
-    .map(p => [p.icon, tr(p.title) + (tr(p.text) ? " — " + tr(p.text) : "")].filter(Boolean).join(" "));   // the strip is the only place the promos show now
-  const day = Math.floor(Date.now() / 864e5);
-  const text = live ? S.tick(lv && lv.o, S.st[lv ? stKey(lv.s, lv.m) : "new"] || S.st.new) : promos.length ? promos[day % promos.length] : "";
+  const promos = ((menu.about || {}).promos || []).filter(p => p && tr(p.title) && (!p.from || p.from <= today) && (!p.until || p.until >= today));   // the strip is the only place the promos show now
+  const day = Math.floor(Date.now() / 864e5), promo = live ? null : promos[day % promos.length] || null;
+  const text = live ? S.tick(lv && lv.o, S.st[lv ? stKey(lv.s, lv.m) : "new"] || S.st.new)
+    : promo ? [promo.icon, tr(promo.title) + (tr(promo.text) ? " — " + tr(promo.text) : "")].filter(Boolean).join(" ") : "";
   bar.classList.toggle("hide", !text);   // the order under way, or else today's promo — one still line, nothing running
   bar.classList.toggle("live", !!live);
-  if (bar.dataset.text !== text) { bar.dataset.text = text; bar.textContent = ""; bar.append(el("span", "still", text)); }
-  bar.onclick = () => { if (live) { renderCard(); show("card"); } else $("openMenu").click(); };
+  if (bar.dataset.text !== text) {   // in parts that each stay whole (.part), so the line breaks only after " — " or " · "
+    bar.dataset.text = text; bar.textContent = "";
+    const still = el("span", "still");
+    text.replace(/ ([—·]) /g, " $1\n").split("\n").forEach((part, i) => { if (i) still.append(" "); still.append(el("span", "part", part)); });
+    bar.append(still);
+  }
+  bar.onclick = () => { if (live || (promo && promo.go === "card")) { renderCard(); show("card"); } else $("openMenu").click(); };
 }
 // ---- paying by transfer: "send slip" on the order, and the shop's system checks it with the bank ----
 // The picture never leaves the phone. Every Thai bank slip carries a small QR code; the page reads it here and sends only
