@@ -1,5 +1,5 @@
 {
- "build": 103,
+ "build": 104,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4323,8 +4323,8 @@
      "en": "1 point for every ฿50"
     },
     "text": {
-     "th": "เฉพาะโอนจ่าย",
-     "en": "transfers only"
+     "th": "เงินสดหรือโอนก็ได้",
+     "en": "cash or transfer"
     },
     "go": "card"
    },
@@ -4680,7 +4680,7 @@
  },
  "points": {
   "baht_per_point": 50,
-  "cash_earns": false,
+  "cash_earns": true,
   "expire_days": 180,
   "card_image": "member.png",
   "tiers": [
