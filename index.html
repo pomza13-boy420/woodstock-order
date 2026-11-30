@@ -1480,8 +1480,8 @@
   <div class="body">
     <div id="webBox" class="hide">
       <h3 id="whoLabel"></h3>
-      <input class="txt" id="cname" maxlength="60" autocomplete="name">
-      <input class="txt" id="cphone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">
+      <label class="flabel"><span id="cnameL"></span><input class="txt" id="cname" maxlength="60" autocomplete="name"></label>
+      <label class="flabel"><span id="cphoneL"></span><input class="txt" id="cphone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
     </div>
     <h3 id="howLabel"></h3>
     <div class="choices" id="howRow"><button class="choice" id="howP" data-how="p"></button><button class="choice" id="howD" data-how="d"></button><button class="choice" id="howE" data-how="e"></button></div>
@@ -1634,7 +1634,7 @@ const TEXT = {
         viaTitle: "ส่งออเดอร์ให้ร้าน", viaHint: "เลือกช่องทางด้านล่าง แอปแชทจะเปิดพร้อมข้อความออเดอร์นี้ — กด “ส่ง” ในแชทอีกครั้ง แล้วรอร้านตอบยืนยัน",
         viaNone: "คัดลอกข้อความออเดอร์ แล้วส่งให้ร้าน หรือโทรสั่งได้เลย", wa: "ส่งทาง WhatsApp", lineBtn: "ส่งทาง LINE", copy: "📋 คัดลอกข้อความออเดอร์", copied: "✓ คัดลอกแล้ว",
         callShop: "📞 โทรสั่งกับร้าน", viaDone: "✓ ส่งแล้ว — ล้างตะกร้า", viaBack: "← กลับไปแก้ไข", again: n => `🔁 สั่งเหมือนครั้งล่าสุด (${n} รายการ)`, shopShut: "🚪 ตอนนี้ร้านปิดรับออเดอร์ชั่วคราว", openMenu: "🍽 ดูเมนู", enter: "▶  เข้าร้าน", chooseLang: "🌐 เลือกภาษา", tabHome: "หน้าแรก", tabMenu: "เมนู", tabMap: "แผนที่", tabCard: "สมาชิก",
-        mapTitle: "📍 แผนที่และติดต่อ", cardTitle: "💳 บัตรสมาชิก", route: "เส้นทาง", callBtn: "โทร", contact: "ติดต่อ", phone: "โทรศัพท์", modHint: "เลือกความหวาน/น้ำแข็งก่อน แล้วกด + เพิ่ม", price: "ราคา", done: "เสร็จ กลับไปเลือกต่อ", doneNone: "กลับไปเลือกต่อ", nItems: n => n + " รายการ", search: "🔍 ค้นหาเมนู…", add: "+ เพิ่ม", home: "← หน้าหลัก",
+        mapTitle: "📍 แผนที่และติดต่อ", cardTitle: "💳 บัตรสมาชิก", route: "เส้นทาง", callBtn: "โทร", contact: "ติดต่อ", phone: "โทรศัพท์", modHint: "เลือกความหวาน/น้ำแข็งก่อน แล้วกด + เพิ่ม", onlyFor: s => "เฉพาะ" + s, price: "ราคา", done: "เสร็จ กลับไปเลือกต่อ", doneNone: "กลับไปเลือกต่อ", nItems: n => n + " รายการ", search: "🔍 ค้นหาเมนู…", add: "+ เพิ่ม", home: "← หน้าหลัก",
         items: n => `🧺 ${n} รายการ`, view: "แตะเพื่อดูตะกร้าและสั่ง", cart: "🧺 ตะกร้าของคุณ", close: "เลือกเพิ่ม",
         total: "รวม", confirm: "ถัดไป ➜", none: "ไม่พบเมนูที่ค้นหา", noneClear: "ล้างคำค้น",
         next: "ขั้นต่อไป: เลือกรับที่ร้านหรือจัดส่ง และวิธีชำระเงิน",
@@ -1642,7 +1642,7 @@ const TEXT = {
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
         giftAny: "ของรางวัลจากร้าน", tags: { spicy: "เผ็ด", nomeat: "มีแบบผัก", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
-        review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งทั้งหมด (+${n})`, rulesLess: "ย่อกติกา",
+        review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `อัตราหลัง ${h} น.`,
         tixWel: a => `🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, tixWelOn: a => `✅ ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} แล้ว (แตะเพื่อไม่ใช้)`,
@@ -1758,7 +1758,7 @@ const TEXT = {
         viaTitle: "Send your order to the shop", viaHint: "Choose a channel below. Your chat app opens with this order typed in — press Send there, then wait for the shop to confirm.",
         viaNone: "Copy the order text and send it to the shop, or call us.", wa: "Send by WhatsApp", lineBtn: "Send by LINE", copy: "📋 Copy the order text", copied: "✓ Copied",
         callShop: "📞 Call the shop", viaDone: "✓ Sent — clear my cart", viaBack: "← Back to edit", again: n => `🔁 Order the same as last time (${n} item${n === 1 ? "" : "s"})`, shopShut: "🚪 We are not taking orders right now", openMenu: "🍽 See the menu", enter: "▶  ENTER", chooseLang: "🌐 Choose language", tabHome: "Home", tabMenu: "Menu", tabMap: "Map", tabCard: "Member",
-        mapTitle: "📍 Map & contact", cardTitle: "💳 Member card", route: "Directions", callBtn: "Call", contact: "Contact", phone: "Phone", modHint: "Choose sweetness / ice first, then tap + Add", price: "Price", done: "Done — back to the menu", doneNone: "Back to the menu", nItems: n => n + (n === 1 ? " item" : " items"), search: "🔍 Search the menu…", add: "+ Add", home: "← Home",
+        mapTitle: "📍 Map & contact", cardTitle: "💳 Member card", route: "Directions", callBtn: "Call", contact: "Contact", phone: "Phone", modHint: "Choose sweetness / ice first, then tap + Add", onlyFor: s => s + " only", price: "Price", done: "Done — back to the menu", doneNone: "Back to the menu", nItems: n => n + (n === 1 ? " item" : " items"), search: "🔍 Search the menu…", add: "+ Add", home: "← Home",
         items: n => `🧺 ${n} item${n === 1 ? "" : "s"}`, view: "Tap to view cart and order", cart: "🧺 Your cart", close: "Add more",
         total: "Total", confirm: "Next ➜", none: "No dishes found", noneClear: "Clear search",
         next: "Next: choose pickup or delivery, and how to pay.",
@@ -1766,7 +1766,7 @@ const TEXT = {
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food (after discounts) = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
         giftAny: "A gift from the shop", tags: { spicy: "Spicy", nomeat: "No-meat option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
-        review: "⭐ Review us on Google Maps", reviewGo: "Open →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See all delivery rules (+${n})`, rulesLess: "Show less",
+        review: "⭐ Review us on Google Maps", reviewGo: "Open →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `rates after ${h}`,
         tixWel: a => `🎟 Use my new-member ticket: up to ${a} off delivery (normal delivery)`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
@@ -1848,7 +1848,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 105;
+const BUILD = 106;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2081,7 +2081,9 @@ function openItem(it, cat) {   // details of one item: picture, description, opt
   };
   for (const m of mods) {   // sweetness, ice: choose first, then add
     const max = defs[m].max || 1, must = least(m);
-    const wrap = el("div", "modrow"); wrap.dataset.mod = m; wrap.append(el("div", "modlabel", tr(defs[m].label) + (must ? " — " + t().pickN(must, max) : "")));
+    const only = (it.options || []).filter(o => !(defs[m].not_options || []).includes(o.id));   // ice: for the iced drink only, not the hot one
+    const onlyTxt = only.length && only.length < it.options.length ? " (" + t().onlyFor(only.map(o => tr(o.name)).join(" / ")) + ")" : "";
+    const wrap = el("div", "modrow"); wrap.dataset.mod = m; wrap.append(el("div", "modlabel", tr(defs[m].label) + onlyTxt + (must ? " — " + t().pickN(must, max) : "")));
     const line = el("div", "modchips" + (shutG ? " off" : ""));   // (closed now: the choices rest like the add buttons)
     for (const ch of defs[m].choices) {
       const b = el("button", ch.id === pick[m] ? "on" : "", tr(ch.label) + (ch.price ? " +" + money(ch.price) : ""));
@@ -2723,8 +2725,7 @@ function drawDetails() {
   }
   pw.classList.toggle("hide", !warn);
   if (!web || $("dTotal").textContent) $("send").append("  ·  ", el("span", "nb", $("dTotal").textContent));   // the total stays whole on a narrow phone ("฿1,300 + ค่าส่ง" never splits)
-  const pp = prepayOn(), ppWas = !$("prepay").classList.contains("hide"); $("prepay").classList.toggle("hide", !pp);
-  if (pp && !ppWas) setTimeout(() => $("prepay").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  const pp = prepayOn(); $("prepay").classList.toggle("hide", !pp);   // (the page goes down to it only on the customer's own tap on "transfer": see the pay buttons)
   if (pp && !preSlip && bad === t().needSlip) $("send").textContent = t().ppGo;
   if (pp) {
     $("ppAmt").textContent = t().ppAmt($("dTotal").textContent); $("ppHint").textContent = t().ppHint2; $("ppSave").textContent = t().ppSave;
@@ -2892,7 +2893,10 @@ $("pinOk").onclick = () => {
 };
 document.querySelectorAll("[data-how]").forEach(b => b.onclick = () => { how = b.dataset.how; drawDetails(); });
 $("tableChange").onclick = () => { tableOff = true; drawDetails(); drawTable(); };   // "not this table": the customer types the table instead
-document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => { pay = b.dataset.pay; payPicked = true; drawDetails(); });
+document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => {
+  pay = b.dataset.pay; payPicked = true; drawDetails();
+  if (prepayOn()) setTimeout(() => $("prepay").scrollIntoView({ behavior: "smooth", block: "start" }), 60);   // "transfer" tapped: show its QR box (choosing pick-up alone does not move the page past the cash choice)
+});
 $("addr").oninput = $("note").oninput = drawDetails;
 $("dBack").onclick = () => { openDetails(false); openSheet(true); };
 $("minBack").onclick = () => { openDetails(false); const tab = document.querySelector('#tabbar [data-tab="menu"]'); if (tab) tab.click(); };   // under the smallest order: back to the menu for more
@@ -3148,7 +3152,7 @@ function applyLang() {
   $("howE").textContent = t().dinein; $("eatLabel").textContent = t().eatLabel; $("eatWhen").placeholder = t().eatPh;
   $("addrLabel").textContent = t().addr; $("addr").placeholder = t().addrPh;
   $("noteLabel").textContent = t().note; $("note").placeholder = t().notePh;
-  $("whoLabel").textContent = t().who; $("cname").placeholder = t().namePh; $("cphone").placeholder = t().phonePh;
+  $("whoLabel").textContent = t().who; $("cnameL").textContent = t().site.nameL; $("cphoneL").textContent = t().site.phoneL; $("cname").placeholder = t().namePh; $("cphone").placeholder = t().phonePh;
   $("payLabel").textContent = t().pay; $("payQ").textContent = t().qr; $("payC").textContent = t().cash;
   $("foodLabel").textContent = t().food; $("feeLabel").textContent = t().fee; $("dTotalLabel").textContent = t().grand;
   if (!menu) return;
