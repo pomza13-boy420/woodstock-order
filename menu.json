@@ -1,5 +1,5 @@
 {
- "build": 101,
+ "build": 102,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4409,9 +4409,9 @@
    }
   ],
   "gallery": [
-   "gallery/atmo1.jpg",
-   "gallery/atmo2.jpg",
    "gallery/atmo3.jpg",
+   "gallery/atmo2.jpg",
+   "gallery/atmo1.jpg",
    "gallery/atmo4.jpg",
    "gallery/atmo7.jpg",
    "gallery/atmo6.jpg",
