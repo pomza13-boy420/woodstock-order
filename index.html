@@ -770,6 +770,7 @@
   .modchips button { transition: none; }   /* a chosen chip turns dark at once, never half-way */
   .modextra { padding: 2px 0 4px; }
   .modextra.hide { display: none; }
+  .paywarn.tablepay b { display: block; font-size: 26px; line-height: 1.2; margin-bottom: 4px; }   /* the sum to have ready at the table */
   #viaText { font-family: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; background: #FAF8F5; border: 1px solid var(--line); border-radius: 12px; }
   .wholead { margin: 0 0 16px; font-size: 18px; line-height: 1.6; color: var(--text); max-width: 46em; }
   /* home: recommended dishes — one row of pictures that drifts by itself; a tap tells the dish's story (ordering is in the Menu tab) */
@@ -1556,7 +1557,7 @@
 <!-- ============ browser only: send the order to the shop ============ -->
 <div class="via" id="via"><div class="viabox">
   <button class="viax" id="viaX" type="button" aria-label="ปิด">✕</button>
-  <h2 id="viaTitle"></h2><p id="viaHint"></p><pre id="viaText"></pre>
+  <h2 id="viaTitle"></h2><p id="viaHint"></p><div class="paywarn tablepay hide" id="viaPay"></div><pre id="viaText"></pre>
   <div id="viaBtns"></div>
 </div></div>
 
@@ -1669,7 +1670,7 @@ const TEXT = {
         qr: "📱 QR / พร้อมเพย์", cash: "💵 เงินสด ตอนรับอาหาร", sendCash: "✅ ส่งออเดอร์", sendQr: "✅ ยืนยัน แล้วรับ QR ในแชท",
         qrHint: "หลังยืนยัน บอทจะส่ง QR ในแชท โอนแล้วส่งรูปสลิปในแชทได้เลยครับ", cashHint: "กดแล้วออเดอร์จะถูกส่งให้ร้านทันที",
         needHow: "กรุณาเลือกวิธีรับอาหาร", needAddr: "กรุณาใส่ที่อยู่ หรือแนบตำแหน่ง",
-        needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งระยะนี้สั่งขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, alcEatIn: "🔞 เหล้าสั่งได้เฉพาะทานที่ร้าน — เลือก “ทานที่ร้าน” หรือเอาเหล้าออกจากตะกร้า", alcTable: "🔞 เหล้าสั่งได้เมื่อสแกน QR ที่โต๊ะ — สแกน QR ของโต๊ะที่นั่งอยู่ หรือเอาเหล้าออกจากตะกร้า",ppAmt: a => `โอนก่อนสั่ง: ${a}`, ppHint: "สแกน QR นี้ด้วยแอปธนาคาร โอนยอดนี้ แล้วแนบสลิป — ร้านได้รับออเดอร์เมื่อสลิปผ่าน", ppSave: "⬇ บันทึกรูป QR", ppHint2: "โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR → เปิดแอปธนาคาร → สแกน → เลือกรูปจากอัลบั้ม → โอน แล้วแนบสลิปด้านล่าง", ppAttach: "📎 แนบสลิป (หลังโอนแล้ว)", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} น. · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnQr: "⚠️ ต้องจ่ายเงินก่อน — เมื่อร้านกดรับออเดอร์ QR จะขึ้นในหน้าออเดอร์ โอนแล้วส่งสลิป ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว",
+        needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งระยะนี้สั่งขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, alcEatIn: "🔞 เหล้าสั่งได้เฉพาะทานที่ร้าน — เลือก “ทานที่ร้าน” หรือเอาเหล้าออกจากตะกร้า", alcTable: "🔞 เหล้าสั่งได้เมื่อสแกน QR ที่โต๊ะ — สแกน QR ของโต๊ะที่นั่งอยู่ หรือเอาเหล้าออกจากตะกร้า",ppAmt: a => `โอนก่อนสั่ง: ${a}`, ppHint: "สแกน QR นี้ด้วยแอปธนาคาร โอนยอดนี้ แล้วแนบสลิป — ร้านได้รับออเดอร์เมื่อสลิปผ่าน", ppSave: "⬇ บันทึกรูป QR", ppHint2: "โอนจากมือถือเครื่องนี้: กดบันทึกรูป QR → เปิดแอปธนาคาร → สแกน → เลือกรูปจากอัลบั้ม → โอน แล้วแนบสลิปด้านล่าง", ppAttach: "📎 แนบสลิป (หลังโอนแล้ว)", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} น. · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnCashT: n => `💵 พนักงานจะมาเก็บเงินสดที่โต๊ะ ${n} — เตรียมเงินไว้ ร้านเริ่มทำเมื่อได้รับเงินแล้ว`, cashHintT: "จ่ายกับพนักงานที่โต๊ะ ไม่ต้องเดินไปเคาน์เตอร์", sentHintCashT: "ร้านได้รับออเดอร์แล้ว — ไม่ต้องส่งซ้ำ", tablePay: (m, n) => [`เตรียมเงิน ${m}`, `พนักงานจะมาเก็บที่โต๊ะ ${n} ก่อนเริ่มทำ`], warnQr: "⚠️ ต้องจ่ายเงินก่อน — เมื่อร้านกดรับออเดอร์ QR จะขึ้นในหน้าออเดอร์ โอนแล้วส่งสลิป ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว",
         food: "ค่าอาหาร", fee: "ค่าส่ง", earnCash: n => `⭐ จะได้รับ ${n} แต้ม เมื่อชำระเงินเรียบร้อย`, earnQr: n => `⭐ จะได้รับ ${n} แต้ม เมื่อออเดอร์เสร็จ`, free: "ฟรี", grand: "ยอดชำระ", discount: "🎟 ส่วนลดจากตั๋ว",
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b} น.`,
         closedBanner: (n, a, b) => `🌙 ${n}ปิดรับออเดอร์ ${a}–${b} น. เปิดอีกครั้ง ${b} น. (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
@@ -1793,7 +1794,7 @@ const TEXT = {
         qr: "📱 QR / PromptPay", cash: "💵 Cash on pickup/delivery", sendCash: "✅ Send order", sendQr: "✅ Confirm, get QR in chat",
         qrHint: "After confirming, the bot sends the QR in the chat. Pay, then send your slip photo there.", cashHint: "Your order goes to the shop right away.",
         needHow: "Please choose pickup, dine-in or delivery", needAddr: "Please enter an address or attach your location",
-        needPay: "Please choose how to pay", needMin: (m, d) => `Minimum order for this distance is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, alcEatIn: "🔞 Alcohol is served only to eat at the shop — choose “Eat at the shop”, or take it out of the cart", alcTable: "🔞 Alcohol is ordered by scanning the QR on your table — scan your table's QR, or take it out of the cart",ppAmt: a => `Pay first: ${a}`, ppHint: "Scan this QR with your banking app, transfer this amount, then attach the slip — the shop gets the order once the slip passes.", ppSave: "⬇ Save the QR picture", ppHint2: "Paying from this phone: save the QR → open your banking app → Scan → choose the picture from your photos → pay, then attach the slip below", ppAttach: "📎 Attach the slip (after paying)", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnQr: "⚠️ Please pay first — once the shop accepts the order, the QR shows on your order page. Transfer and send the slip; the shop starts once it is paid.",
+        needPay: "Please choose how to pay", needMin: (m, d) => `Minimum order for this distance is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, alcEatIn: "🔞 Alcohol is served only to eat at the shop — choose “Eat at the shop”, or take it out of the cart", alcTable: "🔞 Alcohol is ordered by scanning the QR on your table — scan your table's QR, or take it out of the cart",ppAmt: a => `Pay first: ${a}`, ppHint: "Scan this QR with your banking app, transfer this amount, then attach the slip — the shop gets the order once the slip passes.", ppSave: "⬇ Save the QR picture", ppHint2: "Paying from this phone: save the QR → open your banking app → Scan → choose the picture from your photos → pay, then attach the slip below", ppAttach: "📎 Attach the slip (after paying)", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnCashT: n => `💵 Staff will come to table ${n} for the cash — have it ready; the kitchen starts once it is paid.`, cashHintT: "Pay the staff at your table — no need to go to the counter.", sentHintCashT: "The shop has your order — no need to send it again.", tablePay: (m, n) => [`Have ${m} ready`, `Staff will come to table ${n} for it before the kitchen starts.`], warnQr: "⚠️ Please pay first — once the shop accepts the order, the QR shows on your order page. Transfer and send the slip; the shop starts once it is paid.",
         food: "Food", fee: "Delivery", earnCash: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} once you have paid`, earnQr: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} when the order is complete`, free: "free", grand: "To pay", discount: "🎟 Points voucher",
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, a, b) => `🌙 ${n} is closed ${a}–${b} and opens again at ${b}. (You can browse, but not order yet.)`,
@@ -1853,7 +1854,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 112;
+const BUILD = 113;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2727,7 +2728,7 @@ function drawDetails() {
   const short = web && how === "d" && p.need > 0;   // the food is under this distance's smallest order: a bar that says what is missing stands in for the send button
   $("minText").textContent = short ? t().needMore(money(p.need), tr(p.band), money(p.min)) : ""; $("minBack").textContent = t().addMore;
   $("minBar").classList.toggle("hide", !short); $("send").classList.toggle("hide", short);
-  $("dHint").textContent = short ? "" : bad || (web ? (pay === "c" ? (how === "d" ? t().cashWebHintD : t().cashWebHint) : t().qrWeb) : p.later ? t().laterHint : pay === "q" ? t().qrHint : t().cashHint);
+  $("dHint").textContent = short ? "" : bad || (web ? (pay === "c" ? (how === "d" ? t().cashWebHintD : how === "e" && tableNo() ? t().cashHintT : t().cashWebHint) : t().qrWeb) : p.later ? t().laterHint : pay === "q" ? t().qrHint : t().cashHint);
   $("dHint").classList.toggle("warn", !!bad && !short && sendTried);
   // the points this order gives (food paid after discounts, with the member's baht toward the next point), and when:
   // cash once paid, a transfer once the order is done (owner, 2026-11-30)
@@ -2736,7 +2737,7 @@ function drawDetails() {
     $("ptsEarn").textContent = n ? (cashPay ? t().earnCash(n) : t().earnQr(n)) : ""; $("ptsEarn").classList.toggle("hide", !n); }
   $("send").textContent = web ? (quoteHere ? t().sendQuote : t().webSend) : p.later ? t().sendLater : pay === "q" ? t().sendQr : t().sendCash;
   const noPts = menu.points && menu.points.cash_earns === false;   // the shop gives points for transfers only
-  const warn = !how ? "" : pay === "c" ? (how === "d" ? t().warnCashD : t().warnCash) + (noPts ? " " + t().cashNoPts : "") : pay === "q" ? t().warnQr : "";   // pay first: the note above the send button
+  const warn = !how ? "" : pay === "c" ? (how === "d" ? t().warnCashD : how === "e" && tableNo() ? t().warnCashT(tableNo()) : t().warnCash) + (noPts ? " " + t().cashNoPts : "") : pay === "q" ? t().warnQr : "";   // pay first: the note above the send button
   const pw = $("payWarn"), cut = warn.indexOf(" — ");
   if (pw.dataset.said !== warn) {   // written again only when it says something else; "ต้องจ่ายเงินก่อน" in bold, what follows in plain weight
     pw.dataset.said = warn; pw.textContent = "";
@@ -3020,7 +3021,9 @@ async function sendAuto() {
   box.textContent = "";
   $("viaTitle").textContent = t().sentTitle;
   $("viaHint").textContent = pre ? (pre_r === "ok" ? t().ppPaid : pre_r === "late" ? t().site.slip.late : t().site.slip.manual)
-    : pay === "c" ? (how === "d" ? t().sentHintCashD : t().sentHintCash) : t().sentHint;
+    : pay === "c" ? (how === "d" ? t().sentHintCashD : how === "e" && tableNo() ? t().sentHintCashT : t().sentHintCash) : t().sentHint;
+  const tp = !pre && pay === "c" && how === "e" && tableNo() ? t().tablePay($("dTotal").textContent, tableNo()) : null;   // cash at a table: staff come for it
+  $("viaPay").textContent = ""; if (tp) $("viaPay").append(el("b", "", tp[0]), tp[1]); $("viaPay").classList.toggle("hide", !tp);
   $("viaText").textContent = text.split("\n").filter(l => !l.startsWith("🔑")).join("\n").replace(/^\/web /, "");
   if (useDisc) member.d = 0;   // the tickets used on this order are spent (the bot's note confirms it a moment later)
   if (how === "d" && useShip) member.sn = Math.max(0, (member.sn || 0) - useShip);
@@ -3118,7 +3121,7 @@ function openVia(sameText, failed, why) {
   const a = menu.about || {}, text = sameText || orderText(), box = $("viaBtns"), wa = waUrl(text);
   const link = (label, href, cls) => { const b = el("a", "viabtn" + (cls ? " " + cls : ""), label); b.href = href; b.target = "_blank"; b.rel = "noopener"; box.append(b); return b; };
   box.textContent = "";
-  $("viaTitle").textContent = t().viaTitle;
+  $("viaTitle").textContent = t().viaTitle; $("viaPay").classList.add("hide");
   // the customer reads the order; the shop's code line and the "/web" word still travel in the message itself
   $("viaText").textContent = text.split("\n").filter(l => !l.startsWith("🔑")).join("\n").replace(/^\/web /, "");
   $("viaHint").textContent = (why ? why + "\n" : failed ? t().autoFail + "\n" : "") + (wa || a.line ? t().viaHint : t().viaNone);
