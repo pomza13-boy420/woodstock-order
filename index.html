@@ -1488,6 +1488,7 @@
     </div>
     <h3 id="howLabel"></h3>
     <div class="choices" id="howRow"><button class="choice" id="howP" data-how="p"></button><button class="choice" id="howD" data-how="d"></button><button class="choice" id="howE" data-how="e"></button></div>
+    <div class="paywarn hide" id="howAlc" role="alert"></div>   <!-- alcohol in the cart: only eaten at the shop — said where the way is chosen -->
     <div id="eatBox" class="hide">
       <h3 id="eatLabel"></h3>
       <p class="tablefix hide" id="tableFix"><b id="tableFixText"></b><button id="tableChange"></button></p>
@@ -1640,7 +1641,7 @@ const TEXT = {
         mapTitle: "📍 แผนที่และติดต่อ", mapLoading: "กำลังโหลดแผนที่…", cardTitle: "💳 บัตรสมาชิก", route: "เส้นทาง", callBtn: "โทร", contact: "ติดต่อ", phone: "โทรศัพท์", modHint: "เลือกความหวาน/น้ำแข็งก่อน แล้วกด + เพิ่ม", onlyFor: s => "เฉพาะ" + s, price: "ราคา", done: "เสร็จ กลับไปเลือกต่อ", doneNone: "กลับไปเลือกต่อ", nItems: n => n + " รายการ", search: "🔍 ค้นหาเมนู…", add: "+ เพิ่ม", home: "← หน้าหลัก",
         items: n => `🧺 ${n} รายการ`, view: "แตะเพื่อดูตะกร้าและสั่ง", cart: "🧺 ตะกร้าของคุณ", close: "เลือกเพิ่ม",
         total: "รวม", confirm: "ถัดไป ➜", none: "ไม่พบเมนูที่ค้นหา", noneClear: "ล้างคำค้น",
-        next: "ขั้นต่อไป: เลือกรับที่ร้านหรือจัดส่ง และวิธีชำระเงิน",
+        next: "ขั้นต่อไป: เลือกรับที่ร้านหรือจัดส่ง และวิธีชำระเงิน", nextTable: n => `ขั้นต่อไป: ใส่ชื่อ เลือกวิธีจ่าย แล้วส่ง — เสิร์ฟที่โต๊ะ ${n}`,
         fail: "โหลดเมนูไม่สำเร็จ — กำลังลองใหม่…", failTap: "โหลดเมนูไม่สำเร็จ — แตะ “ดูเมนู” เพื่อลองใหม่",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
@@ -1764,7 +1765,7 @@ const TEXT = {
         mapTitle: "📍 Map & contact", mapLoading: "Loading the map…", cardTitle: "💳 Member card", route: "Directions", callBtn: "Call", contact: "Contact", phone: "Phone", modHint: "Choose sweetness / ice first, then tap + Add", onlyFor: s => s + " only", price: "Price", done: "Done — back to the menu", doneNone: "Back to the menu", nItems: n => n + (n === 1 ? " item" : " items"), search: "🔍 Search the menu…", add: "+ Add", home: "← Home",
         items: n => `🧺 ${n} item${n === 1 ? "" : "s"}`, view: "Tap to view cart and order", cart: "🧺 Your cart", close: "Add more",
         total: "Total", confirm: "Next ➜", none: "No dishes found", noneClear: "Clear search",
-        next: "Next: choose pickup or delivery, and how to pay.",
+        next: "Next: choose pickup or delivery, and how to pay.", nextTable: n => `Next: your name and how to pay, then send — served at table ${n}.`,
         fail: "Couldn't load the menu — trying again…", failTap: "Couldn't load the menu — tap “See the menu” to try again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food (after discounts) = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
@@ -1852,7 +1853,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 110;
+const BUILD = 111;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2584,6 +2585,9 @@ function drawDetails() {
   $("tableFix").classList.toggle("hide", !atTable); $("eatWhen").classList.toggle("hide", !!atTable);
   $("tableFixText").textContent = atTable ? "🍽 " + t().tableMine(atTable) : ""; $("tableChange").textContent = t().tableChange;
   document.querySelectorAll("[data-how]").forEach(b => b.classList.toggle("on", b.dataset.how === how));
+  // alcohol in the cart: the rule shows right under the ways, as soon as a way that cannot take it is chosen
+  const alcWhy = !alcInCart() ? "" : how && how !== "e" ? t().alcEatIn : how === "e" && !tableNo() && !member.ak ? t().alcTable : "";
+  $("howAlc").textContent = alcWhy; $("howAlc").classList.toggle("hide", !alcWhy);
   $("addrBox").classList.toggle("hide", how !== "d");
   if (!loc) { placeName = ""; pinned = false; }
   $("locBtn").textContent = loc && !placeName && !pinned ? t().locOk : t().useLoc;
@@ -3161,7 +3165,7 @@ function applyLang() {
   $("tabHome").textContent = t().tabHome; $("tabMenu").textContent = t().tabMenu; $("tabMap").textContent = t().tabMap; $("tabCard").textContent = t().tabCard; $("tabAct").textContent = t().act.tab;
   $("search").placeholder = t().search;
   $("sheetTitle").textContent = t().cart; $("sheetClose").textContent = t().close;
-  $("totalLabel").textContent = t().total; $("next").textContent = t().next; $("confirm").textContent = t().confirm;
+  $("totalLabel").textContent = t().total; $("next").textContent = tableNo() ? t().nextTable(tableNo()) : t().next; $("confirm").textContent = t().confirm;
   $("dTitle").textContent = t().dTitle; $("dBack").textContent = t().back; $("howLabel").textContent = t().how;
   $("howP").textContent = t().pickup; $("howD").textContent = t().delivery;
   $("howE").textContent = t().dinein; $("eatLabel").textContent = t().eatLabel; $("eatWhen").placeholder = t().eatPh;
@@ -4338,7 +4342,7 @@ window.addEventListener("online", () => loadMenu(true));
     "📞": "Phone", "🟢": "MessageCircle", "💬": "MessageCircle", "✅": "CircleCheck", "⚠": "TriangleAlert", "🔍": "Search", "🚪": "DoorClosed", "🎁": "Gift",
     "🏠": "House", "🗺": "Map", "🧾": "Receipt", "💳": "CreditCard", "🔑": "Key", "📏": "Ruler", "🌐": "Globe", "▶": "Play", "❌": "X", "🚫": "Ban",
     "🍯": "Droplets", "🛍": "ShoppingBag", "👨": "ChefHat", "🏁": "Flag", "⏳": "Hourglass", "⌛": "Hourglass", "🔄": "RefreshCw", "🚚": "Truck", "✨": "Sparkles",
-    "❤": "Heart", "💚": "Heart", "🎵": "Music", "🎶": "Music", "📅": "Calendar", "🗓": "Calendar", "🎉": "PartyPopper", "🍷": "Wine", "🍺": "Beer", "🍻": "Beer",
+    "❤": "Heart", "💚": "Heart", "🎵": "Music", "🎶": "Music", "📅": "Calendar", "🗓": "Calendar", "🎉": "PartyPopper", "🍷": "Wine", "🔞": "Wine","🍺": "Beer", "🍻": "Beer",
     "🥪": "Sandwich", "🍕": "Pizza", "🐟": "Fish", "🔥": "Flame", "☀": "Sun", "🌴": "TreePalm", "🏝": "TreePalm", "🌅": "Sunset", "🍌": "Banana", "🍗": "Drumstick",
     "🥥": "Nut", "🥜": "Nut", "🍊": "Citrus", "🍋": "Citrus", "🥭": "Citrus", "🍎": "Apple", "🧊": "Snowflake", "❄": "Snowflake", "💧": "Droplet", "📊": "ChartColumn",
     "🆕": "BadgePlus", "🔔": "Bell", "📣": "Megaphone", "🎂": "Cake", "🧑": "User", "👥": "Users", "🏷": "Tag", "💸": "Banknote", "🪙": "Coins", "🎫": "Ticket", "🎲": "Dices", "🏆": "Trophy", "🌧": "CloudRain", "🎨": "Palette",
