@@ -1,5 +1,5 @@
 {
- "build": 108,
+ "build": 110,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -5045,6 +5045,7 @@
   "delivery": true,
   "dinein": true,
   "tables": 12,
+  "ak": "m7gg39fqcx50mvmee7z3kdz6k64z6y",
   "shop_min": 20,
   "qr": true,
   "cash": true,
