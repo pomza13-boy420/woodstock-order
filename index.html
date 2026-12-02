@@ -1411,6 +1411,7 @@
     <button class="arow" id="mWallet"><span class="hm" id="mWalletText"></span><span class="hgo" id="mWalletGo"></span></button>
     <button class="arow hide" id="mVip"><span class="hm" id="mVipText"></span><span class="hgo" id="mVipGo"></span></button>
   </div>
+  <a class="arow" id="mGame" href="game/"><span class="hm" id="mGameText"></span><span class="hgo" id="mGameGo"></span></a>   <!-- build 114: the shop's island game (game/index.html, a page of its own, full screen) — for everyone on this page -->
   <div class="box hide" id="vouchersBox"><h3 id="vouchersTitle"></h3><ul id="vouchers"></ul></div>
   <div class="box" id="rewardsBox"><h3 id="rewardsTitle"></h3><div id="rewards"></div><p class="zonehint" id="redeemMsg"></p></div>
   <a class="arow hide" id="mReview" target="_blank" rel="noopener"><span class="hm" id="mReviewText"></span><span class="hgo" id="mReviewGo"></span></a>   <!-- the shop's page on Google Maps: read the reviews, write one -->
@@ -1647,7 +1648,7 @@ const TEXT = {
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
         giftAny: "ของรางวัลจากร้าน", tags: { spicy: "เผ็ด", nomeat: "มีแบบผัก", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
-        review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
+        review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", game: "🎮 เล่นเกม วิถีชีวิตชาวเกาะพะงัน", gameGo: "เล่น →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `อัตราหลัง ${h} น.`,
         tixWel: a => `🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, tixWelOn: a => `✅ ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} แล้ว (แตะเพื่อไม่ใช้)`,
@@ -1771,7 +1772,7 @@ const TEXT = {
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food (after discounts) = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
         giftAny: "A gift from the shop", tags: { spicy: "Spicy", nomeat: "No-meat option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
-        review: "⭐ Review us on Google Maps", reviewGo: "Open →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
+        review: "⭐ Review us on Google Maps", reviewGo: "Open →", game: "🎮 Play our Koh Phangan island game", gameGo: "Play →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `rates after ${h}`,
         tixWel: a => `🎟 Use my new-member ticket: up to ${a} off delivery (normal delivery)`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
@@ -1854,7 +1855,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 113;
+const BUILD = 114;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -4141,6 +4142,8 @@ function drawMemberLinks() {   // the member page: a row into the wallet, and fo
   const rv = $("mReview"), maps = (menu.about || {}).maps;   // (and, for everyone, the row to the shop's page on Google Maps)
   rv.classList.toggle("hide", !maps);
   if (maps) { rv.href = maps; $("mReviewText").textContent = t().review; $("mReviewGo").textContent = t().reviewGo; }
+  $("mGameText").textContent = t().game; $("mGameGo").textContent = t().gameGo;   // build 114: the island game, for everyone
+  $("mGame").href = "game/?lang=" + (lang === "en" ? "en" : "th");   // the game opens in the site's language (it can switch inside too)
   const on = !!actCfg(), S = AT();
   const signed = !!(acct && acct.mk);
   $("mLinks").classList.toggle("hide", !on || !signed);
@@ -4349,6 +4352,7 @@ window.addEventListener("online", () => loadMenu(true));
     "🥪": "Sandwich", "🍕": "Pizza", "🐟": "Fish", "🔥": "Flame", "☀": "Sun", "🌴": "TreePalm", "🏝": "TreePalm", "🌅": "Sunset", "🍌": "Banana", "🍗": "Drumstick",
     "🥥": "Nut", "🥜": "Nut", "🍊": "Citrus", "🍋": "Citrus", "🥭": "Citrus", "🍎": "Apple", "🧊": "Snowflake", "❄": "Snowflake", "💧": "Droplet", "📊": "ChartColumn",
     "🆕": "BadgePlus", "🔔": "Bell", "📣": "Megaphone", "🎂": "Cake", "🧑": "User", "👥": "Users", "🏷": "Tag", "💸": "Banknote", "🪙": "Coins", "🎫": "Ticket", "🎲": "Dices", "🏆": "Trophy", "🌧": "CloudRain", "🎨": "Palette",
+    "🎮": "Gamepad2",   // build 114: the island game row on the member page
   };
   const KEEP = /^[✓✔★✦←→↑↓©®™]/;
   const RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
