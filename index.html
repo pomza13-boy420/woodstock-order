@@ -1521,6 +1521,13 @@
       <p class="onote hide" id="tixHint"></p>
       <div class="choices col hide" id="tixBtns"></div>
     </div>
+    <div id="gtBox" class="hide">   <!-- 🎮 a ticket from the island game: a second right beside the website's (one an order, one a day of each) -->
+      <h3 id="gtLabel"></h3>
+      <button class="choice tixnow" id="gtRow" type="button"><span id="gtNowText"></span><b id="gtNowGo"></b></button>
+      <div class="choices hide" id="gtFree"></div>
+      <div class="choices col hide" id="gtBtns"></div>
+      <p class="onote hide" id="gtHint"></p>
+    </div>
     <h3 id="noteLabel"></h3>
     <textarea id="note" rows="2" maxlength="300"></textarea>
     <h3 id="payLabel"></h3>
@@ -1594,14 +1601,19 @@ const TEXT = {
                leftH: h => `เหลือ ${h} ชม.`, leftM: m => `เหลือ ${m} นาที`, walMore: n => `และอีก ${n} ใบ`, walShop: "รับที่ร้าน", walSeeAll: n => `ตั๋วของฉัน ${n} ใบ`, walOpen: "ดูตั๋ว →",
                homeTitle: "กิจกรรมตอนนี้", homeCi: "เช็กอินวันนี้ รับตั๋ว", pipsCi: (n, all) => `เช็กอินแล้ว ${n} จาก ${all} วัน`,
                tix: w => `ใช้ตั๋ว: ${w}`, tixOn: w => `ใช้อยู่: ${w} ✓`, tixWait: n => `มีตั๋วอีก ${n} ใบที่ยังใช้กับออเดอร์นี้ไม่ได้ ดูเงื่อนไขได้ที่ “ตั๋วของฉัน”`, tixFree: "เลือกของฟรี",
-               tixHead: "ตั๋วส่วนลด", tixChange: "เปลี่ยน", tixShut: "ปิดรายการ", tixNone: "ไม่ใช้ตั๋ว", tixPoints: "ใช้ตั๋วแลกแต้ม", tixPointsHead: "ตั๋วแลกแต้ม (ใช้แทนสิทธิ์ด้านบน)",
+               tixHead: "ตั๋วส่วนลด", tixChange: "เปลี่ยน", tixShut: "ปิดรายการ", tixNone: "ไม่ใช้ตั๋ว", tixPoints: "ใช้ตั๋วแลกแต้ม", tixPointsHead: "ตั๋วแลกแต้ม (ใช้แทนสิทธิ์ด้านบน · ใช้ได้ 1 ใบ)",
+               gtHead: "🎮 ตั๋วจากเกม", gtNone: "ไม่ใช้ตั๋วจากเกม", gtRule: "ใช้ได้ออเดอร์ละ 1 ใบ คู่กับตั๋วจากเว็บได้อีก 1 ใบ",
+               gtDay: "วันนี้ใช้ตั๋วจากเกมไปแล้ว (วันละ 1 ใบ) · ใช้ได้อีกพรุ่งนี้", webDay: "วันนี้ใช้ตั๋วจากเว็บไปแล้ว (วันละ 1 ใบ) · ใช้ได้อีกพรุ่งนี้",
+               gtPrefill: "ใส่โค้ดตั๋วจากเกมให้แล้ว กด “ใช้โค้ด” ได้เลย", gtJoin: "เข้าสู่ระบบสมาชิกด้วยเบอร์เดียวกับบัญชีเกมก่อน แล้วกด “ใช้โค้ด” ในตั๋วของฉัน",
                tixWaitOnly: n => `มีตั๋ว ${n} ใบ ยังใช้กับออเดอร์นี้ไม่ได้`, tixAuto: "ระบบเลือกสิทธิ์ที่ลดมากที่สุดให้แล้ว กด “เปลี่ยน” เพื่อเลือกเอง",
                welShort: a => `ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a}`, autoText: "ส่วนลดค่าส่งอัตโนมัติ", tagUsed: "ใช้ส่วนลดแล้ว",
                ifDeliver: "ถ้าให้จัดส่ง: ", autoMore: (need, off) => `สั่งอาหารเพิ่มอีก ${need} รับส่วนลดค่าส่ง ${off} (ส่งปกติ)`, autoHave: off => `ค่าอาหารถึงแล้ว ส่งปกติลดค่าส่ง ${off}`,
                picked: w => `เลือกตั๋ว “${w}” ไว้แล้ว เลือกอาหารได้เลย ตั๋วจะใช้ให้ตอนสั่ง`, pickedOk: w => `ตั๋ว “${w}” พร้อมใช้กับออเดอร์นี้`, pickedNeed: (w, need) => `ตั๋ว “${w}”: สั่งอาหารเพิ่มอีก ${need} ถึงจะใช้ได้`,
                walShow: "แสดงตั๋ว →", srcReorder: "ตั๋วสั่งซ้ำ", srcCode: "โค้ดส่วนลด", srcPoints: "แลกแต้ม", srcMember: "ตั๋วสมาชิกใหม่", walDisc: a => `ลดค่าอาหาร ${a}`, walWel: a => `ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, walShip: (n, a) => `ลดค่าส่งสูงสุด ${a} ต่อใบ · ${n} ใบ`,
-               codeLabel: "มีโค้ดส่วนลดของร้าน? ใส่ที่นี่", codeGo: "ใช้โค้ด", codeNeed: "ใส่โค้ดก่อน",
-               codeErr: { code: "ไม่พบโค้ดนี้ หรือโค้ดหมดเวลาแล้ว", used: "โค้ดนี้มีคนใช้ครบจำนวนแล้ว", had: "เบอร์นี้ใช้โค้ดนี้ไปแล้ว", dev: "เครื่องนี้ใช้โค้ดนี้ไปแล้ว" },
+               codeLabel: "มีโค้ดส่วนลดของร้าน หรือโค้ดตั๋วจากเกม? ใส่ที่นี่", codeGo: "ใช้โค้ด", codeNeed: "ใส่โค้ดก่อน", srcGame: "🎮 ตั๋วจากเกม",
+               codeErr: { code: "ไม่พบโค้ดนี้ หรือโค้ดหมดเวลาแล้ว", used: "โค้ดนี้มีคนใช้ครบจำนวนแล้ว", had: "เบอร์นี้ใช้โค้ดนี้ไปแล้ว", dev: "เครื่องนี้ใช้โค้ดนี้ไปแล้ว",
+                          gphone: "ตั๋วจากเกมนี้เป็นของบัญชีเกมเบอร์อื่น ใช้ได้กับสมาชิกเบอร์เดียวกับบัญชีเกมเท่านั้น", gused: "โค้ดตั๋วจากเกมนี้ใส่ไปแล้ว",
+                          gexp: "ตั๋วจากเกมนี้หมดอายุแล้ว", gvoid: "ตั๋วจากเกมนี้ถูกร้านยกเลิกแล้ว", goff: "ระบบตั๋วจากเกมปิดอยู่ชั่วคราว", gnet: "เชื่อมต่อระบบเกมไม่ได้ ลองใหม่อีกครั้ง" },
                goCi: "เช็กอิน →", goClaim: "รับสิทธิ์ →", changeNote: "ทอนจากแบงก์", tixBetter: "มีสิทธิ์ที่ลดได้มากกว่านี้ กด “เปลี่ยน” เพื่อดู", hleft: (h, m) => `${h} ชม. ${m} นาที`, shut: "ปิด",
                codWhy: { km: k => `ระยะเกิน ${k} กม.`, speed: "เลือกส่งด่วนอยู่", late: h => `สั่งหลัง ${h} น.`, total: m => `ยอดรวมเกิน ${m}` } },
         incTitle: p => "รวมในราคา" + (p ? " " + p : ""), moreTitle: "เพิ่มเติม (คิดเงินเพิ่ม)",
@@ -1718,14 +1730,19 @@ const TEXT = {
                leftH: h => `${h} h left`, leftM: m => `${m} min left`, walMore: n => `and ${n} more`, walShop: "collect at the shop", walSeeAll: n => `My tickets (${n})`, walOpen: "Open →",
                homeTitle: "On now", homeCi: "Check in today for a ticket", pipsCi: (n, all) => `${n} of ${all} days checked in`,
                tix: w => `Use ticket: ${w}`, tixOn: w => `In use: ${w} ✓`, tixWait: n => `${n} more ticket${n === 1 ? "" : "s"} cannot be used on this order yet: see “My tickets”`, tixFree: "Pick your free item",
-               tixHead: "Discount ticket", tixChange: "Change", tixShut: "Close list", tixNone: "No ticket", tixPoints: "Using tickets bought with points", tixPointsHead: "Tickets bought with points (in place of the above)",
+               tixHead: "Discount ticket", tixChange: "Change", tixShut: "Close list", tixNone: "No ticket", tixPoints: "Using tickets bought with points", tixPointsHead: "Tickets bought with points (in place of the above · one of them)",
+               gtHead: "🎮 Game ticket", gtNone: "No game ticket", gtRule: "One per order, alongside one website ticket",
+               gtDay: "A game ticket was used today (one a day) · again tomorrow", webDay: "A website ticket was used today (one a day) · again tomorrow",
+               gtPrefill: "Your game ticket code is filled in. Press “Use code”.", gtJoin: "Sign in as a member with the same number as your game account, then press “Use code” in My tickets.",
                tixWaitOnly: n => `${n} ticket${n === 1 ? "" : "s"} cannot be used on this order yet`, tixAuto: "The one that saves most is on. Press “Change” to pick yourself.",
                welShort: a => `New-member ticket: up to ${a} off delivery`, autoText: "Automatic delivery discount", tagUsed: "Discount on",
                ifDeliver: "For delivery: ", autoMore: (need, off) => `Add ${need} more food for ${off} off normal delivery`, autoHave: off => `Your food reaches it: ${off} off normal delivery`,
                picked: w => `Ticket “${w}” is picked. Choose your food: it comes off at checkout.`, pickedOk: w => `Ticket “${w}” is ready for this order`, pickedNeed: (w, need) => `Ticket “${w}”: add ${need} more food to use it`,
                walShow: "Show →", srcReorder: "re-order ticket", srcCode: "promo code", srcPoints: "bought with points", srcMember: "new-member ticket", walDisc: a => `${a} off food`, walWel: a => `up to ${a} off normal delivery`, walShip: (n, a) => `up to ${a} off delivery each · ${n} ticket${n === 1 ? "" : "s"}`,
-               codeLabel: "Have a promo code from the shop? Enter it here", codeGo: "Use code", codeNeed: "Type the code first",
-               codeErr: { code: "No such code, or it is over", used: "This code has been used up", had: "This number has used this code", dev: "This device has used this code" },
+               codeLabel: "Have a promo code from the shop or a game ticket code? Enter it here", codeGo: "Use code", codeNeed: "Type the code first", srcGame: "🎮 Game ticket",
+               codeErr: { code: "No such code, or it is over", used: "This code has been used up", had: "This number has used this code", dev: "This device has used this code",
+                          gphone: "This game ticket belongs to a game account with another number. It works only for the member with the same number.", gused: "This game ticket code has been entered already",
+                          gexp: "This game ticket has expired", gvoid: "The shop has cancelled this game ticket", goff: "Game tickets are switched off for now", gnet: "Could not reach the game. Please try again." },
                goCi: "Check in →", goClaim: "Claim →", changeNote: "Change from", tixBetter: "Another one saves more: press “Change” to see", hleft: (h, m) => `${h} h ${m} min`, shut: "Close",
                codWhy: { km: k => `Over ${k} km.`, speed: "Express is chosen.", late: h => `Ordered after ${h}.`, total: m => `Total over ${m}.` } },
         incTitle: p => "Included in the price" + (p ? " · " + p : ""), moreTitle: "Add extras (charged)",
@@ -1839,6 +1856,8 @@ if (tableAsk) {
 const tableScan = () => !inTelegram && menu && opt().dinein && tableAsk >= 1 && tableAsk <= (opt().tables || 0)
                          && Date.now() - tableSince < TABLE_HOURS * 3600e3;   // sitting at the shop (its QR), even after "not this table"
 const tableNo = () => (!tableOff && tableScan()) ? tableAsk : 0;
+// 🎮 the island game's "use at the shop's website" link: ?gc=<the game ticket's code> opens My tickets with the code typed in
+let gcAsk = /^G[A-HJ-NP-Z2-9]{7}$/.test((params.get("gc") || "").toUpperCase()) ? params.get("gc").toUpperCase() : "";
 let lang = params.get("lang") || "th";
 if (!TEXT[lang]) lang = "en";
 // Member card data the bot puts in the link: name, member-since (epoch s), points, expiry, vouchers.
@@ -1855,7 +1874,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 115;
+const BUILD = 116;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -1984,6 +2003,10 @@ function deliveryPlan(total) {
 // member's ticket takes up to its amount off a normal delivery; points tickets take their baht off.
 const autoTiers = () => (((rules().auto_discount || {}).tiers) || []).filter(x => x.min_food > 0 && x.off > 0).sort((a, b) => a.min_food - b.min_food);
 function ticketCut(fee, s) {
+  const web = webCut(fee, s), g = gNow && gNow.k === "s" && s === "normal" ? Math.min(fee - web, gNow.a) : 0;   // 🎮 the game's delivery ticket: from what the website's left of the fee
+  return web + Math.max(0, g);
+}
+function webCut(fee, s) {
   if (tixNow) return tixNow.k === "s" && s === "normal" ? Math.min(fee, tixNow.a) : 0;   // a ticket of the activities page goes alone
   if (autoNow) return s === "normal" ? Math.min(fee, autoNow) : 0;   // the automatic money off, when no ticket is on
   if (useWel) return s === "normal" ? Math.min(fee, member.swa || 0) : 0;
@@ -2610,8 +2633,10 @@ function drawDetails() {
   // delivery the rules price) or up to "per_order" delivery tickets bought with points.
   const rewards = (menu.points || {}).rewards || [], shipRule = rewards.find(r => r.type === "ship") || {}, welRule = rewards.find(r => r.type === "welcome");
   // the new member's ticket: on a normal delivery the rules price, when the food comes to its smallest sum; it goes on by itself
-  const welMin = (welRule || {}).min_food || 0, hasWel = web && how === "d" && !!member.sw && !!welRule && p.known && p.fees.normal != null, canWel = hasWel && total >= welMin;
-  const canDisc = web && (member.d || 0) > 0;
+  // one ticket of the website and one of the island game a day (owner, 2026-12-03): a kind used on an order today waits for tomorrow
+  const tu = member.tu || [], tday = bkkDay(Date.now()), webDay = web && tu[0] === tday && !!tu[1], gameDay = web && tu[0] === tday && !!tu[2];
+  const welMin = (welRule || {}).min_food || 0, hasWel = web && !webDay && how === "d" && !!member.sw && !!welRule && p.known && p.fees.normal != null, canWel = hasWel && total >= welMin;
+  const canDisc = web && !webDay && (member.d || 0) > 0;
   if (!canDisc) useDisc = false;
   // One right for one order (owner, 2026-11-29), and the best one goes on by itself. The rights this order can take:
   // the wallet's tickets that fit it (the food reaches the ticket's smallest sum; a delivery ticket: a normal delivery
@@ -2619,7 +2644,7 @@ function drawDetails() {
   // with the baht it saves; a delivery right counts only while the delivery rides normal. useTix: "" = the best by
   // itself, "-" = no ticket (the automatic one still applies), else the right picked (a ticket's code, "w", "a").
   // Tickets bought with points are pressed apart (in the list) and stand in for any right.
-  const S = t().act, mine = web ? tixList() : [], tkWhy = x => total < x.m ? "min" : x.k === "s" && !(how === "d" && p.known && p.fees.normal != null) ? "ship" : tixCats(x).length && !tixScope(x, total) ? "cats" : "";
+  const S = t().act, allT = web ? tixList() : [], mine = webDay ? [] : allT.filter(x => !x.gm), games = gameDay ? [] : allT.filter(x => x.gm), tkWhy = x => total < x.m ? "min" : x.k === "s" && !(how === "d" && p.known && p.fees.normal != null) ? "ship" : tixCats(x).length && !tixScope(x, total) ? "cats" : "";
   const normalFee = how === "d" && p.known && p.fees.normal != null ? p.fees.normal : 0, rights = [];
   for (const x of mine) if (!tkWhy(x)) rights.push({ id: x.c, tk: x, ship: x.k === "s", save: x.k === "s" ? Math.min(normalFee, x.a) : x.k === "g" ? (prices[tixFreeKey(x)] || 1) : tixFood(x, total), text: x.k === "g" ? S.give.free(tixFreeName(x)) : tixText(x) });
   if (canWel) rights.push({ id: "w", ship: true, save: Math.min(normalFee, member.swa || 0), text: S.welShort(money(member.swa || 0)) });
@@ -2633,7 +2658,14 @@ function drawDetails() {
   }
   tixNow = right && right.tk || null; autoNow = right && right.id === "a" ? right.save : 0;
   useWel = !!right && right.id === "w";
-  const shipMax = web && how === "d" ? Math.min(member.sn || 0, shipRule.per_order || 1) : 0;
+  // 🎮 a ticket of the island game: a second right beside the website's — one an order, one a day; the best goes on by
+  // itself (a free thing only when picked). The bot takes it off what the website's ticket left of the food and the fee.
+  const gRights = games.filter(x => !tkWhy(x)).map(x => ({ id: x.c, tk: x, ship: x.k === "s", save: x.k === "s" ? Math.min(normalFee, x.a) : x.k === "g" ? (prices[gFreeKey(x)] || 1) : tixFood(x, total),
+    text: x.k === "g" ? S.give.free(tr(names[gFreeKey(x)]) || tixFreeName(x, true)) : tixText(x) }));
+  const gUsable = gRights.filter(r => !r.ship || speed === "normal");
+  const gRight = useGame === "-" ? null : gUsable.find(r => r.id === useGame) || gUsable.filter(r => r.tk.k !== "g").sort((a, b) => b.save - a.save)[0] || null;
+  gNow = gRight && gRight.tk || null;
+  const shipMax = web && !webDay && how === "d" ? Math.min(member.sn || 0, shipRule.per_order || 1, 1) : 0;   // one ticket of the website an order (owner, 2026-12-03)
   if (useShip > shipMax) useShip = shipMax;
   const cutOf = x => p.known && p.fees[x] != null ? ticketCut(p.fees[x], x) : 0, shipCut = cutOf(speed);   // what the tickets in use take off each speed's fee
   // the two ways it can ride out: each a card with its tag, what it means, and its price for this pin (the old price struck out under a ticket)
@@ -2668,7 +2700,8 @@ function drawDetails() {
   const choices = rights.filter(r => r.id !== "a").length + (canDisc ? 1 : 0) + (shipMax ? 1 : 0);   // things the member can pick between
   const waiting = mine.length - rights.filter(r => r.tk).length;   // tickets that do not fit this order yet
   if (!choices) tixOpen = false;
-  $("tixNowText").textContent = right ? "✓ " + shows(right) : points ? "✓ " + S.tixPoints : rights.length ? S.tixNone : waiting > 0 && how ? S.tixWaitOnly(waiting) : "";
+  const hadWeb = webDay && (allT.some(x => !x.gm) || member.d || member.sn || member.sw);   // tickets of the website waiting for tomorrow
+  $("tixNowText").textContent = right ? "✓ " + shows(right) : points ? "✓ " + S.tixPoints : rights.length ? S.tixNone : waiting > 0 && how ? S.tixWaitOnly(waiting) : hadWeb ? S.webDay : "";
   $("tixNowGo").textContent = choices ? (tixOpen ? S.tixShut : S.tixChange) : "";
   $("tixRow").disabled = !choices; $("tixRow").setAttribute("aria-expanded", tixOpen ? "true" : "false");
   const fr = $("tixFree"); fr.textContent = "";   // something free: which one
@@ -2681,8 +2714,8 @@ function drawDetails() {
     for (const r of rights) pick(shows(r), !!right && right.id === r.id, () => { useTix = r.id; tixPick = ""; useDisc = false; useShip = 0; if (r.ship) speed = "normal"; tixOpen = false; drawDetails(); });
     if (rights.some(r => r.id !== "a")) pick(S.tixNone, !points && useTix === "-", () => { useTix = "-"; useDisc = false; useShip = 0; tixOpen = false; drawDetails(); });
     if (canDisc || shipMax) tb.append(el("p", "onote", S.tixPointsHead));
-    if (canDisc) pick(useDisc ? t().tixDiscOn(member.d) : t().tixDisc(member.d), useDisc, () => { useDisc = !useDisc; drawDetails(); });
-    if (shipMax) pick(useShip ? t().tixShipOn(useShip, money(useShip * (member.sa || 0)), shipMax) : t().tixShip(member.sn, money(member.sa || 0)), useShip > 0, () => { useShip = (useShip + 1) % (shipMax + 1); drawDetails(); });
+    if (canDisc) pick(useDisc ? t().tixDiscOn(member.d) : t().tixDisc(member.d), useDisc, () => { useDisc = !useDisc; if (useDisc) useShip = 0; drawDetails(); });   // one of the two
+    if (shipMax) pick(useShip ? t().tixShipOn(useShip, money(useShip * (member.sa || 0)), shipMax) : t().tixShip(member.sn, money(member.sa || 0)), useShip > 0, () => { useShip = (useShip + 1) % (shipMax + 1); if (useShip) useDisc = false; drawDetails(); });
     if (hasWel && !canWel) tb.append(el("p", "onote", t().tixWelMin(money(member.swa || 0), money(welMin))));
     if (waiting > 0) tb.append(el("p", "onote", S.tixWait(waiting)));
   }
@@ -2690,13 +2723,35 @@ function drawDetails() {
   const best = usable.filter(r => !(r.tk && r.tk.k === "g")).reduce((m, r) => Math.max(m, r.save), 0);
   const said = points || !right ? "" : useTix && right.id === useTix && !(right.tk && right.tk.k === "g") && best > right.save ? S.tixBetter   // the member's own pick takes less off than another would
     : !useTix && rights.filter(r => r.id !== "a").length > 1 ? S.tixAuto : "";   // several to pick from, and the page picked: say so
-  $("tixHint").textContent = said; $("tixHint").classList.toggle("hide", !said);
+  const said2 = hadWeb && $("tixNowText").textContent !== S.webDay ? S.webDay : said;   // the automatic money off is on, while the tickets wait for tomorrow
+  $("tixHint").textContent = said2; $("tixHint").classList.toggle("hide", !said2);
   $("tixLabel").textContent = S.tixHead; $("tixBox").classList.toggle("hide", !web || !$("tixNowText").textContent);
+  // 🎮 the game's ticket on the order (worked out above, before the fees): its row; "change" opens the list
+  const gWait = games.length - gRights.length, gb = $("gtBtns"); gb.textContent = "";
+  if (!gRights.length) gOpen = false;
+  $("gtLabel").textContent = S.gtHead;
+  $("gtNowText").textContent = gRight ? "✓ " + shows(gRight) : gRights.length ? S.gtNone : gameDay && allT.some(x => x.gm) ? S.gtDay : gWait > 0 && how ? S.tixWaitOnly(gWait) : "";
+  $("gtNowGo").textContent = gRights.length ? (gOpen ? S.tixShut : S.tixChange) : "";
+  $("gtRow").disabled = !gRights.length; $("gtRow").setAttribute("aria-expanded", gOpen ? "true" : "false");
+  const gf = $("gtFree"); gf.textContent = "";   // something free: which one
+  if (gNow && gNow.k === "g" && tixItems(gNow).length > 1) for (const k of tixItems(gNow)) {
+    const c = el("button", "choice" + (gFreeKey(gNow) === k ? " on" : ""), tr(names[k])); c.onclick = () => { gPick = k; drawDetails(); }; gf.append(c);
+  }
+  gf.classList.toggle("hide", !gf.children.length);
+  if (gOpen) {
+    const pick = (label, on, fn) => { const c = el("button", "choice" + (on ? " on" : ""), label); c.setAttribute("aria-pressed", on ? "true" : "false"); c.onclick = fn; gb.append(c); };
+    for (const r of gRights) pick(shows(r), !!gRight && gRight.id === r.id, () => { useGame = r.id; gPick = ""; if (r.ship) speed = "normal"; gOpen = false; drawDetails(); });
+    pick(S.gtNone, useGame === "-", () => { useGame = "-"; gOpen = false; drawDetails(); });
+  }
+  gb.classList.toggle("hide", !gOpen);
+  $("gtHint").textContent = gRights.length ? S.gtRule : ""; $("gtHint").classList.toggle("hide", !$("gtHint").textContent);
+  $("gtBox").classList.toggle("hide", !web || !$("gtNowText").textContent);
   if (how === "d" && useShip && !p.known) $("feeValue").textContent += " " + t().feeTix(money(useShip * (member.sa || 0)));   // a fee the shop still has to tell: what the tickets will take off it
   const disc = tixNow ? tixFood(tixNow, total) : Math.min(member.d || 0, total) * (web && !useDisc ? 0 : 1);
-  $("discRow").classList.toggle("hide", !disc);
-  $("discValue").textContent = "-" + money(disc);
-  const grand = total + p.ship - shipCut + p.night - disc;   // what the customer pays (delivery in it when the rules price it)
+  const gdisc = gNow && gNow.k !== "s" && gNow.k !== "g" ? Math.max(0, Math.min(tixFood(gNow, total), total - disc)) : 0;   // 🎮 what the website's ticket left of the food is all the game's can take off
+  $("discRow").classList.toggle("hide", !(disc + gdisc));
+  $("discValue").textContent = "-" + money(disc + gdisc);
+  const grand = total + p.ship - shipCut + p.night - disc - gdisc;   // what the customer pays (delivery in it when the rules price it)
   $("dTotal").textContent = money(grand) + (p.later || ask ? " + " + t().fee : "");   // the fee is still to be told: "฿100 + ค่าส่ง" (the send button repeats this total)
   // Cash on the website: at the shop's counter (pick up, eat in), or to the rider under the shop's conditions
   // (options.cash_delivery: a normal delivery near enough, a bill small enough, before the late rate). Outside them the
@@ -3029,7 +3084,9 @@ async function sendAuto() {
   if (useDisc) member.d = 0;   // the tickets used on this order are spent (the bot's note confirms it a moment later)
   if (how === "d" && useShip) member.sn = Math.max(0, (member.sn || 0) - useShip);
   if (how === "d" && useWel) member.sw = 0;
-  useDisc = false; useShip = 0; useWel = false; cashNote = null; speed = "normal"; useTix = ""; tixPick = ""; tixNow = null;
+  { const td = bkkDay(Date.now()), was = (member.tu || [])[0] === td ? member.tu : [td, 0, 0];   // one of each kind a day: this order's tickets count (the bot's note confirms it a moment later)
+    member.tu = [td, was[1] || (useDisc || useShip || useWel || tixNow ? 1 : 0), was[2] || (gNow ? 1 : 0)]; member.tuAt = Date.now(); }
+  useDisc = false; useShip = 0; useWel = false; cashNote = null; speed = "normal"; useTix = ""; tixPick = ""; tixNow = null; useGame = ""; gPick = ""; gNow = null;
   member.r = cartSorted();   // "order the same as last time" on the home page (a dish before what was added to it)
   if (acct && acct.auto) { delete acct.auto; LS.set("ws_acct", acct); member.n = member.n || acct.n; }   // kept only once the order went
   myOrders.unshift({ k: lastK, ts: Date.now(), sum: foodTotal(), m: how, v: pre ? pre_v : null, c: member.r, ...(pre && pre_r === "ok" ? { sr: { r: "ok", a: 0 } } : {}) }); myOrders = myOrders.slice(0, 10); LS.set("ws_orders", myOrders);
@@ -3078,13 +3135,15 @@ function orderText() {
     const wel = how === "d" && useWel && p.known && speed === "normal" && !!welRule;   // the new member's ticket is on this order
     const disc = useDisc ? Math.min(member.d || 0, total) : 0, tix = how === "d" && !wel ? useShip : 0, tixOff = tix * (member.sa || 0);
     const tkc = tixNow, tkOff = tkc ? tixFood(tkc, total) : 0;   // the activities page's ticket on this order (drawDetails set it): baht off the food
-    const cut = p.known && (wel || tix || autoNow || (tkc && tkc.k === "s")) ? ticketCut(p.ship, speed) : 0;
+    const gk = gNow, gOff = gk && gk.k !== "s" && gk.k !== "g" ? Math.max(0, Math.min(tixFood(gk, total), total - disc - tkOff)) : 0;   // 🎮 the game's ticket: from what the website's left of the food
+    const cut = p.known && (wel || tix || autoNow || (tkc && tkc.k === "s") || (gk && gk.k === "s")) ? ticketCut(p.ship, speed) : 0;
     if (disc) L.push(`🎟 ใช้ตั๋วส่วนลด (แลกแต้ม) -${money(disc)}`);
     if (wel) L.push(`🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง -${money(cut)}`);
     if (tix) L.push(`🎟 ใช้ตั๋วส่วนลดค่าส่ง ${tix} ใบ (ลดค่าส่งสูงสุด ${money(tixOff)})`);
     if (autoNow && cut && !tkc && !wel) L.push(`🏷 ส่วนลดค่าส่งอัตโนมัติ -${money(cut)}`);
     if (tkc) L.push(tkc.k === "g" ? `🎁 ใช้ตั๋วกิจกรรม: ฟรี ${tixFreeName(tkc)}` : tkc.k === "s" ? `🎟 ใช้ตั๋วกิจกรรม ลดค่าส่ง -${money(cut)}` : `🎟 ใช้ตั๋วกิจกรรม ${tixText(tkc)} -${money(tkOff)}`);
-    L.push(`💵 ยอดรวม ${money(total + p.ship - cut + p.night - disc - tkOff)}${plus}`);
+    if (gk) L.push(gk.k === "g" ? `🎮 ใช้ตั๋วจากเกม: ฟรี ${tr(names[gFreeKey(gk)]) || tixFreeName(gk, true)}` : gk.k === "s" ? "🎮 ใช้ตั๋วจากเกม ลดค่าส่ง" : `🎮 ใช้ตั๋วจากเกม ${tixText(gk)} -${money(gOff)}`);
+    L.push(`💵 ยอดรวม ${money(total + p.ship - cut + p.night - disc - tkOff - gOff)}${plus}`);
     L.push(cash ? (how === "d" ? "💵 ชำระ: เงินสดกับคนส่ง" + (cashNote ? ` — ทอนจากแบงก์ ${money(cashNote)}` : cashNote === 0 ? " — จ่ายพอดี" : "") : "💵 ชำระ: เงินสดที่ร้าน") : "💳 ชำระ: โอนก่อน — รอร้านยืนยันและส่ง QR");
     if (note) L.push("📝 " + note);
     if (keep !== "th") L.push("🌐 ลูกค้าใช้ภาษา: " + keep.toUpperCase());
@@ -3101,6 +3160,7 @@ function orderText() {
     if (tix) code.us = tix;                   // use this many delivery tickets on this order
     if (wel) code.uw = 1;                     // use the new member's ticket on this order
     if (tkc) { code.ut = tkc.c; if (tkc.k === "g" && tixFreeKey(tkc)) code.uo = tixFreeKey(tkc); }   // use this ticket of the activities page (and which of its free things)
+    if (gk) { code.ug = gk.c; if (gk.k === "g" && gFreeKey(gk)) code.go = gFreeKey(gk); }   // 🎮 … and this ticket of the island game beside it
     if (cash && how === "d" && cashNote != null) code.ch = cashNote;   // cash to the rider: 0 = the exact sum, else the note to bring change for
     code.dv = devId();                        // this browser's own id (a new member's ticket is given once per device)
     if (how === "d" && p.known && speed === "express") code.sp = "x";   // rides out express (the bot prices it again itself)
@@ -3434,6 +3494,7 @@ async function pollOrders() {
       // tickets: a discount (da, until dx), delivery tickets (sn of them, each up to sa baht, the first runs out on sx), the new member's ticket (sw, until swx), shop rewards to collect (v)
       member.d = u.da || 0; member.dx = u.dx || ""; member.sn = u.sn || 0; member.sa = u.sa || 0; member.sx = u.sx || ""; member.sw = u.sw || 0; member.swa = u.swa || 0; member.swx = u.swx || ""; member.wv = Array.isArray(u.v) ? u.v : [];
       member.u = u.u || {}; member.uf = Array.isArray(u.uf) ? u.uf : [];   // rewards that cannot be redeemed right now: until which day / holding the most allowed
+      member.tu = Array.isArray(u.tu) ? u.tu : Date.now() - (member.tuAt || 0) < 600e3 ? member.tu : [];   // [day, a website ticket went on an order, a game ticket did] (an order just sent counts until the bot's note has it)
       member.ak = u.ak || ""; loadAlc(alcWant());   // the alcohol menu: on the cards of members the shop allows, or at a table
       if (mine) {
         redeemNote = u.rr.ok ? t().rdOk(u.rr.c || "") : u.rr.e === "lim" && u.rr.n ? t().rdLim(u.rr.n) : (t().rdErr[u.rr.e] || t().rdFail);
@@ -3505,7 +3566,7 @@ async function redeemWeb(r) {
 }
 function logout() {   // this phone forgets the member; the points stay with the phone number at the shop
   acct = null; LS.set("ws_acct", null); try { localStorage.removeItem("ws_card"); } catch (e) {}
-  Object.assign(member, { n: "", p: 0, s: 0, x: "", d: 0, dx: "", sn: 0, sa: 0, sx: "", sw: 0, swa: 0, swx: "", wv: [], u: {}, uf: [], ak: "" });
+  Object.assign(member, { n: "", p: 0, s: 0, x: "", d: 0, dx: "", sn: 0, sa: 0, sx: "", sw: 0, swa: 0, swx: "", wv: [], u: {}, uf: [], ak: "", tu: [], tuAt: 0 });
   loadAlc(alcWant());   // the alcohol menu stays only at a table
   myPoints = 0; useDisc = false; useShip = 0; useWel = false; redeemNote = "";
   act = {}; LS.set("ws_act", null); actMsg = {}; useTix = ""; tixNow = null; actPriv = []; privKey = "";   // the activities page forgets the member too
@@ -3754,6 +3815,7 @@ let actLive = { off: [], vip: [], x: {} };   // what the owner switched: ids off
 let actWait = null, actMsg = {};             // a claim on its way { ts, what }; what each part says about its last claim: what → [words, "ok" | "bad" | ""]
 let actMode = "all", actFrom = "home";       // what the page shows: "all", "vip" (the VVIP events), "wallet" (the tickets); and where "back" leads
 let useTix = "", tixPick = "", tixNow = null;   // checkout: the activity ticket chosen (its code), which of its free things, and the ticket as it applies to the order drawn last
+let useGame = "", gPick = "", gNow = null, gOpen = false;   // … and the island game's ticket ("" = the best by itself, "-" = none), its free thing, the one on the order, its list open
 let ciSel = 0;                               // the board: the day whose details are shown (0 = the day in play)
 let autoNow = 0, tixOpen = false;            // checkout: the automatic money off a normal delivery as it applies to the order drawn last; the list of rights is open
 let joinBack = false;                        // "sign up to check in" was pressed on the board: once signed up, the visitor comes back to it
@@ -3867,10 +3929,11 @@ function giveCond(g, e) {   // its terms: the smallest food sum, and how long it
 const giveTok = g => g.type === "discount" ? money(g.amount || 0) : g.type === "percent" ? (g.pct || 0) + "%" : g.type === "shipoff" ? "−" + money(g.amount || 0) : AT().tok.free;
 
 // the member's tickets from this page (the note's rows: code, kind, baht, percent, smallest food sum, runs out, where from)
-const tixOf = x => ({ c: x[0], k: x[1], a: x[2] || 0, q: x[3] || 0, m: x[4] || 0, x: x[5] || 0, r: String(x[6] || "") });
+const tixOf = x => ({ c: x[0], k: x[1], a: x[2] || 0, q: x[3] || 0, m: x[4] || 0, x: x[5] || 0, r: String(x[6] || ""), gm: /^gm:/.test(String(x[6] || "")), e: x[7] && typeof x[7] === "object" ? x[7] : null });   // gm: a ticket of the island game (e: a free one's things and name)
 const tixList = () => actCfg() ? (act.tx || []).map(tixOf).filter(x => !x.x || x.x * 1000 > Date.now()) : [];
 const actHolders = () => { const C = actCfg() || {}; return (C.events || []).concat(actPriv, C.extras || []); };
 function tixGive(x) {   // the menu's own entry the ticket came from ("ci3.0" = day 3's first thing, "ev:happy.0"), while it is still there
+  if (x.gm) return x.e ? { type: "free", items: Array.isArray(x.e.i) ? x.e.i : [], label: x.e.l || "" } : null;   // 🎮 the game's ticket brings its own (a free one)
   const m = /^(?:ci(\d+)|ev:([a-z0-9]+))\.(\d+)$/.exec(x.r);
   if (!m) return null;
   const holder = m[1] ? ((((actCfg() || {}).checkin || {}).days) || [])[m[1] - 1] : actHolders().find(e => e.id === m[2]);
@@ -3878,16 +3941,17 @@ function tixGive(x) {   // the menu's own entry the ticket came from ("ci3.0" = 
 }
 const tixItems = x => ((tixGive(x) || {}).items || []).filter(k => prices[k] != null);   // a free ticket's things that are on the menu now
 const tixFreeKey = x => { const it = tixItems(x); return it.includes(tixPick) ? tixPick : it[0] || ""; };
+const gFreeKey = x => { const it = tixItems(x); return it.includes(gPick) ? gPick : it[0] || ""; };   // 🎮 the game's free ticket: the thing picked
 function tixFreeName(x, all) {   // all: everything it can be ("herbal drink or fried egg"); else the one chosen
   const g = tixGive(x) || {}, it = tixItems(x);
   return all || !it.length ? (tr(g.label) || it.map(k => tr(names[k])).join(AT().or) || AT().tok.free) : tr(names[tixFreeKey(x)]);
 }
 function tixText(x) {
   const S = AT().give, g = tixGive(x), own = g && g.type !== "free" && tr(g.label);
-  if (x.k === "g") return S.free(tixFreeName(x, true));
+  if (x.k === "g") return x.gm && x.e && tr(x.e.l) ? tr(x.e.l) : S.free(tixFreeName(x, true));   // 🎮 the game's free ticket has its own name ("1 free herbal tea")
   return own || (x.k === "f" ? S.discount(money(x.a)) : x.k === "p" ? S.percent(x.q, money(x.a)) : S.shipoff(money(x.a)));
 }
-function tixSrc(x) { const d = /^ci(\d+)\./.exec(x.r), e = /^ev:([a-z0-9]+)\./.exec(x.r), ev = e && actHolders().find(v => v.id === e[1]); return d ? AT().ciTitle + " · " + AT().day(d[1]) : ev ? tr(ev.title) : /^re\./.test(x.r) ? AT().srcReorder : /^pc:/.test(x.r) ? AT().srcCode : ""; }
+function tixSrc(x) { const d = /^ci(\d+)\./.exec(x.r), e = /^ev:([a-z0-9]+)\./.exec(x.r), ev = e && actHolders().find(v => v.id === e[1]); return d ? AT().ciTitle + " · " + AT().day(d[1]) : ev ? tr(ev.title) : /^re\./.test(x.r) ? AT().srcReorder : /^pc:/.test(x.r) ? AT().srcCode : x.gm ? AT().srcGame : ""; }
 const tixCats = x => (tixGive(x) || {}).cats || [];   // a ticket for part of the menu: the categories it counts
 const tixScope = (x, total) => { const cs = tixCats(x); return cs.length ? Object.keys(cart).reduce((n, k) => n + (cs.includes(catOfItem[baseKey(k).split("~")[0]]) ? cart[k] * priceOf(k) : 0), 0) : total; };   // the food its money can come off
 const tixFood = (x, total) => { const s = tixScope(x, total); return x.k === "f" ? Math.min(x.a, s) : x.k === "p" ? Math.min(x.a || 1e9, Math.floor(s * x.q / 100)) : 0; };   // baht off the food (the bot rounds a percent down too)
@@ -3999,7 +4063,8 @@ function openAct(mode, from) { if (!actCfg()) return; actMode = mode || "all"; a
 const goOrder = () => { if (Object.keys(cart).length) openDetails(true); else { const tab = document.querySelector('#tabbar [data-tab="menu"]'); if (tab) tab.click(); } };
 function useTicket(code) {   // "use this ticket": it is the order's right from now on; with an empty cart the menu comes first, and a word says the ticket is picked
   const x = tixList().find(v => v.c === code), empty = !Object.keys(cart).length;
-  useTix = code; tixPick = ""; useDisc = false; useShip = 0; goOrder();
+  if (x && x.gm) { useGame = code; gPick = ""; } else { useTix = code; tixPick = ""; useDisc = false; useShip = 0; }   // 🎮 a game ticket goes in its own slot
+  goOrder();
   if (x && empty) toast(AT().picked(tixText(x)));
 }
 
@@ -4181,6 +4246,7 @@ function renderActHome() {
 }
 $("actBack").onclick = () => show(actFrom === "card" ? "card" : "home");
 $("tixRow").onclick = () => { tixOpen = !tixOpen; drawDetails(); };
+$("gtRow").onclick = () => { gOpen = !gOpen; drawDetails(); };
 $("pcGo").onclick = () => {   // a promo code: the shop answers with its ticket (or why not) on the member's note
   const code = $("pcIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!code) { actMsg.pc = [AT().codeNeed, "bad"]; renderAct(); return; }
@@ -4220,6 +4286,10 @@ function loadMenu(now) {
     loadAlc(alcWant());   // opened from a table's QR: the alcohol menu too
     if (menuGo) { menuGo = false; $("openMenu").click(); }
     if (scanGot && actCfg()) openAct("all", "home");   // opened by an event's QR (the phone's own camera): straight to the event
+    if (gcAsk && actCfg()) {   // 🎮 came from the game with a ticket's code: My tickets, the code typed in (a guest signs in first; the box keeps it)
+      $("pcIn").value = gcAsk; gcAsk = ""; openAct("wallet", "home");
+      toast(acct && acct.mk ? AT().gtPrefill : AT().gtJoin);
+    }
     if (!inTelegram) {   // the website opens on its own home page (no "enter the shop" screen); the member's name comes back
       if (acct) member.n = member.n || acct.n;
       pollOrders();
