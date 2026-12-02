@@ -913,7 +913,7 @@
   .feat .ic .ico-l, .group .ico .ico-l { width: 24px; height: 24px; vertical-align: middle; }
 
   /* ---- home: four real dishes that open their part of the menu (replaces the icon cards) ---- */
-  #feats .feat { position: relative; display: block; padding: 0; border: 0; overflow: hidden; aspect-ratio: 1 / 1; border-radius: var(--r); background: #e9e3d8; box-shadow: none; cursor: pointer; text-align: left; transition: transform .2s ease; }
+  #feats .feat { position: relative; display: block; padding: 0; border: 0; overflow: hidden; aspect-ratio: 1 / 1; border-radius: var(--r); background: #2b241e; box-shadow: none; cursor: pointer; text-align: left; transition: transform .2s ease; }
   #feats .feat img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
   #feats .feat::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgba(20, 16, 12, .86), rgba(20, 16, 12, .6) 45%, rgba(20, 16, 12, 0)); }
   #feats .feat b { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.25; }
@@ -994,6 +994,7 @@
   .pickrun .pick img { transition: transform .35s ease; }
   @media (hover: hover) { .pickrun .pick:hover { transform: translateY(-2px); } .pickrun .pick:hover img { transform: scale(1.03); } }
   .pickrun .pick b { white-space: normal; }
+  .pickrun .pick .pprice { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; opacity: .92; }
   @media (min-width: 900px) {
     #pickBox .picks { margin: 0; padding: 0 0 4px; overflow: visible; }
     .pickrun { width: auto; display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -1005,9 +1006,8 @@
     #pickBox .picks { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 16px 4px; scroll-padding-inline: 16px; }
     .pickrun .pick:first-child { width: 320px; aspect-ratio: auto; height: 180px; }
   }
-  /* the four category photos: a dark ground so the white names read while a photo loads;
+  /* the four category photos (a dark ground under them, set above, so the white names read while a photo loads):
      from tablet width one big (Thai food), two small, one wide — not four copies of one tile */
-  #feats .feat { background: #2b241e; }
   @media (min-width: 600px) {
     #feats { grid-template-columns: repeat(4, 1fr); }
     #feats .feat:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
@@ -1043,7 +1043,7 @@
   /* build 61 (design review): the most-pressed controls are a full finger tall (44px) */
   .stepper button { width: 44px; height: 44px; }   /* "+ เพิ่ม" keeps its own width (.stepper .add) */
   .modchips button { min-height: 44px; }
-  .details .back, .cardview .back { min-height: 44px; }
+  .details .back, .cardview .back, .title .nav { min-height: 44px; }
   .tiernote .outlink, .empty .outlink { display: inline-block; padding: 13px 0; }
   #acctLine { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }   /* "signed in as …" and the way out: side by side, or the link on a line of its own (no dot left hanging at the end of a line) */
   .hello .hp { white-space: nowrap; }
@@ -1855,7 +1855,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 114;
+const BUILD = 115;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2038,10 +2038,12 @@ function sheetX(panel, close) {   // the ✕ in the top corner of a sheet; Esc c
   panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); if (h) panel.setAttribute("aria-label", h.textContent);
   setTimeout(() => { if (document.contains(x)) x.focus({ preventScroll: true }); }, 60);
 }
-function catCount(cat) {   // under a category tile: "12 รายการ"; a category of one dish shows its price instead ("฿150")
-  if (cat.items.length !== 1) return t().nItems(cat.items.length);
-  const it = cat.items[0], prices = (it.options && it.options.length) ? it.options.map(o => o.price) : [it.price], low = Math.min(...prices);
+function priceFrom(it) {   // a dish's price: "฿100", or "฿100+" when one of its choices costs more
+  const prices = (it.options && it.options.length) ? it.options.map(o => o.price) : [it.price], low = Math.min(...prices);
   return money(low) + (Math.max(...prices) > low ? "+" : "");
+}
+function catCount(cat) {   // under a category tile: "12 รายการ"; a category of one dish shows its price instead ("฿150")
+  return cat.items.length !== 1 ? t().nItems(cat.items.length) : priceFrom(cat.items[0]);
 }
 // A dish's tags: what the catalog says ("spicy"; vegan / veg / gf once the kitchen has confirmed them), and "no-meat option"
 // where one of its choices is vegetable, tofu or mushroom (the choices' own ids: v, t, m).
@@ -2188,7 +2190,7 @@ function renderHome() {
   const feats = $("feats"); feats.textContent = "";
   for (const [img, title, catId] of t().feats) {   // a real dish from the menu; a tap opens that part of the menu
     if (!menu.categories.some(c => c.id === catId)) continue;
-    const c = el("button", "feat"), im = el("img"); im.src = img; im.alt = ""; im.loading = "lazy";
+    const c = el("button", "feat"), im = el("img"); im.src = img; im.alt = "";   // not lazy: they sit just under the first screen
     c.append(im, el("b", "", title)); c.onclick = () => goCat(catId); feats.append(c);
   }
   const steps = $("steps"); steps.textContent = "";
@@ -2458,11 +2460,9 @@ function renderMenu() {
       const tile = el("button", "tile");
       if (it.img) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = it.img; tile.append(im); }
       else tile.append(el("span", "emo", cut > 0 ? label.slice(0, cut) : "🍽"));
-      const prices = (it.options && it.options.length) ? it.options.map(o => o.price) : [it.price];
-      const low = Math.min(...prices);
       const badge = el("span", "badge"); badge.dataset.item = it.id;
       const chips = tagChips(it);   // under the name; the price stays at the card's foot, so prices line up across a row
-      tile.append(document.createTextNode(tr(it.name)), ...(chips ? [chips] : []), el("span", "price", money(low) + (Math.max(...prices) > low ? "+" : "")), badge);
+      tile.append(document.createTextNode(tr(it.name)), ...(chips ? [chips] : []), el("span", "price", priceFrom(it)), badge);
       tile.onclick = () => openItem(it, cat);
       tiles.append(tile);
     }
@@ -3654,7 +3654,8 @@ function drawSite() {   // the home page's "normal website" parts: popular picks
   const run = el("div", "pickrun");
   for (const [it] of chosen) {   // one still row: swipe sideways on a phone, all in view on a computer
     const b = el("button", "pick"), im = document.createElement("img"); im.alt = tr(it.name); im.src = it.img;
-    b.append(im, el("b", "", tr(it.name)));
+    const name = el("b", "", tr(it.name)); name.append(el("span", "pprice", priceFrom(it)));   // the price under the name (design review 2026-12-03)
+    b.append(im, name);
     b.onclick = () => openStory(it);
     run.append(b);
   }
@@ -4162,7 +4163,7 @@ function renderActHome() {
   }
   for (const e of actEvents()) {
     const w = evWindow(e, now), name = ((e.icon || "") + " " + tr(e.title)).trim(), had = evClaimed(e, w);
-    if (e.soon) rows.push({ title: name, sub: tr(e.soon), rank: 4e15, ev: e.id, vip: e.vipOnly });
+    if (e.soon) rows.push({ title: name, sub: S.soonTitle + " · " + tr(e.soon), rank: 4e15, ev: e.id, vip: e.vipOnly });   // not begun yet: "เร็ว ๆ นี้"
     else if (w.live) rows.push({ title: name, sub: had ? S.claimed : S.liveNow(clock(w.to)), live: !had, rank: had ? 2e15 : 1, ev: e.id, vip: e.vipOnly, go: had ? "" : S.goClaim });
     else if (w.next) rows.push({ title: name, sub: S.opens(nextText(w.next)), rank: w.next, ev: e.id, vip: e.vipOnly });
   }
