@@ -778,6 +778,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true" translate="no"><div class="bootIn"><div class="bootLogo">🏝️</div><b>WOODSTOCK · Koh Phangan</b><i></i></div></div>
+<style>#boot{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#2f86c8;color:#fff;font:700 17px system-ui,-apple-system,sans-serif;text-align:center}#boot .bootIn{display:flex;flex-direction:column;gap:14px;align-items:center}#boot .bootLogo{font-size:60px;line-height:1}#boot i{width:34px;height:34px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:bootSpin .9s linear infinite;will-change:transform}@keyframes bootSpin{to{transform:rotate(360deg)}}</style>
 <canvas id="game"></canvas>
 <div id="lowHp" aria-hidden="true"></div>
 
@@ -1503,7 +1505,28 @@ const ISLAND_CTRL = [
 ];
 const ISLAND_POLY = catmull(ISLAND_CTRL, true, 1);   // แผนที่รุ่น 4: ชายฝั่งจาก OpenStreetMap (จุดถี่อยู่แล้ว ไม่ต้องเพิ่มจุด)
 const pointInIsland = (x, y) => x > 2224 && x < 7552 && y > 1164 && y < 7385 && pointInPoly(x, y, ISLAND_POLY);
-const coastDist = (x, y) => distToLine(x, y, ISLAND_POLY, true);
+// ⚡ ระยะถึงเส้นยาว ๆ (ชายฝั่ง ลำธาร ถนน): ผลลัพธ์เท่า distToLine ทุกหลัก แต่ไม่ต้องไล่ทุกช่วงของเส้น
+// แบ่งเส้นเป็นท่อนละ 12 ช่วง จำกรอบของแต่ละท่อน · ท่อนที่กรอบอยู่ไกลกว่าค่าที่ดีที่สุดตอนนั้นชัดเจน = ข้าม (ทุกช่วงในท่อนไกลกว่ากรอบอยู่แล้ว)
+function lineIndex(pts, closed) {
+  const n = pts.length, segs = closed ? n : n - 1, c = [];
+  for (let a = 0; a < segs; a += 12) {
+    const e = Math.min(segs, a + 12); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = a; i <= e; i++) { const p = pts[i % n]; if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+    c.push(a, e, x0, y0, x1, y1);
+  }
+  return { pts, n, c };
+}
+function lineDist(x, y, L, limit) {   // ระยะใกล้สุดถึงเส้น L · limit = ค่าที่มีอยู่แล้ว (ท่อนที่ไกลกว่านี้ไม่ต้องดู) · ไม่มีท่อนไหนใกล้กว่า = Infinity
+  const pts = L.pts, n = L.n, c = L.c; let best = Infinity, lim = limit;
+  for (let k = 0; k < c.length; k += 6) {
+    const dx = x < c[k + 2] ? c[k + 2] - x : x > c[k + 4] ? x - c[k + 4] : 0, dy = y < c[k + 3] ? c[k + 3] - y : y > c[k + 5] ? y - c[k + 5] : 0;
+    if (dx * dx + dy * dy > lim * lim * 1.000001 + 0.000001) continue;   // เผื่อไว้เล็กน้อย: ข้ามเฉพาะท่อนที่ไกลกว่าแน่ ๆ
+    for (let i = c[k]; i < c[k + 1]; i++) { const a = pts[i], b = pts[(i + 1) % n], v = distSeg(x, y, a[0], a[1], b[0], b[1]); if (v < best) { best = v; if (v < lim) lim = v; } }
+  }
+  return best;
+}
+const ISLAND_IX = lineIndex(ISLAND_POLY, true);
+const coastDist = (x, y) => lineDist(x, y, ISLAND_IX, Infinity);
 
 // ---------- ลำธาร + สะพาน (กั้นทางขึ้นเหนือ) ----------
 const RIVER_CTRL = [
@@ -1512,7 +1535,8 @@ const RIVER_CTRL = [
   [7455, 3419], [7794, 3381]];
 const RIVER_POLY = catmull(RIVER_CTRL, false, 4);
 const RIVER_HALF = 30;
-const riverDist = (x, y) => distToLine(x, y, RIVER_POLY, false);
+const RIVER_IX = lineIndex(RIVER_POLY, false);
+const riverDist = (x, y) => lineDist(x, y, RIVER_IX, Infinity);
 const BRIDGE = { x: 4066, y: 4311, w: 76, h: 112, cx: 4104, cy: 4367 };
 const XBRIDGES = [];   // สะพานข้ามลำธารของถนนเส้นอื่น (คำนวณตอนสร้างพื้น) · ปิดซ่อมจนกว่าจะซ่อมสะพานไม้บทที่ 2
 
@@ -1595,7 +1619,8 @@ function elevAt(x, y) {   // ความสูง (เมตร) ที่จ�
 const elevGrad = (x, y) => [(elevAt(x + 30, y) - elevAt(x - 30, y)) / 60, (elevAt(x, y + 30) - elevAt(x, y - 30)) / 60];   // เมตรต่อหน่วย (0.4 ≈ ชัน 16%)
 const KHAORA = { x: 4905, y: 3120, rx: 760, ry: 640, top: { x: 4905, y: 3056 } };   // ยอดเขาราตามจริง (rx/ry = ขอบเขตเขาราโดยประมาณ ใช้กับป้ายโซน)
 const inKhaoRa = (x, y) => x < CONFIG.WORLD && elevAt(x, y) > 200;   // บนภูเขา (สูงเกิน 200 ม.): ป่าทึบ ลมแรง ของหายากเกิดบ่อย
-const roadDist = (x, y) => { let d = Infinity; for (const r of ROADS) d = Math.min(d, distToLine(x, y, r, false)); for (const r of TRAILS) d = Math.min(d, distToLine(x, y, r, false) + 8); return d; };
+const ROAD_IX = ROADS.map(r => lineIndex(r, false)), TRAIL_IX = TRAILS.map(r => lineIndex(r, false));
+const roadDist = (x, y) => { let d = Infinity; for (const L of ROAD_IX) d = Math.min(d, lineDist(x, y, L, d)); for (const L of TRAIL_IX) d = Math.min(d, lineDist(x, y, L, d) + 8); return d; };
 const ISLAND_PATH = polyPath(ISLAND_POLY, true);
 const RIVER_PATH = polyPath(RIVER_POLY, false);
 const ROAD_PATHS = ROADS.map(r => polyPath(r, false));
@@ -2421,6 +2446,8 @@ const NODES = [];
       if (!isWalkable(x, y, true) || !pointInIsland(x, y)) continue;
       if (NODES.some(nd => Math.abs(x - nd.x) < 150 && Math.abs(y - nd.y) < 150 && Math.hypot(x - nd.x, y - nd.y) < 150)) continue;
       if (BUILDINGS.some(b => x > b.x - 40 && x < b.x + b.w + 40 && y > b.y - 40 && y < b.y + b.h + 80) || busy.some(k => Math.hypot(x - k[0], y - k[1]) < k[2])) continue;
+      let open = false; for (const kind in RULES) if (!NODES.some(nd => nd.kind === kind && Math.hypot(x - nd.x, y - nd.y) < RULES[kind].gap)) { open = true; break; }
+      if (!open) continue;   // ⚡ ทุกชนิดมีจุดเดิมอยู่ใกล้เกินไปแล้ว: ไม่มีอะไรจะเพิ่ม ไม่ต้องวัดระยะถนน — ผลเท่าเดิม
       const rd = roadDist(x, y); if (rd < 40) continue;
       for (const kind in RULES) {
         const R = RULES[kind];
@@ -2523,14 +2550,15 @@ for (const nd of NODES) {
     const jx = rnd(), jy = rnd(), r1 = rnd(), r2 = rnd(), r3 = rnd();
     const ax = tx * 16 + 8 + Math.floor(jx * 5) - 2, ay = ty * 16 + 12 + Math.floor(jy * 3) - 1;
     const x = ax * AP, y = ay * AP;
-    if (!pointInIsland(x, y) || coastDist(x, y) < 120) continue;
-    if (roadDist(x, y) < 62 || riverDist(x, y) < 72) continue;
     const zone = (((tx >> 2) * 73 + (ty >> 2) * 151) ^ 0x5bd1) % 10;
     const el = elevAt(x, y), mtn = el > 200;   // ⛰️ บนภูเขา (สูงเกิน 200 ม.): ป่าทึบขึ้นตามความสูง · ใกล้ยอดเป็นหินกับต้นสน
     let dens = mtn ? 0.42 + 0.26 * Math.min(1, (el - 200) / 280) : zone < 3 ? 0.1 : 0.4;
     for (const t of towns) if (Math.hypot(x - t[0], y - t[1]) < t[2]) dens *= 1 - t[3];
+    if (r1 > dens) continue;   // ⚡ ลูกเต๋าไม่ผ่านอยู่แล้ว (ด้านล่างมีแต่คูณด้วยค่าที่ไม่เกิน 1): ไม่ต้องวัดระยะชายฝั่ง/ถนนให้เสียเวลา — ผลเท่าเดิม
+    if (!pointInIsland(x, y) || coastDist(x, y) < 120) continue;
+    const rd = roadDist(x, y);
+    if (rd < 62 || riverDist(x, y) < 72) continue;
     if (!mtn) {   // แผนที่รุ่น 4: ป่ารกน้อยลง — ริมถนน/ทางเดินโล่งขึ้นมาก ค่อย ๆ หนาขึ้นเมื่อห่างทาง · ชานหมู่บ้านบางลง
-      const rd = roadDist(x, y);
       if (rd < 300) dens *= 0.3 + 0.7 * (rd - 62) / 238;
       for (const t of towns) { const d = Math.hypot(x - t[0], y - t[1]); if (d >= t[2] && d < t[2] * 1.7) dens *= 0.45 + 0.55 * (d - t[2]) / (t[2] * 0.7); }
       dens *= 0.85;
@@ -6880,19 +6908,35 @@ function paintTerrainInto(cvs, ter, W, H, piers, ox, oy) {
   };
   // เขารา: ระดับความสูงเป็นวง (ยิ่งใกล้ยอดยิ่งสูง) วาดเส้นชั้นความสูงตรงรอยต่อของแต่ละวง
   // แผนที่รุ่น 4: ความสูงจริง → เส้นชั้นความสูงทุก 80 ม. บนลานหิน (ทุก 100 ม. แบบจาง ๆ บนป่า) + แสงเงาตามความชัน (แดดจากทิศตะวันตกเฉียงเหนือ)
-  const ev = (x, y) => elevAt((x + ox + 0.5) * AP, (y + oy + 0.5) * AP);
-  const shade = (x, y) => { const wx = (x + ox + 0.5) * AP, wy = (y + oy + 0.5) * AP, gx = (elevAt(wx + 15, wy) - elevAt(wx - 15, wy)) / 30, gy = (elevAt(wx, wy + 15) - elevAt(wx, wy - 15)) / 30;
-    return Math.max(0.76, Math.min(1.14, 1 + 0.3 * (gx + gy))); };
+  // ⚡ ความสูงของแต่ละช่องคิดครั้งเดียวแล้วจำไว้ 11 แถวล่าสุด (เดิมช่องบนบกหนึ่งช่องคิดซ้ำถึง 7 ครั้ง: ตัวเอง + เส้นชั้นความสูง + แสงเงา) — ค่าเท่าเดิมทุกหลัก
+  // แสงเงาใช้จุดห่าง 15 หน่วย = SH ช่องพอดี (AP หาร 15 ลงตัว) จึงเป็นค่าของช่องข้าง ๆ ตัวเดียวกัน
+  const SH = 15 / AP, ROWS = 2 * Math.ceil(SH) + 1, EC = new Float64Array(ROWS * W), ER = new Int32Array(ROWS).fill(-99999);
+  const ev = (x, y) => {
+    if (x < 0 || x >= W) return elevAt((x + ox + 0.5) * AP, (y + oy + 0.5) * AP);
+    const r = ((y % ROWS) + ROWS) % ROWS, b = r * W;
+    if (ER[r] !== y) { ER[r] = y; EC.fill(NaN, b, b + W); }
+    let v = EC[b + x];
+    if (v !== v) v = EC[b + x] = elevAt((x + ox + 0.5) * AP, (y + oy + 0.5) * AP);
+    return v;
+  };
+  const shade = Number.isInteger(SH)
+    ? (x, y) => { const gx = (ev(x + SH, y) - ev(x - SH, y)) / 30, gy = (ev(x, y + SH) - ev(x, y - SH)) / 30; return Math.max(0.76, Math.min(1.14, 1 + 0.3 * (gx + gy))); }
+    : (x, y) => { const wx = (x + ox + 0.5) * AP, wy = (y + oy + 0.5) * AP, gx = (elevAt(wx + 15, wy) - elevAt(wx - 15, wy)) / 30, gy = (elevAt(wx, wy + 15) - elevAt(wx, wy - 15)) / 30;
+      return Math.max(0.76, Math.min(1.14, 1 + 0.3 * (gx + gy))); };
   const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? TT.DEEP : ter[y * W + x];
   const isLand = t => t >= TT.WET && t !== TT.PIER;
   const isWater = t => t <= TT.SHALLOW;
+  const W2 = W * 2;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const i = y * W + x, t = ter[i];
-    const n1 = at(x - 1, y), n2 = at(x + 1, y), n3 = at(x, y - 1), n4 = at(x, y + 1);
+    const i = y * W + x, t = ter[i], inner = x >= 2 && y >= 2 && x < W - 2 && y < H - 2;   // ⚡ ไม่ติดขอบแผนที่: อ่านช่องข้าง ๆ จากตารางตรง ๆ (ผลเท่าเดิม)
+    let n1, n2, n3, n4;
+    if (inner) { n1 = ter[i - 1]; n2 = ter[i + 1]; n3 = ter[i - W]; n4 = ter[i + W]; }
+    else { n1 = at(x - 1, y); n2 = at(x + 1, y); n3 = at(x, y - 1); n4 = at(x, y + 1); }
     let c;
     if (isWater(t)) {
       if (isLand(n1) || isLand(n2) || isLand(n3) || isLand(n4)) c = (x * 7 + y * 3) % 5 === 0 ? K.sh : K.foam;
-      else if (isLand(at(x - 2, y)) || isLand(at(x + 2, y)) || isLand(at(x, y - 2)) || isLand(at(x, y + 2))) c = K.foam2;
+      else if (inner ? (isLand(ter[i - 2]) || isLand(ter[i + 2]) || isLand(ter[i - W2]) || isLand(ter[i + W2]))
+                     : (isLand(at(x - 2, y)) || isLand(at(x + 2, y)) || isLand(at(x, y - 2)) || isLand(at(x, y + 2)))) c = K.foam2;
       else {
         c = t === TT.DEEP ? K.deep : t === TT.MID ? K.mid : K.sh;
         const cx = x >> 4, cy = y >> 3, h = hash2(cx, cy);
@@ -17795,5 +17839,6 @@ if (LOCAL_GAME && location.hash === '#dev') {   // เครื่องมื�
 requestAnimationFrame(t => { lastFrame = t; requestAnimationFrame(frame); });
 })();
 </script>
+<script>(function () { var b = document.getElementById('boot'); if (b) b.remove(); })();</script>
 </body>
 </html>
