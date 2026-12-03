@@ -1860,6 +1860,7 @@ const tableScan = () => !inTelegram && menu && opt().dinein && tableAsk >= 1 && 
 const tableNo = () => (!tableOff && tableScan()) ? tableAsk : 0;
 // 🎮 the island game's "use at the shop's website" link: ?gc=<the game ticket's code> opens My tickets with the code typed in
 let gcAsk = /^G[A-HJ-NP-Z2-9]{7}$/.test((params.get("gc") || "").toUpperCase()) ? params.get("gc").toUpperCase() : "";
+let goCard = params.get("go") === "card";   // 🎮 build 118: the island game's "back to the shop" button opens the member page (?go=card)
 let lang = params.get("lang") || "th";
 if (!TEXT[lang]) lang = "en";
 // Member card data the bot puts in the link: name, member-since (epoch s), points, expiry, vouchers.
@@ -1876,7 +1877,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 117;
+const BUILD = 118;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -4311,6 +4312,7 @@ function loadMenu(now) {
     loadAlc(alcWant());   // opened from a table's QR: the alcohol menu too
     if (menuGo) { menuGo = false; $("openMenu").click(); }
     if (scanGot && actCfg()) openAct("all", "home");   // opened by an event's QR (the phone's own camera): straight to the event
+    if (goCard) { goCard = false; renderCard(); show("card"); }   // 🎮 back from the game: the member page
     if (gcAsk && actCfg()) {   // 🎮 came from the game with a ticket's code: My tickets, the code typed in (a guest signs in first; the box keeps it)
       $("pcIn").value = gcAsk; gcAsk = ""; openAct("wallet", "home");
       toast(acct && acct.mk ? AT().gtPrefill : AT().gtJoin);
