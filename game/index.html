@@ -12141,7 +12141,7 @@ function checkTrophies() {
   if (state.trophy && state.trophyV !== 2) {   // ระบบถ้วย 6 ขั้น (2026-12): ตั้งขั้นตามเกณฑ์ใหม่เงียบ ๆ ครั้งเดียว ไม่แจกแต้มซ้ำ
     for (const t of TROPHIES) state.trophy[t.id] = trophyTier(t);
     state.trophyV = 2; state.trophyNew = true; markDirty();
-    setTimeout(() => toast('🏆 ห้องถ้วยรางวัลใหม่! ถ้วยละ 6 ขั้นจนถึงขั้นตำนาน และมีถ้วยแปลก ๆ 8 ใบ เช่น 🌅 ราชาตะวันตกดิน', 'gold', 7000), 2500);
+    if (state.intro) setTimeout(() => toast('🏆 ห้องถ้วยรางวัลใหม่! ถ้วยละ 6 ขั้นจนถึงขั้นตำนาน และมีถ้วยแปลก ๆ 8 ใบ เช่น 🌅 ราชาตะวันตกดิน', 'gold', 7000), 2500);   // ยังไม่เคยกดเริ่มเล่น = ไม่ต้องประกาศ (หน้าต้อนรับยังเปิดอยู่)
   }
   if (!state.trophy) {   // เซฟเก่า: ให้โล่ที่ทำได้อยู่แล้วทีเดียว แจ้งครั้งเดียว
     state.trophy = {};
