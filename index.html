@@ -1880,7 +1880,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 119;
+const BUILD = 120;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -3703,7 +3703,12 @@ async function gaSignedIn(sess, kind, ph, n) {   // a good answer from the game:
   try { const { error } = await (await GA.lib()).auth.setSession(sess); if (error) return "net"; } catch (e) { return "net"; }
   return gaLink(kind, ph, n);
 }
-async function gaLink(kind, ph, n) {   // → "ok" | "cf" (the number's card needs the shop's code) | "pf" (no proof) | "net"
+let gaLinkP = null;   // one link at a time: the form and the check on coming back to the page may ask together
+function gaLink(kind, ph, n) {   // → "ok" | "cf" (the number's card needs the shop's code) | "pf" (no proof) | "net"
+  if (!gaLinkP) gaLinkP = gaLinkDo(kind, ph, n).then(r => { gaLinkP = null; if (r === "ok") LS.set("ws_gacf", null); return r; }, () => { gaLinkP = null; return "net"; });
+  return gaLinkP;
+}
+async function gaLinkDo(kind, ph, n) {
   if (acct && phoneKey(acct.t) !== phoneKey(ph)) logout();   // another number's card on this device: the session wins
   const own = acct ? acct.mk : "", mk = own || rnd(20);   // this device's card: its own key (the bot knows it holds the card)
   const pr = await GA.proof(mk);
@@ -3712,31 +3717,55 @@ async function gaLink(kind, ph, n) {   // → "ok" | "cf" (the number's card nee
   let sent = false;
   try { sent = !!(await (await fetch(inboxUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code: b64u({ [kind]: 1, t: ph, n: (n || "").slice(0, 60), mk, gp: pr.code, dv: devId(), g: lang, ts: Math.floor(Date.now() / 1000) }) }) })).json()).ok; } catch (e) {}
   if (!sent) return "net";
-  if (own) { acct.ga = 1; LS.set("ws_acct", acct); renderCard(); return "ok"; }   // the card is this device's already: the bot keeps it so
+  if (own) { acct.ga = 1; acct.u = gaSig(); LS.set("ws_acct", acct); renderCard(); return "ok"; }   // the card is this device's already: the bot keeps it so
   let u = null;
   for (let i = 0; i < 14 && !u; i++) { await new Promise(r => setTimeout(r, i < 4 ? 2500 : 4000)); const v = await ask("member=" + mk); if (v && (v.cf || v.pf || v.s)) u = v; }
   if (!u) return "net";
   if (u.cf) return "cf";
   if (u.pf) return "pf";
-  acct = { mk, n: u.n || n, t: phoneShow(ph), ga: 1 }; LS.set("ws_acct", acct);
+  acct = { mk, n: u.n || n, t: phoneShow(ph), ga: 1, u: gaSig() }; LS.set("ws_acct", acct);   // u = the account signed in (the stored session's owner)
   $("cphone").value = acct.t; if (!$("cname").value) $("cname").value = acct.n;
   try { localStorage.setItem("ws_phone", acct.t); if (acct.n) localStorage.setItem("ws_name", acct.n); } catch (e) {}
   member.n = u.n || n; pollOrders.memberAt = 0; pollOrders(); renderCard();
   return "ok";
 }
-async function gaStart() {   // on load: signed in or out through the game (same site, same stored session)
+const gaSig = () => {   // who is signed in, read from the stored session (no network): the account's id, "" = nobody
+  try { const v = localStorage.getItem("sb-yiczbtqwppvprvwcsikz-auth-token"); if (!v) return ""; const u = (JSON.parse(v) || {}).user; return String((u && u.id) || "?"); } catch (e) { return "?"; }
+};
+function gaNeedCode(ph) {   // signed in through the game, but this number has a card that waits for the shop's code: the member page says so
+  if (acct) return;
+  profMode = "reset"; profNote = t().site.cfMsg; if (ph) authPhone = ph;
+  drawProfile();
+}
+async function gaStart() {   // signed in or out through the game (same site, same stored session): the card on this device follows
   if (inTelegram) return;
-  if (!GA.stored()) { if (acct && acct.ga) logout(); return; }   // no session, but this card came through one: signed out in the game
+  const sig = gaSig();
+  if (!sig) { if (acct && acct.ga) logout(); return; }   // no session, but this card came through one: signed out in the game
+  if (acct && acct.ga && acct.u === sig) return;   // this device's card already belongs to the account signed in: nothing to ask
+  const held = LS.get("ws_gacf");   // asked a moment ago and not linked: the card waits for the shop's code (30 minutes), or the link failed (5 minutes)
+  if (held && held.u === sig && Date.now() - held.at < (held.cf ? 1800e3 : 300e3)) { if (held.cf) gaNeedCode(held.t); return; }
   const sess = await GA.session();
-  if (!sess) { if (acct && acct.ga) logout(); return; }
+  if (!sess) { if (!gaSig() && acct && acct.ga) logout(); return; }   // the library found the stored session dead and removed it (a library that did not load changes nothing)
   const me = await GA.fn("me", {}, sess.access_token), prof = me && me.ok && me.profile;
   if (!prof || !prof.phone) return;
-  if (acct && acct.ga && phoneKey(acct.t) === phoneKey(prof.phone)) return;   // already this account's card
-  const held = LS.get("ws_gacf");   // asked a moment ago and not linked: the card waits for the shop's code (not again for 6 hours), or the link failed (5 minutes)
-  if (held && held.k === phoneKey(prof.phone) && Date.now() - held.at < (held.cf ? 6 * 3600e3 : 300e3) && !(held.cf && prof.verified)) return;
-  const got = await gaLink("login", phoneShow(prof.phone), prof.name || prof.display_name || "");
-  LS.set("ws_gacf", got === "ok" ? null : { k: phoneKey(prof.phone), at: Date.now(), cf: got === "cf" ? 1 : 0 });   // signed in through the game: the card follows, nothing to ask
+  if (acct && acct.ga && phoneKey(acct.t) === phoneKey(prof.phone)) { acct.u = sig; LS.set("ws_acct", acct); return; }   // already this account's card
+  const ph = phoneShow(prof.phone), got = await gaLink("login", ph, prof.name || prof.display_name || "");   // signed in through the game: the card follows, nothing to ask
+  if (got !== "ok") { LS.set("ws_gacf", { u: sig, at: Date.now(), cf: got === "cf" ? 1 : 0, t: ph }); if (got === "cf") gaNeedCode(ph); }
 }
+// build 120 (owner 2026-12-03): the check runs again whenever the visitor comes back to this page — the Back button from the game
+// (the page comes back as it was, nothing reloads), another tab, the phone unlocked, or the game signing in or out in another tab.
+// It costs nothing while nothing changed: the stored session's owner is compared first, without the network.
+let gaBusy = false, gaSeen = null, gaAt = 0;
+async function gaCheck(first) {
+  if (inTelegram || gaBusy || !menu) return;
+  const sig = gaSig(), settled = !sig || !!(acct && acct.ga && acct.u === sig);
+  if (!first && sig === gaSeen && (settled || Date.now() - gaAt < 60e3)) return;   // a session with no card yet is tried again, a minute apart at most
+  gaBusy = true; gaSeen = sig; gaAt = Date.now();
+  try { await gaStart(); } catch (e) {}
+  gaBusy = false;
+}
+window.addEventListener("pageshow", e => { if (e.persisted) gaCheck(); });
+window.addEventListener("storage", e => { if (e.key === null || e.key === "sb-yiczbtqwppvprvwcsikz-auth-token") gaCheck(); });
 function drawPinOffer(line) {   // a card this device got the old way (no PIN yet): one small offer to set one
   const S = t().site, box = el("div", "pinoffer"), pin = pinBox("new-password"), go = el("button", "outlink", S.pinOfferBtn), msg = el("small", "", S.pinOffer);
   pin.placeholder = "••••";
@@ -3859,7 +3888,7 @@ const baseRenderCard = renderCard, baseRenderHome = renderHome;
 renderCard = function () { baseRenderCard(); drawOrders(); drawProfile(); pollOrders(); };
 renderHome = function () { baseRenderHome(); drawSite(); drawNow(); drawTabBadges(); };
 setInterval(pollOrders, 20000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) pollOrders(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollOrders(); gaCheck(); } });
 
 function indexMenu(cats) {   // prices, names and the group of every cart key in these categories
   for (const cat of cats) for (const it of cat.items) {
@@ -4403,7 +4432,7 @@ function loadMenu(now) {
     if (!inTelegram) {   // the website opens on its own home page (no "enter the shop" screen); the member's name comes back
       if (acct) member.n = member.n || acct.n;
       pollOrders();
-      gaStart();
+      gaCheck(true);
     }
   })
   .catch(() => {
