@@ -1313,15 +1313,6 @@
      "img": "img/ricesoup.jpg"
     },
     {
-     "id": "pinefresh",
-     "name": {
-      "en": "Fresh pineapple",
-      "th": "สับปะรดสด"
-     },
-     "price": 100,
-     "img": "img/pinefresh.jpg"
-    },
-    {
      "id": "papaya",
      "name": {
       "en": "Papaya salad",
