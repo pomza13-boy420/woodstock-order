@@ -1304,15 +1304,6 @@
      "img": "img/yumwoon.jpg"
     },
     {
-     "id": "falafel",
-     "name": {
-      "en": "Falafel",
-      "th": "ฟาลาเฟล"
-     },
-     "price": 50,
-     "img": "img/falafel.jpg"
-    },
-    {
      "id": "ricesoup",
      "name": {
       "en": "Rice soup",
