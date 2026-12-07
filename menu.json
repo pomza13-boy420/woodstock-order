@@ -1,5 +1,5 @@
 {
- "build": 125,
+ "build": 126,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4286,6 +4286,51 @@
   "promos": [
    {
     "type": "promo",
+    "icon": "🎄",
+    "title": {
+     "th": "Merry Christmas · โค้ด XMAS ลด 10%",
+     "en": "Merry Christmas · code XMAS 10% off"
+    },
+    "text": {
+     "th": "ค่าอาหาร ฿300 ขึ้นไป ลดสูงสุด ฿50 · 24–25 ธ.ค. แต้มคูณ 2",
+     "en": "food of ฿300 or more, up to ฿50 off · 24–25 Dec double points"
+    },
+    "from": "2026-12-20",
+    "until": "2026-12-26",
+    "go": "card"
+   },
+   {
+    "type": "promo",
+    "icon": "🎆",
+    "title": {
+     "th": "Happy New Year · เช้า 1 ม.ค. มีของแถม",
+     "en": "Happy New Year · a free drink on 1 Jan morning"
+    },
+    "text": {
+     "th": "31 ธ.ค.–1 ม.ค. แต้มคูณ 2",
+     "en": "31 Dec–1 Jan double points"
+    },
+    "from": "2026-12-27",
+    "until": "2027-01-01",
+    "go": "card"
+   },
+   {
+    "type": "promo",
+    "icon": "🛍",
+    "title": {
+     "th": "ม.ค. สั่งครบ 8 ครั้ง รับถุงผ้า Woodstock",
+     "en": "January: 8 orders, a free Woodstock tote bag"
+    },
+    "text": {
+     "th": "ออเดอร์ละ ฿150 ขึ้นไป · สมาชิกเว็บ",
+     "en": "food of ฿150 or more each · website members"
+    },
+    "from": "2027-01-02",
+    "until": "2027-01-31",
+    "go": "card"
+   },
+   {
+    "type": "promo",
     "icon": "🎟",
     "title": {
      "en": "New members: ฿50 off delivery",
@@ -4775,7 +4820,19 @@
     "normal": 100,
     "remote": 100
    }
-  }
+  },
+  "boost": [
+   {
+    "from": "2026-12-24",
+    "until": "2026-12-25",
+    "x": 2
+   },
+   {
+    "from": "2026-12-31",
+    "until": "2027-01-01",
+    "x": 2
+   }
+  ]
  },
  "activities": {
   "on": true,
@@ -4914,7 +4971,19 @@
     "amount": 30,
     "min_food": 250,
     "hours": 120
-   }
+   },
+   "dated": [
+    {
+     "from": "2027-01-02",
+     "until": "2027-01-31",
+     "give": {
+      "type": "discount",
+      "amount": 30,
+      "min_food": 200,
+      "hours": 168
+     }
+    }
+   ]
   },
   "events": [
    {
@@ -4996,6 +5065,74 @@
       "th": "คุณมีสิทธิ์ส่วนลดค่าเสื้อและเวิร์กชอป ฿50"
      }
     }
+   },
+   {
+    "id": "xmas",
+    "icon": "🎄",
+    "title": {
+     "th": "ของแถมคริสต์มาส",
+     "en": "Christmas gift"
+    },
+    "text": {
+     "th": "สั่งค่าอาหาร ฿400 ขึ้นไป รับของแถม 1 อย่าง",
+     "en": "Order food of ฿400 or more and get one thing free"
+    },
+    "from": "2026-12-24",
+    "until": "2026-12-26",
+    "when": {
+     "from": "08:00",
+     "to": "23:00"
+    },
+    "claim": "tap",
+    "give": [
+     {
+      "type": "free",
+      "items": [
+       "coconuts",
+       "gingershot"
+      ],
+      "min_food": 400,
+      "until": "day",
+      "label": {
+       "th": "มะพร้าวลูกเล็ก หรือ ช็อตขิง 1 อย่าง",
+       "en": "a small coconut or a ginger shot"
+      }
+     }
+    ]
+   },
+   {
+    "id": "newyear",
+    "icon": "🥥",
+    "title": {
+     "th": "เช้าวันปีใหม่ แก้เมาค้าง",
+     "en": "New Year morning"
+    },
+    "text": {
+     "th": "สั่งค่าอาหาร ฿200 ขึ้นไป รับของแถม 1 อย่าง",
+     "en": "Order food of ฿200 or more and get one thing free"
+    },
+    "from": "2027-01-01",
+    "until": "2027-01-01",
+    "when": {
+     "from": "08:00",
+     "to": "14:00"
+    },
+    "claim": "tap",
+    "give": [
+     {
+      "type": "free",
+      "items": [
+       "gingershot",
+       "coconuts"
+      ],
+      "min_food": 200,
+      "until": "window",
+      "label": {
+       "th": "ช็อตขิง หรือ มะพร้าวลูกเล็ก 1 อย่าง",
+       "en": "a ginger shot or a small coconut"
+      }
+     }
+    ]
    }
   ],
   "extras": [
@@ -5020,7 +5157,19 @@
      }
     ]
    }
-  ]
+  ],
+  "goal": {
+   "id": "jan8",
+   "from": "2027-01-01",
+   "until": "2027-01-31",
+   "orders": 8,
+   "min_food": 150,
+   "valid_days": 30,
+   "gift": {
+    "th": "ถุงผ้า Woodstock",
+    "en": "Woodstock tote bag"
+   }
+  }
  },
  "options": {
   "pickup": true,
