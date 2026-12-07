@@ -1,5 +1,5 @@
 {
- "build": 130,
+ "build": 131,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -3363,6 +3363,7 @@
     },
     {
      "id": "sep",
+     "not_table": true,
      "label": {
       "en": "Ice separate (for delivery)",
       "th": "แยกน้ำแข็ง (สำหรับจัดส่ง)"
@@ -5001,8 +5002,8 @@
     "th": "🎟 สมาชิกใหม่: ได้ตั๋วลดค่าส่งสูงสุด ฿50 จำนวน 1 ใบ (เบอร์ละ 1 ใบ) — ใช้กับส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป ภายใน 7 วัน"
    },
    {
-    "en": "⭐ 3 points = up to ฿100 off the delivery fee of one order",
-    "th": "⭐ 3 แต้ม = ลดค่าส่งสูงสุด ฿100 ต่อออเดอร์"
+    "en": "⭐ 3 points = a ticket for up to ฿50 off the delivery fee (one ticket per order)",
+    "th": "⭐ 3 แต้ม = ตั๋วลดค่าส่งสูงสุด ฿50 (ใช้ 1 ใบต่อออเดอร์)"
    },
    {
     "en": "💵 Cash to the rider when: normal delivery · zone 1 (up to 3 km) · total up to ฿400 · ordered before 21:00 — otherwise transfer before we cook",
@@ -5080,18 +5081,18 @@
     "id": "ship",
     "cost": 3,
     "type": "ship",
-    "amount": 100,
+    "amount": 50,
     "valid_days": 30,
     "hold": 2,
-    "per_order": 2,
+    "per_order": 1,
     "only": "web",
     "limit": {
      "per": "week",
      "max": 1
     },
     "label": {
-     "en": "Delivery discount ticket — up to ฿100 off the delivery fee",
-     "th": "ตั๋วส่วนลดค่าส่ง — ลดค่าส่งสูงสุด ฿100"
+     "en": "Delivery discount ticket — up to ฿50 off the delivery fee",
+     "th": "ตั๋วส่วนลดค่าส่ง — ลดค่าส่งสูงสุด ฿50"
     }
    },
    {
