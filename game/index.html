@@ -394,6 +394,7 @@ body.modalOpen #toasts,body.coaching #toasts{bottom:auto;top:calc(10px + var(--s
 .evStat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
 .evLead{margin:4px 0 2px;color:#6b5a3a;font-size:14px}
 .evEmpty{text-align:center;padding:16px 12px}.evEmpty .big{font-size:30px;display:block;margin-bottom:4px}
+.funCard.got{opacity:.72}.funCard .row .btn{align-self:center}
 .dlGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}
 .dlCell{border:2px solid var(--frame);border-radius:6px;background:#f3ecd3;text-align:center;padding:4px 0 3px;font-size:11px;line-height:1.2;min-width:0}
 .dlCell .big{display:block;font-size:20px;line-height:1.3}
@@ -3333,7 +3334,7 @@ function defaultState() {
     playSec: 0, savedAt: 0, mute: false, tamper: 0,
     vol: { sfx: 0.8, amb: 0.8, mus: 0.7 },
     linkedUser: null, vouchers: [], nameAt: 0, tradeDone: {}, tradeHold: null,
-    tut: { step: 0, done: false, flags: {} }, tips: {}, noFs: false, noFx: false, toastLow: false,
+    tut: { step: 0, done: false, flags: {} }, tips: {}, noFs: false, noFx: false, toastLow: false, fun: { d: { id: '', base: {}, sets: {}, note: {} }, w: { id: '', base: {}, sets: {}, note: {} }, fc: {}, title: null },
     party: { night: 0, plays: 0, tix: 0, bonus: 0, best: 0 }, partyNote: 0,
     fog: '',
     pin: null,
@@ -3484,6 +3485,15 @@ function normalizeSave(s) {
   for (const f of ['moved', 'bag', 'journal']) if (tu && tu.flags && tu.flags[f]) d.tut.flags[f] = true;
   for (const k in TIPS) if ((s.tips || {})[k]) d.tips[k] = true;
   d.noFs = !!s.noFs; d.noFx = !!s.noFx; d.toastLow = !!s.toastLow;
+  { const f = s.fun && typeof s.fun === 'object' ? s.fun : {}, per = q => {
+      q = q && typeof q === 'object' ? q : {};
+      const o = { id: typeof q.id === 'string' ? q.id.slice(0, 10) : '', base: {}, sets: {}, note: {} };
+      if (q.base && typeof q.base === 'object') for (const k in q.base) if (Number.isFinite(+q.base[k])) o.base[k] = +q.base[k];
+      if (q.sets && typeof q.sets === 'object') for (const k in q.sets) if (Array.isArray(q.sets[k])) o.sets[k] = q.sets[k].slice(0, 50).map(String);
+      if (q.note && typeof q.note === 'object') for (const k in q.note) o.note[k] = 1;
+      return o; };
+    d.fun = { d: per(f.d), w: per(f.w), fc: {}, title: f.title && typeof f.title === 'object' && typeof f.title.t === 'string' ? { t: f.title.t.slice(0, 20), until: Number(f.title.until) || 0 } : null };
+    if (f.fc && typeof f.fc === 'object') for (const k in f.fc) if (Number.isFinite(+f.fc[k]) && +f.fc[k] >= 0) d.fun.fc[k] = Math.min(1e9, +f.fc[k]); }
   { const sp = s.party && typeof s.party === 'object' ? s.party : {}; d.party = { night: clampInt(sp.night, 0, 1e7, 0), plays: clampInt(sp.plays, 0, 99, 0), tix: clampInt(sp.tix, 0, 999, 0), bonus: Math.max(0, Math.min(0.3, Number(sp.bonus) || 0)), best: clampInt(sp.best, 0, 1e7, 0) }; d.partyNote = clampInt(s.partyNote, 0, 1e7, 0); }
   const x = Number(s.x), y = Number(s.y);
   if (Number.isFinite(x) && Number.isFinite(y) && isWalkable(x, y, d.bridge, d.homeLevel >= HOME_POOL_LV)) { d.x = x; d.y = y; }
@@ -4272,7 +4282,7 @@ const Incense = {
     if (!runtime.sit) { toast('🌾 ธูปตะไคร้หอมจุดได้ตอนนั่งเก้าอี้ริมหาด · ไปที่เก้าอี้แล้วกดนั่งก่อน', 'tip', 4000); return false; }
     removeItem('incense', 1); markDirty();
     this.smoke = { x: runtime.sit.x, y: runtime.sit.y, t: 0 };
-    state.mood = INCENSE.sec; runtime.hudDirty = true; qcAdd('incense'); if (state.clock >= 300 && state.clock < 600) qcAdd('incenseAm');
+    state.mood = INCENSE.sec; runtime.hudDirty = true; qcAdd('incense'); funAdd('incense'); if (state.clock >= 300 && state.clock < 600) qcAdd('incenseAm');
     floatText('😊 อารมณ์ดี', state.x, state.y - 50, '#c8ffd8');
     toast('🌾 กลิ่นตะไคร้หอมลอยไปกับลมทะเล อารมณ์ดี · หิวช้าลงครึ่งหนึ่ง เดินไวขึ้น 15% นาน 10 นาที', 'good', 4500); audio.sfx('quest');
     saveLocal(); return true;
@@ -4641,7 +4651,7 @@ function treatBuddy(id) {
   const f = buddyNear(), sf = STREET_FOOD.find(x => x.id === id);
   if (!f || !sf || shopNow('sf') !== 'sf_treat') return;
   if (state.coins < sf.cost) { toast('เงินไม่พอ', 'bad'); audio.sfx('error'); return; }
-  state.coins -= sf.cost; state.stats.street++; qcFlag('fed:' + f.id); runtime.hudDirty = true;
+  state.coins -= sf.cost; state.stats.street++; qcFlag('fed:' + f.id); funMark('food', f.id); runtime.hudDirty = true;
   folkSay(f, 'อร่อยมาก ขอบใจนะที่ชวนมา! 😋'); audio.sfx('quest');
   toast(`🍢 เลี้ยง${ITEM_DB[id].name}${f.name}ที่ถนนคนเดินแล้ว`, 'good', 4000);
   buddyEnd(); qcAdd('sfTreat'); markDirty(); saveLocal();
@@ -5330,6 +5340,7 @@ function upgradeHome() {
 const isNight = () => state.clock >= 18 * 60 || state.clock < 5 * 60;
 function sleepAtHome(lv) {
   if (!isNight()) { toast('ยังไม่ค่ำเลย นอนได้ตั้งแต่ 18:00 น.', 'bad'); return false; }
+  funMark('lodge', 'home');
   if (state.clock >= 18 * 60) state.day++;
   state.clock = 6 * 60 + 30;
   runtime.fade = 1;
@@ -5518,7 +5529,7 @@ function boardFerry(lineId, from, to) {
   if (onBoat() || runtime.ride) return false;
   if (ferryStatus(L, from).phase !== 'dock') { toast('⛴️ เรือยังไม่เทียบท่า รอรอบถัดไปนะ', 'bad'); return false; }
   if (state.coins < L.fare) { toast('ค่าเรือ ' + coinText(L.fare) + ' เงินไม่พอ', 'bad'); audio.sfx('error'); return false; }
-  state.coins -= L.fare;
+  state.coins -= L.fare; funAdd('ferry');
   dismountBike();
   if (runtime.walk) { endWalk(true); setTimeout(() => toast('🐕 เรือโดยสารพาหมาขึ้นไม่ได้ มันนี่พาลูก ๆ กลับบ้านเองแล้ว', 'tip', 4500), 600); }
   if (UI.modal) closeModal();
@@ -6421,7 +6432,7 @@ function orderDish(id, free, mode) {
     if (!m || !wsOpen(m) || (free && !(isRole('customer') && r.free > 0))) return false;
     const fee = free ? 0 : customerFee(m.price);
     if (state.coins < fee || (mode === 'bag' && bagFree() < 1)) return false;
-    state.coins -= fee; if (mode === 'bag') addItem(id, 1); state.wsTried[id] = 1; state.stats.wsOrders++;
+    state.coins -= fee; if (mode === 'bag') addItem(id, 1); state.wsTried[id] = 1; state.stats.wsOrders++; funMark('dish', id);
     if (free) r.free--; else addStamp();
     r.ateDay = state.day; addExp(5); markDirty();
     return true;
@@ -6432,7 +6443,7 @@ function orderDish(id, free, mode) {
   const fee = free ? 0 : customerFee(m.price);
   if (state.coins < fee) { toast('เงินไม่พอ ต้องใช้ ' + coinText(fee), 'bad'); audio.sfx('error'); return false; }
   if (bagFree() < 1) { toast('🎒 กระเป๋าเต็ม ขายของก่อนนะ', 'bad'); audio.sfx('error'); return false; }
-  state.coins -= fee; addItem(id, 1); state.wsTried[id] = 1; state.stats.wsOrders++;
+  state.coins -= fee; addItem(id, 1); state.wsTried[id] = 1; state.stats.wsOrders++; funMark('dish', id);
   if (free) { r.free--; toast('🎁 ใช้สิทธิ์เมนูฟรีแล้ว', 'good'); } else addStamp();
   r.ateDay = state.day;
   toast(`${it.icon} ได้${it.name}แล้ว! เปิดถาดของ 🧺 แล้วแตะเพื่อ${DRINKS.has(id) ? 'ดื่ม' : 'กิน'} · ${EAT_FX[it.eat].text}`, 'good', 4500);
@@ -6516,12 +6527,12 @@ function feedDogs() {
 }
 function batheDog(g) {
   if (state.dogs.bathed[g.id] === state.day) return;
-  state.dogs.bathed[g.id] = state.day; g.bathT = 2.5; addHappy(g.id, 10);
+  state.dogs.bathed[g.id] = state.day; g.bathT = 2.5; funAdd('bath'); addHappy(g.id, 10);
   dogSay(g, '🫧 สบายตัวจัง!'); audio.sfx('splash'); dogXp(5);
 }
 function petDog(g) {
   if (g.petT > 0) return;
-  g.petT = 2.5; g.heart = 1.3; addHappy(g.id, isRole('dog') ? 3 : 1); audio.sfx('ui');
+  g.petT = 2.5; g.heart = 1.3; funAdd('pet'); addHappy(g.id, isRole('dog') ? 3 : 1); audio.sfx('ui');
   if (Math.random() < 0.6) dogSay(g, ['โฮ่ง! 🐶', '💕', '🐾 แฮ่ก ๆ'][Math.floor(Math.random() * 3)]);
   dogXp(1);
 }
@@ -6558,6 +6569,7 @@ function throwBall() {
   const v = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[runtime.dir || 'down'];
   let dd = 150, tx = state.x, ty = state.y;
   while (dd > 30) { tx = state.x + v[0] * dd; ty = state.y + v[1] * dd; if (isWalkable(tx, ty, state.bridge)) break; dd -= 20; }
+  funAdd('ball');
   runtime.ball = { x: state.x, y: state.y, sx: state.x, sy: state.y, tx, ty, t: 0, st: 'fly', by: null };
   for (const g of near) if (g.mode !== 'sit' && g.mode !== 'eat') { g.prev = g.mode; g.mode = 'fetch'; }
   audio.sfx('pickup'); toast('🎾 โยนแล้ว! ใครจะไปเอามาก่อนนะ', 'good', 1800);
@@ -12801,7 +12813,7 @@ const Dance = {
     let tix = 0, ex = Math.round((10 + R.score / 250) * mul), pts = 0;
     if (reward) { tix = ({ S: 3, A: 2, B: 1, C: 0 })[R.grade] * mul; P.tix += tix; P.plays++; pts = R.full && R.grade === 'S' ? 1 : 0; if (pts) addPts(pts); }
     else ex = Math.round(ex / 3);
-    addExp(ex); if (R.score > P.best) P.best = R.score; if (R.grade === 'S' || R.grade === 'A') qcAdd('danceA');
+    addExp(ex); if (R.score > P.best) P.best = R.score; funAdd('dance'); if (R.grade === 'S' || R.grade === 'A') qcAdd('danceA');
     pDizzyAdd(12);
     markDirty(); saveLocal(); audio.sfx(R.grade === 'S' ? 'level' : 'quest');
     R.lines = [`เกรด ${R.grade} · ${R.score} แต้ม · Perfect ${R.perfect} · คอมโบสูงสุด ${R.best} · +${ex} EXP`];
@@ -15117,7 +15129,7 @@ const GT = {
 const STAFF_TITLES = { assistant: { label: '🛡️ ผู้ช่วย', color: '#8fe3ff' }, developer: { label: '🛠️ นักพัฒนา', color: '#b8ff7a' } };
 const Meta = {
   title: null, at: 0, busy: false,
-  info() { return this.title ? STAFF_TITLES[this.title] : (state.donated || 0) >= DONOR_MIN ? DONOR_TITLE : fireHasTitle() ? FIRE_TITLE : state.chapter >= ISLAND_MILESTONES.length ? ISLANDER_TITLE : null; },
+  info() { return this.title ? STAFF_TITLES[this.title] : funTitle() ? funTitle() : (state.donated || 0) >= DONOR_MIN ? DONOR_TITLE : fireHasTitle() ? FIRE_TITLE : state.chapter >= ISLAND_MILESTONES.length ? ISLANDER_TITLE : null; },
   async load() {
     if (!GT.ready() || this.busy) return;
     this.busy = true; this.at = Date.now();
@@ -15142,7 +15154,7 @@ const Meta = {
         }
 
         const cr = (Array.isArray(data.credits) ? data.credits : []).filter(c => Number.isInteger(c.id) && Number.isFinite(Number(c.coins)));
-        const fresh = cr.filter(c => !state.cApplied.includes(c.id)), isStall = c => /^🏪/.test(String(c.note || '')), isAdm = c => /^🛠️/.test(String(c.note || '')), isCi = c => /^📍/.test(String(c.note || '')), isRef = c => /^🤝/.test(String(c.note || '')), isDl = c => /^🎁/.test(String(c.note || ''));
+        const fresh = cr.filter(c => !state.cApplied.includes(c.id)), isStall = c => /^🏪/.test(String(c.note || '')), isAdm = c => /^🛠️/.test(String(c.note || '')), isCi = c => /^📍/.test(String(c.note || '')), isRef = c => /^🤝/.test(String(c.note || '')), isDl = c => /^(🎁|🎲)/.test(String(c.note || ''));
         if (fresh.length) {
           const sum = list => list.reduce((a, c) => a + Math.max(0, Math.round(Number(c.coins))), 0);
           const plus = sum(fresh.filter(c => !isStall(c) && !isAdm(c) && !isCi(c) && !isRef(c) && !isDl(c))), dl = sum(fresh.filter(isDl)), sold = sum(fresh.filter(isStall)), gift = sum(fresh.filter(isAdm)), ci = sum(fresh.filter(isCi)),
@@ -15211,7 +15223,7 @@ MODALS.gtTicket = () => {
     ${gtDineOnly(t) ? '' : '<p>ใช้ออนไลน์: เปิดเว็บร้าน → ตั๋วของฉัน → ใส่โค้ดนี้ (สมาชิกเว็บเบอร์เดียวกับบัญชีเกม) แล้วเลือกใช้ตอนสั่งอาหาร</p>'}    ${gtUseHtml(t, true)}<div class="rowBtns"><button class="btn ghost" data-act="close">ตกลง</button></div></div>` };
 };
 function evTick() {
-  wkCheck();
+  Fun.tick();
   if (GT.ready() && !GT.busy && Date.now() - GT.at > 600000) GT.load();
   Meta.tick();
   Contest.tick();
@@ -15219,7 +15231,7 @@ function evTick() {
   if (ready && state.gtSeen < nx.ladder) { state.gtSeen = nx.ladder; toast(`🎟️ มีตั๋วจากเกมขั้น ${nx.ladder} ให้รับแล้ว (ตั๋วจริง ใช้ที่เว็บร้าน) กดปุ่ม 🎟️ อีเว้นต์`, 'gold', 5500); markDirty(); }
   Daily.tick();
   const b = $('eventBtn');
-  if (b) b.classList.toggle('new', ready || Daily.can());
+  if (b) b.classList.toggle('new', ready || Daily.can() || Fun.can());
 }
 
 const DAILY = [{ coins: 150 }, { items: { mangoRice: 2 } }, { coins: 250, items: { ors: 1 } }, { items: { incense: 1 } },
@@ -15295,14 +15307,142 @@ const Daily = {
   },
 };
 
+function funAdd(k, n) { const f = state.fun.fc; f[k] = (f[k] || 0) + (n == null ? 1 : n); }
+function funMark(k, v) {
+  Fun.roll(); v = String(v);
+  for (const per of [state.fun.d, state.fun.w]) { const a = per.sets[k] || (per.sets[k] = []); if (!a.includes(v) && a.length < 50) { a.push(v); markDirty(); } }
+}
+function funTitle() { const t = state.fun && state.fun.title; return t && t.until > Date.now() && FUN_WEEK[t.t] ? { label: FUN_WEEK[t.t].title, color: '#ffb3e0' } : null; }
+const FUN_M = {
+  steps: () => state.stats.steps || 0, chair: () => Math.floor(state.stats.viewSec || 0), trash: () => state.dive.cleaned || 0,
+  pray: () => state.stats.pray || 0, summit: () => state.stats.summit || 0, lantern: () => state.stats.lanterns || 0,
+  walks: () => state.dogs.walks || 0, board: () => state.qb.done || 0, fish: () => state.fish.n || 0, sold: () => state.cstat.sold || 0,
+  gather: () => state.stats.gather || 0, ws: () => state.stats.wsOrders || 0, rides: () => state.cstat.rides || 0, cook: () => state.stats.cook || 0,
+  kite: () => (state.kite.rides || 0) + (state.kite.lessons || 0),
+};
+for (const k of ['coco', 'pet', 'ball', 'bath', 'dance', 'rain', 'photo', 'incense', 'ferry']) FUN_M[k] = () => Math.floor(state.fun.fc[k] || 0);
+const FUN_SETS = ['food', 'owl', 'dish', 'lodge'];
+const FUN_DAY = {
+  coco:  { icon: '🥥', name: 'ขาประจำโคโค่', text: 'นั่งดื่ม WOODSTOCK Special Coco ที่โต๊ะในร้าน 3 แก้ว', m: [['coco', 3]] },
+  pet:   { icon: '🐶', name: 'ทาสมันนี่', text: 'ลูบหัวมันนี่หรือลูกหมา 15 ครั้ง', m: [['pet', 15]] },
+  ball:  { icon: '🎾', name: 'ปาลูกบอลจนแขนล้า', text: 'โยนบอลให้หมา 10 ครั้ง', m: [['ball', 10]] },
+  chair: { icon: '🏖️', name: 'ขี้เกียจมืออาชีพ', text: 'นั่งเก้าอี้ริมหาดเฉย ๆ รวม 3 นาที', m: [['chair', 180]], sec: true },
+  trash: { icon: '🗑️', name: 'นักเก็บขยะทะเล', text: 'ดำน้ำเก็บขยะทะเล 3 ชิ้น', m: [['trash', 3]] },
+  food:  { icon: '🍢', name: 'กินไม่หยุด', text: 'ซื้อของกินริมทางหรือตลาดนัด 5 อย่างไม่ซ้ำกัน', m: [['food', 5]] },
+  steps: { icon: '🚶', name: 'เดินจนรองเท้าสึก', text: 'เดิน 3,000 ก้าว', m: [['steps', 3000]] },
+  dance: { icon: '💃', name: 'เต้นไม่สนใคร', text: 'เต้นที่บาร์ริมหาด 2 เพลง', m: [['dance', 2]] },
+  rain:  { icon: '🌧️', name: 'วิ่งเล่นกลางฝน', text: 'อยู่นอกอาคารตอนฝนตก รวม 2 นาที', m: [['rain', 120]], sec: true },
+  owl:   { icon: '🌙', name: 'นกฮูกพะงัน', text: 'ยังไม่นอนตอนตี 2 ในเกม', m: [['owl', 1]] },
+  pray:  { icon: '🙏', name: 'สายมู', text: 'ไหว้พระ 1 ครั้ง และจุดธูปตะไคร้ริมหาด 1 ดอก', m: [['pray', 1], ['incense', 1]] },
+  photo: { icon: '📸', name: 'ช่างภาพจำเป็น', text: 'ถ่ายรูปวิว 2 ครั้ง', m: [['photo', 2]] },
+};
+const FUN_WEEK = {
+  coco10:  { icon: '🥥', name: 'ราชาโคโค่วูดสต็อก', text: 'นั่งดื่ม WOODSTOCK Special Coco ที่โต๊ะในร้าน 10 แก้ว', m: [['coco', 10]], title: '🥥 ราชาโคโค่' },
+  dishes:  { icon: '🍽️', name: 'ชิมทั้งเมนู', text: 'สั่งเมนูร้าน WOODSTOCK 8 อย่างไม่ซ้ำกัน', m: [['dish', 8]], title: '🍽️ นักชิมตัวยง' },
+  dogs:    { icon: '🐕', name: 'พี่เลี้ยงดีเด่น', text: 'พาหมาเดินเล่น 5 รอบ และอาบน้ำหมา 3 ครั้ง', m: [['walks', 5], ['bath', 3]], title: '🐶 ทาสหมา' },
+  summit:  { icon: '⛰️', name: 'ขาแข็ง', text: 'ขึ้นยอดเขารา 3 ครั้ง', m: [['summit', 3]], title: '⛰️ ขาแข็ง' },
+  ferry:   { icon: '⛴️', name: 'นักเดินทางข้ามเกาะ', text: 'นั่งเรือเฟอร์รี่ 4 เที่ยว', m: [['ferry', 4]], title: '⛴️ นักโบกเรือ' },
+  kite:    { icon: '🪁', name: 'เจ้าแห่งลม', text: 'เรียนหรือเล่นไคท์เซิร์ฟ 5 รอบ', m: [['kite', 5]], title: '🪁 เจ้าลม' },
+  lantern: { icon: '🏮', name: 'คืนแห่งแสงไฟ', text: 'ปล่อยโคมลอย 5 ดวง', m: [['lantern', 5]], title: '🏮 จอมปล่อยโคม' },
+  lodge:   { icon: '🛏️', name: 'ตระเวนนอน', text: 'นอนค้าง 3 ที่ไม่ซ้ำกัน (บ้านตัวเองก็นับ)', m: [['lodge', 3]], title: '🛏️ นักตระเวนนอน' },
+  board:   { icon: '📋', name: 'ขยันเกินเบอร์', text: 'ทำงานจากบอร์ดภารกิจ 6 งาน', m: [['board', 6]], title: '📋 ขยันเกินเบอร์' },
+  fish:    { icon: '🎣', name: 'นักตกปลามือทอง', text: 'ตกปลา 25 ตัว', m: [['fish', 25]], title: '🎣 เซียนปลา' },
+  sold:    { icon: '🛺', name: 'ซาเล้งขายดี', text: 'ขายของกินบนรถซาเล้ง 20 ชิ้น', m: [['sold', 20]], title: '🛺 เซียนซาเล้ง' },
+  gather:  { icon: '🧺', name: 'สายเก็บ', text: 'เก็บของจากธรรมชาติ 80 ชิ้น', m: [['gather', 80]], title: '🧺 สายเก็บ' },
+  ws:      { icon: '🍛', name: 'ขาประจำ WOODSTOCK', text: 'สั่งเมนูที่ร้าน WOODSTOCK 5 ที่', m: [['ws', 5]], title: '🍛 ขาประจำ' },
+  rides:   { icon: '🚲', name: 'วินจักรยาน', text: 'ส่งผู้โดยสารด้วยจักรยาน 6 เที่ยว', m: [['rides', 6]], title: '🚲 วินจักรยาน' },
+  cook:    { icon: '🍳', name: 'เชฟจำเป็น', text: 'ทำอาหารในครัว 10 จาน', m: [['cook', 10]], title: '🍳 เชฟจำเป็น' },
+};
+const FUN_ERR = { done: '🎲 ข้อนี้รับรางวัลไปแล้ว', task: '🎲 ภารกิจนี้หมดเวลาแล้ว เปิดหน้าอีเว้นต์ใหม่อีกครั้ง', device: '🎲 เครื่องนี้มีบัญชีอื่นรับข้อนี้ไปแล้ว', review: '🎲 บัญชีกำลังรอแอดมินตรวจ รับรางวัลไม่ได้ชั่วคราว' };
+const Fun = {
+  s: null, busy: false, at: 0, err: false,
+  day() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); },
+  mon() { const t = new Date(Date.now() + 7 * 3600e3), dow = t.getUTCDay() || 7; return new Date(t.getTime() - (dow - 1) * 864e5).toISOString().slice(0, 10); },
+  snap() { const b = {}; for (const k in FUN_M) b[k] = FUN_M[k](); return b; },
+  roll() {
+    const f = state.fun, d = this.day(), w = this.mon();
+    if (f.d.id !== d) { f.d = { id: d, base: this.snap(), sets: {}, note: {} }; markDirty(); }
+    if (f.w.id !== w) { f.w = { id: w, base: this.snap(), sets: {}, note: {} }; markDirty(); }
+  },
+  prog(def, per) {
+    let n = 0, q = 0;
+    for (const [k, need] of def.m) {
+      q += need;
+      const v = FUN_SETS.includes(k) ? (per.sets[k] || []).length : FUN_M[k]() - (per.base[k] != null ? per.base[k] : FUN_M[k]());
+      n += Math.max(0, Math.min(need, v));
+    }
+    return { n, q, ok: n >= q };
+  },
+  list() {
+    const s = this.s; if (!s) return [];
+    const a = (Array.isArray(s.picks) ? s.picks : []).filter(id => FUN_DAY[id]).map(id => ({ id, kind: 'd', def: FUN_DAY[id], per: state.fun.d, got: Array.isArray(s.got) && s.got.includes(id), coins: Number((s.coins || {})[id]) || 0 }));
+    if (FUN_WEEK[s.wtask]) a.push({ id: s.wtask, kind: 'w', def: FUN_WEEK[s.wtask], per: state.fun.w, got: !!s.wgot, coins: 300 });
+    return a;
+  },
+  can() { return this.list().some(t => !t.got && this.prog(t.def, t.per).ok); },
+  async load() {
+    if (!GT.ready() || this.busy) return;
+    this.busy = true; this.at = Date.now();
+    try { const { data, error } = await Cloud.client.rpc('me_fun_state'); if (error) throw error; this.s = data && data.ok ? data : null; this.err = !this.s; } catch (e) { this.err = true; }
+    this.busy = false;
+    if (UI.modal === 'events') refreshModal();
+  },
+  tick() {
+    this.roll();
+    if (wxWet() && !runtime.room && !runtime.dive) funAdd('rain', 0.5);
+    if (state.clock >= 120 && state.clock < 180) funMark('owl', 1);
+    const old = Date.now() - this.at;
+    if (GT.ready() && !this.busy && (old > 300000 || (this.s && this.s.day !== this.day() && old > 60000))) this.load();
+    for (const t of this.list()) if (!t.got && !t.per.note[t.id] && this.prog(t.def, t.per).ok) {
+      t.per.note[t.id] = 1; markDirty();
+      toast(`🎲 ${t.def.name} สำเร็จ! แตะ 🎟️ อีเว้นต์ เพื่อรับรางวัล`, 'gold', 5000); audio.sfx('quest');
+    }
+  },
+  async claim(id) {
+    const t = this.list().find(x => x.id === id);
+    if (!t || t.got || this.busy || !this.prog(t.def, t.per).ok) return;
+    this.busy = true; refreshModal();
+    let r = null;
+    try { const x = await Cloud.client.rpc('me_fun_claim', { p_task: id }); if (x.error) throw x.error; r = x.data || {}; } catch (e) { toast(NET_ERR, 'bad'); }
+    this.busy = false;
+    if (r && r.ok) {
+      toast(`🎲 ${t.def.name} · ได้ 🪙 ${Number(r.coins) || 0}${r.pts ? ' · 🌺 ' + Number(r.pts) : ''}${r.kind === 'w' ? ' · ฉายา ' + t.def.title + ' 7 วัน' : ''}`, 'gold', 6000); audio.sfx('coin');
+      if (r.kind === 'w') { state.fun.title = { t: id, until: Date.now() + 7 * 864e5 }; runtime.hudDirty = true; markDirty(); saveLocal(); }
+      setTimeout(() => Meta.load(), 800);
+    } else if (r) toast(r.error === 'play' ? `🎲 เล่นอีก ${Math.max(1, Number(r.need_min) || 1)} นาทีวันนี้ แล้วกลับมารับรางวัล` : FUN_ERR[r.error] || '🎲 รับรางวัลไม่สำเร็จ', 'bad');
+    await this.load();
+  },
+  html() {
+    if (!Cloud.enabled()) return '';
+    let h = '<h3>🎲 ภารกิจขำ ๆ ประจำวัน</h3>';
+    if (!Cloud.user) return h + '<div class="card"><b>เข้าเกมด้วยเบอร์โทร แล้วรับรางวัลภารกิจขำ ๆ ได้ทุกวัน</b></div>';
+    if (!this.s) { if (!this.err) this.load(); return h + `<p class="empty">${this.err ? 'โหลดไม่สำเร็จ ลองเปิดหน้านี้ใหม่' : 'กำลังโหลด...'}</p>`; }
+    const all = this.list(), card = t => {
+      const p = this.prog(t.def, t.per), pct = Math.round(p.n / p.q * 100);
+      const num = t.def.sec ? `${Math.floor(p.n / 60)}:${String(p.n % 60).padStart(2, '0')}/${Math.floor(p.q / 60)}:00 นาที` : `${p.n.toLocaleString('en-US')}/${p.q.toLocaleString('en-US')}`;
+      const rw = `🪙 ${t.coins}${t.kind === 'w' ? ` · 🌺 5 · ฉายา ${t.def.title} 7 วัน` : ''}`;
+      const act = t.got ? '<span class="chip ok">✓ รับแล้ว</span>' : p.ok ? `<button class="btn small" data-act="funClaim" data-arg="${t.id}"${this.busy ? ' disabled' : ''}>รับรางวัล</button>` : '';
+      return `<div class="card funCard${t.got ? ' got' : p.ok ? ' cur' : ''}"><div class="row"><span class="big" aria-hidden="true">${t.def.icon}</span><div class="grow"><b>${esc(t.def.name)}</b><div class="muted">${esc(t.def.text)}</div></div>${act}</div>
+        <div class="hp"><i style="width:${pct}%;background:#ff7eb6"></i></div><div class="muted">${num} · รางวัล ${esc(rw)}</div></div>`;
+    };
+    h += all.filter(t => t.kind === 'd').map(card).join('');
+    const n = all.filter(t => t.kind === 'd' && t.got).length;
+    h += `<p class="muted">ครบ 3 ข้อในวันเดียว ได้โบนัส 🌺 1 แต้ม (รับแล้ว ${n}/3) · ข้อใหม่ทุกเที่ยงคืน</p>`;
+    if (this.s.need_min) h += `<p class="muted">⏱️ เล่นจริงอีก ${Number(this.s.need_min)} นาทีวันนี้ ถึงจะกดรับรางวัลได้</p>`;
+    const w = all.find(t => t.kind === 'w');
+    if (w) h += '<h3>🗓️ ภารกิจขำ ๆ ประจำสัปดาห์</h3>' + card(w) + '<p class="muted">ข้อใหม่ทุกวันจันทร์</p>';
+    return h;
+  },
+};
+
 const EV_TABS = [['today', '🎁', 'วันนี้'], ['contest', '🏆', 'แข่ง & งาน'], ['ticket', '🎟️', 'ตั๋วจริง']];
 function evDots() {
   const nx = GT.ready() && GT.data ? GT.ladderNext() : null, f = GT.ready() && GT.data ? GT.data.fire : null;
   const fireReady = !!(f && f.open && !f.got && (Number(f.min) || 0) >= (Number(f.need) || 60));
-  return { today: Daily.can() || fireReady, contest: !!(GT.ready() && Contest.open()), ticket: !!(nx && !GT.why(nx)) };
+  return { today: Daily.can() || Fun.can() || fireReady, contest: !!(GT.ready() && Contest.open()), ticket: !!(nx && !GT.why(nx)) };
 }
 MODALS.events = () => {
-  wkCheck(); GT.load(); Contest.load();
+  Fun.roll(); GT.load(); Contest.load();
   const dots = evDots();
   if (!EV_TABS.some(t => t[0] === UI.evTab)) UI.evTab = dots.today ? 'today' : dots.ticket ? 'ticket' : dots.contest ? 'contest' : 'today';
   const tab = UI.evTab;
@@ -15310,14 +15450,9 @@ MODALS.events = () => {
   const pm = GT.ready() && GT.data ? Math.max(Number(GT.data.play_min) || 0, PlayTime.min || 0) : null;
   html += `<div class="evStat"><span class="chip gold">🌺 แต้มเกาะ ${state.pts.toLocaleString('en-US')}</span>${pm != null ? `<span class="chip">⏱️ เล่นจริงวันนี้ ${pm} นาที</span>` : ''}</div>`;
   if (tab === 'today') {
-    const ev = weekEvent(), prog = Math.min(ev.qty, ev.get() - state.wk.base), left = 7 - ((state.day - 1) % 7);
-    html += `<p class="evLead">ของที่ทำได้ทุกวัน: เช็คชื่อ เควสประจำสัปดาห์ และเวลาเล่น</p>` + Daily.html()
-      + `<h3>🗓️ เควสประจำสัปดาห์ <small class="muted">(สัปดาห์ที่ ${gameWeek() + 1} ในเกม)</small></h3>
-    <div class="card${state.wk.done ? ' cur' : ''}"><b><span aria-hidden="true">${ev.icon}</span> ${esc(ev.text(ev.qty))}</b>
-      <div class="hp"><i style="width:${Math.round(prog / ev.qty * 100)}%;background:#ff7eb6"></i></div>
-      <div class="muted">${state.wk.done ? `✅ สำเร็จแล้ว ได้ 🌺 ${WEEK_PTS}` : `ทำแล้ว ${prog}/${ev.qty} · รางวัล 🌺 ${WEEK_PTS}`} · เหลืออีก ${left} วันในเกม แล้วเปลี่ยนเควสใหม่</div></div>`;
+    html += `<p class="evLead">ของที่ทำได้ทุกวัน: เช็คชื่อ ภารกิจขำ ๆ และเวลาเล่น</p>` + Daily.html() + Fun.html();
     if (GT.ready() && GT.data && GT.data.fire) html += `<h3>🔥 เวลาเล่นจริง</h3>` + GT.fireHtml();
-    html += `<details class="tipsBox"><summary>🌺 แต้มเกาะใช้ทำอะไร</summary><p>ได้จากงานบอร์ดภารกิจ โล่ถ้วยรางวัล เควสประจำสัปดาห์ และ EXP ที่เกินตอน Lv99 · แลกของในเกมได้ที่เคาน์เตอร์ศูนย์ข้อมูลนักท่องเที่ยวท้องศาลา · ตั๋วจริงได้จากแท็บ 🎟️ ตั๋วจริง</p></details>`;
+    html += `<details class="tipsBox"><summary>🌺 แต้มเกาะใช้ทำอะไร</summary><p>ได้จากงานบอร์ดภารกิจ โล่ถ้วยรางวัล ภารกิจขำ ๆ และ EXP ที่เกินตอน Lv99 · แลกของในเกมได้ที่เคาน์เตอร์ศูนย์ข้อมูลนักท่องเที่ยวท้องศาลา · ตั๋วจริงได้จากแท็บ 🎟️ ตั๋วจริง</p></details>`;
   } else if (tab === 'contest') {
     html += `<p class="evLead">การแข่งขันและงานที่มีตามช่วงเวลา</p>`;
     const shopEv = GT.ready() && GT.data ? GT.shopEvHtml() : '', cn = Contest.html();
@@ -15367,7 +15502,7 @@ function sleepAtLodge(id) {
   if (resort) { state.ate = gameNow(); state.hunger = 0; }
   if (L.perk === 'swim') state.buff = Math.max(state.buff, 60);
   if (L.perk === 'spa') state.xbuff = Math.max(state.xbuff, 180);
-  state.stats.nights++;
+  state.stats.nights++; funMark('lodge', id);
   toast(`😴 นอนที่${L.name} สบายมาก... อรุณสวัสดิ์! ${lodgePerks(L).join(' · ')}`, 'good', 6000);
   updateVitalsHud(); markDirty(); saveLocal();
   return true;
@@ -15420,7 +15555,7 @@ function buyStreetFood(id, eatNow) {
   if (state.coins < f.cost) { toast('เงินไม่พอ', 'bad'); audio.sfx('error'); return false; }
   if (!eatNow && bagFree() <= 0) { toast('🎒 กระเป๋าเต็ม', 'bad'); audio.sfx('error'); return false; }
   state.coins -= f.cost;
-  if (STREET_FOOD.some(x => x.id === id)) { state.stats.street++; qcFlag('sf:' + id); } else qcAdd('mart');
+  if (STREET_FOOD.some(x => x.id === id)) { state.stats.street++; qcFlag('sf:' + id); funMark('food', id); } else qcAdd('mart');
   addItem(id, 1);
   if (eatNow) useItem(id); else { toast(`${ITEM_DB[id].icon} ซื้อ${ITEM_DB[id].name}ใส่กระเป๋าแล้ว`, 'good'); audio.sfx('coin'); }
   markDirty();
@@ -15520,7 +15655,7 @@ function mkBuyFood(m, id, eatNow) {
   if (!f || !marketOpen(m)) return false;
   if (state.coins < f.cost) { toast('เงินไม่พอ', 'bad'); audio.sfx('error'); return false; }
   if (!eatNow && bagFree() <= 0) { toast('🎒 กระเป๋าเต็ม', 'bad'); audio.sfx('error'); return false; }
-  state.coins -= f.cost; addItem(id, 1); state.stats.street++; qcAdd('mkBuy');
+  state.coins -= f.cost; addItem(id, 1); state.stats.street++; qcAdd('mkBuy'); funMark('food', id);
   if (eatNow) useItem(id); else { toast(`${ITEM_DB[id].icon} ซื้อ${ITEM_DB[id].name}ใส่กระเป๋าแล้ว`, 'good'); audio.sfx('coin'); }
   markDirty(); return true;
 }
@@ -16232,6 +16367,7 @@ function cartPay(mode) {
   for (const c of cart) { const c0 = state.coins; if (orderDish(c.id, c.free, mode)) { ids.push(c.id); spent += c0 - state.coins; } }
   if (!ids.length) { toast('สั่งไม่สำเร็จ ลองใหม่อีกครั้ง', 'bad'); audio.sfx('error'); refreshModal(); return; }
   if (mode === 'dine') { runtime.quietToast = true; try { for (const id of ids) useItem(id, true); } finally { runtime.quietToast = false; } }
+  if (mode === 'dine') funAdd('coco', ids.filter(x => x === 'specialCoco').length);
   runtime.hudDirty = true; checkMilestones(); saveLocal();
   closeModal();
   if (mode === 'dine') Dine.eat(ids, spent); else Dine.pay(ids, spent);
@@ -17632,7 +17768,7 @@ const View = {
   photo() {
     if (this.lapse || !this.v) return;
     const s = viewSlot(state.clock), key = this.v.id + '_' + s.id, isNew = !state.views.photos[key];
-    state.views.photos[key] = state.day; qcAdd('viewShot');
+    state.views.photos[key] = state.day; qcAdd('viewShot'); funAdd('photo');
     this.flash = 1; audio.sfx('photo');
     if (isNew) {
       const n = viewPhotoCount();
@@ -17814,6 +17950,7 @@ const ACT = {
   ptDrink(arg) { const [id, how] = String(arg).split(':'); partyDrink(id, how === 'free'); refreshModal(); },
   danceGo() { Dance.start(); },
   dlClaim() { Daily.claim(); },
+  funClaim(arg) { Fun.claim(String(arg)); },
   toastLow() { state.toastLow = !state.toastLow; markDirty(); saveLocal(); refreshModal(); toast(state.toastLow ? '🔕 ลดข้อความแจ้งเตือนแล้ว เหลือแค่เรื่องสำคัญ' : '🔔 โชว์ข้อความแจ้งเตือนตามปกติแล้ว', 'tip', 2500); },
   evTab(arg) { UI.evTab = String(arg); refreshModal(); const b = $('mBody'); if (b) b.scrollTop = 0; },
   noFx() { state.noFx = !state.noFx; markDirty(); saveLocal(); toast(state.noFx ? '🌀 ลดเอฟเฟกต์แล้ว: จอไม่หมุน ไฟไม่กะพริบแรง' : '🌀 เปิดเอฟเฟกต์ตามเดิมแล้ว', 'tip'); refreshModal(); },
@@ -18203,7 +18340,7 @@ const Cloud = {
     else if (state.linkedUser === this.user.id) { if (cloud.savedAt > state.savedAt + 1500) this.adopt(cloud); else await this.save(true); }
     else if (state.linkedUser || !state.intro || (state.playSec < 90 && state.chapter === 0 && invCount() === 0)) this.adopt(cloud);
     else { UI.cloudSave = cloud; openModal('cloudChoice'); }
-    GT.load(); Meta.load(); Daily.load();
+    GT.load(); Meta.load(); Daily.load(); Fun.load();
     Social.refresh();
     Plots.refresh(true);
     Fame.ciRun();
