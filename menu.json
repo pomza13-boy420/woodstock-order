@@ -1,5 +1,5 @@
 {
- "build": 128,
+ "build": 129,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -104,6 +104,9 @@
     "en": "🍜 Noodles",
     "th": "🍜 เมนูเส้น"
    },
+   "mods": [
+    "nx"
+   ],
    "items": [
     {
      "id": "padthai",
@@ -402,7 +405,8 @@
    },
    "mods": [
     "sp",
-    "cs"
+    "cs",
+    "nx"
    ],
    "addons": [
     "rice",
@@ -804,7 +808,8 @@
     "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ข้าวผัด และกุ้งทอดราดซอสมะขาม รวมข้าวแล้ว)"
    },
    "mods": [
-    "sp"
+    "sp",
+    "nx"
    ],
    "addons": [
     "rice"
@@ -3242,6 +3247,32 @@
      "img": "img/xshot.jpg"
     }
    ]
+  },
+  {
+   "id": "xo",
+   "label": {
+    "en": "With the order",
+    "th": "ของใช้กับออเดอร์"
+   },
+   "order_extras": true,
+   "items": [
+    {
+     "id": "cutlery",
+     "name": {
+      "en": "🍴 Cutlery",
+      "th": "🍴 ช้อนส้อม"
+     },
+     "price": 0
+    },
+    {
+     "id": "sepbox",
+     "name": {
+      "en": "🥡 Separate cup / box",
+      "th": "🥡 ถ้วย/กล่องแยก"
+     },
+     "price": 10
+    }
+   ]
   }
  ],
  "modifiers": {
@@ -4436,6 +4467,52 @@
       "th": "เซ็ต ข้าว+โรตี"
      },
      "price": 35
+    }
+   ]
+  },
+  "nx": {
+   "label": {
+    "en": "Leave out (optional)",
+    "th": "ไม่ใส่ (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 5,
+   "fold": true,
+   "choices": [
+    {
+     "id": "pn",
+     "label": {
+      "en": "No peanuts",
+      "th": "ไม่ใส่ถั่ว"
+     }
+    },
+    {
+     "id": "ms",
+     "label": {
+      "en": "No MSG",
+      "th": "ไม่ใส่ผงชูรส"
+     }
+    },
+    {
+     "id": "co",
+     "label": {
+      "en": "No coriander",
+      "th": "ไม่ใส่ผักชี"
+     }
+    },
+    {
+     "id": "eg",
+     "label": {
+      "en": "No egg",
+      "th": "ไม่ใส่ไข่"
+     }
+    },
+    {
+     "id": "on",
+     "label": {
+      "en": "No onion",
+      "th": "ไม่ใส่หอม"
+     }
     }
    ]
   }
