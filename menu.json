@@ -130,7 +130,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 100
+       "price": 80
       },
       {
        "id": "m",
@@ -188,7 +188,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 100
+       "price": 80
       },
       {
        "id": "m",
@@ -286,10 +286,35 @@
     {
      "id": "gravy",
      "name": {
-      "en": "Pork gravy noodles",
-      "th": "ราดหน้าหมู"
+      "en": "Gravy noodles",
+      "th": "ราดหน้า"
      },
-     "price": 80,
+     "options": [
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
      "img": "img/gravy.jpg"
     },
     {
@@ -372,11 +397,12 @@
     "th": "🍲 ต้มยำ & แกง"
    },
    "note": {
-    "en": "Steamed rice +20 · roti +30 — add them to your order.",
-    "th": "ข้าวสวย +20 · โรตี +30 — สั่งเพิ่มได้ครับ"
+    "en": "Curries come without rice or roti · steamed rice +20 · roti +30 · set rice + roti +35 (choose it on the dish).",
+    "th": "ราคาแกงไม่รวมข้าวและโรตี · ข้าวสวย +20 · โรตี +30 · เซ็ตข้าว+โรตี +35 (เลือกในหน้าเมนู)"
    },
    "mods": [
-    "sp"
+    "sp",
+    "cs"
    ],
    "addons": [
     "rice",
@@ -404,7 +430,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 100
+       "price": 85
       },
       {
        "id": "m",
@@ -440,6 +466,9 @@
       }
      ],
      "img": "img/tomyum.jpg",
+     "no_mods": [
+      "cs"
+     ],
      "tags": [
       "spicy"
      ]
@@ -469,7 +498,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 100
+       "price": 85
       },
       {
        "id": "m",
@@ -485,7 +514,7 @@
         "en": "Pork",
         "th": "หมู"
        },
-       "price": 120
+       "price": 100
       },
       {
        "id": "c",
@@ -493,7 +522,7 @@
         "en": "Chicken",
         "th": "ไก่"
        },
-       "price": 120
+       "price": 100
       },
       {
        "id": "s",
@@ -531,7 +560,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 100
+       "price": 85
       },
       {
        "id": "m",
@@ -547,7 +576,7 @@
         "en": "Pork",
         "th": "หมู"
        },
-       "price": 120
+       "price": 100
       },
       {
        "id": "c",
@@ -555,7 +584,7 @@
         "en": "Chicken",
         "th": "ไก่"
        },
-       "price": 120
+       "price": 100
       },
       {
        "id": "s",
@@ -592,7 +621,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 100
+       "price": 85
       },
       {
        "id": "m",
@@ -608,7 +637,7 @@
         "en": "Pork",
         "th": "หมู"
        },
-       "price": 120
+       "price": 100
       },
       {
        "id": "c",
@@ -616,7 +645,7 @@
         "en": "Chicken",
         "th": "ไก่"
        },
-       "price": 120
+       "price": 100
       },
       {
        "id": "s",
@@ -635,7 +664,40 @@
       "en": "Tom kha",
       "th": "ต้มข่า"
      },
-     "price": 100,
+     "options": [
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 85
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
      "img": "img/tomkha.jpg"
     },
     {
@@ -644,7 +706,40 @@
       "en": "Panang curry",
       "th": "พะแนง"
      },
-     "price": 80,
+     "options": [
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 85
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
      "img": "img/panang.jpg",
      "tags": [
       "spicy"
@@ -692,7 +787,8 @@
      ],
      "img": "img/clearsoup.jpg",
      "no_mods": [
-      "sp"
+      "sp",
+      "cs"
      ]
     }
    ]
@@ -704,8 +800,8 @@
     "th": "🥘 อาหารผัด"
    },
    "note": {
-    "en": "Steamed rice +20 — add it to your order (Pad Krapow comes with rice; fried rice needs none).",
-    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ผัดกะเพรารวมข้าวแล้ว · ข้าวผัดไม่ต้องเพิ่ม)"
+    "en": "Steamed rice +20 — add it to your order (fried rice and tamarind shrimp come with rice).",
+    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ข้าวผัด และกุ้งทอดราดซอสมะขาม รวมข้าวแล้ว)"
    },
    "mods": [
     "sp"
@@ -735,7 +831,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 80
+       "price": 85
       },
       {
        "id": "m",
@@ -797,7 +893,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 80
+       "price": 85
       },
       {
        "id": "m",
@@ -858,7 +954,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 80
+       "price": 85
       },
       {
        "id": "m",
@@ -919,7 +1015,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 80
+       "price": 85
       },
       {
        "id": "p",
@@ -954,10 +1050,27 @@
     {
      "id": "cashew",
      "name": {
-      "en": "Chicken with cashew nuts",
-      "th": "ไก่ผัดเม็ดมะม่วง"
+      "en": "Stir-fried cashew nuts",
+      "th": "ผัดเม็ดมะม่วง"
      },
-     "price": 100,
+     "options": [
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 85
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      }
+     ],
      "img": "img/cashew.jpg",
      "no_mods": [
       "sp"
@@ -984,7 +1097,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 80
+       "price": 85
       },
       {
        "id": "m",
@@ -1057,7 +1170,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 60
+       "price": 65
       },
       {
        "id": "s",
@@ -1065,7 +1178,7 @@
         "en": "Shrimp",
         "th": "กุ้ง"
        },
-       "price": 80
+       "price": 120
       }
      ],
      "img": "img/larb.jpg",
@@ -1083,12 +1196,12 @@
       "th": "ผัดกะเพรา"
      },
      "desc": {
-      "en": "Served with steamed rice · fried egg not included — add one for +฿20",
-      "th": "รวมข้าวสวยแล้ว · ไม่รวมไข่ดาว — สั่งเพิ่มไข่ดาวได้ +฿20"
+      "en": "Rice not included — steamed rice +฿20 · fried egg +฿20",
+      "th": "ไม่รวมข้าว — เพิ่มข้าวสวย +฿20 · ไข่ดาว +฿20"
      },
      "story": {
-      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เลือกได้ทั้งหมู ไก่ กุ้ง หรือผัก เสิร์ฟกับข้าวสวย เพิ่มไข่ดาวได้",
-      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant — with pork, chicken, shrimp or vegetables, served with steamed rice. Add a fried egg if you like."
+      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เลือกได้ทั้งหมู ไก่ กุ้ง หรือผัก เพิ่มไข่ดาวได้",
+      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant — with pork, chicken, shrimp or vegetables. Add a fried egg if you like."
      },
      "options": [
       {
@@ -1105,7 +1218,7 @@
         "en": "Tofu",
         "th": "เต้าหู้"
        },
-       "price": 60
+       "price": 65
       },
       {
        "id": "m",
@@ -1137,11 +1250,10 @@
         "en": "Shrimp",
         "th": "กุ้ง"
        },
-       "price": 100
+       "price": 120
       }
      ],
      "img": "img/krapow.jpg",
-     "no_addons": true,
      "addons": [
       "fegg"
      ],
@@ -1155,7 +1267,56 @@
       "en": "Stir-fried curry paste",
       "th": "ผัดพริกแกง"
      },
-     "price": 80,
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 85
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
      "img": "img/curryp.jpg",
      "tags": [
       "spicy"
@@ -1167,11 +1328,15 @@
       "en": "Fried shrimp with tamarind sauce",
       "th": "กุ้งทอดราดซอสมะขาม"
      },
+     "desc": {
+      "en": "Served with steamed rice (included in the price)",
+      "th": "รวมข้าวสวยแล้ว"
+     },
      "price": 150,
-     "img": "img/tamshrimp.jpg",
      "no_mods": [
       "sp"
-     ]
+     ],
+     "no_addons": true
     }
    ]
   },
@@ -1300,7 +1465,32 @@
       "en": "Glass noodle salad",
       "th": "ยำวุ้นเส้น"
      },
-     "price": 80,
+     "options": [
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
      "img": "img/yumwoon.jpg"
     },
     {
@@ -1309,7 +1499,32 @@
       "en": "Rice soup",
       "th": "ข้าวต้ม"
      },
-     "price": 80,
+     "options": [
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
      "img": "img/ricesoup.jpg"
     },
     {
@@ -4200,6 +4415,27 @@
       "th": "นมอัลมอนด์"
      },
      "price": 20
+    }
+   ]
+  },
+  "cs": {
+   "label": {
+    "en": "Set (optional)",
+    "th": "เซ็ต (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "rr",
+     "label": {
+      "en": "Set: steamed rice + roti",
+      "th": "เซ็ต ข้าวสวย + โรตี"
+     },
+     "tag": {
+      "en": "SET rice + roti",
+      "th": "เซ็ต ข้าว+โรตี"
+     },
+     "price": 35
     }
    ]
   }
