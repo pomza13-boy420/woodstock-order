@@ -4301,8 +4301,8 @@
     "type": "promo",
     "icon": "⭐",
     "title": {
-     "th": "ทุก ฿50 รับ 1 แต้ม",
-     "en": "1 point for every ฿50"
+     "th": "ทุก ฿100 รับ 1 แต้ม",
+     "en": "1 point for every ฿100"
     },
     "text": {
      "th": "เงินสดหรือโอนก็ได้",
@@ -4661,7 +4661,7 @@
   }
  },
  "points": {
-  "baht_per_point": 50,
+  "baht_per_point": 100,
   "cash_earns": true,
   "expire_days": 180,
   "card_image": "member.png",
