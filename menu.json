@@ -1,0 +1,5048 @@
+{
+ "build": 121,
+ "shop_name": {
+  "en": "Woodstock",
+  "th": "Woodstock"
+ },
+ "currency": "฿",
+ "info": null,
+ "categories": [
+  {
+   "id": "bf",
+   "label": {
+    "en": "🍳 Breakfast",
+    "th": "🍳 อาหารเช้า"
+   },
+   "mods": [
+    "be",
+    "b2",
+    "b3",
+    "b4",
+    "bxe",
+    "bx2",
+    "bx3",
+    "yb",
+    "yf",
+    "yt",
+    "yxf",
+    "yxt",
+    "yxo"
+   ],
+   "items": [
+    {
+     "id": "bfset",
+     "name": {
+      "en": "Breakfast set",
+      "th": "ชุดอาหารเช้า"
+     },
+     "desc": {
+      "en": "Choose step by step: 1 eggs · 2 two sides · 3 spread · 4 toast or salad. Add extras below if you like.",
+      "th": "เลือกตามลำดับ: 1 ไข่ · 2 เครื่องเคียง 2 อย่าง · 3 ของทาขนมปัง · 4 ขนมปังหรือสลัด — เพิ่มของได้ด้านล่าง"
+     },
+     "price": 150,
+     "img": "img/bfset.jpg",
+     "no_mods": [
+      "yb",
+      "yf",
+      "yt",
+      "yxf",
+      "yxt",
+      "yxo"
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": {
+      "en": "Greek Yogurt Bowl",
+      "th": "กรีกโยเกิร์ตผลไม้"
+     },
+     "desc": {
+      "en": "Pick 1 base · 2–3 fruits · 1 topping. Honey included free 🍯 Add extras below if you like.",
+      "th": "เลือกเบส 1 · ผลไม้ 2–3 อย่าง · ท็อปปิ้ง 1 — น้ำผึ้งฟรีในชุด 🍯 เพิ่มของได้ด้านล่าง"
+     },
+     "price": 150,
+     "img": "img/yogurt.jpg",
+     "no_mods": [
+      "be",
+      "b2",
+      "b3",
+      "b4",
+      "bxe",
+      "bx2",
+      "bx3"
+     ]
+    },
+    {
+     "id": "pancake",
+     "name": {
+      "en": "Pancake with honey & banana",
+      "th": "แพนเค้กน้ำผึ้งกล้วย"
+     },
+     "price": 100,
+     "img": "img/pancake.jpg",
+     "no_mods": [
+      "be",
+      "b2",
+      "b3",
+      "b4",
+      "bxe",
+      "bx2",
+      "bx3",
+      "yb",
+      "yf",
+      "yt",
+      "yxf",
+      "yxt",
+      "yxo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nd",
+   "label": {
+    "en": "🍜 Noodles",
+    "th": "🍜 เมนูเส้น"
+   },
+   "items": [
+    {
+     "id": "padthai",
+     "name": {
+      "en": "Pad Thai",
+      "th": "ผัดไทย"
+     },
+     "story": {
+      "th": "เส้นจันท์ผัดไฟแรงกับซอสมะขามรสเปรี้ยวหวาน ใส่ไข่ เต้าหู้ ถั่วงอก และกุยช่าย โรยถั่วลิสงคั่ว เสิร์ฟพร้อมมะนาวให้บีบเอง",
+      "en": "Rice noodles tossed in a hot wok with sweet-and-sour tamarind sauce, egg, tofu, bean sprouts and garlic chives. Finished with roasted peanuts and a wedge of lime."
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 140
+      }
+     ],
+     "img": "img/padthai.jpg"
+    },
+    {
+     "id": "glass",
+     "name": {
+      "en": "Fried glass noodles",
+      "th": "ผัดวุ้นเส้น"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 140
+      }
+     ],
+     "img": "img/glass.jpg"
+    },
+    {
+     "id": "soup",
+     "name": {
+      "en": "Noodle soup",
+      "th": "ก๋วยเตี๋ยวน้ำ"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/soup.jpg"
+    },
+    {
+     "id": "gravy",
+     "name": {
+      "en": "Pork gravy noodles",
+      "th": "ราดหน้าหมู"
+     },
+     "price": 80,
+     "img": "img/gravy.jpg"
+    },
+    {
+     "id": "seeew",
+     "name": {
+      "en": "Pad See Ew",
+      "th": "ผัดซีอิ๊ว"
+     },
+     "story": {
+      "th": "เส้นใหญ่ผัดไฟแรงกับซีอิ๊วดำจนหอมกระทะ ใส่ไข่และคะน้า รสเค็มหวาน ไม่เผ็ด",
+      "en": "Wide rice noodles stir-fried over high heat with dark soy sauce, egg and Chinese kale. Savoury-sweet and not spicy."
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/seeew.jpg"
+    },
+    {
+     "id": "soyshrimp",
+     "name": {
+      "en": "Stir-fried rice vermicelli with shrimp in soy sauce",
+      "th": "ผัดหมี่กุ้งซีอิ๊ว"
+     },
+     "price": 100,
+     "img": "img/soyshrimp.jpg"
+    }
+   ]
+  },
+  {
+   "id": "tc",
+   "label": {
+    "en": "🍲 Tom Yum & Curry",
+    "th": "🍲 ต้มยำ & แกง"
+   },
+   "note": {
+    "en": "Steamed rice +20 · roti +30 — add them to your order.",
+    "th": "ข้าวสวย +20 · โรตี +30 — สั่งเพิ่มได้ครับ"
+   },
+   "mods": [
+    "sp"
+   ],
+   "addons": [
+    "rice",
+    "rotiside"
+   ],
+   "items": [
+    {
+     "id": "tomyum",
+     "name": {
+      "en": "Tom Yum",
+      "th": "ต้มยำ"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/tomyum.jpg",
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "massaman",
+     "name": {
+      "en": "Massaman curry",
+      "th": "แกงมัสมั่น"
+     },
+     "story": {
+      "th": "แกงกะทิรสนุ่ม เคี่ยวช้า ๆ กับพริกแกงมัสมั่น มันฝรั่ง หอมใหญ่ และถั่วลิสง หอมเครื่องเทศอย่างอบเชยและกระวาน รสกลมกล่อม ไม่เผ็ดจัด",
+      "en": "A mild, slow-simmered coconut curry with massaman paste, potato, onion and peanuts. Warm spices like cinnamon and cardamom give it a round flavour that is not very hot."
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 120
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 120
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 150
+      }
+     ],
+     "img": "img/massaman.jpg"
+    },
+    {
+     "id": "green",
+     "name": {
+      "en": "Green curry",
+      "th": "แกงเขียวหวาน"
+     },
+     "story": {
+      "th": "แกงกะทิกับพริกแกงเขียวหวานสด ใส่มะเขือ ใบโหระพา และใบมะกรูด หอมสมุนไพร รสเผ็ดกลาง ๆ หวานมันจากกะทิ",
+      "en": "Coconut curry made with fresh green curry paste, Thai eggplant, sweet basil and kaffir lime leaf. Fragrant and medium-hot, with the sweetness of coconut milk."
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 120
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 120
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 150
+      }
+     ],
+     "img": "img/green.jpg",
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "pumpkin",
+     "name": {
+      "en": "Pumpkin curry",
+      "th": "แกงฟักทอง"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 100
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 100
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 100
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 120
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 120
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 150
+      }
+     ],
+     "img": "img/pumpkin.jpg"
+    },
+    {
+     "id": "tomkha",
+     "name": {
+      "en": "Tom kha",
+      "th": "ต้มข่า"
+     },
+     "price": 100,
+     "img": "img/tomkha.jpg"
+    },
+    {
+     "id": "panang",
+     "name": {
+      "en": "Panang curry",
+      "th": "พะแนง"
+     },
+     "price": 80,
+     "img": "img/panang.jpg",
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "clearsoup",
+     "name": {
+      "en": "Clear soup",
+      "th": "ต้มจืด"
+     },
+     "options": [
+      {
+       "id": "e",
+       "name": {
+        "en": "Egg",
+        "th": "ไข่"
+       },
+       "price": 60
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
+     "img": "img/clearsoup.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sf",
+   "label": {
+    "en": "🥘 Stir-fried",
+    "th": "🥘 อาหารผัด"
+   },
+   "note": {
+    "en": "Steamed rice +20 — add it to your order (Pad Krapow comes with rice; fried rice needs none).",
+    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ผัดกะเพรารวมข้าวแล้ว · ข้าวผัดไม่ต้องเพิ่ม)"
+   },
+   "mods": [
+    "sp"
+   ],
+   "addons": [
+    "rice"
+   ],
+   "items": [
+    {
+     "id": "frice",
+     "name": {
+      "en": "Fried rice",
+      "th": "ข้าวผัด"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/frice.jpg",
+     "no_mods": [
+      "sp"
+     ],
+     "no_addons": true
+    },
+    {
+     "id": "brocc",
+     "name": {
+      "en": "Stir-fried broccoli",
+      "th": "ผัดบรอกโคลี่"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/brocc.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": {
+      "en": "Ginger & mixed vegetables",
+      "th": "ผัดขิงผักรวม"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/ginger.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "mush",
+     "name": {
+      "en": "Mushroom & veg in oyster sauce",
+      "th": "ผัดเห็ดซอสหอยนางรม"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/mush.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "cashew",
+     "name": {
+      "en": "Chicken with cashew nuts",
+      "th": "ไก่ผัดเม็ดมะม่วง"
+     },
+     "price": 100,
+     "img": "img/cashew.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "kale",
+     "name": {
+      "en": "Stir-fried baby kale",
+      "th": "ผัดผักแขนง"
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 100
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/kale.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "larb",
+     "name": {
+      "en": "Larb",
+      "th": "ลาบ"
+     },
+     "story": {
+      "th": "เนื้อสับรวนสุก คลุกกับน้ำมะนาว น้ำปลา พริกป่น และข้าวคั่วหอม ๆ ใส่หอมแดง ต้นหอม และใบสะระแหน่ รสเปรี้ยวเผ็ดแบบอีสาน",
+      "en": "Minced meat cooked and tossed with lime juice, fish sauce, chilli flakes and toasted ground rice, with shallots, spring onion and fresh mint. Sour and spicy, north-eastern style."
+     },
+     "options": [
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 60
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 60
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 60
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 80
+      }
+     ],
+     "img": "img/larb.jpg",
+     "addons": [
+      "larbxl"
+     ],
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "krapow",
+     "name": {
+      "en": "Pad Krapow",
+      "th": "ผัดกะเพรา"
+     },
+     "desc": {
+      "en": "Served with steamed rice · fried egg not included — add one for +฿20",
+      "th": "รวมข้าวสวยแล้ว · ไม่รวมไข่ดาว — สั่งเพิ่มไข่ดาวได้ +฿20"
+     },
+     "story": {
+      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เลือกได้ทั้งหมู ไก่ กุ้ง หรือผัก เสิร์ฟกับข้าวสวย เพิ่มไข่ดาวได้",
+      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant — with pork, chicken, shrimp or vegetables, served with steamed rice. Add a fried egg if you like."
+     },
+     "options": [
+      {
+       "id": "v",
+       "name": {
+        "en": "Vegetable",
+        "th": "ผัก"
+       },
+       "price": 60
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 60
+      },
+      {
+       "id": "m",
+       "name": {
+        "en": "Mushroom",
+        "th": "เห็ด"
+       },
+       "price": 60
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
+     "img": "img/krapow.jpg",
+     "no_addons": true,
+     "addons": [
+      "fegg"
+     ],
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "curryp",
+     "name": {
+      "en": "Stir-fried curry paste",
+      "th": "ผัดพริกแกง"
+     },
+     "price": 80,
+     "img": "img/curryp.jpg",
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "tamshrimp",
+     "name": {
+      "en": "Fried shrimp with tamarind sauce",
+      "th": "กุ้งทอดราดซอสมะขาม"
+     },
+     "price": 150,
+     "img": "img/tamshrimp.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sn",
+   "label": {
+    "en": "🍟 Snacks & Salad",
+    "th": "🍟 ของทานเล่น"
+   },
+   "cover": "img/fries.jpg",
+   "items": [
+    {
+     "id": "nugpap",
+     "name": {
+      "en": "Chicken nuggets + papaya salad",
+      "th": "นักเก็ตไก่ + ส้มตำ"
+     },
+     "price": 100,
+     "img": "img/nugpap.jpg"
+    },
+    {
+     "id": "fries",
+     "name": {
+      "en": "French fries + fried chicken",
+      "th": "เฟรนช์ฟรายส์ + ไก่ทอด"
+     },
+     "price": 100,
+     "img": "img/fries.jpg"
+    },
+    {
+     "id": "papchk",
+     "name": {
+      "en": "Papaya salad with fried chicken",
+      "th": "ส้มตำไก่ทอด"
+     },
+     "price": 100,
+     "img": "img/papchk.jpg",
+     "addons": [
+      "xchicken",
+      "xpork",
+      "xshrimp",
+      "omelette"
+     ]
+    },
+    {
+     "id": "frroll",
+     "name": {
+      "en": "Fried spring rolls (veg)",
+      "th": "ปอเปี๊ยะทอด (ผัก)"
+     },
+     "price": 100,
+     "img": "img/frroll.jpg"
+    },
+    {
+     "id": "cheese",
+     "name": {
+      "en": "Cheese balls",
+      "th": "ชีสบอล"
+     },
+     "price": 80,
+     "img": "img/cheese.jpg"
+    },
+    {
+     "id": "burmese",
+     "name": {
+      "en": "Burmese vegetable salad",
+      "th": "สลัดผักพม่า"
+     },
+     "price": 100,
+     "img": "img/burmese.jpg"
+    },
+    {
+     "id": "fresh",
+     "name": {
+      "en": "Fresh spring rolls",
+      "th": "ปอเปี๊ยะสด"
+     },
+     "options": [
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 100
+      },
+      {
+       "id": "u",
+       "name": {
+        "en": "Tuna",
+        "th": "ทูน่า"
+       },
+       "price": 100
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/fresh.jpg"
+    },
+    {
+     "id": "ffries",
+     "name": {
+      "en": "French fries",
+      "th": "เฟรนช์ฟรายส์"
+     },
+     "price": 60,
+     "img": "img/ffries.jpg"
+    },
+    {
+     "id": "yumwoon",
+     "name": {
+      "en": "Glass noodle salad",
+      "th": "ยำวุ้นเส้น"
+     },
+     "price": 80,
+     "img": "img/yumwoon.jpg"
+    },
+    {
+     "id": "ricesoup",
+     "name": {
+      "en": "Rice soup",
+      "th": "ข้าวต้ม"
+     },
+     "price": 80,
+     "img": "img/ricesoup.jpg"
+    },
+    {
+     "id": "papaya",
+     "name": {
+      "en": "Papaya salad",
+      "th": "ส้มตำ"
+     },
+     "desc": {
+      "en": "Add toppings: chicken, pork, shrimp, omelette.",
+      "th": "เพิ่มท็อปปิ้งได้: ไก่ หมู กุ้ง ไข่เจียว"
+     },
+     "price": 60,
+     "img": "img/papaya.jpg",
+     "addons": [
+      "xchicken",
+      "xpork",
+      "xshrimp",
+      "omelette"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ds",
+   "label": {
+    "en": "🍨 Dessert",
+    "th": "🍨 ขนมหวาน"
+   },
+   "cover": "img/mango.jpg",
+   "items": [
+    {
+     "id": "roti",
+     "name": {
+      "en": "Roti with Nutella, banana & cashews",
+      "th": "โรตีนูเทลล่า กล้วย เม็ดมะม่วง"
+     },
+     "price": 100,
+     "img": "img/roti.jpg"
+    },
+    {
+     "id": "panna",
+     "name": {
+      "en": "Panna cotta with passion fruit",
+      "th": "พานาคอตต้าเสาวรส"
+     },
+     "price": 65,
+     "img": "img/panna.jpg"
+    },
+    {
+     "id": "fondue",
+     "name": {
+      "en": "Chocolate fondue with ice cream & banana",
+      "th": "ช็อกโกแลตฟองดูว์"
+     },
+     "story": {
+      "th": "ช็อกโกแลตอุ่นละลายสำหรับจิ้ม เสิร์ฟพร้อมไอศกรีมและกล้วยหั่นชิ้น ของหวานสำหรับแบ่งกันทาน",
+      "en": "Warm melted chocolate for dipping, served with ice cream and sliced banana. A dessert made for sharing."
+     },
+     "price": 120,
+     "img": "img/fondue.jpg"
+    },
+    {
+     "id": "mango",
+     "name": {
+      "en": "Mango sticky rice",
+      "th": "ข้าวเหนียวมะม่วง"
+     },
+     "story": {
+      "th": "ข้าวเหนียวมูนกับกะทิจนนุ่มหอม เสิร์ฟคู่มะม่วงสุกหวาน ราดหน้ากะทิรสเค็มนิด ๆ ตัดหวาน",
+      "en": "Sticky rice steeped in sweet coconut milk, served with ripe mango and a lightly salted coconut cream on top."
+     },
+     "price": 100,
+     "img": "img/mango.jpg"
+    },
+    {
+     "id": "pumpk",
+     "name": {
+      "en": "Pumpkin in coconut milk",
+      "th": "ฟักทองกะทิ"
+     },
+     "story": {
+      "th": "ฟักทองชิ้นนุ่มต้มในน้ำกะทิหอมหวาน ตัดเค็มนิด ๆ ขนมไทยพื้นบ้าน เสิร์ฟอุ่น ๆ",
+      "en": "Soft pieces of pumpkin simmered in sweet coconut milk with a touch of salt. A traditional Thai dessert, served warm."
+     },
+     "price": 80,
+     "img": "img/pumpk.jpg"
+    },
+    {
+     "id": "pcmango",
+     "name": {
+      "en": "Panna cotta mango",
+      "th": "พานาคอตต้ามะม่วง"
+     },
+     "price": 65,
+     "img": "img/pcmango.jpg"
+    },
+    {
+     "id": "pcstraw",
+     "name": {
+      "en": "Panna cotta strawberry",
+      "th": "พานาคอตต้าสตรอว์เบอร์รี่"
+     },
+     "price": 70,
+     "img": "img/pcstraw.jpg"
+    },
+    {
+     "id": "banoffee",
+     "name": {
+      "en": "Banoffee",
+      "th": "บานอฟฟี่"
+     },
+     "price": 55,
+     "img": "img/banoffee.jpg"
+    },
+    {
+     "id": "shortcake",
+     "name": {
+      "en": "Strawberry shortcake",
+      "th": "สตรอว์เบอร์รี่ช็อตเค้ก"
+     },
+     "price": 89,
+     "img": "img/shortcake.jpg"
+    },
+    {
+     "id": "cheesecake",
+     "name": {
+      "en": "Cheesecake",
+      "th": "ชีสเค้ก"
+     },
+     "price": 100,
+     "img": "img/cheesecake.jpg"
+    },
+    {
+     "id": "bananacoco",
+     "name": {
+      "en": "Banana in coconut milk",
+      "th": "กล้วยบวชชี"
+     },
+     "price": 80
+    },
+    {
+     "id": "cocojelly",
+     "name": {
+      "en": "Coconut jelly",
+      "th": "วุ้นกะทิ"
+     },
+     "price": 20,
+     "img": "img/cocojelly.jpg"
+    },
+    {
+     "id": "fruitbox",
+     "name": {
+      "en": "Fruit box",
+      "th": "ผลไม้กล่อง"
+     },
+     "price": 50,
+     "img": "img/fruitbox.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ic",
+   "label": {
+    "en": "🍦 Ice cream",
+    "th": "🍦 ไอศกรีม"
+   },
+   "items": [
+    {
+     "id": "icmango",
+     "name": {
+      "en": "Mango ice cream",
+      "th": "ไอศกรีมมะม่วง"
+     },
+     "price": 90,
+     "img": "img/icmango.jpg"
+    },
+    {
+     "id": "icmangosteen",
+     "name": {
+      "en": "Mangosteen ice cream",
+      "th": "ไอศกรีมมังคุด"
+     },
+     "price": 90,
+     "img": "img/icmangosteen.jpg"
+    },
+    {
+     "id": "icpine",
+     "name": {
+      "en": "Pineapple ice cream",
+      "th": "ไอศกรีมสับปะรด"
+     },
+     "price": 85,
+     "img": "img/icpine.jpg"
+    },
+    {
+     "id": "icorange",
+     "name": {
+      "en": "Orange ice cream",
+      "th": "ไอศกรีมส้ม"
+     },
+     "price": 85,
+     "img": "img/icorange.jpg"
+    },
+    {
+     "id": "iccoco",
+     "name": {
+      "en": "Coconut ice cream",
+      "th": "ไอศกรีมมะพร้าว"
+     },
+     "price": 85,
+     "img": "img/iccoco.jpg"
+    },
+    {
+     "id": "ictam",
+     "name": {
+      "en": "Tamarind ice cream",
+      "th": "ไอศกรีมมะขาม"
+     },
+     "price": 85,
+     "img": "img/ictam.jpg"
+    },
+    {
+     "id": "icdurian",
+     "name": {
+      "en": "Durian ice cream",
+      "th": "ไอศกรีมทุเรียน"
+     },
+     "price": 65,
+     "img": "img/icdurian.jpg"
+    },
+    {
+     "id": "iccorn",
+     "name": {
+      "en": "Corn ice cream",
+      "th": "ไอศกรีมข้าวโพด"
+     },
+     "price": 60,
+     "img": "img/iccorn.jpg"
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "label": {
+    "en": "🍬 Packaged snacks",
+    "th": "🍬 ขนมซอง"
+   },
+   "items": [
+    {
+     "id": "kitkat",
+     "name": {
+      "en": "KitKat",
+      "th": "คิทแคท"
+     },
+     "price": 20,
+     "img": "img/kitkat.jpg"
+    },
+    {
+     "id": "lays",
+     "name": {
+      "en": "Lay's Stax",
+      "th": "เลย์สแตกซ์"
+     },
+     "price": 30,
+     "img": "img/lays.jpg"
+    },
+    {
+     "id": "bengbeng",
+     "name": {
+      "en": "Beng Beng",
+      "th": "เบ็งเบ็ง"
+     },
+     "price": 10,
+     "img": "img/bengbeng.jpg"
+    },
+    {
+     "id": "bonbon",
+     "name": {
+      "en": "Bon bon",
+      "th": "บอนบอน"
+     },
+     "price": 10,
+     "img": "img/bonbon.jpg"
+    },
+    {
+     "id": "euro",
+     "name": {
+      "en": "Euro custard cake",
+      "th": "ยูโร่คัสตาร์ดเค้ก"
+     },
+     "price": 10,
+     "img": "img/euro.jpg"
+    },
+    {
+     "id": "cereal",
+     "name": {
+      "en": "Cereal bar",
+      "th": "ซีเรียลบาร์"
+     },
+     "price": 10
+    },
+    {
+     "id": "funo",
+     "name": {
+      "en": "Fun-O / Star cup",
+      "th": "ฟันโอ / สตาร์คัพ"
+     },
+     "price": 5,
+     "img": "img/funo.jpg"
+    },
+    {
+     "id": "ovaltine",
+     "name": {
+      "en": "Ovaltine",
+      "th": "โอวัลติน"
+     },
+     "price": 15,
+     "img": "img/ovaltine.jpg"
+    },
+    {
+     "id": "nutrend",
+     "name": {
+      "en": "Nutrend protein bar",
+      "th": "โปรตีนบาร์ Nutrend"
+     },
+     "price": 180
+    },
+    {
+     "id": "grendde",
+     "name": {
+      "en": "Grendde protein bar",
+      "th": "โปรตีนบาร์ Grendde"
+     },
+     "price": 250
+    },
+    {
+     "id": "peanutbar",
+     "name": {
+      "en": "Peanut bar",
+      "th": "ถั่วตัด"
+     },
+     "price": 12
+    },
+    {
+     "id": "chocsnack",
+     "name": {
+      "en": "Chocolate snack",
+      "th": "ขนมช็อกโกแลต"
+     },
+     "price": 15,
+     "img": "img/chocsnack.jpg"
+    },
+    {
+     "id": "gummy",
+     "name": {
+      "en": "Gummy candy",
+      "th": "กัมมี่"
+     },
+     "price": 50,
+     "img": "img/gummy.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cf",
+   "label": {
+    "en": "☕ Coffee",
+    "th": "☕ กาแฟ"
+   },
+   "mods": [
+    "s",
+    "i",
+    "mk"
+   ],
+   "items": [
+    {
+     "id": "esp",
+     "name": {
+      "en": "Espresso",
+      "th": "เอสเพรสโซ"
+     },
+     "price": 40,
+     "img": "img/esp.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "desp",
+     "name": {
+      "en": "Double espresso",
+      "th": "ดับเบิลเอสเพรสโซ"
+     },
+     "price": 60,
+     "img": "img/desp.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "amer",
+     "name": {
+      "en": "Americano",
+      "th": "อเมริกาโน่"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 45
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 55
+      }
+     ],
+     "img": "img/amer.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "capp",
+     "name": {
+      "en": "Cappuccino",
+      "th": "คาปูชิโน่"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 70
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 80
+      }
+     ],
+     "img": "img/capp.jpg"
+    },
+    {
+     "id": "latte",
+     "name": {
+      "en": "Latte",
+      "th": "ลาเต้"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 70
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 80
+      }
+     ],
+     "img": "img/latte.jpg"
+    },
+    {
+     "id": "macch",
+     "name": {
+      "en": "Caramel macchiato",
+      "th": "คาราเมลมัคคิอาโต้"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 70
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 80
+      }
+     ],
+     "img": "img/macch.jpg"
+    },
+    {
+     "id": "carcoco",
+     "name": {
+      "en": "Caramel coconut (iced)",
+      "th": "คาราเมลโคโคนัท (เย็น)"
+     },
+     "price": 60,
+     "img": "img/carcoco.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "carcof",
+     "name": {
+      "en": "Iced caramel coffee",
+      "th": "กาแฟคาราเมลเย็น"
+     },
+     "story": {
+      "th": "กาแฟเอสเพรสโซกับนมและซอสคาราเมล เสิร์ฟเย็นบนน้ำแข็ง หวานหอม กลมกล่อม",
+      "en": "Espresso with milk and caramel sauce, served over ice. Smooth, sweet and fragrant."
+     },
+     "price": 60,
+     "img": "img/carcof.jpg"
+    },
+    {
+     "id": "orangeesp",
+     "name": {
+      "en": "Orange espresso (iced)",
+      "th": "ออเรนจ์เอสเพรสโซ (เย็น)"
+     },
+     "price": 60,
+     "img": "img/orangeesp.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "yuzu",
+     "name": {
+      "en": "Yuzu Americano soda (iced)",
+      "th": "ยูซุอเมริกาโน่โซดา (เย็น)"
+     },
+     "story": {
+      "th": "เอสเพรสโซช็อตเข้มราดลงบนน้ำยูซุและโซดาเย็นซ่า เปรี้ยวหอมแบบส้มญี่ปุ่น ตัดกับความขมของกาแฟ ดื่มแล้วสดชื่น",
+      "en": "A shot of espresso poured over yuzu and sparkling soda on ice. Bright Japanese citrus against the bitterness of coffee — very refreshing."
+     },
+     "price": 60,
+     "img": "img/yuzu.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "mochamint",
+     "name": {
+      "en": "Mocha Mint Marvel (iced)",
+      "th": "มอคค่ามินต์ (เย็น)"
+     },
+     "price": 60,
+     "img": "img/mochamint.jpg"
+    },
+    {
+     "id": "cmocha",
+     "name": {
+      "en": "Mocha (iced)",
+      "th": "มอคค่า (เย็น)"
+     },
+     "price": 60,
+     "img": "img/cmocha.jpg"
+    },
+    {
+     "id": "vanilla",
+     "name": {
+      "en": "Vanilla milk latte (iced)",
+      "th": "วานิลลามิลค์ลาเต้ (เย็น)"
+     },
+     "price": 50,
+     "img": "img/vanilla.jpg"
+    },
+    {
+     "id": "espcoco",
+     "name": {
+      "en": "Espresso coconut (iced)",
+      "th": "เอสเพรสโซมะพร้าว (เย็น)"
+     },
+     "price": 60,
+     "img": "img/espcoco.jpg",
+     "no_mods": [
+      "mk"
+     ]
+    },
+    {
+     "id": "hmocha",
+     "name": {
+      "en": "Mocha (hot)",
+      "th": "มอคค่า (ร้อน)"
+     },
+     "price": 60,
+     "img": "img/hmocha.jpg"
+    }
+   ]
+  },
+  {
+   "id": "te",
+   "label": {
+    "en": "🍵 Tea & Signature",
+    "th": "🍵 ชา & ซิกเนเจอร์"
+   },
+   "cover": "img/gtea.jpg",
+   "mods": [
+    "s",
+    "i"
+   ],
+   "items": [
+    {
+     "id": "black",
+     "name": {
+      "en": "Black tea",
+      "th": "ชาดำ"
+     },
+     "desc": {
+      "en": "Hot tea",
+      "th": "ชาร้อน"
+     },
+     "price": 60,
+     "img": "img/black.jpg",
+     "no_mods": [
+      "i"
+     ]
+    },
+    {
+     "id": "gtea",
+     "name": {
+      "en": "Green tea",
+      "th": "ชาเขียว"
+     },
+     "desc": {
+      "en": "Hot tea",
+      "th": "ชาร้อน"
+     },
+     "price": 60,
+     "img": "img/gtea.jpg",
+     "no_mods": [
+      "i"
+     ]
+    },
+    {
+     "id": "jasm",
+     "name": {
+      "en": "Jasmine tea",
+      "th": "ชามะลิ"
+     },
+     "desc": {
+      "en": "Hot tea",
+      "th": "ชาร้อน"
+     },
+     "price": 60,
+     "img": "img/jasm.jpg",
+     "no_mods": [
+      "i"
+     ]
+    },
+    {
+     "id": "lemontea",
+     "name": {
+      "en": "Lemon tea",
+      "th": "ชามะนาว"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 50
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 70
+      }
+     ],
+     "img": "img/lemontea.jpg"
+    },
+    {
+     "id": "herb",
+     "name": {
+      "en": "Herbal tea (lemongrass, ginger)",
+      "th": "ชาสมุนไพร (ตะไคร้ ขิง)"
+     },
+     "desc": {
+      "en": "Hot tea",
+      "th": "ชาร้อน"
+     },
+     "price": 80,
+     "img": "img/herb.jpg",
+     "no_mods": [
+      "i"
+     ]
+    },
+    {
+     "id": "caramel",
+     "name": {
+      "en": "Caramel milk",
+      "th": "นมคาราเมล"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 60
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 70
+      }
+     ],
+     "img": "img/caramel.jpg"
+    },
+    {
+     "id": "matcha",
+     "name": {
+      "en": "Matcha latte",
+      "th": "มัทฉะลาเต้"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 70
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 80
+      }
+     ],
+     "img": "img/matcha.jpg"
+    },
+    {
+     "id": "thaitea",
+     "name": {
+      "en": "Thai tea",
+      "th": "ชาไทย"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 60
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 70
+      }
+     ],
+     "img": "img/thaitea.jpg"
+    },
+    {
+     "id": "choc",
+     "name": {
+      "en": "Chocolate",
+      "th": "ช็อกโกแลต"
+     },
+     "options": [
+      {
+       "id": "h",
+       "name": {
+        "en": "Hot",
+        "th": "ร้อน"
+       },
+       "price": 60
+      },
+      {
+       "id": "i",
+       "name": {
+        "en": "Iced",
+        "th": "เย็น"
+       },
+       "price": 70
+      }
+     ],
+     "img": "img/choc.jpg"
+    },
+    {
+     "id": "peatea",
+     "name": {
+      "en": "Butterfly pea & lime tea",
+      "th": "ชาอัญชันมะนาว"
+     },
+     "price": 80,
+     "img": "img/peatea.jpg"
+    },
+    {
+     "id": "camomile",
+     "name": {
+      "en": "Chamomile tea (pot)",
+      "th": "ชาคาโมมายล์ (กา)"
+     },
+     "price": 60,
+     "img": "img/camomile.jpg"
+    },
+    {
+     "id": "rosetea",
+     "name": {
+      "en": "Rose tea",
+      "th": "ชากุหลาบ"
+     },
+     "price": 80,
+     "img": "img/rosetea.jpg"
+    },
+    {
+     "id": "peajuice",
+     "name": {
+      "en": "Butterfly pea drink",
+      "th": "น้ำอัญชัน"
+     },
+     "price": 50,
+     "img": "img/peajuice.jpg"
+    },
+    {
+     "id": "pinkmilk",
+     "name": {
+      "en": "Pink milk (iced)",
+      "th": "นมชมพูเย็น"
+     },
+     "price": 70,
+     "img": "img/pinkmilk.jpg"
+    }
+   ]
+  },
+  {
+   "id": "sh",
+   "label": {
+    "en": "🥤 Shake · Soda · Juice",
+    "th": "🥤 ปั่น · โซดา · น้ำผลไม้"
+   },
+   "mods": [
+    "s",
+    "i"
+   ],
+   "items": [
+    {
+     "id": "shake",
+     "name": {
+      "en": "Fruit shake",
+      "th": "ผลไม้ปั่น"
+     },
+     "options": [
+      {
+       "id": "le",
+       "name": {
+        "en": "Lemon",
+        "th": "มะนาว"
+       },
+       "price": 70
+      },
+      {
+       "id": "pi",
+       "name": {
+        "en": "Pineapple",
+        "th": "สับปะรด"
+       },
+       "price": 70
+      },
+      {
+       "id": "ma",
+       "name": {
+        "en": "Mango",
+        "th": "มะม่วง"
+       },
+       "price": 70
+      },
+      {
+       "id": "st",
+       "name": {
+        "en": "Strawberry",
+        "th": "สตรอว์เบอร์รี่"
+       },
+       "price": 70
+      },
+      {
+       "id": "ba",
+       "name": {
+        "en": "Banana",
+        "th": "กล้วย"
+       },
+       "price": 70
+      },
+      {
+       "id": "mx",
+       "name": {
+        "en": "Mixed fruit",
+        "th": "ผลไม้รวม"
+       },
+       "price": 80
+      },
+      {
+       "id": "wm",
+       "name": {
+        "en": "Watermelon",
+        "th": "แตงโม"
+       },
+       "price": 70
+      },
+      {
+       "id": "co",
+       "name": {
+        "en": "Coconut",
+        "th": "มะพร้าว"
+       },
+       "price": 80
+      }
+     ],
+     "img": "img/shake.jpg"
+    },
+    {
+     "id": "soda",
+     "name": {
+      "en": "Soda",
+      "th": "โซดา"
+     },
+     "options": [
+      {
+       "id": "hl",
+       "name": {
+        "en": "Honey lemon",
+        "th": "น้ำผึ้งมะนาว"
+       },
+       "price": 70
+      },
+      {
+       "id": "bl",
+       "name": {
+        "en": "Blue lemon",
+        "th": "บลูเลมอน"
+       },
+       "price": 70
+      },
+      {
+       "id": "pf",
+       "name": {
+        "en": "Passion fruit",
+        "th": "เสาวรส"
+       },
+       "price": 70
+      },
+      {
+       "id": "st",
+       "name": {
+        "en": "Strawberry",
+        "th": "สตรอว์เบอร์รี่"
+       },
+       "price": 70
+      }
+     ],
+     "img": "img/soda.jpg"
+    },
+    {
+     "id": "juice",
+     "name": {
+      "en": "Juice",
+      "th": "น้ำผลไม้"
+     },
+     "options": [
+      {
+       "id": "or",
+       "name": {
+        "en": "Orange",
+        "th": "ส้ม"
+       },
+       "price": 70
+      },
+      {
+       "id": "pi",
+       "name": {
+        "en": "Pineapple",
+        "th": "สับปะรด"
+       },
+       "price": 70
+      },
+      {
+       "id": "ma",
+       "name": {
+        "en": "Mango",
+        "th": "มะม่วง"
+       },
+       "price": 70
+      },
+      {
+       "id": "mx",
+       "name": {
+        "en": "Mixed fruit",
+        "th": "ผลไม้รวม"
+       },
+       "price": 70
+      },
+      {
+       "id": "ap",
+       "name": {
+        "en": "Apple",
+        "th": "แอปเปิล"
+       },
+       "price": 70
+      },
+      {
+       "id": "to",
+       "name": {
+        "en": "Tomato",
+        "th": "มะเขือเทศ"
+       },
+       "price": 70
+      }
+     ],
+     "img": "img/juice.jpg"
+    }
+   ]
+  },
+  {
+   "id": "sm",
+   "label": {
+    "en": "🍓 Smoothies",
+    "th": "🍓 สมูทตี้"
+   },
+   "mods": [
+    "s"
+   ],
+   "items": [
+    {
+     "id": "sunrise",
+     "name": {
+      "en": "Smoothie Sunrise",
+      "th": "สมูทตี้ซันไรส์"
+     },
+     "price": 120,
+     "img": "img/sunrise.jpg"
+    },
+    {
+     "id": "bliss",
+     "name": {
+      "en": "Berry Bliss",
+      "th": "เบอร์รี่บลิส"
+     },
+     "price": 120,
+     "img": "img/bliss.jpg"
+    },
+    {
+     "id": "tropic",
+     "name": {
+      "en": "Tropical Energy",
+      "th": "ทรอปิคอลเอเนอร์จี"
+     },
+     "price": 120,
+     "img": "img/tropic.jpg"
+    },
+    {
+     "id": "glow",
+     "name": {
+      "en": "Green Glow",
+      "th": "กรีนโกลว์"
+     },
+     "price": 140,
+     "img": "img/glow.jpg"
+    },
+    {
+     "id": "bgboost",
+     "name": {
+      "en": "Berry Green Boost",
+      "th": "เบอร์รี่กรีนบูสต์"
+     },
+     "price": 140,
+     "img": "img/bgboost.jpg"
+    },
+    {
+     "id": "zen",
+     "name": {
+      "en": "Zen Zest",
+      "th": "เซนเซสต์"
+     },
+     "price": 140,
+     "img": "img/zen.jpg"
+    },
+    {
+     "id": "detox",
+     "name": {
+      "en": "Detox Berry Fresh",
+      "th": "ดีท็อกซ์เบอร์รี่เฟรช"
+     },
+     "price": 140,
+     "img": "img/detox.jpg"
+    },
+    {
+     "id": "choconut",
+     "name": {
+      "en": "Choco Nut Power",
+      "th": "ช็อกโกนัทพาวเวอร์"
+     },
+     "price": 150,
+     "img": "img/choconut.jpg"
+    },
+    {
+     "id": "mocha",
+     "name": {
+      "en": "Mocha Banana Fuel",
+      "th": "มอคค่าบานาน่าฟิว"
+     },
+     "price": 150,
+     "img": "img/mocha.jpg"
+    },
+    {
+     "id": "island",
+     "name": {
+      "en": "Island Banana",
+      "th": "ไอแลนด์บานาน่า"
+     },
+     "price": 120,
+     "img": "img/island.jpg"
+    },
+    {
+     "id": "kalepap",
+     "name": {
+      "en": "Tropical Kale Papaya",
+      "th": "ทรอปิคอลเคลมะละกอ"
+     },
+     "price": 120,
+     "img": "img/kalepap.jpg"
+    },
+    {
+     "id": "sunpine",
+     "name": {
+      "en": "Sunny Papaya Pine",
+      "th": "ซันนี่มะละกอสับปะรด"
+     },
+     "price": 120,
+     "img": "img/sunpine.jpg"
+    },
+    {
+     "id": "matpar",
+     "name": {
+      "en": "Matcha Paradise",
+      "th": "มัทฉะพาราไดซ์"
+     },
+     "price": 150,
+     "img": "img/matpar.jpg"
+    },
+    {
+     "id": "golden",
+     "name": {
+      "en": "Golden Glow",
+      "th": "โกลเด้นโกลว์"
+     },
+     "price": 150,
+     "img": "img/golden.jpg"
+    },
+    {
+     "id": "acai",
+     "name": {
+      "en": "Açaí Power Bowl",
+      "th": "อาซาอิพาวเวอร์โบว์ล"
+     },
+     "price": 150,
+     "img": "img/acai.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ps",
+   "label": {
+    "en": "💪 Protein shakes",
+    "th": "💪 โปรตีนเชค"
+   },
+   "note": {
+    "th": "🍌 ทุกแก้วมีกล้วย 1 ลูก · เพิ่มของได้ คิดราคาแยก",
+    "en": "🍌 Every shake comes with 1 banana · add extras, charged separately"
+   },
+   "mods": [
+    "pp",
+    "pt",
+    "pm",
+    "px"
+   ],
+   "items": [
+    {
+     "id": "protein",
+     "name": {
+      "en": "Protein Punch",
+      "th": "โปรตีนพันช์"
+     },
+     "desc": {
+      "th": "โปรตีน 1 ช้อน · ท็อปปิ้ง 1 ถ้วย · นม · กล้วย 1 ลูก — เพิ่มของได้ คิดราคาแยก",
+      "en": "1 scoop of protein · 1 cup of topping · milk · 1 banana — add extras, charged separately"
+     },
+     "price": 150,
+     "img": "img/protein.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cd",
+   "label": {
+    "en": "🧊 Cold drinks",
+    "th": "🧊 เครื่องดื่มเย็น"
+   },
+   "items": [
+    {
+     "id": "water",
+     "name": {
+      "en": "Water",
+      "th": "น้ำเปล่า"
+     },
+     "price": 20,
+     "img": "img/water.jpg"
+    },
+    {
+     "id": "waterl",
+     "name": {
+      "en": "Water (large)",
+      "th": "น้ำเปล่าขวดใหญ่"
+     },
+     "price": 40,
+     "img": "img/waterl.jpg"
+    },
+    {
+     "id": "sodaw",
+     "name": {
+      "en": "Soda water",
+      "th": "น้ำโซดา"
+     },
+     "price": 30,
+     "img": "img/sodaw.jpg"
+    },
+    {
+     "id": "cokec",
+     "name": {
+      "en": "Coke (can)",
+      "th": "โค้กกระป๋อง"
+     },
+     "price": 40,
+     "img": "img/cokec.jpg"
+    },
+    {
+     "id": "cokeb",
+     "name": {
+      "en": "Coke (bottle)",
+      "th": "โค้กขวด"
+     },
+     "price": 30,
+     "img": "img/cokeb.jpg"
+    },
+    {
+     "id": "cokez",
+     "name": {
+      "en": "Coke Zero",
+      "th": "โค้กซีโร่"
+     },
+     "price": 40,
+     "img": "img/cokez.jpg"
+    },
+    {
+     "id": "sprite",
+     "name": {
+      "en": "Sprite (bottle)",
+      "th": "สไปรท์ขวด"
+     },
+     "price": 30,
+     "img": "img/sprite.jpg"
+    },
+    {
+     "id": "orsoda",
+     "name": {
+      "en": "Orange soda (bottle)",
+      "th": "น้ำส้มขวด"
+     },
+     "price": 30,
+     "img": "img/orsoda.jpg"
+    },
+    {
+     "id": "schw",
+     "name": {
+      "en": "Schweppes (can)",
+      "th": "ชเวปส์กระป๋อง"
+     },
+     "price": 40,
+     "img": "img/schw.jpg"
+    },
+    {
+     "id": "tonic",
+     "name": {
+      "en": "Tonic (can)",
+      "th": "โทนิกกระป๋อง"
+     },
+     "price": 30,
+     "img": "img/tonic.jpg"
+    },
+    {
+     "id": "lipton",
+     "name": {
+      "en": "Lipton (can)",
+      "th": "ลิปตันกระป๋อง"
+     },
+     "price": 40,
+     "img": "img/lipton.jpg"
+    },
+    {
+     "id": "redbull",
+     "name": {
+      "en": "Red Bull",
+      "th": "กระทิงแดง"
+     },
+     "price": 20,
+     "img": "img/redbull.jpg"
+    },
+    {
+     "id": "sponsor",
+     "name": {
+      "en": "Sponsor",
+      "th": "สปอนเซอร์"
+     },
+     "price": 20
+    },
+    {
+     "id": "splash",
+     "name": {
+      "en": "Splash orange",
+      "th": "สแปลชน้ำส้ม"
+     },
+     "price": 20,
+     "img": "img/splash.jpg"
+    },
+    {
+     "id": "pulpy",
+     "name": {
+      "en": "Minute Maid Pulpy",
+      "th": "มินิทเมดพัลพี"
+     },
+     "price": 35,
+     "img": "img/pulpy.jpg"
+    },
+    {
+     "id": "yakult",
+     "name": {
+      "en": "Yakult",
+      "th": "ยาคูลท์"
+     },
+     "price": 12
+    },
+    {
+     "id": "boost",
+     "name": {
+      "en": "Boost",
+      "th": "บูสท์"
+     },
+     "price": 50
+    },
+    {
+     "id": "goodmate",
+     "name": {
+      "en": "Goodmate protein 27g",
+      "th": "กู๊ดเมทโปรตีน"
+     },
+     "price": 58
+    },
+    {
+     "id": "hayoung",
+     "name": {
+      "en": "Ha-Young coconut flower",
+      "th": "ฮายองน้ำดอกมะพร้าว"
+     },
+     "price": 89,
+     "img": "img/hayoung.jpg"
+    },
+    {
+     "id": "coconut",
+     "name": {
+      "en": "Fresh coconut",
+      "th": "มะพร้าวสด"
+     },
+     "price": 80,
+     "img": "img/coconut.jpg"
+    },
+    {
+     "id": "coconuts",
+     "name": {
+      "en": "Small coconut",
+      "th": "มะพร้าวลูกเล็ก"
+     },
+     "price": 60,
+     "img": "img/coconuts.jpg"
+    },
+    {
+     "id": "cocowater",
+     "name": {
+      "en": "Coconut water",
+      "th": "น้ำมะพร้าว"
+     },
+     "price": 100,
+     "img": "img/cocowater.jpg"
+    },
+    {
+     "id": "sugarcane",
+     "name": {
+      "en": "Sugarcane juice",
+      "th": "น้ำอ้อย"
+     },
+     "price": 40,
+     "img": "img/sugarcane.jpg"
+    },
+    {
+     "id": "lionsmane",
+     "name": {
+      "en": "Lion's Mane mushroom soda (can)",
+      "th": "โซดาเห็ดหัวลิง (กระป๋อง)"
+     },
+     "desc": {
+      "en": "Earthling sparkling mushroom tonic, 325 ml — green tea, lime juice, black galangal, salt. 0 kcal, no sugar.",
+      "th": "โซดาเห็ดหัวลิง ตรา เอิร์ธลิ่ง 325 มล. — ชาเขียว น้ำมะนาว ข่าดำ เกลือ 0 กิโลแคลอรี ไม่มีน้ำตาล"
+     },
+     "price": 120,
+     "img": "img/lionsmane.jpg"
+    }
+   ]
+  },
+  {
+   "id": "bt",
+   "label": {
+    "en": "🍶 Bottled drinks",
+    "th": "🍶 เครื่องดื่มขวด"
+   },
+   "items": [
+    {
+     "id": "gtbottle",
+     "name": {
+      "en": "Green tea (bottle)",
+      "th": "ชาเขียวขวด"
+     },
+     "price": 50,
+     "img": "img/gtbottle.jpg"
+    },
+    {
+     "id": "ttbottle",
+     "name": {
+      "en": "Thai tea (bottle)",
+      "th": "ชาไทยขวด"
+     },
+     "price": 50
+    },
+    {
+     "id": "pmbottle",
+     "name": {
+      "en": "Pink milk (bottle)",
+      "th": "นมชมพูขวด"
+     },
+     "price": 40,
+     "img": "img/pmbottle.jpg"
+    },
+    {
+     "id": "bplsmall",
+     "name": {
+      "en": "Butterfly pea lemon (small bottle)",
+      "th": "อัญชันมะนาวขวดเล็ก"
+     },
+     "price": 25,
+     "img": "img/bplsmall.jpg"
+    },
+    {
+     "id": "bplbig",
+     "name": {
+      "en": "Butterfly pea lemon (large bottle)",
+      "th": "อัญชันมะนาวขวดใหญ่"
+     },
+     "price": 40,
+     "img": "img/bplbig.jpg"
+    },
+    {
+     "id": "gingershot",
+     "name": {
+      "en": "Ginger shot",
+      "th": "ช็อตขิง"
+     },
+     "price": 50,
+     "img": "img/gingershot.jpg"
+    }
+   ]
+  },
+  {
+   "id": "kf",
+   "label": {
+    "en": "🫧 Kefir water",
+    "th": "🫧 น้ำคีเฟอร์"
+   },
+   "items": [
+    {
+     "id": "kblue",
+     "name": {
+      "en": "Blue lotus kefir (blue)",
+      "th": "คีเฟอร์บัวน้ำเงิน"
+     },
+     "price": 120,
+     "img": "img/kblue.jpg"
+    },
+    {
+     "id": "kred",
+     "name": {
+      "en": "Blue lotus kefir (red)",
+      "th": "คีเฟอร์บัวแดง"
+     },
+     "price": 120
+    },
+    {
+     "id": "kpine",
+     "name": {
+      "en": "Kefir pineapple",
+      "th": "คีเฟอร์สับปะรด"
+     },
+     "price": 90
+    },
+    {
+     "id": "kmango",
+     "name": {
+      "en": "Kefir mango",
+      "th": "คีเฟอร์มะม่วง"
+     },
+     "price": 90
+    },
+    {
+     "id": "kpass",
+     "name": {
+      "en": "Kefir passion fruit",
+      "th": "คีเฟอร์เสาวรส"
+     },
+     "price": 90
+    },
+    {
+     "id": "ktam",
+     "name": {
+      "en": "Kefir tamarind",
+      "th": "คีเฟอร์มะขาม"
+     },
+     "price": 90
+    },
+    {
+     "id": "kcola",
+     "name": {
+      "en": "Kefir cola",
+      "th": "คีเฟอร์โคล่า"
+     },
+     "price": 100
+    }
+   ]
+  },
+  {
+   "id": "ad",
+   "label": {
+    "en": "➕ Add-ons",
+    "th": "➕ ของเพิ่ม"
+   },
+   "cover": "img/fegg.jpg",
+   "items": [
+    {
+     "id": "rice",
+     "name": {
+      "en": "Steamed rice",
+      "th": "ข้าวสวย"
+     },
+     "price": 20,
+     "img": "img/rice.jpg"
+    },
+    {
+     "id": "rotiside",
+     "name": {
+      "en": "Roti (with curry)",
+      "th": "โรตี (กับแกง)"
+     },
+     "price": 30,
+     "img": "img/rotiside.jpg"
+    },
+    {
+     "id": "fegg",
+     "name": {
+      "en": "Fried egg",
+      "th": "ไข่ดาว"
+     },
+     "price": 20,
+     "img": "img/fegg.jpg"
+    },
+    {
+     "id": "larbxl",
+     "name": {
+      "en": "Larb extra-large",
+      "th": "ลาบพิเศษ"
+     },
+     "price": 20,
+     "img": "img/larb.jpg"
+    },
+    {
+     "id": "oat",
+     "name": {
+      "en": "Oat milk (drinks)",
+      "th": "นมโอ๊ต (เครื่องดื่ม)"
+     },
+     "price": 20,
+     "img": "img/oat.jpg"
+    },
+    {
+     "id": "almond",
+     "name": {
+      "en": "Almond milk (drinks)",
+      "th": "นมอัลมอนด์ (เครื่องดื่ม)"
+     },
+     "price": 20,
+     "img": "img/almond.jpg"
+    },
+    {
+     "id": "dhoney",
+     "name": {
+      "en": "Honey (drinks)",
+      "th": "น้ำผึ้ง (เครื่องดื่ม)"
+     },
+     "price": 10,
+     "img": "img/dhoney.jpg"
+    },
+    {
+     "id": "icecup",
+     "name": {
+      "en": "Ice cup",
+      "th": "แก้วน้ำแข็ง"
+     },
+     "price": 10,
+     "img": "img/icecup.jpg"
+    },
+    {
+     "id": "xchicken",
+     "name": {
+      "en": "Extra chicken",
+      "th": "เพิ่มไก่"
+     },
+     "price": 20,
+     "img": "img/xchicken.jpg"
+    },
+    {
+     "id": "xpork",
+     "name": {
+      "en": "Extra pork",
+      "th": "เพิ่มหมู"
+     },
+     "price": 20,
+     "img": "img/xpork.jpg"
+    },
+    {
+     "id": "xshrimp",
+     "name": {
+      "en": "Extra shrimp (3 pcs)",
+      "th": "เพิ่มกุ้ง 3 ตัว"
+     },
+     "price": 40,
+     "img": "img/xshrimp.jpg"
+    },
+    {
+     "id": "omelette",
+     "name": {
+      "en": "Omelette",
+      "th": "ไข่เจียว"
+     },
+     "price": 40,
+     "img": "img/omelette.jpg"
+    },
+    {
+     "id": "drychk",
+     "name": {
+      "en": "Dry chicken meat",
+      "th": "เนื้อไก่อบแห้ง"
+     },
+     "price": 100,
+     "img": "img/drychk.jpg"
+    },
+    {
+     "id": "xshot",
+     "name": {
+      "en": "Extra espresso shot",
+      "th": "เพิ่มช็อตกาแฟ"
+     },
+     "price": 20,
+     "img": "img/xshot.jpg"
+    }
+   ]
+  }
+ ],
+ "modifiers": {
+  "s": {
+   "label": {
+    "en": "Sweetness",
+    "th": "ความหวาน"
+   },
+   "default": "100",
+   "choices": [
+    {
+     "id": "0",
+     "label": {
+      "en": "0% · none",
+      "th": "0% · ไม่หวาน"
+     },
+     "tag": {
+      "en": "no sugar",
+      "th": "ไม่หวาน 0%"
+     }
+    },
+    {
+     "id": "25",
+     "label": {
+      "en": "25% · little",
+      "th": "25% · หวานน้อย"
+     },
+     "tag": {
+      "en": "sweet 25%",
+      "th": "หวาน 25%"
+     }
+    },
+    {
+     "id": "50",
+     "label": {
+      "en": "50% · half",
+      "th": "50% · หวานครึ่ง"
+     },
+     "tag": {
+      "en": "sweet 50%",
+      "th": "หวาน 50%"
+     }
+    },
+    {
+     "id": "100",
+     "label": {
+      "en": "100% · normal",
+      "th": "100% · ปกติ"
+     },
+     "tag": {
+      "en": "sweet 100%",
+      "th": "หวานปกติ"
+     }
+    },
+    {
+     "id": "125",
+     "label": {
+      "en": "125% · extra",
+      "th": "125% · หวานมาก"
+     },
+     "tag": {
+      "en": "extra sweet 125%",
+      "th": "หวานมาก 125%"
+     }
+    }
+   ]
+  },
+  "i": {
+   "label": {
+    "en": "Ice",
+    "th": "น้ำแข็ง"
+   },
+   "default": "in",
+   "not_options": [
+    "h"
+   ],
+   "choices": [
+    {
+     "id": "in",
+     "label": {
+      "en": "Ice in the drink",
+      "th": "ใส่น้ำแข็งเลย"
+     },
+     "tag": {
+      "en": "ice in",
+      "th": "ใส่น้ำแข็ง"
+     }
+    },
+    {
+     "id": "sep",
+     "label": {
+      "en": "Ice separate (for delivery)",
+      "th": "แยกน้ำแข็ง (สำหรับจัดส่ง)"
+     },
+     "tag": {
+      "en": "ICE SEPARATE",
+      "th": "แยกน้ำแข็ง"
+     }
+    }
+   ]
+  },
+  "yb": {
+   "label": {
+    "en": "1 · Base",
+    "th": "1 · เบส"
+   },
+   "choices": [
+    {
+     "id": "gy",
+     "label": {
+      "en": "Greek yogurt",
+      "th": "กรีกโยเกิร์ต"
+     },
+     "tag": {
+      "en": "Greek yogurt",
+      "th": "กรีกโยเกิร์ต"
+     }
+    },
+    {
+     "id": "ms",
+     "label": {
+      "en": "Mango smoothie",
+      "th": "มะม่วงปั่น"
+     },
+     "tag": {
+      "en": "Mango smoothie",
+      "th": "มะม่วงปั่น"
+     }
+    },
+    {
+     "id": "ba",
+     "label": {
+      "en": "Berry açaí smoothie",
+      "th": "เบอร์รี่อาซาอิปั่น"
+     },
+     "tag": {
+      "en": "Berry açaí smoothie",
+      "th": "เบอร์รี่อาซาอิปั่น"
+     }
+    }
+   ]
+  },
+  "yf": {
+   "label": {
+    "en": "2 · Fruit",
+    "th": "2 · ผลไม้"
+   },
+   "min": 2,
+   "max": 3,
+   "choices": [
+    {
+     "id": "st",
+     "label": {
+      "en": "Strawberry",
+      "th": "สตรอว์เบอร์รี่"
+     },
+     "tag": {
+      "en": "Strawberry",
+      "th": "สตรอว์เบอร์รี่"
+     }
+    },
+    {
+     "id": "bl",
+     "label": {
+      "en": "Blueberry",
+      "th": "บลูเบอร์รี่"
+     },
+     "tag": {
+      "en": "Blueberry",
+      "th": "บลูเบอร์รี่"
+     }
+    },
+    {
+     "id": "bn",
+     "label": {
+      "en": "Banana",
+      "th": "กล้วย"
+     },
+     "tag": {
+      "en": "Banana",
+      "th": "กล้วย"
+     }
+    },
+    {
+     "id": "ki",
+     "label": {
+      "en": "Kiwi",
+      "th": "กีวี"
+     },
+     "tag": {
+      "en": "Kiwi",
+      "th": "กีวี"
+     }
+    },
+    {
+     "id": "mg",
+     "label": {
+      "en": "Mango",
+      "th": "มะม่วง"
+     },
+     "tag": {
+      "en": "Mango",
+      "th": "มะม่วง"
+     }
+    },
+    {
+     "id": "or",
+     "label": {
+      "en": "Orange",
+      "th": "ส้ม"
+     },
+     "tag": {
+      "en": "Orange",
+      "th": "ส้ม"
+     }
+    },
+    {
+     "id": "dr",
+     "label": {
+      "en": "Dragon fruit",
+      "th": "แก้วมังกร"
+     },
+     "tag": {
+      "en": "Dragon fruit",
+      "th": "แก้วมังกร"
+     }
+    }
+   ]
+  },
+  "yt": {
+   "label": {
+    "en": "3 · Topping",
+    "th": "3 · ท็อปปิ้ง"
+   },
+   "choices": [
+    {
+     "id": "gr",
+     "label": {
+      "en": "Granola",
+      "th": "กราโนล่า"
+     },
+     "tag": {
+      "en": "Granola",
+      "th": "กราโนล่า"
+     }
+    },
+    {
+     "id": "oa",
+     "label": {
+      "en": "Oats",
+      "th": "ข้าวโอ๊ต"
+     },
+     "tag": {
+      "en": "Oats",
+      "th": "ข้าวโอ๊ต"
+     }
+    },
+    {
+     "id": "ch",
+     "label": {
+      "en": "Chia seeds",
+      "th": "เมล็ดเจีย"
+     },
+     "tag": {
+      "en": "Chia seeds",
+      "th": "เมล็ดเจีย"
+     }
+    },
+    {
+     "id": "bs",
+     "label": {
+      "en": "Basil seeds",
+      "th": "เม็ดแมงลัก"
+     },
+     "tag": {
+      "en": "Basil seeds",
+      "th": "เม็ดแมงลัก"
+     }
+    }
+   ]
+  },
+  "yxf": {
+   "label": {
+    "en": "Extra fruit (optional)",
+    "th": "เพิ่มผลไม้ (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 7,
+   "choices": [
+    {
+     "id": "st",
+     "label": {
+      "en": "Strawberry",
+      "th": "สตรอว์เบอร์รี่"
+     },
+     "tag": {
+      "en": "+Strawberry",
+      "th": "เพิ่มสตรอว์เบอร์รี่"
+     },
+     "price": 20
+    },
+    {
+     "id": "bl",
+     "label": {
+      "en": "Blueberry",
+      "th": "บลูเบอร์รี่"
+     },
+     "tag": {
+      "en": "+Blueberry",
+      "th": "เพิ่มบลูเบอร์รี่"
+     },
+     "price": 20
+    },
+    {
+     "id": "bn",
+     "label": {
+      "en": "Banana",
+      "th": "กล้วย"
+     },
+     "tag": {
+      "en": "+Banana",
+      "th": "เพิ่มกล้วย"
+     },
+     "price": 20
+    },
+    {
+     "id": "ki",
+     "label": {
+      "en": "Kiwi",
+      "th": "กีวี"
+     },
+     "tag": {
+      "en": "+Kiwi",
+      "th": "เพิ่มกีวี"
+     },
+     "price": 20
+    },
+    {
+     "id": "mg",
+     "label": {
+      "en": "Mango",
+      "th": "มะม่วง"
+     },
+     "tag": {
+      "en": "+Mango",
+      "th": "เพิ่มมะม่วง"
+     },
+     "price": 20
+    },
+    {
+     "id": "or",
+     "label": {
+      "en": "Orange",
+      "th": "ส้ม"
+     },
+     "tag": {
+      "en": "+Orange",
+      "th": "เพิ่มส้ม"
+     },
+     "price": 20
+    },
+    {
+     "id": "dr",
+     "label": {
+      "en": "Dragon fruit",
+      "th": "แก้วมังกร"
+     },
+     "tag": {
+      "en": "+Dragon fruit",
+      "th": "เพิ่มแก้วมังกร"
+     },
+     "price": 20
+    }
+   ]
+  },
+  "yxt": {
+   "label": {
+    "en": "Extra topping (optional)",
+    "th": "เพิ่มท็อปปิ้ง (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 4,
+   "choices": [
+    {
+     "id": "gr",
+     "label": {
+      "en": "Granola",
+      "th": "กราโนล่า"
+     },
+     "tag": {
+      "en": "+Granola",
+      "th": "เพิ่มกราโนล่า"
+     },
+     "price": 15
+    },
+    {
+     "id": "oa",
+     "label": {
+      "en": "Oats",
+      "th": "ข้าวโอ๊ต"
+     },
+     "tag": {
+      "en": "+Oats",
+      "th": "เพิ่มข้าวโอ๊ต"
+     },
+     "price": 10
+    },
+    {
+     "id": "ch",
+     "label": {
+      "en": "Chia seeds",
+      "th": "เมล็ดเจีย"
+     },
+     "tag": {
+      "en": "+Chia seeds",
+      "th": "เพิ่มเมล็ดเจีย"
+     },
+     "price": 10
+    },
+    {
+     "id": "bs",
+     "label": {
+      "en": "Basil seeds",
+      "th": "เม็ดแมงลัก"
+     },
+     "tag": {
+      "en": "+Basil seeds",
+      "th": "เพิ่มเม็ดแมงลัก"
+     },
+     "price": 10
+    }
+   ]
+  },
+  "yxo": {
+   "label": {
+    "en": "More (optional)",
+    "th": "เพิ่มอื่น ๆ (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 2,
+   "choices": [
+    {
+     "id": "hn",
+     "label": {
+      "en": "Extra honey",
+      "th": "น้ำผึ้ง"
+     },
+     "tag": {
+      "en": "+honey",
+      "th": "เพิ่มน้ำผึ้ง"
+     },
+     "price": 15
+    },
+    {
+     "id": "sc",
+     "label": {
+      "en": "Yogurt scoop",
+      "th": "โยเกิร์ต 1 สกู๊ป"
+     },
+     "tag": {
+      "en": "+yogurt scoop",
+      "th": "เพิ่มโยเกิร์ต 1 สกู๊ป"
+     },
+     "price": 30
+    }
+   ]
+  },
+  "be": {
+   "label": {
+    "en": "1 · Eggs (2 eggs)",
+    "th": "1 · ไข่ (2 ฟอง)"
+   },
+   "choices": [
+    {
+     "id": "bo",
+     "label": {
+      "en": "Boiled",
+      "th": "ไข่ต้ม"
+     },
+     "tag": {
+      "en": "Boiled",
+      "th": "ไข่ต้ม"
+     }
+    },
+    {
+     "id": "sc",
+     "label": {
+      "en": "Scrambled",
+      "th": "ไข่ข้น"
+     },
+     "tag": {
+      "en": "Scrambled",
+      "th": "ไข่ข้น"
+     }
+    },
+    {
+     "id": "fr",
+     "label": {
+      "en": "Fried",
+      "th": "ไข่ดาว"
+     },
+     "tag": {
+      "en": "Fried",
+      "th": "ไข่ดาว"
+     }
+    },
+    {
+     "id": "om",
+     "label": {
+      "en": "Omelette",
+      "th": "ไข่เจียว"
+     },
+     "tag": {
+      "en": "Omelette",
+      "th": "ไข่เจียว"
+     }
+    }
+   ]
+  },
+  "b2": {
+   "label": {
+    "en": "2 · Sides",
+    "th": "2 · เครื่องเคียง"
+   },
+   "min": 2,
+   "max": 2,
+   "choices": [
+    {
+     "id": "ba",
+     "label": {
+      "en": "Bacon",
+      "th": "เบคอน"
+     },
+     "tag": {
+      "en": "Bacon",
+      "th": "เบคอน"
+     }
+    },
+    {
+     "id": "hm",
+     "label": {
+      "en": "Ham",
+      "th": "แฮม"
+     },
+     "tag": {
+      "en": "Ham",
+      "th": "แฮม"
+     }
+    },
+    {
+     "id": "sa",
+     "label": {
+      "en": "Sausage",
+      "th": "ไส้กรอก"
+     },
+     "tag": {
+      "en": "Sausage",
+      "th": "ไส้กรอก"
+     }
+    },
+    {
+     "id": "ch",
+     "label": {
+      "en": "Cheese",
+      "th": "ชีส"
+     },
+     "tag": {
+      "en": "Cheese",
+      "th": "ชีส"
+     }
+    },
+    {
+     "id": "tf",
+     "label": {
+      "en": "Tofu",
+      "th": "เต้าหู้"
+     },
+     "tag": {
+      "en": "Tofu",
+      "th": "เต้าหู้"
+     }
+    },
+    {
+     "id": "to",
+     "label": {
+      "en": "Tomato",
+      "th": "มะเขือเทศ"
+     },
+     "tag": {
+      "en": "Tomato",
+      "th": "มะเขือเทศ"
+     }
+    },
+    {
+     "id": "on",
+     "label": {
+      "en": "Onion",
+      "th": "หอมใหญ่"
+     },
+     "tag": {
+      "en": "Onion",
+      "th": "หอมใหญ่"
+     }
+    },
+    {
+     "id": "le",
+     "label": {
+      "en": "Lettuce",
+      "th": "ผักสลัด"
+     },
+     "tag": {
+      "en": "Lettuce",
+      "th": "ผักสลัด"
+     }
+    }
+   ]
+  },
+  "b3": {
+   "label": {
+    "en": "3 · Spread",
+    "th": "3 · ของทาขนมปัง"
+   },
+   "choices": [
+    {
+     "id": "ja",
+     "label": {
+      "en": "Strawberry jam",
+      "th": "แยมสตรอว์เบอร์รี่"
+     },
+     "tag": {
+      "en": "Strawberry jam",
+      "th": "แยมสตรอว์เบอร์รี่"
+     }
+    },
+    {
+     "id": "nu",
+     "label": {
+      "en": "Nutella",
+      "th": "นูเทลล่า"
+     },
+     "tag": {
+      "en": "Nutella",
+      "th": "นูเทลล่า"
+     }
+    },
+    {
+     "id": "cm",
+     "label": {
+      "en": "Condensed milk",
+      "th": "นมข้นหวาน"
+     },
+     "tag": {
+      "en": "Condensed milk",
+      "th": "นมข้นหวาน"
+     }
+    },
+    {
+     "id": "sb",
+     "label": {
+      "en": "Salted butter",
+      "th": "เนยเค็ม"
+     },
+     "tag": {
+      "en": "Salted butter",
+      "th": "เนยเค็ม"
+     }
+    },
+    {
+     "id": "ub",
+     "label": {
+      "en": "Unsalted butter",
+      "th": "เนยจืด"
+     },
+     "tag": {
+      "en": "Unsalted butter",
+      "th": "เนยจืด"
+     }
+    }
+   ]
+  },
+  "b4": {
+   "label": {
+    "en": "4 · Toast or salad",
+    "th": "4 · ขนมปังหรือสลัด"
+   },
+   "choices": [
+    {
+     "id": "ts",
+     "label": {
+      "en": "2 slices of toast",
+      "th": "ขนมปัง 2 แผ่น"
+     },
+     "tag": {
+      "en": "Toast",
+      "th": "ขนมปัง"
+     }
+    },
+    {
+     "id": "vs",
+     "label": {
+      "en": "Vegetable salad",
+      "th": "สลัดผัก"
+     },
+     "tag": {
+      "en": "Vegetable salad",
+      "th": "สลัดผัก"
+     }
+    }
+   ]
+  },
+  "bxe": {
+   "label": {
+    "en": "Extra eggs (optional)",
+    "th": "เพิ่มไข่ (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "1",
+     "label": {
+      "en": "+1 egg",
+      "th": "เพิ่ม 1 ฟอง"
+     },
+     "tag": {
+      "en": "+1 egg",
+      "th": "เพิ่มไข่ 1 ฟอง"
+     },
+     "price": 15
+    },
+    {
+     "id": "2",
+     "label": {
+      "en": "+2 eggs",
+      "th": "เพิ่ม 2 ฟอง"
+     },
+     "tag": {
+      "en": "+2 eggs",
+      "th": "เพิ่มไข่ 2 ฟอง"
+     },
+     "price": 30
+    }
+   ]
+  },
+  "bx2": {
+   "label": {
+    "en": "Extra sides (optional)",
+    "th": "เพิ่มเครื่องเคียง (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 8,
+   "choices": [
+    {
+     "id": "ba",
+     "label": {
+      "en": "Bacon",
+      "th": "เบคอน"
+     },
+     "tag": {
+      "en": "+Bacon",
+      "th": "เพิ่มเบคอน"
+     },
+     "price": 20
+    },
+    {
+     "id": "hm",
+     "label": {
+      "en": "Ham",
+      "th": "แฮม"
+     },
+     "tag": {
+      "en": "+Ham",
+      "th": "เพิ่มแฮม"
+     },
+     "price": 20
+    },
+    {
+     "id": "sa",
+     "label": {
+      "en": "Sausage",
+      "th": "ไส้กรอก"
+     },
+     "tag": {
+      "en": "+Sausage",
+      "th": "เพิ่มไส้กรอก"
+     },
+     "price": 20
+    },
+    {
+     "id": "ch",
+     "label": {
+      "en": "Cheese",
+      "th": "ชีส"
+     },
+     "tag": {
+      "en": "+Cheese",
+      "th": "เพิ่มชีส"
+     },
+     "price": 20
+    },
+    {
+     "id": "tf",
+     "label": {
+      "en": "Tofu",
+      "th": "เต้าหู้"
+     },
+     "tag": {
+      "en": "+Tofu",
+      "th": "เพิ่มเต้าหู้"
+     },
+     "price": 20
+    },
+    {
+     "id": "to",
+     "label": {
+      "en": "Tomato",
+      "th": "มะเขือเทศ"
+     },
+     "tag": {
+      "en": "+Tomato",
+      "th": "เพิ่มมะเขือเทศ"
+     },
+     "price": 20
+    },
+    {
+     "id": "on",
+     "label": {
+      "en": "Onion",
+      "th": "หอมใหญ่"
+     },
+     "tag": {
+      "en": "+Onion",
+      "th": "เพิ่มหอมใหญ่"
+     },
+     "price": 20
+    },
+    {
+     "id": "le",
+     "label": {
+      "en": "Lettuce",
+      "th": "ผักสลัด"
+     },
+     "tag": {
+      "en": "+Lettuce",
+      "th": "เพิ่มผักสลัด"
+     },
+     "price": 20
+    }
+   ]
+  },
+  "bx3": {
+   "label": {
+    "en": "Extra spread (optional)",
+    "th": "เพิ่มของทาขนมปัง (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 5,
+   "choices": [
+    {
+     "id": "ja",
+     "label": {
+      "en": "Strawberry jam",
+      "th": "แยมสตรอว์เบอร์รี่"
+     },
+     "tag": {
+      "en": "+Strawberry jam",
+      "th": "เพิ่มแยมสตรอว์เบอร์รี่"
+     },
+     "price": 20
+    },
+    {
+     "id": "nu",
+     "label": {
+      "en": "Nutella",
+      "th": "นูเทลล่า"
+     },
+     "tag": {
+      "en": "+Nutella",
+      "th": "เพิ่มนูเทลล่า"
+     },
+     "price": 20
+    },
+    {
+     "id": "cm",
+     "label": {
+      "en": "Condensed milk",
+      "th": "นมข้นหวาน"
+     },
+     "tag": {
+      "en": "+Condensed milk",
+      "th": "เพิ่มนมข้นหวาน"
+     },
+     "price": 20
+    },
+    {
+     "id": "sb",
+     "label": {
+      "en": "Salted butter",
+      "th": "เนยเค็ม"
+     },
+     "tag": {
+      "en": "+Salted butter",
+      "th": "เพิ่มเนยเค็ม"
+     },
+     "price": 20
+    },
+    {
+     "id": "ub",
+     "label": {
+      "en": "Unsalted butter",
+      "th": "เนยจืด"
+     },
+     "tag": {
+      "en": "+Unsalted butter",
+      "th": "เพิ่มเนยจืด"
+     },
+     "price": 20
+    }
+   ]
+  },
+  "pp": {
+   "label": {
+    "en": "1 · Protein (1 scoop)",
+    "th": "1 · โปรตีน 1 ช้อน"
+   },
+   "choices": [
+    {
+     "id": "so",
+     "label": {
+      "en": "Soy protein",
+      "th": "โปรตีนถั่วเหลือง"
+     },
+     "tag": {
+      "en": "Soy protein",
+      "th": "โปรตีนถั่วเหลือง"
+     }
+    },
+    {
+     "id": "pl",
+     "label": {
+      "en": "Plant-based protein",
+      "th": "โปรตีนจากพืช"
+     },
+     "tag": {
+      "en": "Plant-based protein",
+      "th": "โปรตีนจากพืช"
+     }
+    },
+    {
+     "id": "ma",
+     "label": {
+      "en": "Mass protein",
+      "th": "แมสโปรตีน"
+     },
+     "tag": {
+      "en": "Mass protein",
+      "th": "แมสโปรตีน"
+     }
+    }
+   ]
+  },
+  "pt": {
+   "label": {
+    "en": "2 · Topping (1 cup)",
+    "th": "2 · ท็อปปิ้ง 1 ถ้วย"
+   },
+   "choices": [
+    {
+     "id": "nu",
+     "label": {
+      "en": "Mixed nuts",
+      "th": "ถั่วหลากชนิด"
+     },
+     "tag": {
+      "en": "Mixed nuts",
+      "th": "ถั่วหลากชนิด"
+     }
+    },
+    {
+     "id": "oa",
+     "label": {
+      "en": "Oats",
+      "th": "ข้าวโอ๊ต"
+     },
+     "tag": {
+      "en": "Oats",
+      "th": "ข้าวโอ๊ต"
+     }
+    }
+   ]
+  },
+  "pm": {
+   "label": {
+    "en": "3 · Milk",
+    "th": "3 · นม"
+   },
+   "choices": [
+    {
+     "id": "cw",
+     "label": {
+      "en": "Cow's milk",
+      "th": "นมวัว"
+     },
+     "tag": {
+      "en": "Cow's milk",
+      "th": "นมวัว"
+     }
+    },
+    {
+     "id": "al",
+     "label": {
+      "en": "Almond milk",
+      "th": "นมอัลมอนด์"
+     },
+     "tag": {
+      "en": "Almond milk",
+      "th": "นมอัลมอนด์"
+     }
+    },
+    {
+     "id": "ot",
+     "label": {
+      "en": "Oat milk",
+      "th": "นมโอ๊ต"
+     },
+     "tag": {
+      "en": "Oat milk",
+      "th": "นมโอ๊ต"
+     }
+    }
+   ]
+  },
+  "px": {
+   "label": {
+    "en": "Extras (optional)",
+    "th": "เพิ่ม (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 5,
+   "choices": [
+    {
+     "id": "xp",
+     "label": {
+      "en": "Protein scoop",
+      "th": "โปรตีน 1 ช้อน"
+     },
+     "tag": {
+      "en": "+protein scoop",
+      "th": "เพิ่มโปรตีน 1 ช้อน"
+     },
+     "price": 40
+    },
+    {
+     "id": "xn",
+     "label": {
+      "en": "Mixed nuts",
+      "th": "ถั่วหลากชนิด 1 ถ้วย"
+     },
+     "tag": {
+      "en": "+mixed nuts",
+      "th": "เพิ่มถั่วหลากชนิด 1 ถ้วย"
+     },
+     "price": 30
+    },
+    {
+     "id": "xo",
+     "label": {
+      "en": "Oats",
+      "th": "ข้าวโอ๊ต 1 ถ้วย"
+     },
+     "tag": {
+      "en": "+oats",
+      "th": "เพิ่มข้าวโอ๊ต 1 ถ้วย"
+     },
+     "price": 15
+    },
+    {
+     "id": "xb",
+     "label": {
+      "en": "Banana",
+      "th": "กล้วย 1 ลูก"
+     },
+     "tag": {
+      "en": "+banana",
+      "th": "เพิ่มกล้วย 1 ลูก"
+     },
+     "price": 15
+    },
+    {
+     "id": "xm",
+     "label": {
+      "en": "Milk",
+      "th": "นม"
+     },
+     "tag": {
+      "en": "+milk",
+      "th": "เพิ่มนม"
+     },
+     "price": 20
+    }
+   ]
+  },
+  "sp": {
+   "label": {
+    "en": "Spice level (optional)",
+    "th": "ระดับความเผ็ด (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "0",
+     "label": {
+      "en": "Not spicy",
+      "th": "ไม่เผ็ด"
+     },
+     "tag": {
+      "en": "NOT SPICY",
+      "th": "ไม่เผ็ด"
+     }
+    },
+    {
+     "id": "1",
+     "label": {
+      "en": "A little spicy",
+      "th": "เผ็ดน้อย"
+     },
+     "tag": {
+      "en": "a little spicy",
+      "th": "เผ็ดน้อย"
+     }
+    },
+    {
+     "id": "3",
+     "label": {
+      "en": "Thai spicy",
+      "th": "เผ็ดไทย"
+     },
+     "tag": {
+      "en": "THAI SPICY",
+      "th": "เผ็ดไทย"
+     }
+    }
+   ]
+  },
+  "mk": {
+   "label": {
+    "en": "Other milk (optional)",
+    "th": "เปลี่ยนนม (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "ot",
+     "label": {
+      "en": "Oat milk",
+      "th": "นมโอ๊ต"
+     },
+     "tag": {
+      "en": "OAT MILK",
+      "th": "นมโอ๊ต"
+     },
+     "price": 20
+    },
+    {
+     "id": "al",
+     "label": {
+      "en": "Almond milk",
+      "th": "นมอัลมอนด์"
+     },
+     "tag": {
+      "en": "ALMOND MILK",
+      "th": "นมอัลมอนด์"
+     },
+     "price": 20
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "id": "food",
+   "closed": {
+    "from_hour": 23,
+    "to_hour": 8
+   },
+   "label": {
+    "en": "Food",
+    "th": "อาหาร"
+   },
+   "icon": "🍽",
+   "categories": [
+    "bf",
+    "nd",
+    "tc",
+    "sf",
+    "ad"
+   ]
+  },
+  {
+   "id": "drink",
+   "label": {
+    "en": "Drinks",
+    "th": "เครื่องดื่ม"
+   },
+   "icon": "🥤",
+   "categories": [
+    "cf",
+    "te",
+    "sh",
+    "sm",
+    "ps",
+    "cd",
+    "bt",
+    "kf"
+   ]
+  },
+  {
+   "id": "sweet",
+   "closed": {
+    "from_hour": 23,
+    "to_hour": 8
+   },
+   "label": {
+    "en": "Snacks & Desserts",
+    "th": "ขนม & ของหวาน"
+   },
+   "icon": "🍰",
+   "categories": [
+    "sn",
+    "ds",
+    "ic",
+    "pk"
+   ]
+  }
+ ],
+ "about": {
+  "text": {
+   "en": "Thai food, coffee & smoothies · Koh Phangan",
+   "th": "อาหารไทย กาแฟ และสมูทตี้ · เกาะพะงัน"
+  },
+  "hours": {
+   "en": "Drinks 24 h · Food 08:00–23:00",
+   "th": "เครื่องดื่ม 24 ชม. · อาหาร 08:00–23:00"
+  },
+  "address": {
+   "en": "Baan Chaloklum, Moo 7, Koh Phangan",
+   "th": "บ้านโฉลกหลำ หมู่ 7 เกาะพะงัน"
+  },
+  "phone": "095-759-9558",
+  "whatsapp": "063-495-9896",
+  "line": "",
+  "maps": "https://maps.app.goo.gl/MAdSBryCiuzcLHNy9",
+  "instagram": "https://www.instagram.com/woodstock.kpg/",
+  "facebook": "https://www.facebook.com/woodstockchaloklum",
+  "logo": "logo.png",
+  "photo": "shopfront.jpg",
+  "order_inbox": "https://script.google.com/macros/s/AKfycbzf9ei_VIsgp_amYnry2mVcOU9SinLyNZG0aBL4BgSWko83kCa6IQB5vHc30oXE5p0/exec",
+  "promos": [
+   {
+    "type": "promo",
+    "icon": "🎟",
+    "title": {
+     "en": "New members: ฿50 off delivery",
+     "th": "สมาชิกใหม่ รับตั๋วลดค่าส่ง ฿50"
+    },
+    "text": {
+     "en": "one per number · valid 7 days",
+     "th": "เบอร์ละ 1 ใบ · ใช้ใน 7 วัน"
+    },
+    "go": "card"
+   },
+   {
+    "type": "promo",
+    "icon": "⭐",
+    "title": {
+     "th": "ทุก ฿50 รับ 1 แต้ม",
+     "en": "1 point for every ฿50"
+    },
+    "text": {
+     "th": "เงินสดหรือโอนก็ได้",
+     "en": "cash or transfer"
+    },
+    "go": "card"
+   },
+   {
+    "type": "news",
+    "icon": "🕒",
+    "title": {
+     "th": "เครื่องดื่ม 24 ชม.",
+     "en": "Drinks 24 h"
+    },
+    "text": {
+     "th": "อาหาร 08:00–23:00",
+     "en": "Food 08:00–23:00"
+    },
+    "go": "menu"
+   }
+  ],
+  "featured": [
+   "padthai",
+   "yuzu",
+   "mango",
+   "massaman",
+   "carcof",
+   "fondue",
+   "krapow",
+   "pumpk"
+  ],
+  "intro": {
+   "th": "Woodstock เริ่มจากครอบครัว แม่เป็นหัว เราเป็นแรงและไอเดีย ทำด้วยกันที่ร้านไม้หลังนี้มา 10 ปี ชื่อร้านได้มาจากเพื่อนของพ่อ เพราะมันตรงกับงานดนตรีที่อเมริกา\n\nวันที่แม่จากไป ร้านเกือบไม่ได้ไปต่อ สี่ปีต่อมา เรานำมันกลับมาได้ด้วยมือตัวเอง\n\nที่ยังเหมือนเดิมคือ เรายังอยู่กับน้อง ๆ เป็นปึกแผ่นแบบที่แม่ปลูกฝัง และรักษาคุณภาพที่นักท่องเที่ยวเล่าต่อกันปากต่อปากมากว่า 20 ปี\n\nอาหาร กาแฟ เครื่องดื่ม ที่นั่งพัก และสมุนไพรออร์แกนิกดี ๆ ร้านที่ทุกคนนึกถึงเมื่อมาโฉลกหลำ",
+   "en": "Woodstock began as family. Mum was the head, I was the hands and the ideas. We ran this wooden house together for 10 years. The name came from my father's friend, after the festival in America.\n\nWhen Mum passed, the place almost didn't go on. Four years later, I brought it back with my own hands.\n\nWhat stays the same: I'm still here with my crew, standing together the way Mum taught us, keeping the quality travellers have passed on by word of mouth for over 20 years.\n\nFood, coffee, drinks, a seat to rest, and good organic herbs. The place people think of in Chaloklum."
+  },
+  "intro_title": {
+   "th": "Our Roots 🌴",
+   "en": "Our Roots 🌴"
+  },
+  "intro_sign": {
+   "th": "We Stay True • Stay Together\nป๋อม & Woodstock crew",
+   "en": "We Stay True • Stay Together\nPom & the Woodstock crew"
+  },
+  "amenities": [
+   {
+    "icon": "👨‍🍳",
+    "label": {
+     "en": "Great food",
+     "th": "อาหารอร่อย"
+    }
+   },
+   {
+    "icon": "😊",
+    "label": {
+     "en": "Friendly people",
+     "th": "คนอารมณ์ดี"
+    }
+   },
+   {
+    "icon": "📶",
+    "label": {
+     "en": "Free Wi-Fi",
+     "th": "Wi-Fi ฟรี"
+    }
+   },
+   {
+    "icon": "🔌",
+    "label": {
+     "en": "Power outlets",
+     "th": "ปลั๊กไฟ"
+    }
+   },
+   {
+    "icon": "🛵",
+    "label": {
+     "en": "Delivered to you",
+     "th": "ส่งถึงที่พัก"
+    }
+   },
+   {
+    "icon": "📅",
+    "label": {
+     "en": "Book a table",
+     "th": "จองโต๊ะได้"
+    }
+   }
+  ],
+  "gallery": [
+   "gallery/atmo3.jpg",
+   "gallery/atmo2.jpg",
+   "gallery/atmo1.jpg",
+   "gallery/atmo4.jpg",
+   "gallery/atmo5.jpg",
+   "gallery/atmo6.jpg",
+   "gallery/atmo7.jpg"
+  ]
+ },
+ "delivery_rules": {
+  "shop": [
+   9.7874761,
+   99.9985566
+  ],
+  "road_factor": 1.4,
+  "line_a": [
+   [
+    9.764,
+    99.967
+   ],
+   [
+    9.6907,
+    100.0777
+   ]
+  ],
+  "line_b": [
+   [
+    9.797,
+    100.0243
+   ],
+   [
+    9.706,
+    100.0021
+   ]
+  ],
+  "areas": {
+   "1": {
+    "label": {
+     "en": "North side",
+     "th": "ฝั่งเหนือ"
+    },
+    "pricing": "normal"
+   },
+   "2": {
+    "label": {
+     "en": "West side",
+     "th": "ฝั่งตะวันตก"
+    },
+    "pricing": "normal"
+   },
+   "3": {
+    "label": {
+     "en": "East side",
+     "th": "ฝั่งตะวันออก"
+    },
+    "pricing": "remote",
+    "alert": "⚠️ ฝั่งตะวันออก: ไกลและทางเปลี่ยว — ตรวจสอบเส้นทางและคนส่งก่อนกดรับ"
+   },
+   "4": {
+    "label": {
+     "en": "South side",
+     "th": "ฝั่งใต้"
+    },
+    "pricing": "remote"
+   }
+  },
+  "pricing": {
+   "normal": [
+    {
+     "max_km": 3,
+     "order_min": 80,
+     "label": {
+      "en": "Zone 1 · up to 3 km",
+      "th": "โซน 1 · ไม่เกิน 3 กม."
+     },
+     "rate": {
+      "normal": [
+       16,
+       25
+      ],
+      "express": [
+       30,
+       45
+      ]
+     }
+    },
+    {
+     "max_km": 6,
+     "order_min": 150,
+     "label": {
+      "en": "Zone 2 · over 3–6 km",
+      "th": "โซน 2 · เกิน 3–6 กม."
+     },
+     "first_km": 3,
+     "first": {
+      "normal": [
+       48,
+       75
+      ],
+      "express": [
+       90,
+       135
+      ]
+     },
+     "rate": {
+      "normal": [
+       22,
+       35
+      ],
+      "express": [
+       40,
+       60
+      ]
+     }
+    },
+    {
+     "max_km": 9,
+     "order_min": 220,
+     "label": {
+      "en": "Zone 3 · over 6–9 km",
+      "th": "โซน 3 · เกิน 6–9 กม."
+     },
+     "first_km": 3,
+     "first": {
+      "normal": [
+       48,
+       75
+      ],
+      "express": [
+       90,
+       135
+      ]
+     },
+     "rate": {
+      "normal": [
+       25,
+       40
+      ],
+      "express": [
+       45,
+       70
+      ]
+     }
+    },
+    {
+     "label": {
+      "en": "Zone 4 · over 9 km",
+      "th": "โซน 4 · เกิน 9 กม."
+     }
+    }
+   ],
+   "remote": [
+    {
+     "label": {
+      "en": "Zone 4 · east & south sides",
+      "th": "โซน 4 · ฝั่งตะวันออก/ใต้"
+     }
+    }
+   ]
+  },
+  "speeds": [
+   {
+    "id": "normal",
+    "icon": "🛵",
+    "label": {
+     "en": "Normal delivery",
+     "th": "ส่งปกติ"
+    },
+    "badge": {
+     "en": "Saver",
+     "th": "ประหยัด"
+    },
+    "tone": "green",
+    "hint": {
+     "en": "Goes out in the shop's delivery rounds",
+     "th": "จัดส่งตามรอบคิวของร้าน"
+    }
+   },
+   {
+    "id": "express",
+    "icon": "⚡",
+    "label": {
+     "en": "Express delivery",
+     "th": "ส่งด่วน"
+    },
+    "badge": {
+     "en": "Straight to you",
+     "th": "ส่งตรงทันที"
+    },
+    "tone": "orange",
+    "hint": {
+     "en": "Leaves as soon as it is ready — no other stop first",
+     "th": "อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน"
+    }
+   }
+  ],
+  "late": {
+   "from_hour": 21,
+   "to_hour": 5
+  },
+  "min_km": 1,
+  "round_to": 10,
+  "night": {
+   "from_hour": 0,
+   "to_hour": 5,
+   "fee": 100
+  },
+  "auto_discount": {
+   "speeds": [
+    "normal"
+   ],
+   "tiers": [
+    {
+     "min_food": 350,
+     "off": 30
+    },
+    {
+     "min_food": 600,
+     "off": 60
+    }
+   ]
+  },
+  "rules_text": [
+   {
+    "en": "Delivery is priced by the distance from the shop — you see the price for your own spot when you order",
+    "th": "ค่าส่งคิดตามระยะทางจากร้าน — ตอนสั่งจะเห็นราคาของจุดส่งคุณเลย"
+   },
+   {
+    "en": "🛵 Normal delivery = goes out in the shop's delivery rounds",
+    "th": "🛵 ส่งปกติ = จัดส่งตามรอบคิวของร้าน"
+   },
+   {
+    "en": "⚡ Express delivery = leaves as soon as it is ready — no other stop first",
+    "th": "⚡ ส่งด่วน = อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน"
+   },
+   {
+    "en": "Zone 4 · over 9 km, or the east & south sides of the island: the shop tells you the delivery fee by chat before cooking (paid by transfer)",
+    "th": "โซน 4 · เกิน 9 กม. หรือฝั่งตะวันออก/ใต้ของเกาะ: ร้านแจ้งค่าส่งทางแชทก่อนทำอาหาร (ชำระด้วยการโอน)"
+   },
+   {
+    "en": "Less than 1 km counts as 1 km · fees are rounded up to the next ฿10 · late night 00:00–05:00: +฿100",
+    "th": "ระยะทางต่ำกว่า 1 กม. คิดเป็น 1 กม. · ค่าส่งปัดขึ้นเป็นหลักสิบ · รอบดึก 00:00–05:00 น. ค่าบริการ +฿100"
+   },
+   {
+    "en": "🎁 Food of ฿350 or more: ฿30 off normal delivery · ฿600 or more: ฿60 off — by itself, one discount per order (not together with a ticket)",
+    "th": "🎁 สั่งอาหาร ฿350 ขึ้นไป ลดค่าส่ง ฿30 · ฿600 ขึ้นไป ลด ฿60 (ส่งปกติ) — ลดให้เอง ออเดอร์ละ 1 สิทธิ์ ใช้ร่วมกับตั๋วไม่ได้"
+   },
+   {
+    "en": "🎟 New members: one ticket for up to ฿50 off delivery (one per phone number) — for normal delivery with food of ฿120 or more, within 7 days",
+    "th": "🎟 สมาชิกใหม่: ได้ตั๋วลดค่าส่งสูงสุด ฿50 จำนวน 1 ใบ (เบอร์ละ 1 ใบ) — ใช้กับส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป ภายใน 7 วัน"
+   },
+   {
+    "en": "⭐ 3 points = up to ฿100 off the delivery fee of one order",
+    "th": "⭐ 3 แต้ม = ลดค่าส่งสูงสุด ฿100 ต่อออเดอร์"
+   },
+   {
+    "en": "💵 Cash to the rider when: normal delivery · zone 1 (up to 3 km) · total up to ฿400 · ordered before 21:00 — otherwise transfer before we cook",
+    "th": "💵 จ่ายเงินสดกับคนส่งได้เมื่อ: ส่งปกติ · โซน 1 (ไม่เกิน 3 กม.) · ยอดรวมไม่เกิน ฿400 · สั่งก่อน 21:00 น. — นอกนั้นโอนก่อนทำอาหาร"
+   },
+   {
+    "en": "Pick up or eat in at the shop: minimum ฿20",
+    "th": "รับที่ร้าน / ทานที่ร้าน: ขั้นต่ำ ฿20"
+   }
+  ],
+  "note": {
+   "en": "When you order delivery, pin where you are staying on the map — the delivery fee comes from that spot. Steep mountain / villa access may cost extra; the shop tells you before cooking.",
+   "th": "ตอนสั่งแบบจัดส่ง ให้ปักหมุดที่พักบนแผนที่ — ค่าส่งคิดจากจุดนั้น พื้นที่ขึ้นเขาชันหรือวิลล่าบนเขาอาจมีค่าบริการเพิ่ม ร้านจะแจ้งก่อนทำอาหาร"
+  }
+ },
+ "points": {
+  "baht_per_point": 50,
+  "cash_earns": true,
+  "expire_days": 180,
+  "card_image": "member.png",
+  "tiers": [
+   {
+    "id": "silver",
+    "label": {
+     "en": "Silver",
+     "th": "Silver"
+    },
+    "after_days": 180
+   },
+   {
+    "id": "gold",
+    "label": {
+     "en": "Gold",
+     "th": "Gold"
+    },
+    "after_days": 365
+   }
+  ],
+  "rewards": [
+   {
+    "id": "welcome",
+    "cost": 0,
+    "type": "welcome",
+    "amount": 50,
+    "min_food": 120,
+    "valid_days": 7,
+    "only": "web",
+    "per_device": 1,
+    "auto": 1,
+    "limit": {
+     "per": "ever",
+     "max": 1
+    },
+    "label": {
+     "en": "New member: ฿50 off delivery — normal delivery, food of ฿120 or more (valid 7 days)",
+     "th": "สมาชิกใหม่: ตั๋วลดค่าส่ง ฿50 — ส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป (ใช้ใน 7 วัน)"
+    }
+   },
+   {
+    "id": "disc20",
+    "cost": 2,
+    "type": "discount",
+    "amount": 20,
+    "valid_days": 7,
+    "limit": {
+     "per": "month",
+     "max": 1
+    },
+    "label": {
+     "en": "฿20 off your next order (valid 7 days)",
+     "th": "ส่วนลด ฿20 ออเดอร์ถัดไป (ใช้ได้ 7 วัน)"
+    }
+   },
+   {
+    "id": "ship",
+    "cost": 3,
+    "type": "ship",
+    "amount": 100,
+    "valid_days": 30,
+    "hold": 2,
+    "per_order": 2,
+    "only": "web",
+    "limit": {
+     "per": "week",
+     "max": 1
+    },
+    "label": {
+     "en": "Delivery discount ticket — up to ฿100 off the delivery fee",
+     "th": "ตั๋วส่วนลดค่าส่ง — ลดค่าส่งสูงสุด ฿100"
+    }
+   },
+   {
+    "id": "drink50",
+    "cost": 5,
+    "type": "item",
+    "valid": "today",
+    "limit": {
+     "per": "month",
+     "max": 1
+    },
+    "label": {
+     "en": "Smoothie or coffee worth ฿50",
+     "th": "น้ำปั่นหรือกาแฟ มูลค่า ฿50"
+    }
+   },
+   {
+    "id": "gift10",
+    "cost": 10,
+    "type": "item",
+    "valid": "today",
+    "limit": {
+     "per": "month",
+     "max": 1
+    },
+    "label": {
+     "en": "Tote bag or special gift",
+     "th": "ถุงผ้า Woodstock หรือของที่ระลึก"
+    }
+   }
+  ],
+  "free_delivery": {
+   "cost": 3,
+   "limit": {
+    "per": "week",
+    "max": 1
+   },
+   "partial": {
+    "normal": 100,
+    "remote": 100
+   }
+  }
+ },
+ "activities": {
+  "on": true,
+  "checkin": {
+   "saver": {
+    "orders": 1,
+    "per_round": 1
+   },
+   "days": [
+    {
+     "icon": "🎫",
+     "give": [
+      {
+       "type": "discount",
+       "amount": 10,
+       "min_food": 120,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎫",
+     "give": [
+      {
+       "type": "percent",
+       "pct": 12,
+       "amount": 25,
+       "min_food": 180,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎁",
+     "give": [
+      {
+       "type": "free",
+       "items": [
+        "herb",
+        "peatea",
+        "camomile",
+        "rosetea",
+        "fegg"
+       ],
+       "min_food": 180,
+       "hours": 48,
+       "label": {
+        "en": "one of 4 herbal teas or a fried egg",
+        "th": "ชาสมุนไพร (เลือกได้ 4 แบบ) หรือ ไข่ดาว 1 อย่าง"
+       }
+      }
+     ]
+    },
+    {
+     "icon": "🛵",
+     "give": [
+      {
+       "type": "shipoff",
+       "amount": 15,
+       "min_food": 150,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎫",
+     "give": [
+      {
+       "type": "percent",
+       "pct": 15,
+       "amount": 30,
+       "min_food": 220,
+       "hours": 48
+      }
+     ]
+    },
+    {
+     "icon": "🎲",
+     "mode": "random",
+     "give": [
+      {
+       "type": "discount",
+       "amount": 15,
+       "min_food": 200,
+       "hours": 48
+      },
+      {
+       "type": "shipoff",
+       "amount": 20,
+       "min_food": 200,
+       "hours": 48
+      },
+      {
+       "type": "free",
+       "items": [
+        "frroll",
+        "ffries"
+       ],
+       "min_food": 200,
+       "hours": 48,
+       "label": {
+        "en": "a small snack (fried spring rolls or French fries)",
+        "th": "ของทานเล่น 1 ชุดเล็ก (ปอเปี๊ยะทอด หรือ เฟรนช์ฟรายส์)"
+       }
+      }
+     ]
+    },
+    {
+     "icon": "🏆",
+     "mode": "choose",
+     "give": [
+      {
+       "type": "discount",
+       "amount": 40,
+       "min_food": 280,
+       "hours": 72
+      },
+      {
+       "type": "shipoff",
+       "amount": 40,
+       "min_food": 280,
+       "hours": 72
+      }
+     ]
+    }
+   ]
+  },
+  "reorder": {
+   "on": true,
+   "after": [
+    "delivery"
+   ],
+   "hold": 1,
+   "give": {
+    "type": "discount",
+    "amount": 30,
+    "min_food": 250,
+    "hours": 120
+   }
+  },
+  "events": [
+   {
+    "id": "happy",
+    "icon": "🍹",
+    "title": {
+     "en": "Happy Hour Mon–Tue",
+     "th": "Happy Hour จันทร์–อังคาร"
+    },
+    "when": {
+     "days": [
+      1,
+      2
+     ],
+     "from": "16:00",
+     "to": "17:00"
+    },
+    "claim": "tap",
+    "give": [
+     {
+      "type": "percent",
+      "pct": 15,
+      "amount": 25,
+      "min_food": 160,
+      "until": "window"
+     }
+    ]
+   },
+   {
+    "id": "island",
+    "icon": "🏝",
+    "title": {
+     "en": "For Our Island",
+     "th": "เพื่อเกาะของเรา"
+    },
+    "text": {
+     "en": "A volunteer morning for the island",
+     "th": "กิจกรรมบำเพ็ญสาธารณประโยชน์"
+    },
+    "soon": {
+     "en": "Launching Feb 2027",
+     "th": "เริ่มจริง ก.พ. 2027"
+    },
+    "when": {
+     "days": [
+      6
+     ],
+     "from": "08:30",
+     "to": "10:00"
+    },
+    "claim": "scan",
+    "give": [
+     {
+      "type": "free",
+      "until": "day",
+      "label": {
+       "en": "a cold drink and a snack",
+       "th": "เครื่องดื่มเย็น + ขนมว่าง 1 ชุด"
+      }
+     }
+    ]
+   },
+   {
+    "id": "tee",
+    "icon": "🎨",
+    "title": {
+     "en": "Art & Custom Tee Workshop",
+     "th": "คัสตอมเสื้อ & สกรีนลายของร้าน"
+    },
+    "soon": {
+     "en": "Launching Feb 2027",
+     "th": "เริ่มจริง ก.พ. 2027"
+    },
+    "badge": {
+     "checkins": 3,
+     "ordered": true,
+     "label": {
+      "en": "You have ฿50 off the tee and the workshop",
+      "th": "คุณมีสิทธิ์ส่วนลดค่าเสื้อและเวิร์กชอป ฿50"
+     }
+    }
+   }
+  ],
+  "extras": [
+   {
+    "id": "rain",
+    "icon": "🌧",
+    "title": {
+     "en": "Rainy day",
+     "th": "อีเว้นวันฝนตก"
+    },
+    "text": {
+     "en": "It is raining: a little something for today's order",
+     "th": "ฝนตกแบบนี้ สั่งวันนี้มีส่วนลดให้"
+    },
+    "claim": "tap",
+    "give": [
+     {
+      "type": "discount",
+      "amount": 10,
+      "min_food": 150,
+      "until": "day"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {
+  "pickup": true,
+  "delivery": true,
+  "dinein": true,
+  "tables": 12,
+  "ak": "m7gg39fqcx50mvmee7z3kdz6k64z6y",
+  "shop_min": 20,
+  "qr": true,
+  "cash": true,
+  "cash_delivery": {
+   "max_km": 3,
+   "max_total": 400,
+   "speeds": [
+    "normal"
+   ],
+   "late": false,
+   "change": [
+    500,
+    1000
+   ]
+  },
+  "slip": true
+ }
+}
