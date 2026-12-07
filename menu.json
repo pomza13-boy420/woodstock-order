@@ -5131,8 +5131,8 @@
     "max": 1
    },
    "partial": {
-    "normal": 100,
-    "remote": 100
+    "normal": 50,
+    "remote": 50
    }
   },
   "boost": [
