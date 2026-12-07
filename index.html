@@ -787,6 +787,8 @@
   .xorow:last-child { border-bottom: 0; }
   .xorow .name { font-size: 16px; font-weight: 600; color: var(--text); }
   .xorow .price { font-size: 14px; color: var(--hint); }
+  .xorow .price.paid { color: var(--text); font-weight: 600; }
+  .xorow .xogot { margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--green); }
   .notelink { min-height: 44px; padding: 8px 0; background: none; border: 0; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .notebody { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
   .notebody.off { opacity: .45; pointer-events: none; }
@@ -1575,6 +1577,7 @@
     </div>
     <div class="sums">
     <div><span id="foodLabel"></span><span id="foodTotal"></span></div>
+    <div id="xoSumRow" class="hide"><span id="xoSumLabel"></span><span id="xoSumValue"></span></div>   <!-- separate cups / boxes, ฿10 a set -->
     <div id="feeRow"><span id="feeLabel"></span><span id="feeValue"></span></div>
     <div id="nightRow" class="hide"><span id="nightLabel"></span><span id="nightValue"></span></div>
     <div id="discRow" class="hide"><span id="discLabel"></span><span id="discValue"></span></div>
@@ -1720,7 +1723,7 @@ const TEXT = {
         placeLabel: "ค้นหาที่พักหรือสถานที่ของคุณ", placePh: "พิมพ์ชื่อโรงแรม ที่พัก ร้าน หรือหาด", placeNone: "ไม่พบชื่อนี้ในแผนที่ — พิมพ์ที่อยู่ด้านล่าง หรือแนบตำแหน่งแทนได้", placeOk: n => `✓ ${n} (แตะเพื่อเอาออก)`, placeKm: k => `~${k} กม.`,
         addr: "ที่อยู่จัดส่ง", addrPh: "บ้านเลขที่ / ชื่อที่พัก / จุดสังเกต", useLoc: "📍 แนบตำแหน่งปัจจุบันของฉัน",
         locOk: "✓ แนบตำแหน่งแล้ว (แตะเพื่อเอาออก)", locFail: "แนบตำแหน่งไม่ได้ กรุณาพิมพ์ที่อยู่แทนครับ",
-        note: "หมายเหตุทั้งออเดอร์ (ไม่บังคับ)", notePh: "เช่น ถึงแล้วโทรหา", xoLabel: "ขอของใช้เพิ่ม (ไม่บังคับ)", perSet: p => `${p} ต่อชุด`, pay: "ชำระเงินแบบไหน?",
+        note: "หมายเหตุทั้งออเดอร์ (ไม่บังคับ)", notePh: "เช่น ถึงแล้วโทรหา", xoLabel: "ขอของใช้เพิ่ม (ไม่บังคับ)", xoPaid: p => `คิดเงินเพิ่ม ${p} ต่อชุด`, xoGot: (n, p) => `เลือกแล้ว ${n} ชุด = ${p} (รวมในยอดแล้ว)`, pay: "ชำระเงินแบบไหน?",
         qr: "📱 QR / พร้อมเพย์", cash: "💵 เงินสด ตอนรับอาหาร", sendCash: "✅ ส่งออเดอร์", sendQr: "✅ ยืนยัน แล้วรับ QR ในแชท",
         qrHint: "หลังยืนยัน บอทจะส่ง QR ในแชท โอนแล้วส่งรูปสลิปในแชทได้เลยครับ", cashHint: "กดแล้วออเดอร์จะถูกส่งให้ร้านทันที",
         needHow: "กรุณาเลือกวิธีรับอาหาร", needAddr: "กรุณาใส่ที่อยู่ หรือแนบตำแหน่ง",
@@ -1852,7 +1855,7 @@ const TEXT = {
         placeLabel: "Find your hotel or place", placePh: "Type a hotel, bungalow, restaurant or beach name", placeNone: "We couldn't find that name on the map — type your address below or attach your location instead.", placeOk: n => `✓ ${n} (tap to remove)`, placeKm: k => `~${k} km`,
         addr: "Delivery address", addrPh: "House no. / hotel name / landmark", useLoc: "📍 Attach my current location",
         locOk: "✓ Location attached (tap to remove)", locFail: "Couldn't get your location. Please type the address.",
-        note: "Note for the whole order (optional)", notePh: "e.g. call when you arrive", xoLabel: "Extras for the order (optional)", perSet: p => `${p} a set`, pay: "How would you like to pay?",
+        note: "Note for the whole order (optional)", notePh: "e.g. call when you arrive", xoLabel: "Extras for the order (optional)", xoPaid: p => `Extra charge: ${p} per set`, xoGot: (n, p) => `${n} set${n === 1 ? "" : "s"} = ${p} (added to the total)`, pay: "How would you like to pay?",
         qr: "📱 QR / PromptPay", cash: "💵 Cash on pickup/delivery", sendCash: "✅ Send order", sendQr: "✅ Confirm, get QR in chat",
         qrHint: "After confirming, the bot sends the QR in the chat. Pay, then send your slip photo there.", cashHint: "Your order goes to the shop right away.",
         needHow: "Please choose pickup, dine-in or delivery", needAddr: "Please enter an address or attach your location",
@@ -1919,7 +1922,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 129;
+const BUILD = 130;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2791,10 +2794,16 @@ function drawDetails() {
     xr.dataset.lang = lang + xo.length; xr.textContent = ""; $("xoLabel").textContent = t().xoLabel;
     for (const x of xo) {
       const r = el("div", "xorow"), w = el("div", "what");
-      w.append(el("div", "name", tr(x.name)), el("div", "price", x.price ? t().perSet(money(x.price)) : t().free));
+      w.append(el("div", "name", tr(x.name)), el("div", "price" + (x.price ? " paid" : ""), x.price ? t().xoPaid(money(x.price)) : t().free));
+      if (x.price) { const got = el("div", "xogot hide"); got.dataset.key = x.id; w.append(got); }   // "2 sets = ฿20, in the total" once some are chosen
       r.append(w, stepper(x.id)); xr.append(r);
     }
   }
+  xr.querySelectorAll(".xogot").forEach(g => { const n = cart[g.dataset.key] || 0; g.textContent = n ? t().xoGot(n, money(n * priceOf(g.dataset.key))) : ""; g.classList.toggle("hide", !n); });
+  // in the sums: what the paid extras (separate cups / boxes) add, on their own row, so ค่าอาหาร is the food alone
+  const xoPaidKeys = xo.filter(x => x.price && cart[x.id]).map(x => x.id), xoSum = xoPaidKeys.reduce((n, k) => n + cart[k] * priceOf(k), 0);
+  $("xoSumRow").classList.toggle("hide", !xoSum);
+  $("xoSumLabel").textContent = xoPaidKeys.map(k => tr(names[k]) + " × " + cart[k]).join(", "); $("xoSumValue").textContent = money(xoSum);
   const atTable = how === "e" ? tableNo() : 0;   // the table is known: shown as it is, nothing to type ("not this table" brings the box back)
   $("eatLabel").textContent = atTable ? t().tableLabel : t().eatLabel;
   $("tableFix").classList.toggle("hide", !atTable); $("eatWhen").classList.toggle("hide", !!atTable);
@@ -2812,7 +2821,7 @@ function drawDetails() {
   $("placeQ").classList.toggle("hide", !!placeName);
   const web = !inTelegram, ask = web && how === "d" && !p.known;   // the rules give no price (no pin yet, or a place the shop quotes): the shop tells the fee
   $("webBox").classList.remove("hide");   // name and number: asked on the website and in Telegram alike
-  $("foodTotal").textContent = money(total);
+  $("foodTotal").textContent = money(total - xoSum);
   $("feeRow").classList.toggle("hide", how !== "d");
   $("locLater").textContent = p.later ? t().locLater : ask && !loc ? t().webLoc : "";
   $("addrLabel").textContent = p.later ? t().addrOpt : t().addr;
