@@ -1883,7 +1883,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 126;
+const BUILD = 127;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -3087,8 +3087,8 @@ async function sendAuto() {
   sending = true; btn.textContent = t().locChecking; btn.classList.add("off");
   const g = await whereNow();
   sending = false; btn.textContent = label; btn.classList.remove("off");
-  if (g.err) { here = null; return openVia(orderText(), false, g.err === "denied" ? t().locDenied : t().locNone); }
-  if (!nearIsland(g.la, g.lo, g.acc)) { here = null; return openVia(orderText(), false, t().locAway); }
+  if (g.err) { here = null; viaWhy = g.err === "denied" ? "denied" : "none"; return openVia(orderText(), false, g.err === "denied" ? t().locDenied : t().locNone); }
+  if (!nearIsland(g.la, g.lo, g.acc)) { here = null; viaWhy = "away"; return openVia(orderText(), false, t().locAway); }
   here = [Number(g.la.toFixed(5)), Number(g.lo.toFixed(5)), Math.round(g.acc)];
   const pre = prepayOn() && !!preSlip;
   if (!acct && $("cname").value.trim() && $("cphone").value.replace(/\D/g, "").length >= 8)   // remember the customer: the order's phone is their member card from now on
@@ -3117,7 +3117,7 @@ async function sendAuto() {
     pre_r = ans.r; pre_v = ans.v;
   }
   sending = false; btn.textContent = label; btn.classList.remove("off");
-  if (!ok) return openVia(text, true);   // the same text, so the shop's system sees one order even if both arrive
+  if (!ok) { viaWhy = "fail"; return openVia(text, true); }   // the same text, so the shop's system sees one order even if both arrive
   const a = menu.about || {}, box = $("viaBtns"), wa = waUrl();
   const link = (label2, href) => { const b = el("a", "viabtn", label2); b.href = href; b.rel = "noopener"; box.append(b); return b; };
   box.textContent = "";
@@ -3225,6 +3225,16 @@ function orderText() {
   } finally { lang = keep; }
 }
 
+// The order did not go by itself: when the customer taps WhatsApp / LINE, the shop's group hears of it (owner, 2026-12-07),
+// so staff look in that chat. Only a notice: no order is made, the island rule stays.
+let viaWhy = "", viaTold = "";
+function viaTell(ch, text) {
+  if (!inboxUrl() || viaTold === text) return;
+  viaTold = text;
+  const code = b64u({ wa: ch, y: viaWhy, n: $("cname").value.trim().slice(0, 60), t: $("cphone").value.trim().slice(0, 20), m: how, s: foodTotal(),
+                      tb: how === "e" ? tableNo() : 0, g: lang, ts: Math.floor(Date.now() / 1000) });
+  try { fetch(inboxUrl(), { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code }) }).catch(() => {}); } catch (e) {}
+}
 function openVia(sameText, failed, why) {
   const a = menu.about || {}, text = sameText || orderText(), box = $("viaBtns"), wa = waUrl(text);
   const link = (label, href, cls) => { const b = el("a", "viabtn" + (cls ? " " + cls : ""), label); b.href = href; b.target = "_blank"; b.rel = "noopener"; box.append(b); return b; };
@@ -3233,8 +3243,8 @@ function openVia(sameText, failed, why) {
   // the customer reads the order; the shop's code line and the "/web" word still travel in the message itself
   $("viaText").textContent = text.split("\n").filter(l => !l.startsWith("🔑")).join("\n").replace(/^\/web /, "");
   $("viaHint").textContent = (why ? why + "\n" : failed ? t().autoFail + "\n" : "") + (wa || a.line ? t().viaHint : t().viaNone);
-  if (wa) link("🟢 " + t().wa, wa, "main");
-  if (a.line) link("💬 " + t().lineBtn, `https://line.me/R/oaMessage/${encodeURIComponent(a.line)}/?${encodeURIComponent(text)}`, wa ? "" : "main");
+  if (wa) link("🟢 " + t().wa, wa, "main").addEventListener("click", () => viaTell("wa", text));
+  if (a.line) link("💬 " + t().lineBtn, `https://line.me/R/oaMessage/${encodeURIComponent(a.line)}/?${encodeURIComponent(text)}`, wa ? "" : "main").addEventListener("click", () => viaTell("line", text));
   const copy = el("button", "viabtn", t().copy);
   copy.onclick = async () => {
     try { await navigator.clipboard.writeText(text); }
