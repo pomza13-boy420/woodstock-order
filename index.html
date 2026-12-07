@@ -200,7 +200,7 @@
   /* exactly seven photos: a collage of the shop (owner, 2026-11-30, "ทำภาพตัดปะ"): the 1st large, the 2nd and 5th wide,
      the rest small, in a fixed frame (phone 2 × 6 cells, computer 4 × 3), so nothing depends on the photos' own sizes.
      Other counts keep the swipe row / four a row above. The bot's /gallery keeps the order. */
-  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, 1fr); aspect-ratio: 1 / 3;
+  .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, 1fr); aspect-ratio: 2 / 5;
     gap: 8px; margin: 0; padding: 0; overflow: visible; }
   .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot { flex: none; aspect-ratio: auto; min-height: 0; }
   .gal:has(> .shot:nth-child(7)):not(:has(> .shot:nth-child(8))) .shot:nth-child(1) { grid-column: span 2; grid-row: span 2; }
@@ -713,7 +713,7 @@
   .mcard .dates > span { min-width: 0; opacity: .75; }
   .mcard .dates b { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; letter-spacing: 0; opacity: 1; color: #FAF8F5; overflow-wrap: anywhere; }
   /* map & contact: one main button, one outline, even gaps between the boxes */
-  .mapbox { display: block; height: 240px; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; box-shadow: none; background: #F2EFE9; }
+  .mapbox { display: block; height: 300px; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; box-shadow: none; background: #F2EFE9; }
   .mapbtns { gap: 12px; margin-top: 16px; }
   .mapbtns > * { padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 600; }
   .mapbtns .route { background: #2D5A27; color: #fff; border: 0; }
@@ -1151,8 +1151,7 @@
      The order form, the cart and the dish sheets stay in plain letters: they are read fast, not looked at. */
   #groupTitle { font-family: var(--script); font-weight: 400; font-size: 30px; letter-spacing: 0; line-height: 1.15; }   /* a page's name: 30px like the map's and the member page's, one step above the category headings under it */
   #menu section > h2 { font-family: var(--script); font-weight: 400; font-size: 26px; letter-spacing: 0; line-height: 1.2; }
-  #mapTitle { font-family: var(--script); font-weight: 400; font-size: 30px; letter-spacing: 0; line-height: 1.15; }
-  #cardTitle { font-family: var(--script); font-weight: 400; font-size: 30px; letter-spacing: 0; line-height: 1.15; margin: 0 0 4px; color: var(--brown); }
+  #mapTitle, #cardTitle, #actTitle { font-family: var(--script); font-weight: 400; font-size: 30px; letter-spacing: 0; line-height: 1.15; margin: 0 0 4px; color: var(--brown); }   /* the three member-side pages: the same head (back link, icon and name, the logo on a phone) */
   .cardview .box > h3 { font-family: var(--script); font-weight: 400; font-size: 22px; letter-spacing: 0; line-height: 1.2; }
   .mcard, .mcard.silver, .mcard.gold { background: var(--night); }
   .mcard .shop { font-family: var(--script); font-size: 30px; line-height: 1; letter-spacing: 0; text-transform: none; opacity: 1; color: var(--cream); }
@@ -1160,13 +1159,14 @@
      It is a member page like the card: the same column, the same boxes, the page's name in the sign's script.
      The board is seven small boxes (4 + 3 on a phone, the seventh double; one row on a computer): done = green
      line, today's = the night colour of the member card, the rest wait in grey. */
-  #actTitle { font-family: var(--script); font-weight: 400; font-size: 30px; letter-spacing: 0; line-height: 1.15; margin: 0 0 4px; color: var(--brown); }
   .cigrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
   .ciday { display: grid; gap: 2px; align-content: start; justify-items: center; min-height: 100px; padding: 10px 2px; border: 1px solid var(--line); border-radius: 14px;
     background: var(--bg); color: var(--text); text-align: center; font-size: 13px; line-height: 1.3; }
   .ciday:last-child { grid-column: span 2; }
   .ciday .cid { font-weight: 500; color: var(--hint); }
   .ciday .cit { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .ciday .cik { font-size: 15px; }
+  .ciday.lock .cit, .ciday.lock .cik { color: var(--hint); }   /* a day still to come: quiet, without a word for it (the word stays for screen readers) */
   .ciday .cis { margin-top: 2px; font-weight: 600; color: var(--hint); }
   .ciday.done { background: var(--card); border-color: var(--green); }
   .ciday.done .cis { color: var(--green); }
@@ -1296,7 +1296,7 @@
 <!-- ============ map & contact ============ -->
 <div id="mapView" class="cardview wide hide">
   <button class="back" id="mapBack"></button>
-  <h2 id="mapTitle" style="margin:0;color:var(--brown)"></h2>
+  <div class="acthead"><h2 id="mapTitle"></h2><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>
   <iframe class="mapbox" id="mapFrame" title="map" loading="lazy" referrerpolicy="no-referrer"></iframe>
   <div class="mapbtns"><button class="route" id="mapRoute"></button><a class="call" id="mapCall"></a></div>
   <div class="mapside">   <!-- the shop and its contacts: the right column on a wide screen -->
@@ -1393,7 +1393,7 @@
 <!-- ============ member card ============ -->
 <div id="cardView" class="cardview wide hide">
   <button class="back" id="cardBack"></button>
-  <h2 id="cardTitle"></h2>   <!-- the page's name, like the menu's and the map's -->
+  <div class="acthead"><h2 id="cardTitle"></h2><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>   <!-- the page's name, like the menu's and the map's -->
   <div class="box hide" id="ordersBox"><h3 id="ordersTitle"></h3><div id="orderList"></div></div>
   <input type="file" id="slipFile" accept="image/*" class="hide">
   <div class="box hide" id="profBox"></div>
@@ -1584,7 +1584,7 @@ if (tg) {
 }
 
 const TEXT = {
-  th: { act: { tab: "กิจกรรม", title: "กิจกรรม", lead: "เช็กอินทุกวัน รับตั๋วไว้ใช้ตอนสั่งอาหาร", backCard: "← บัตรสมาชิก", open: "ดู →",
+  th: { act: { tab: "กิจกรรม", title: "🎁 กิจกรรม", lead: "เช็กอินทุกวัน รับตั๋วไว้ใช้ตอนสั่งอาหาร", backCard: "← บัตรสมาชิก", open: "ดู →",
                vipTitle: "อีเว้น VVIP", vipLead: "เฉพาะสมาชิก VVIP ของร้าน", vipRow: "อีเว้นเฉพาะ VVIP", vip: "VVIP", noVip: "ตอนนี้ยังไม่มีอีเว้น VVIP",
                ciTitle: "เช็กอิน 7 วัน", day: n => `วันที่ ${n}`, done: "รับแล้ว", today: "กดรับวันนี้", todayGuest: "วันนี้", lock: "รอปลดล็อก",
                kind: { discount: "ค่าอาหาร", percent: "ค่าอาหาร", shipoff: "ค่าส่ง", free: "ของแถม", random: "กล่องสุ่ม", choose: "ตั๋วทอง" }, tok: { free: "ฟรี", random: "สุ่ม" },
@@ -1714,7 +1714,7 @@ const TEXT = {
         feeTix: a => `(หักตั๋วสูงสุด ${a})`,
         pinBtn: "🗺 ปักหมุดบนแผนที่เอง", pinSet: "✅ ปักหมุดแล้ว (แตะเพื่อแก้ตำแหน่ง)", pinTitle: "ปักหมุดจุดส่ง", pinBack: "← กลับ", pinOk: "✅ ใช้ตำแหน่งนี้",
         pinHint: "เลื่อนแผนที่ให้หมุดอยู่ตรงจุดส่ง แล้วกด “ใช้ตำแหน่งนี้” (เลือกได้เฉพาะบนเกาะพะงัน)", pinOut: "จุดนี้อยู่นอกเกาะพะงัน — เลื่อนกลับเข้ามาในเกาะก่อน", pinLoading: "กำลังโหลดแผนที่…", pinFail: "โหลดแผนที่ไม่ได้ กรุณาค้นชื่อสถานที่หรือพิมพ์ที่อยู่แทน", todayOnly: "รับที่ร้าน · กดแลกในวันที่มารับเท่านั้น (ใช้ได้ถึง 23:59)", need: n => `ขาด ${n} แต้ม` },
-  en: { act: { tab: "Events", title: "Events", lead: "Check in every day and collect tickets for your next order", backCard: "← Member card", open: "Open →",
+  en: { act: { tab: "Events", title: "🎁 Events", lead: "Check in every day and collect tickets for your next order", backCard: "← Member card", open: "Open →",
                vipTitle: "VVIP events", vipLead: "For the shop's VVIP members only", vipRow: "VVIP-only events", vip: "VVIP", noVip: "No VVIP event right now",
                ciTitle: "7-day check-in", day: n => `Day ${n}`, done: "Claimed", today: "Claim", todayGuest: "Today", lock: "Locked",
                kind: { discount: "food", percent: "food", shipoff: "delivery", free: "free item", random: "surprise", choose: "gold ticket" }, tok: { free: "Free", random: "?" },
@@ -1883,7 +1883,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 123;
+const BUILD = 124;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -4238,7 +4238,7 @@ function drawBoard(days) {
     const ring = ciSel ? ciSel === n : st.claim === n, b = el("button", "ciday " + state + (ring ? " sel" : ""));   // the ring: the box tapped, else the one to claim (never a locked one by itself)
     b.append(el("span", "cid", S.day(n)), el("span", "cit", d.mode === "random" ? S.tok.random : giveTok(g)),
              el("span", "cik", d.mode ? S.kind[d.mode] : S.kind[g.type] || ""),
-             el("span", "cis", state === "done" ? "✓ " + S.done : state === "now" ? (signed ? S.today : S.todayGuest) : S.lock));
+             el("span", state === "lock" ? "sronly" : "cis", state === "done" ? "✓ " + S.done : state === "now" ? (signed ? S.today : S.todayGuest) : S.lock));
     b.setAttribute("aria-pressed", sel === n ? "true" : "false");
     b.onclick = () => { ciSel = n; renderAct(); };
     grid.append(b);
