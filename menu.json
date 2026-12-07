@@ -1,5 +1,5 @@
 {
- "build": 131,
+ "build": 132,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4606,8 +4606,8 @@
      "en": "Merry Christmas · code XMAS 10% off"
     },
     "text": {
-     "th": "ค่าอาหาร ฿300 ขึ้นไป ลดสูงสุด ฿50 · 24–25 ธ.ค. แต้มคูณ 2",
-     "en": "food of ฿300 or more, up to ฿50 off · 24–25 Dec double points"
+     "th": "ค่าอาหาร ฿300 ขึ้นไป ลดสูงสุด ฿50 · ใช้คู่กับตั๋วหรือของแถมไม่ได้ · 24–25 ธ.ค. แต้มคูณ 2",
+     "en": "food of ฿300 or more, up to ฿50 off · not with another ticket or gift · 24–25 Dec double points"
     },
     "from": "2026-12-20",
     "until": "2026-12-26",
@@ -4986,8 +4986,8 @@
     "th": "⚡ ส่งด่วน = อาหารเสร็จออกส่งทันที ไม่แวะส่งจุดอื่นก่อน"
    },
    {
-    "en": "Zone 4 · over 9 km, or the east & south sides of the island: the shop tells you the delivery fee by chat before cooking (paid by transfer)",
-    "th": "โซน 4 · เกิน 9 กม. หรือฝั่งตะวันออก/ใต้ของเกาะ: ร้านแจ้งค่าส่งทางแชทก่อนทำอาหาร (ชำระด้วยการโอน)"
+    "en": "Zone 4 · over 9 km, or the east & south sides of the island: the shop tells you the delivery fee by chat before cooking (website orders: transfer before we cook · Telegram orders: pay on delivery, cash or transfer)",
+    "th": "โซน 4 · เกิน 9 กม. หรือฝั่งตะวันออก/ใต้ของเกาะ: ร้านแจ้งค่าส่งทางแชทก่อนทำอาหาร (สั่งทางเว็บ: โอนก่อนทำอาหาร · สั่งทาง Telegram: จ่ายตอนรับของ เงินสดหรือโอนก็ได้)"
    },
    {
     "en": "Less than 1 km counts as 1 km · fees are rounded up to the next ฿10 · late night 00:00–05:00: +฿100",
@@ -5058,8 +5058,8 @@
      "max": 1
     },
     "label": {
-     "en": "New member: ฿50 off delivery — normal delivery, food of ฿120 or more (valid 7 days)",
-     "th": "สมาชิกใหม่: ตั๋วลดค่าส่ง ฿50 — ส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป (ใช้ใน 7 วัน)"
+     "en": "New member: up to ฿50 off delivery — normal delivery, food of ฿120 or more (valid 7 days)",
+     "th": "สมาชิกใหม่: ตั๋วลดค่าส่งสูงสุด ฿50 — ส่งปกติ เมื่อค่าอาหาร ฿120 ขึ้นไป (ใช้ใน 7 วัน)"
     }
    },
    {
@@ -5073,8 +5073,8 @@
      "max": 1
     },
     "label": {
-     "en": "฿20 off your next order (valid 7 days)",
-     "th": "ส่วนลด ฿20 ออเดอร์ถัดไป (ใช้ได้ 7 วัน)"
+     "en": "฿20 off the food of your next order (valid 7 days)",
+     "th": "ส่วนลดค่าอาหาร ฿20 ออเดอร์ถัดไป (ใช้ได้ 7 วัน)"
     }
    },
    {
@@ -5091,8 +5091,8 @@
      "max": 1
     },
     "label": {
-     "en": "Delivery discount ticket — up to ฿50 off the delivery fee",
-     "th": "ตั๋วส่วนลดค่าส่ง — ลดค่าส่งสูงสุด ฿50"
+     "en": "Delivery discount ticket — up to ฿50 off the delivery fee · delivery orders only, not the night surcharge (valid 30 days)",
+     "th": "ตั๋วส่วนลดค่าส่ง — ลดค่าส่งสูงสุด ฿50 · ใช้กับการจัดส่งเท่านั้น ไม่ลดค่าบริการรอบดึก (ใช้ได้ 30 วัน)"
     }
    },
    {
@@ -5105,8 +5105,8 @@
      "max": 1
     },
     "label": {
-     "en": "Smoothie or coffee worth ฿50",
-     "th": "น้ำปั่นหรือกาแฟ มูลค่า ฿50"
+     "en": "Food or drink at the shop worth ฿50",
+     "th": "ของทานในร้าน มูลค่า ฿50"
     }
    },
    {
@@ -5388,8 +5388,8 @@
      "en": "Christmas gift"
     },
     "text": {
-     "th": "สั่งค่าอาหาร ฿400 ขึ้นไป รับของแถม 1 อย่าง",
-     "en": "Order food of ฿400 or more and get one thing free"
+     "th": "สั่งค่าอาหาร ฿400 ขึ้นไป รับของแถม 1 อย่าง · ใช้แทนโค้ด XMAS (ออเดอร์ละ 1 อย่าง)",
+     "en": "Order food of ฿400 or more and get one thing free · in place of the XMAS code (one per order)"
     },
     "from": "2026-12-24",
     "until": "2026-12-26",
