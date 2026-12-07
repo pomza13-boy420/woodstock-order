@@ -1665,7 +1665,7 @@ const TEXT = {
         next: "ขั้นต่อไป: เลือกรับที่ร้านหรือจัดส่ง และวิธีชำระเงิน", nextTable: n => `ขั้นต่อไป: ใส่ชื่อ เลือกวิธีจ่าย แล้วส่ง — เสิร์ฟที่โต๊ะ ${n}`,
         fail: "โหลดเมนูไม่สำเร็จ — กำลังลองใหม่…", failTap: "โหลดเมนูไม่สำเร็จ — แตะ “ดูเมนู” เพื่อลองใหม่",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
-        points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
+        points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c, x) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (x > 1 ? ` · วันนี้ได้ ${x} เท่า` : "") + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
         giftAny: "ของรางวัลจากร้าน", tags: { spicy: "เผ็ด", nomeat: "มีแบบผัก", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
         review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", game: "🎮 เล่นเกม วิถีชีวิตชาวเกาะพะงัน", gameGo: "เล่น →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
@@ -1695,7 +1695,7 @@ const TEXT = {
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b} น.`,
         closedBanner: (n, a, b) => `🌙 ${n}ปิดรับออเดอร์ ${a}–${b} น. เปิดอีกครั้ง ${b} น. (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
         needRemove: (n, b) => `${n}ปิดแล้ว (เปิด ${b} น.) กรุณาเอารายการ${n}ออกจากตะกร้า`,
-        pointsGo: "ดูบัตรสมาชิกและแลกแต้ม ➜", pointsJoin: "สมัครฟรี เริ่มสะสมแต้ม ➜", barNext: (b, per) => `สะสมแล้ว ฿${b} / ฿${per} — อีก ฿${per - b} ได้ 1 แต้ม`, member: "MEMBER", ptsWord: "แต้ม", since: "เริ่มสะสมแต้ม", until: "แต้มหมดอายุ",
+        pointsGo: "ดูบัตรสมาชิกและแลกแต้ม ➜", pointsJoin: "สมัครฟรี เริ่มสะสมแต้ม ➜", barNext: (b, per, x) => `สะสมแล้ว ฿${b} / ฿${per} — อีก ฿${per - b} ได้ ${x || 1} แต้ม`, goalLine: (n, need, gift, till) => `🛍 สั่งแล้ว ${Math.min(n, need)}/${need} ครั้ง (ถึง ${till})` + (n >= need ? ` — ได้${gift} แล้ว รับที่ร้าน` : ` — ครบรับ${gift}`), member: "MEMBER", ptsWord: "แต้ม", since: "เริ่มสะสมแต้ม", until: "แต้มหมดอายุ",
         noSince: "หลังออเดอร์แรกเสร็จ", noName: "สมาชิก Woodstock",
         tierNext: (d, l) => `อีก ${d} วัน เลื่อนเป็นระดับ ${l}`, tierTop: "คุณอยู่ระดับสูงสุดแล้ว 🎉",
         tierStart: "ระดับสมาชิกเริ่มนับเมื่อออเดอร์แรกเสร็จเรียบร้อย",
@@ -1795,7 +1795,7 @@ const TEXT = {
         next: "Next: choose pickup or delivery, and how to pay.", nextTable: n => `Next: your name and how to pay, then send — served at table ${n}.`,
         fail: "Couldn't load the menu — trying again…", failTap: "Couldn't load the menu — tap “See the menu” to try again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
-        points: "⭐ Your points", pointsRule: (n, d, c) => `Every ฿${n} of food (after discounts) = 1 point` + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
+        points: "⭐ Your points", pointsRule: (n, d, c, x) => `Every ฿${n} of food (after discounts) = 1 point` + (x > 1 ? ` · ${x}× points today` : "") + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
         giftAny: "A gift from the shop", tags: { spicy: "Spicy", nomeat: "No-meat option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
         review: "⭐ Review us on Google Maps", reviewGo: "Open →", game: "🎮 Play our Koh Phangan island game", gameGo: "Play →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
@@ -1825,7 +1825,7 @@ const TEXT = {
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, a, b) => `🌙 ${n} is closed ${a}–${b} and opens again at ${b}. (You can browse, but not order yet.)`,
         needRemove: (n, b) => `${n} is closed now (opens ${b}). Please remove the ${n.toLowerCase()} items from your cart.`,
-        pointsGo: "Member card & rewards ➜", pointsJoin: "Sign up free and start collecting ➜", barNext: (b, per) => `฿${b} / ฿${per} — ฿${per - b} more for 1 point`, member: "MEMBER", ptsWord: "points", since: "Member since", until: "Points expire",
+        pointsGo: "Member card & rewards ➜", pointsJoin: "Sign up free and start collecting ➜", barNext: (b, per, x) => `฿${b} / ฿${per} — ฿${per - b} more for ${x || 1} point${(x || 1) > 1 ? "s" : ""}`, goalLine: (n, need, gift, till) => `🛍 ${Math.min(n, need)}/${need} orders (until ${till})` + (n >= need ? ` — your ${gift} is waiting` : ` — reach ${need} for a ${gift}`), member: "MEMBER", ptsWord: "points", since: "Member since", until: "Points expire",
         noSince: "after your first order", noName: "Woodstock member",
         tierNext: (d, l) => `${d} more days to reach ${l}`, tierTop: "You're at the top level 🎉",
         tierStart: "Your membership starts when your first order is completed.",
@@ -1883,7 +1883,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 125;
+const BUILD = 126;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2220,7 +2220,7 @@ function renderHome() {
   for (const r of ((menu.points || {}).rewards || []).filter(r => r.cost > 0).sort((a, b) => a.cost - b.cost).slice(0, 4)) {
     const row = el("span", "prow"); row.append(el("span", "pn", r.cost + " " + (lang === "en" ? (r.cost === 1 ? "point" : "points") : "แต้ม")), el("span", "", keepWords(tr(r.label)))); lad.append(row);
   }
-  $("pointsLabel").textContent = t().points; $("pointsRule").textContent = per ? t().pointsRule(per, (menu.points || {}).expire_days, (menu.points || {}).cash_earns === false) : "";
+  $("pointsLabel").textContent = t().points; $("pointsRule").textContent = per ? t().pointsRule(per, (menu.points || {}).expire_days, (menu.points || {}).cash_earns === false, boostToday()) : "";
   drawBar("home");
   const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (phone: shopfront.jpg, computer: shop.jpg from the <picture>; about.photo may name another phone file, or none)
   if (!ph.dataset.done) { ph.dataset.done = "1"; if (!a.photo) ph.classList.add("hide"); else if (ph.getAttribute("src") !== a.photo) ph.src = a.photo; }
@@ -2330,7 +2330,8 @@ function drawBar(where) {
   $(where + "Bar").classList.toggle("hide", !show); $(where + "BarText").classList.toggle("hide", !show);
   if (!show) return;
   $(where + "BarFill").style.width = (100 * b / per).toFixed(1) + "%";
-  $(where + "BarText").textContent = t().barNext(b, per);
+  const G = goalNow(), n = parseInt(member.gl, 10);   // the month's goal: the member's orders that count so far (the bot's note "gl")
+  $(where + "BarText").textContent = t().barNext(b, per, boostToday()) + (G && n >= 0 ? " · " + t().goalLine(n, G.orders, tr(G.gift), dayShort(G.until)) : "");
 }
 function renderCard() {
   const P = menu.points || {};
@@ -2820,7 +2821,7 @@ function drawDetails() {
   // the points this order gives (food paid after discounts, with the member's baht toward the next point), and when:
   // cash once paid, a transfer once the order is done (owner, 2026-11-30)
   { const P = menu.points || {}, per = parseInt(P.baht_per_point, 10) || 0, cashPay = pay === "c";
-    const n = per && how && !(cashPay && P.cash_earns === false) ? Math.floor((Math.max(0, total - disc) + (acct ? Math.max(0, parseInt(member.b, 10) || 0) : 0)) / per) : 0;
+    const n = per && how && !(cashPay && P.cash_earns === false) ? Math.floor((Math.max(0, total - disc) + (acct ? Math.max(0, parseInt(member.b, 10) || 0) : 0)) / per) * boostToday() : 0;
     $("ptsEarn").textContent = n ? (cashPay ? t().earnCash(n) : t().earnQr(n)) : ""; $("ptsEarn").classList.toggle("hide", !n); }
   $("send").textContent = web ? (quoteHere ? t().sendQuote : t().webSend) : p.later ? t().sendLater : pay === "q" ? t().sendQr : t().sendCash;
   const noPts = menu.points && menu.points.cash_earns === false;   // the shop gives points for transfers only
@@ -3411,7 +3412,8 @@ function drawOrders() {
   const live = inTelegram ? null : liveOrders()[0], bar = $("trackBar"), lv = live && live.v;
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
   const promos = ((menu.about || {}).promos || []).filter(p => p && tr(p.title) && (!p.from || p.from <= today) && (!p.until || p.until >= today));   // the strip is the only place the promos show now
-  const day = Math.floor(Date.now() / 864e5), promo = live ? null : promos[day % promos.length] || null;
+  const dated = promos.filter(p => p.from || p.until), pool = dated.length ? dated : promos;
+  const day = Math.floor(Date.now() / 864e5), promo = live ? null : pool[day % pool.length] || null;
   const text = live ? S.tick(lv && lv.o, S.st[lv ? stKey(lv.s, lv.m) : "new"] || S.st.new)
     : promo ? [promo.icon, tr(promo.title) + (tr(promo.text) ? " — " + tr(promo.text) : "")].filter(Boolean).join(" ") : "";
   bar.classList.toggle("hide", !text);   // the order under way, or else today's promo — one still line, nothing running
@@ -3542,7 +3544,7 @@ async function pollOrders() {
     }
     const mine = u && u.rr && redeemWait && u.rr.ts === redeemWait.ts;   // the shop's answer to the "redeem" just pressed here
     if (u && (!redeemWait || mine)) {   // while a redemption is on its way, an older note must not put the old points back
-      member.n = u.n || acct.n; member.p = u.p || 0; member.s = u.s || 0; member.x = u.x || ""; member.b = u.b || 0; myPoints = Math.max(0, parseInt(u.p, 10) || 0);
+      member.n = u.n || acct.n; member.p = u.p || 0; member.s = u.s || 0; member.x = u.x || ""; member.b = u.b || 0; member.gl = u.gl === undefined ? -1 : u.gl; myPoints = Math.max(0, parseInt(u.p, 10) || 0);
       // tickets: a discount (da, until dx), delivery tickets (sn of them, each up to sa baht, the first runs out on sx), the new member's ticket (sw, until swx), shop rewards to collect (v)
       member.d = u.da || 0; member.dx = u.dx || ""; member.sn = u.sn || 0; member.sa = u.sa || 0; member.sx = u.sx || ""; member.sw = u.sw || 0; member.swa = u.swa || 0; member.swx = u.swx || ""; member.wv = Array.isArray(u.v) ? u.v : [];
       member.u = u.u || {}; member.uf = Array.isArray(u.uf) ? u.uf : [];   // rewards that cannot be redeemed right now: until which day / holding the most allowed
@@ -3618,7 +3620,7 @@ async function redeemWeb(r) {
 }
 function logout() {   // this phone forgets the member; the points stay with the phone number at the shop
   acct = null; LS.set("ws_acct", null); try { localStorage.removeItem("ws_card"); } catch (e) {}
-  Object.assign(member, { n: "", p: 0, s: 0, x: "", d: 0, dx: "", sn: 0, sa: 0, sx: "", sw: 0, swa: 0, swx: "", wv: [], u: {}, uf: [], ak: "", tu: [], tuAt: 0 });
+  Object.assign(member, { n: "", p: 0, s: 0, x: "", gl: -1, d: 0, dx: "", sn: 0, sa: 0, sx: "", sw: 0, swa: 0, swx: "", wv: [], u: {}, uf: [], ak: "", tu: [], tuAt: 0 });
   loadAlc(alcWant());   // the alcohol menu stays only at a table
   myPoints = 0; useDisc = false; useShip = 0; useWel = false; redeemNote = "";
   act = {}; LS.set("ws_act", null); actMsg = {}; useTix = ""; tixNow = null; actPriv = []; privKey = "";   // the activities page forgets the member too
@@ -4025,6 +4027,11 @@ let scanGot = evCode(location.search);       // an event's QR as read: by the ph
 // Bangkok time, whatever the phone is set to
 const bkkOf = ms => new Date(ms + 7 * 3600e3);
 const bkkDay = ms => bkkOf(ms).toISOString().slice(0, 10);
+const onDay = (x, day) => !!x && (!x.from || x.from <= day) && (!x.until || x.until >= day);   // a dated thing of the catalog ("from" / "until": first and last day)
+const boostToday = () => Math.max(1, ...(((menu || {}).points || {}).boost || []).filter(b => onDay(b, bkkDay(Date.now()))).map(b => parseInt(b.x, 10) || 1));   // ฿100 gives 2 points on 24–25 Dec and 31 Dec–1 Jan (owner, 2026-12-07)
+const goalNow = () => { const C = actCfg(), G = C && C.on && C.goal; return G && G.id && onDay(G, bkkDay(Date.now())) ? G : null; };   // the month's goal (8 orders in January → a tote bag)
+const dayShort = d => new Date(d + "T12:00:00+07:00").toLocaleDateString(lang === "en" ? "en-GB" : "th-TH", { day: "numeric", month: "short", timeZone: "Asia/Bangkok" });
+const daySpan = x => !x.from && !x.until ? "" : x.from && x.from === x.until ? dayShort(x.from) : [x.from ? dayShort(x.from) : "", x.until ? dayShort(x.until) : ""].join("–");
 const bkkMidnight = (ms, plus) => { const d = bkkOf(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + (plus || 0)) - 7 * 3600e3; };
 const dayGap = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400e3);
 const hmOf = s => { const p = String(s || "0:00").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); };
@@ -4134,7 +4141,8 @@ const tixOut = x => !!x.tw && !(bkkMin() >= x.tw[0] && bkkMin() < x.tw[1]);   //
 const catNames = ids => (menu.categories || []).filter(c => ids.includes(c.id)).map(c => tr(c.label).replace(/^[^\p{L}\p{N}]+/u, "")).join(", ");   // their names, without the picture in front
 const rewardName = rid => {   // a shop reward's name: one bought with points, or a mini-event's gift ("st:<event>")
   const r = ((menu.points || {}).rewards || []).find(v => v.id === rid), e = /^st:/.test(rid || "") && actHolders().find(v => v.id === rid.slice(3));
-  return tr((r || {}).label) || (e ? tr(((e.stamps || {}).gift || {}).label) : "") || t().giftAny;   // a reward the catalog no longer names: never its code
+  const G = /^gl:/.test(rid || "") && (actCfg() || {}).goal;   // the month's goal ("gl:jan8": 8 orders in January)
+  return tr((r || {}).label) || (e ? tr(((e.stamps || {}).gift || {}).label) : "") || (G && G.id === rid.slice(3) ? tr(G.gift) : "") || t().giftAny;   // a reward the catalog no longer names: never its code
 };
 
 // the mini-events
@@ -4144,6 +4152,7 @@ function evWindow(e, now) {   // live: it can be claimed now (until `to`); else 
   for (let i = 0; i < 8; i++) {
     const a = day0 + i * 86400e3 + hmOf(w.from) * 60e3, b = day0 + i * 86400e3 + hmOf(w.to || "24:00") * 60e3, iso = (bkkOf(a).getUTCDay() + 6) % 7 + 1;   // 1 = Monday
     if (w.days && !w.days.includes(iso)) continue;
+    if (!onDay(e, bkkDay(a))) continue;   // an event of set days (24–26 Dec)
     if (now < a) return { live: false, to: b, next: a };
     if (now < b) return { live: true, to: b, next: 0 };
   }
@@ -4155,7 +4164,8 @@ function actEvents() {   // every event this visitor may see: the menu's, and th
   return (C.events || []).concat(actPriv, (C.extras || []).map(e => Object.assign({ extra: 1 }, e)))
     .filter(e => !(actLive.off || []).includes(e.id))
     .map(e => Object.assign({}, e, { vipOnly: e.for === "vvip" || (actLive.vip || []).includes(e.id) }))
-    .filter(e => (!e.vipOnly || !!act.vv) && (!e.extra || evWindow(e, Date.now()).live));
+    .filter(e => (!e.vipOnly || !!act.vv) && (!e.extra || evWindow(e, Date.now()).live))
+    .filter(e => !(e.from || e.until) || (w => w.live || w.next)(evWindow(e, Date.now())));   // an event of set days: shown in the week before it and while it runs
 }
 const evClaimed = (e, w) => { const d = (act.ev || {})[e.id]; return !!d && (e.extra ? d === "x" + w.run : d === bkkDay(Date.now())); };
 function nextText(ms) {   // when something opens: "วันนี้ 16:00 น." / "พรุ่งนี้ 09:00 น." / "ส. 08:30 น."
@@ -4286,7 +4296,7 @@ function evRow(e) {
   else if (w.next) { const tag = el("span", "evtag", S.startsIn + " "); tag.append(cdNode(w.next)); head.append(tag); }   // not open yet: a countdown (by the second in its last hour)
   row.append(head);
   const wh = e.when, gives = e.give || [], about = tr(e.text) && tr(e.text) !== tr(e.title) ? tr(e.text) : "";
-  const sched = wh && !e.extra ? S.at(wh.days ? wh.days.map(d => S.days[d - 1]).join(" ") : S.everyDay, wh.from, wh.to) : "";
+  const sched = wh && !e.extra ? S.at(daySpan(e) || (wh.days ? wh.days.map(d => S.days[d - 1]).join(" ") : S.everyDay), wh.from, wh.to) : "";
   if (about || sched) { const line = el("p", "", about + (about && sched ? " · " : "")); if (sched) line.append(el("span", "nb", sched)); row.append(line); }   // the days and hours stay on one line
   if (gives.length) row.append(el("p", "evgive", gives.map(giveText).join(e.mode === "choose" ? S.or : " / ")), el("p", "", giveCond(gives[0], e)));
   if (e.stamps) {   // the stamp card: a dot for each claim, a gift from the shop when it is full
