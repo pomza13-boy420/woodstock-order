@@ -285,7 +285,7 @@
   #profBox .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
   #profBox .pbtn { flex: 1 1 140px; padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #fff; background: var(--green); }
   #profBox .ptabs { display: flex; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: #efeae1; }
-  #profBox .ptabs button { flex: 1 1 0; min-height: 40px; padding: 8px 6px; border: 0; border-radius: 999px; font-size: 16px; font-weight: 600; white-space: nowrap; background: none; color: var(--hint); cursor: pointer; }
+  #profBox .ptabs button { flex: 1 1 0; min-height: 44px; padding: 8px 6px; border: 0; border-radius: 999px; font-size: 16px; font-weight: 600; white-space: nowrap; background: none; color: var(--hint); cursor: pointer; }
   #profBox .ptabs button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   #profBox .flink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--green); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }   /* "forgot PIN?" and "ask the shop for a code": links a finger tall, like the page's other links */
   #profBox .pbtn.plain { background: none; color: var(--hint); border: 1.5px solid var(--line); }
@@ -1252,6 +1252,8 @@
     .cibtns .wait { text-align: start; }
     .coderow { grid-template-columns: minmax(0, 1fr) auto; }
     .acthome { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+    .acthome .arow { flex-direction: column; align-items: flex-start; gap: 6px; }   /* a third of a wide row: where it leads sits under its own words, not far off at the right */
+    .acthome .arow .hgo { margin-left: 0; font-size: 15px; }
   }
   @media (min-width: 1100px) {   /* a wide screen: the whole content width in two columns. Activities: the board and the events left, the wallet and what is coming right. Member: the card and the orders left, the rewards right. (The last row takes up what a long right column needs.) */
     .cardview.wide { max-width: var(--wrap); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 20px; align-items: start; }
@@ -1639,7 +1641,7 @@ const TEXT = {
             off: "ตอนนี้ระบบตรวจสลิปปิดอยู่ — กรุณาส่งสลิปให้ร้านทาง WhatsApp", late: "ร้านยังไม่ตอบกลับ — ลองกดส่งสลิปอีกครั้ง หรือส่งทาง WhatsApp", fail: "ส่งไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่",
             noqr: "❌ อ่าน QR บนสลิปไม่ได้ — ใช้รูปสลิปต้นฉบับจากแอปธนาคาร (ไม่ครอบตัด ไม่ถ่ายจากหน้าจอ) หรือส่งสลิปให้ร้านทาง WhatsApp", payqr: "❌ รูปนี้คือ QR สำหรับจ่ายเงิน ไม่ใช่สลิป — เลือกรูปสลิปที่ได้หลังโอนเงินแล้ว" },
           paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", ptsWait: n => `⭐ รอรับ ${n} แต้ม (หลังชำระเงิน)`, ptsWaitDone: n => `⭐ รอรับ ${n} แต้ม (เมื่อออเดอร์เสร็จ)`, ptsGot: n => `⭐ ได้รับแล้ว ${n} แต้ม`, howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
-          regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดีค่ะ ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ขอรหัสยืนยันจากร้าน (ถามพนักงานหรือทักร้าน) แล้วใส่ในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบผู้มาชม — ใส่ชื่อและเบอร์โทรตอนสั่ง",
+          regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดี ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ขอรหัสยืนยันจากร้าน (ถามพนักงานหรือทักร้าน) แล้วใส่ในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบผู้มาชม — ใส่ชื่อและเบอร์โทรตอนสั่ง",
           acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, memberTag: "สมาชิก", guestTag: "ผู้มาชม" },
         sending: "กำลังส่งออเดอร์…", locChecking: "📍 กำลังเช็คตำแหน่ง…",
         locDenied: "📍 สั่งผ่านเว็บได้เฉพาะลูกค้าที่อยู่บนเกาะพะงัน — กรุณากด “อนุญาต” ตำแหน่งแล้วกดส่งอีกครั้ง หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
@@ -1693,7 +1695,7 @@ const TEXT = {
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b} น.`,
         closedBanner: (n, a, b) => `🌙 ${n}ปิดรับออเดอร์ ${a}–${b} น. เปิดอีกครั้ง ${b} น. (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
         needRemove: (n, b) => `${n}ปิดแล้ว (เปิด ${b} น.) กรุณาเอารายการ${n}ออกจากตะกร้า`,
-        pointsGo: "ดูบัตรสมาชิกและแลกแต้ม ➜", barNext: (b, per) => `สะสมแล้ว ฿${b} / ฿${per} — อีก ฿${per - b} ได้ 1 แต้ม`, member: "MEMBER", ptsWord: "แต้ม", since: "เริ่มสะสมแต้ม", until: "แต้มหมดอายุ",
+        pointsGo: "ดูบัตรสมาชิกและแลกแต้ม ➜", pointsJoin: "สมัครฟรี เริ่มสะสมแต้ม ➜", barNext: (b, per) => `สะสมแล้ว ฿${b} / ฿${per} — อีก ฿${per - b} ได้ 1 แต้ม`, member: "MEMBER", ptsWord: "แต้ม", since: "เริ่มสะสมแต้ม", until: "แต้มหมดอายุ",
         noSince: "หลังออเดอร์แรกเสร็จ", noName: "สมาชิก Woodstock",
         tierNext: (d, l) => `อีก ${d} วัน เลื่อนเป็นระดับ ${l}`, tierTop: "คุณอยู่ระดับสูงสุดแล้ว 🎉",
         tierStart: "ระดับสมาชิกเริ่มนับเมื่อออเดอร์แรกเสร็จเรียบร้อย",
@@ -1823,7 +1825,7 @@ const TEXT = {
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, a, b) => `🌙 ${n} is closed ${a}–${b} and opens again at ${b}. (You can browse, but not order yet.)`,
         needRemove: (n, b) => `${n} is closed now (opens ${b}). Please remove the ${n.toLowerCase()} items from your cart.`,
-        pointsGo: "Member card & rewards ➜", barNext: (b, per) => `฿${b} / ฿${per} — ฿${per - b} more for 1 point`, member: "MEMBER", ptsWord: "points", since: "Member since", until: "Points expire",
+        pointsGo: "Member card & rewards ➜", pointsJoin: "Sign up free and start collecting ➜", barNext: (b, per) => `฿${b} / ฿${per} — ฿${per - b} more for 1 point`, member: "MEMBER", ptsWord: "points", since: "Member since", until: "Points expire",
         noSince: "after your first order", noName: "Woodstock member",
         tierNext: (d, l) => `${d} more days to reach ${l}`, tierTop: "You're at the top level 🎉",
         tierStart: "Your membership starts when your first order is completed.",
@@ -1881,7 +1883,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 122;
+const BUILD = 123;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2219,8 +2221,6 @@ function renderHome() {
     const row = el("span", "prow"); row.append(el("span", "pn", r.cost + " " + (lang === "en" ? (r.cost === 1 ? "point" : "points") : "แต้ม")), el("span", "", keepWords(tr(r.label)))); lad.append(row);
   }
   $("pointsLabel").textContent = t().points; $("pointsRule").textContent = per ? t().pointsRule(per, (menu.points || {}).expire_days, (menu.points || {}).cash_earns === false) : "";
-  $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม";
-  $("pointsGo").textContent = t().pointsGo;
   drawBar("home");
   const ph = $("shopPhoto");   // the shop's own photo, in the page from the start too (phone: shopfront.jpg, computer: shop.jpg from the <picture>; about.photo may name another phone file, or none)
   if (!ph.dataset.done) { ph.dataset.done = "1"; if (!a.photo) ph.classList.add("hide"); else if (ph.getAttribute("src") !== a.photo) ph.src = a.photo; }
@@ -3321,6 +3321,12 @@ const finalState = v => v && (v.s === "done" || v.s === "cancelled" || v.s === "
 // which wording a step gets: m = "d" delivery, "e" eating in, else pickup
 const stKey = (s, m) => s === "done" ? (m === "d" ? "done_d" : m === "e" ? "done_e" : "done_p") : s === "rdy" && m === "e" ? "rdy_e" : s;
 const liveOrders = () => myOrders.filter(o => !finalState(o.v) && Date.now() - o.ts < 36 * 3600e3);
+function drawPts() {   // the home points card: a member sees the balance; a visitor gets no "0", the way to sign up instead
+  const guest = !acct && !member.s;
+  $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม";
+  document.querySelector("#pointsBox .pv").classList.toggle("hide", guest);
+  $("pointsGo").textContent = guest ? t().pointsJoin : t().pointsGo;
+}
 function drawOrders() {
   const S = t().site, box = $("orderList"); box.textContent = "";
   $("ordersTitle").textContent = S.ordersTitle;
@@ -3571,7 +3577,7 @@ async function pollOrders() {
     const mine = myOrders.find(o => o.k === viaFor);
     if (mine && mine.v && mine.v.s && mine.v.s !== "new") closeVia(true);   // the shop accepted it: the order's page takes over
   }
-  if (changed) { LS.set("ws_orders", myOrders.slice(0, 10)); drawOrders(); if (!$("cardView").classList.contains("hide")) renderCard(); $("pointsValue").textContent = myPoints.toLocaleString("en-US"); }
+  if (changed) { LS.set("ws_orders", myOrders.slice(0, 10)); drawOrders(); if (!$("cardView").classList.contains("hide")) renderCard(); drawPts(); }
 }
 // "Redeem" on the website's member card. The request goes to the shop's inbox the way an order does; the bot takes the
 // points, makes the voucher and answers on the member's note, which pollOrders reads (rr). Same rewards as in Telegram.
@@ -3587,13 +3593,13 @@ async function redeemWeb(r) {
   } catch (e) {}
   if (!ok) { redeemWait = null; redeemNote = t().rdFail; renderCard(); return; }
   myPoints = Math.max(0, myPoints - r.cost);   // show the new balance at once; the shop's answer then confirms it (or puts the true number back)
-  $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม"; renderCard();
+  renderCard();
   const mine = () => redeemWait && redeemWait.ts === ts;
   for (const ms of [4000, 8000, 12000, 17000, 27000, 45000, 70000]) setTimeout(() => { if (mine()) { pollOrders.memberAt = 0; pollOrders(); } }, ms);
   setTimeout(() => {
     if (!mine()) return;
     redeemWait = null; redeemNote = t().rdLate; myPoints += r.cost;   // no answer: assume nothing was taken; the next refresh shows the true balance
-    $("pointsValue").textContent = myPoints.toLocaleString("en-US"); $("pointsUnit").textContent = lang === "en" ? (myPoints === 1 ? "point" : "points") : "แต้ม"; pollOrders.memberAt = 0; renderCard();
+    pollOrders.memberAt = 0; renderCard();
   }, 95000);
 }
 function logout() {   // this phone forgets the member; the points stay with the phone number at the shop
@@ -3602,7 +3608,7 @@ function logout() {   // this phone forgets the member; the points stay with the
   loadAlc(alcWant());   // the alcohol menu stays only at a table
   myPoints = 0; useDisc = false; useShip = 0; useWel = false; redeemNote = "";
   act = {}; LS.set("ws_act", null); actMsg = {}; useTix = ""; tixNow = null; actPriv = []; privKey = "";   // the activities page forgets the member too
-  $("pointsValue").textContent = "0"; renderCard();
+  renderCard();
 }
 function drawProfile() {
   const S = t().site, box = $("profBox"), line = $("acctLine"); box.textContent = ""; line.textContent = "";
@@ -3643,8 +3649,8 @@ function drawAuth(box) {
   const S = t().site, mode = profMode;
   const msg = el("p", "", profNote || (mode === "reg" ? S.regHint : mode === "reset" ? S.resetHint : S.loginHint));
   const name = el("input", "txt"), phone = el("input", "txt"), pin = pinBox(mode === "login" ? "current-password" : "new-password"), pin2 = pinBox("new-password"), code = el("input", "txt"), row = el("div", "row2");
-  name.maxLength = 24; name.placeholder = S.nameL; name.autocomplete = "name"; name.value = $("cname").value;
-  phone.maxLength = 20; phone.placeholder = S.phoneL; phone.type = "tel"; phone.inputMode = "tel"; phone.autocomplete = "tel"; phone.value = authPhone || $("cphone").value;
+  name.maxLength = 24; name.placeholder = t().namePh; name.autocomplete = "name"; name.value = $("cname").value;
+  phone.maxLength = 20; phone.placeholder = t().phonePh; phone.type = "tel"; phone.inputMode = "tel"; phone.autocomplete = "tel"; phone.value = authPhone || $("cphone").value;
   code.maxLength = 12; code.placeholder = "XXXXXXXX"; code.autocomplete = "one-time-code";
   const go = el("button", "pbtn", mode === "reg" ? S.regBtn : mode === "reset" ? S.resetBtn : S.loginBtn), label = go.textContent;
   go.onclick = async () => {
@@ -3900,7 +3906,7 @@ function drawSite() {   // the home page's "normal website" parts: popular picks
   drawOrders();
 }
 const baseRenderCard = renderCard, baseRenderHome = renderHome;
-renderCard = function () { baseRenderCard(); drawOrders(); drawProfile(); pollOrders(); };
+renderCard = function () { baseRenderCard(); drawOrders(); drawProfile(); drawPts(); pollOrders(); };
 renderHome = function () { baseRenderHome(); drawSite(); drawNow(); drawTabBadges(); };
 setInterval(pollOrders, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollOrders(); gaCheck(); } });
