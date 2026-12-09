@@ -1415,6 +1415,7 @@
       "en": "One medium plate of fried chicken. Sticky rice not included."
      },
      "price": 60,
+     "img": "img/friedchk.jpg",
      "no_mods": [
       "sp",
       "nx"
@@ -3239,7 +3240,8 @@
       "en": "Sticky rice",
       "th": "ข้าวเหนียว"
      },
-     "price": 15
+     "price": 15,
+     "img": "img/sticky.jpg"
     },
     {
      "id": "fegg",
