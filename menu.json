@@ -1,5 +1,5 @@
 {
- "build": 134,
+ "build": 135,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -1143,58 +1143,6 @@
      ]
     },
     {
-     "id": "larb",
-     "name": {
-      "en": "Larb",
-      "th": "ลาบ"
-     },
-     "story": {
-      "th": "เนื้อสับรวนสุก คลุกกับน้ำมะนาว น้ำปลา พริกป่น และข้าวคั่วหอม ๆ ใส่หอมแดง ต้นหอม และใบสะระแหน่ รสเปรี้ยวเผ็ดแบบอีสาน",
-      "en": "Minced meat cooked and tossed with lime juice, fish sauce, chilli flakes and toasted ground rice, with shallots, spring onion and fresh mint. Sour and spicy, north-eastern style."
-     },
-     "options": [
-      {
-       "id": "c",
-       "name": {
-        "en": "Chicken",
-        "th": "ไก่"
-       },
-       "price": 80
-      },
-      {
-       "id": "p",
-       "name": {
-        "en": "Pork",
-        "th": "หมู"
-       },
-       "price": 80
-      },
-      {
-       "id": "t",
-       "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
-       },
-       "price": 65
-      },
-      {
-       "id": "s",
-       "name": {
-        "en": "Shrimp",
-        "th": "กุ้ง"
-       },
-       "price": 120
-      }
-     ],
-     "img": "img/larb.jpg",
-     "addons": [
-      "larbxl"
-     ],
-     "tags": [
-      "spicy"
-     ]
-    },
-    {
      "id": "krapow",
      "name": {
       "en": "Pad Krapow",
@@ -1346,30 +1294,154 @@
    ]
   },
   {
-   "id": "sn",
+   "id": "is",
    "label": {
-    "en": "🍟 Snacks & Salad",
-    "th": "🍟 ของทานเล่น"
+    "en": "🍗 Isan food",
+    "th": "🍗 อีสานบ้านฉัน"
    },
-   "cover": "img/fries.jpg",
+   "note": {
+    "en": "Sticky rice +15 — add it to your order.",
+    "th": "ข้าวเหนียว +15 — สั่งเพิ่มได้ครับ"
+   },
+   "cover": "img/papchk.jpg",
+   "mods": [
+    "sp",
+    "nx"
+   ],
+   "addons": [
+    "sticky"
+   ],
    "items": [
     {
-     "id": "nugpap",
+     "id": "larb",
      "name": {
-      "en": "Chicken nuggets + papaya salad",
-      "th": "นักเก็ตไก่ + ส้มตำ"
+      "en": "Larb",
+      "th": "ลาบ"
      },
-     "price": 100,
-     "img": "img/nugpap.jpg"
+     "story": {
+      "th": "เนื้อสับรวนสุก คลุกกับน้ำมะนาว น้ำปลา พริกป่น และข้าวคั่วหอม ๆ ใส่หอมแดง ต้นหอม และใบสะระแหน่ รสเปรี้ยวเผ็ดแบบอีสาน",
+      "en": "Minced meat cooked and tossed with lime juice, fish sauce, chilli flakes and toasted ground rice, with shallots, spring onion and fresh mint. Sour and spicy, north-eastern style."
+     },
+     "options": [
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 65
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 120
+      }
+     ],
+     "img": "img/larb.jpg",
+     "addons": [
+      "larbxl"
+     ],
+     "tags": [
+      "spicy"
+     ]
     },
     {
-     "id": "fries",
+     "id": "namtok",
      "name": {
-      "en": "French fries + fried chicken",
-      "th": "เฟรนช์ฟรายส์ + ไก่ทอด"
+      "en": "Nam tok (spicy sliced-meat salad)",
+      "th": "น้ำตก"
      },
-     "price": 100,
-     "img": "img/fries.jpg"
+     "story": {
+      "th": "เนื้อหั่นชิ้น คลุกกับน้ำมะนาว น้ำปลา พริกป่น และข้าวคั่ว ใส่หอมแดง ต้นหอม และใบสะระแหน่ รสเปรี้ยวเผ็ดแบบอีสาน ไม่รวมข้าวเหนียว",
+      "en": "Sliced meat tossed with lime juice, fish sauce, chilli flakes and toasted ground rice, with shallots, spring onion and mint. Sour and spicy, north-eastern style. Sticky rice not included."
+     },
+     "options": [
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "t",
+       "name": {
+        "en": "Tofu",
+        "th": "เต้าหู้"
+       },
+       "price": 65
+      }
+     ],
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
+     "id": "friedchk",
+     "name": {
+      "en": "Fried chicken",
+      "th": "ไก่ทอด"
+     },
+     "desc": {
+      "th": "ไก่ทอด 1 จาน (จานกลาง) ไม่รวมข้าวเหนียว",
+      "en": "One medium plate of fried chicken. Sticky rice not included."
+     },
+     "price": 60,
+     "no_mods": [
+      "sp",
+      "nx"
+     ]
+    },
+    {
+     "id": "papaya",
+     "name": {
+      "en": "Papaya salad",
+      "th": "ส้มตำ"
+     },
+     "desc": {
+      "en": "Add toppings: chicken, pork, shrimp, omelette.",
+      "th": "เพิ่มท็อปปิ้งได้: ไก่ หมู กุ้ง ไข่เจียว"
+     },
+     "price": 60,
+     "img": "img/papaya.jpg",
+     "no_mods": [
+      "sp",
+      "nx"
+     ],
+     "addons": [
+      "xchicken",
+      "xpork",
+      "xshrimp",
+      "omelette"
+     ]
     },
     {
      "id": "papchk",
@@ -1379,6 +1451,10 @@
      },
      "price": 100,
      "img": "img/papchk.jpg",
+     "no_mods": [
+      "sp",
+      "nx"
+     ],
      "addons": [
       "xchicken",
       "xpork",
@@ -1386,6 +1462,44 @@
       "omelette"
      ]
     },
+    {
+     "id": "nugpap",
+     "name": {
+      "en": "Chicken nuggets + papaya salad",
+      "th": "นักเก็ตไก่ + ส้มตำ"
+     },
+     "price": 100,
+     "img": "img/nugpap.jpg",
+     "no_mods": [
+      "sp",
+      "nx"
+     ],
+     "no_addons": true
+    },
+    {
+     "id": "fries",
+     "name": {
+      "en": "French fries + fried chicken",
+      "th": "เฟรนช์ฟรายส์ + ไก่ทอด"
+     },
+     "price": 100,
+     "img": "img/fries.jpg",
+     "no_mods": [
+      "sp",
+      "nx"
+     ],
+     "no_addons": true
+    }
+   ]
+  },
+  {
+   "id": "sn",
+   "label": {
+    "en": "🍟 Snacks & Salad",
+    "th": "🍟 ของทานเล่น"
+   },
+   "cover": "img/ffries.jpg",
+   "items": [
     {
      "id": "frroll",
      "name": {
@@ -1531,25 +1645,6 @@
       }
      ],
      "img": "img/ricesoup.jpg"
-    },
-    {
-     "id": "papaya",
-     "name": {
-      "en": "Papaya salad",
-      "th": "ส้มตำ"
-     },
-     "desc": {
-      "en": "Add toppings: chicken, pork, shrimp, omelette.",
-      "th": "เพิ่มท็อปปิ้งได้: ไก่ หมู กุ้ง ไข่เจียว"
-     },
-     "price": 60,
-     "img": "img/papaya.jpg",
-     "addons": [
-      "xchicken",
-      "xpork",
-      "xshrimp",
-      "omelette"
-     ]
     }
    ]
   },
@@ -3139,6 +3234,14 @@
      "img": "img/rotiside.jpg"
     },
     {
+     "id": "sticky",
+     "name": {
+      "en": "Sticky rice",
+      "th": "ข้าวเหนียว"
+     },
+     "price": 15
+    },
+    {
      "id": "fegg",
      "name": {
       "en": "Fried egg",
@@ -3154,7 +3257,8 @@
       "th": "ลาบพิเศษ"
      },
      "price": 20,
-     "img": "img/larb.jpg"
+     "img": "img/larb.jpg",
+     "addon_only": true
     },
     {
      "id": "oat",
@@ -4535,6 +4639,7 @@
     "nd",
     "tc",
     "sf",
+    "is",
     "ad"
    ]
   },
