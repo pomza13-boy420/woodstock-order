@@ -1,5 +1,5 @@
 {
- "build": 138,
+ "build": 139,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -156,6 +156,9 @@
      "img": "img/padthai.jpg",
      "no_mods": [
       "ns"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -200,6 +203,9 @@
      ],
      "no_mods": [
       "ns"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -242,7 +248,10 @@
        "price": 120
       }
      ],
-     "img": "img/soup.jpg"
+     "img": "img/soup.jpg",
+     "addons": [
+      "xmeat"
+     ]
     },
     {
      "id": "gravy",
@@ -279,6 +288,9 @@
      "img": "img/gravy.jpg",
      "no_mods": [
       "ns"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -328,6 +340,9 @@
      "img": "img/seeew.jpg",
      "no_mods": [
       "ns"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -340,6 +355,9 @@
      "img": "img/soyshrimp.jpg",
      "no_mods": [
       "ns"
+     ],
+     "addons": [
+      "xmeat"
      ]
     }
    ]
@@ -408,6 +426,9 @@
      "no_mods": [
       "cs"
      ],
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "spicy"
      ]
@@ -456,7 +477,10 @@
        "price": 150
       }
      ],
-     "img": "img/massaman.jpg"
+     "img": "img/massaman.jpg",
+     "addons": [
+      "xmeat"
+     ]
     },
     {
      "id": "green",
@@ -507,6 +531,9 @@
       }
      ],
      "img": "img/green.jpg",
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "spicy"
      ]
@@ -551,7 +578,10 @@
        "price": 150
       }
      ],
-     "img": "img/pumpkin.jpg"
+     "img": "img/pumpkin.jpg",
+     "addons": [
+      "xmeat"
+     ]
     },
     {
      "id": "tomkha",
@@ -593,7 +623,10 @@
        "price": 120
       }
      ],
-     "img": "img/tomkha.jpg"
+     "img": "img/tomkha.jpg",
+     "addons": [
+      "xmeat"
+     ]
     },
     {
      "id": "panang",
@@ -636,6 +669,9 @@
       }
      ],
      "img": "img/panang.jpg",
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "spicy"
      ]
@@ -686,7 +722,8 @@
       "cs"
      ],
      "addons": [
-      "xeggtofu"
+      "xeggtofu",
+      "xmeat"
      ]
     }
    ]
@@ -753,7 +790,10 @@
      "no_mods": [
       "sp"
      ],
-     "no_addons": true
+     "no_addons": true,
+     "addons": [
+      "xmeat"
+     ]
     },
     {
      "id": "brocc",
@@ -797,6 +837,9 @@
      ],
      "no_mods": [
       "sp"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -841,6 +884,9 @@
      ],
      "no_mods": [
       "sp"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -886,6 +932,9 @@
      "img": "img/mush.jpg",
      "no_mods": [
       "sp"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -915,6 +964,9 @@
      "img": "img/cashew.jpg",
      "no_mods": [
       "sp"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -960,6 +1012,9 @@
      "img": "img/kale.jpg",
      "no_mods": [
       "sp"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -969,12 +1024,12 @@
       "th": "ผัดกะเพรา"
      },
      "desc": {
-      "en": "Served with steamed rice (included in the price) · fried egg +฿20 · extra meat +฿20 (not shrimp · order it in the menu app)",
-      "th": "รวมข้าวสวยแล้ว · ไข่ดาว +฿20 · เพิ่มเนื้อสัตว์ +฿20 (ยกเว้นกุ้ง · สั่งได้ในแอปเมนู)"
+      "en": "Served with steamed rice (included in the price) · fried egg +฿20 · extra portion +฿20 (order it in the menu app)",
+      "th": "รวมข้าวสวยแล้ว · ไข่ดาว +฿20 · เพิ่มปริมาณ +฿20 (สั่งได้ในแอปเมนู)"
      },
      "story": {
-      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เสิร์ฟพร้อมข้าวสวย เพิ่มไข่ดาวหรือเพิ่มเนื้อสัตว์ได้",
-      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant, served with steamed rice. Add a fried egg or extra meat if you like."
+      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เสิร์ฟพร้อมข้าวสวย เพิ่มไข่ดาวหรือเพิ่มปริมาณได้",
+      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant, served with steamed rice. Add a fried egg or an extra portion if you like."
      },
      "options": [
       {
@@ -1007,7 +1062,7 @@
         "en": "Shrimp",
         "th": "กุ้ง"
        },
-       "price": 120
+       "price": 100
       }
      ],
      "img": "img/krapow.jpg",
@@ -1062,6 +1117,9 @@
       }
      ],
      "img": "img/curryp.jpg",
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "spicy"
      ]
@@ -1081,6 +1139,9 @@
       "sp"
      ],
      "no_addons": true,
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "rice"
      ]
@@ -1152,7 +1213,7 @@
      ],
      "img": "img/larb.jpg",
      "addons": [
-      "larbxl"
+      "xmeat"
      ],
      "tags": [
       "spicy"
@@ -1194,6 +1255,9 @@
        "price": 65
       }
      ],
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "spicy"
      ]
@@ -1213,6 +1277,9 @@
      "no_mods": [
       "sp",
       "nx"
+     ],
+     "addons": [
+      "xmeat"
      ]
     },
     {
@@ -1234,7 +1301,8 @@
       "xfshrimp",
       "xpork",
       "xfpork",
-      "xfchk"
+      "xfchk",
+      "xmeat"
      ],
      "tags": [
       "spicy"
@@ -1249,6 +1317,9 @@
      "price": 100,
      "no_mods": [
       "nx"
+     ],
+     "addons": [
+      "xmeat"
      ],
      "tags": [
       "spicy"
@@ -1266,6 +1337,9 @@
       "nx"
      ],
      "no_addons": true,
+     "addons": [
+      "xmeat"
+     ],
      "tags": [
       "spicy"
      ]
@@ -1282,7 +1356,10 @@
       "sp",
       "nx"
      ],
-     "no_addons": true
+     "no_addons": true,
+     "addons": [
+      "xmeat"
+     ]
     }
    ]
   },
@@ -2956,20 +3033,14 @@
      "img": "img/fegg.jpg"
     },
     {
-     "id": "larbxl",
-     "name": {
-      "en": "Extra larb (more of the meat you chose)",
-      "th": "ลาบพิเศษ (เพิ่มเนื้อตามที่สั่ง)"
-     },
-     "price": 20,
-     "img": "img/larb.jpg",
-     "addon_only": true
-    },
-    {
      "id": "xmeat",
      "name": {
-      "en": "Extra meat (more of the one you chose, not shrimp)",
-      "th": "เพิ่มเนื้อสัตว์ (ตามที่สั่ง · ยกเว้นกุ้ง)"
+      "en": "Extra portion",
+      "th": "เพิ่มปริมาณ"
+     },
+     "desc": {
+      "en": "more of the whole dish, +฿20 · want more of one thing? say so in the note",
+      "th": "เพิ่มทั้งจาน จ่ายเพิ่ม ฿20 · อยากเน้นอย่างไหน พิมพ์บอกในหมายเหตุได้"
      },
      "price": 20,
      "addon_only": true
