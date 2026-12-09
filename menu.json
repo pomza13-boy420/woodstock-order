@@ -1,5 +1,5 @@
 {
- "build": 139,
+ "build": 140,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -3069,7 +3069,7 @@
       "en": "Ice cup",
       "th": "แก้วน้ำแข็ง"
      },
-     "price": 10,
+     "price": 5,
      "img": "img/icecup.jpg"
     },
     {
