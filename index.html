@@ -802,6 +802,8 @@
   .notewarn { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
   .notewarn::before { content: "⚠️ "; }
   .notesplit { margin: 4px 0 0; font-size: 13px; color: var(--hint); }
+  .addhint { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--hint); }
+  .addhint.off { opacity: .45; }
   .iadded { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--green); }
   .paywarn.tablepay b { display: block; font-size: 26px; line-height: 1.2; margin-bottom: 4px; }   /* the sum to have ready at the table */
   #viaText { font-family: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; background: #FAF8F5; border: 1px solid var(--line); border-radius: 12px; }
@@ -1671,7 +1673,7 @@ const TEXT = {
                goCi: "เช็กอิน →", goClaim: "รับสิทธิ์ →", changeNote: "ทอนจากแบงก์", tixBetter: "มีส่วนลดที่ลดได้มากกว่านี้ กด “เปลี่ยน” เพื่อดู", hleft: (h, m) => `${h} ชม. ${m} นาที`, shut: "ปิด",
                codWhy: { km: k => `ระยะเกิน ${k} กม.`, speed: "เลือกส่งด่วนอยู่", late: h => `สั่งหลัง ${h} น.`, total: m => `ยอดรวมเกิน ${m}` } },
         pickOne: "เลือก 1 อย่าง", addCart: p => `ใส่ตะกร้า · ${p}`, saveEdit: p => `บันทึกที่แก้ · ${p}`, seeCart: p => `ดูตะกร้า · ${p} ➜`, addedNow: s => `✓ ใส่ตะกร้าแล้ว: ${s}`, editLine: "แก้ไข",
-        noteAdd: "+ หมายเหตุสำหรับรายการนี้", noteTell: "พิมพ์บอกร้าน", noteWarn: "ร้านทำตามที่กดเลือกในเว็บ — ของที่ต้องจ่ายเพิ่ม (เช่น เพิ่มไข่ เพิ่มเนื้อ) พิมพ์ในหมายเหตุ ร้านจะไม่ใส่ให้ ให้กดเลือกจากปุ่มด้านบนแทน",
+        noteAdd: "+ หมายเหตุสำหรับรายการนี้", noteTell: "พิมพ์บอกร้าน", noteWarn: "ร้านทำตามที่กดเลือกในเว็บ — ของที่ต้องจ่ายเพิ่ม (เช่น เพิ่มไข่ เพิ่มปริมาณ) พิมพ์ในหมายเหตุ ร้านจะไม่ใส่ให้ ให้กดเลือกจากปุ่มด้านบนแทน",
         noteSplit: "จานเดียวกันแต่หมายเหตุต่างกัน จะแยกเป็นคนละรายการในตะกร้า",
         site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: "บรรยากาศร้าน Woodstock", storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ",
           ordersTitle: "ติดตามออเดอร์", trackBar: n => `📦 ติดตามออเดอร์${n ? " #" + n : ""} →`, track: "ติดตามออเดอร์",
@@ -1805,7 +1807,7 @@ const TEXT = {
                goCi: "Check in →", goClaim: "Claim →", changeNote: "Change from", tixBetter: "Another one saves more: press “Change” to see", hleft: (h, m) => `${h} h ${m} min`, shut: "Close",
                codWhy: { km: k => `over ${k} km`, speed: "express is chosen", late: h => `ordered after ${h}`, total: m => `total over ${m}` } },
         pickOne: "Choose one", addCart: p => `Add to cart · ${p}`, saveEdit: p => `Save changes · ${p}`, seeCart: p => `View cart · ${p} ➜`, addedNow: s => `✓ In your cart: ${s}`, editLine: "Edit",
-        noteAdd: "+ Note for this item", noteTell: "Tell the kitchen", noteWarn: "The kitchen makes what you pressed. Paid extras (an egg, more meat) typed in a note are not added: pick them with the buttons above.",
+        noteAdd: "+ Note for this item", noteTell: "Tell the kitchen", noteWarn: "The kitchen makes what you pressed. Paid extras (an egg, an extra portion) typed in a note are not added: pick them with the buttons above.",
         noteSplit: "The same dish with a different note becomes its own line in the cart.",
         site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: "Inside Woodstock", storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact",
           ordersTitle: "Track my order", trackBar: n => `📦 Track order${n ? " #" + n : ""} →`, track: "Track my order",
@@ -1937,7 +1939,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 138;
+const BUILD = 139;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2190,7 +2192,7 @@ function priceFrom(it) {   // a dish's price: "฿100", or "฿100+" when one of
   const prices = (it.options && it.options.length) ? it.options.map(o => o.price) : [it.price], low = Math.min(...prices);
   return money(low) + (Math.max(...prices) > low ? "+" : "");
 }
-const listed = cat => cat.items.filter(it => !it.addon_only);   // "addon_only" (ลาบพิเศษ): only a button on its dish's page, never a tile in the menu
+const listed = cat => cat.items.filter(it => !it.addon_only);   // "addon_only" (เพิ่มปริมาณ): only a button on its dish's page, never a tile in the menu
 function catCount(cat) {   // under a category tile: "12 รายการ"; a category of one dish shows its price instead ("฿150")
   const items = listed(cat);
   return items.length !== 1 ? t().nItems(items.length) : priceFrom(items[0]);
@@ -2301,7 +2303,9 @@ function openItem(it, cat, edit) {
       b.onclick = () => { if (sides.has(x.id)) sides.delete(x.id); else sides.add(x.id); b.classList.toggle("on", sides.has(x.id)); b.setAttribute("aria-pressed", sides.has(x.id) ? "true" : "false"); done = null; draw(); };
       b.setAttribute("aria-pressed", "false"); line.append(b);
     }
-    step(t().addonTitle, line);
+    const box = el("div", ""); box.append(line);
+    for (const x of extras) if (x.desc) box.append(el("p", "addhint" + (shutG ? " off" : ""), tr(x.name) + ": " + tr(x.desc)));   // what an add-on means, in quiet words (extra portion = more of the whole dish)
+    step(t().addonTitle, box);
   }
   {   // the note: closed behind one quiet link, so the page stays short; open when this line has one already
     const lab = el("label", "notelabel", t().noteTell), inp = el("input"), cnt = el("span", "notecount");
