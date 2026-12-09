@@ -1,5 +1,5 @@
 {
- "build": 135,
+ "build": 136,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -225,8 +225,7 @@
        },
        "price": 140
       }
-     ],
-     "img": "img/glass.jpg"
+     ]
     },
     {
      "id": "soup",
@@ -933,7 +932,6 @@
        "price": 120
       }
      ],
-     "img": "img/brocc.jpg",
      "no_mods": [
       "sp"
      ]
@@ -994,7 +992,6 @@
        "price": 120
       }
      ],
-     "img": "img/ginger.jpg",
      "no_mods": [
       "sp"
      ]
@@ -1303,7 +1300,7 @@
     "en": "Sticky rice +15 — add it to your order.",
     "th": "ข้าวเหนียว +15 — สั่งเพิ่มได้ครับ"
    },
-   "cover": "img/papchk.jpg",
+   "cover": "img/larb.jpg",
    "mods": [
     "sp",
     "nx"
@@ -1434,7 +1431,6 @@
      "price": 60,
      "img": "img/papaya.jpg",
      "no_mods": [
-      "sp",
       "nx"
      ],
      "addons": [
@@ -1442,6 +1438,9 @@
       "xpork",
       "xshrimp",
       "omelette"
+     ],
+     "tags": [
+      "spicy"
      ]
     },
     {
@@ -1451,9 +1450,7 @@
       "th": "ส้มตำไก่ทอด"
      },
      "price": 100,
-     "img": "img/papchk.jpg",
      "no_mods": [
-      "sp",
       "nx"
      ],
      "addons": [
@@ -1461,6 +1458,9 @@
       "xpork",
       "xshrimp",
       "omelette"
+     ],
+     "tags": [
+      "spicy"
      ]
     },
     {
@@ -1472,10 +1472,12 @@
      "price": 100,
      "img": "img/nugpap.jpg",
      "no_mods": [
-      "sp",
       "nx"
      ],
-     "no_addons": true
+     "no_addons": true,
+     "tags": [
+      "spicy"
+     ]
     },
     {
      "id": "fries",
@@ -1500,6 +1502,9 @@
     "th": "🍟 ของทานเล่น"
    },
    "cover": "img/ffries.jpg",
+   "mods": [
+    "sp"
+   ],
    "items": [
     {
      "id": "frroll",
@@ -1508,7 +1513,10 @@
       "th": "ปอเปี๊ยะทอด (ผัก)"
      },
      "price": 100,
-     "img": "img/frroll.jpg"
+     "img": "img/frroll.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "cheese",
@@ -1517,7 +1525,10 @@
       "th": "ชีสบอล"
      },
      "price": 80,
-     "img": "img/cheese.jpg"
+     "img": "img/cheese.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "burmese",
@@ -1526,7 +1537,10 @@
       "th": "สลัดผักพม่า"
      },
      "price": 100,
-     "img": "img/burmese.jpg"
+     "img": "img/burmese.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "fresh",
@@ -1568,7 +1582,10 @@
        "price": 120
       }
      ],
-     "img": "img/fresh.jpg"
+     "img": "img/fresh.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "ffries",
@@ -1577,7 +1594,10 @@
       "th": "เฟรนช์ฟรายส์"
      },
      "price": 60,
-     "img": "img/ffries.jpg"
+     "img": "img/ffries.jpg",
+     "no_mods": [
+      "sp"
+     ]
     },
     {
      "id": "yumwoon",
@@ -1611,7 +1631,9 @@
        "price": 100
       }
      ],
-     "img": "img/yumwoon.jpg"
+     "tags": [
+      "spicy"
+     ]
     },
     {
      "id": "ricesoup",
@@ -1645,7 +1667,10 @@
        "price": 100
       }
      ],
-     "img": "img/ricesoup.jpg"
+     "img": "img/ricesoup.jpg",
+     "no_mods": [
+      "sp"
+     ]
     }
    ]
   },
@@ -1663,8 +1688,7 @@
       "en": "Roti with Nutella, banana & cashews",
       "th": "โรตีนูเทลล่า กล้วย เม็ดมะม่วง"
      },
-     "price": 100,
-     "img": "img/roti.jpg"
+     "price": 100
     },
     {
      "id": "panna",
@@ -1773,8 +1797,7 @@
       "en": "Coconut jelly",
       "th": "วุ้นกะทิ"
      },
-     "price": 20,
-     "img": "img/cocojelly.jpg"
+     "price": 20
     },
     {
      "id": "fruitbox",
@@ -1782,8 +1805,7 @@
       "en": "Fruit box",
       "th": "ผลไม้กล่อง"
      },
-     "price": 50,
-     "img": "img/fruitbox.jpg"
+     "price": 50
     }
    ]
   },
@@ -1800,8 +1822,7 @@
       "en": "Mango ice cream",
       "th": "ไอศกรีมมะม่วง"
      },
-     "price": 90,
-     "img": "img/icmango.jpg"
+     "price": 90
     },
     {
      "id": "icmangosteen",
@@ -1809,8 +1830,7 @@
       "en": "Mangosteen ice cream",
       "th": "ไอศกรีมมังคุด"
      },
-     "price": 90,
-     "img": "img/icmangosteen.jpg"
+     "price": 90
     },
     {
      "id": "icpine",
@@ -1818,8 +1838,7 @@
       "en": "Pineapple ice cream",
       "th": "ไอศกรีมสับปะรด"
      },
-     "price": 85,
-     "img": "img/icpine.jpg"
+     "price": 85
     },
     {
      "id": "icorange",
@@ -1827,8 +1846,7 @@
       "en": "Orange ice cream",
       "th": "ไอศกรีมส้ม"
      },
-     "price": 85,
-     "img": "img/icorange.jpg"
+     "price": 85
     },
     {
      "id": "iccoco",
@@ -1836,8 +1854,7 @@
       "en": "Coconut ice cream",
       "th": "ไอศกรีมมะพร้าว"
      },
-     "price": 85,
-     "img": "img/iccoco.jpg"
+     "price": 85
     },
     {
      "id": "ictam",
@@ -1845,8 +1862,7 @@
       "en": "Tamarind ice cream",
       "th": "ไอศกรีมมะขาม"
      },
-     "price": 85,
-     "img": "img/ictam.jpg"
+     "price": 85
     },
     {
      "id": "icdurian",
@@ -1854,8 +1870,7 @@
       "en": "Durian ice cream",
       "th": "ไอศกรีมทุเรียน"
      },
-     "price": 65,
-     "img": "img/icdurian.jpg"
+     "price": 65
     },
     {
      "id": "iccorn",
@@ -1863,8 +1878,7 @@
       "en": "Corn ice cream",
       "th": "ไอศกรีมข้าวโพด"
      },
-     "price": 60,
-     "img": "img/iccorn.jpg"
+     "price": 60
     }
    ]
   },
@@ -1881,8 +1895,7 @@
       "en": "KitKat",
       "th": "คิทแคท"
      },
-     "price": 20,
-     "img": "img/kitkat.jpg"
+     "price": 20
     },
     {
      "id": "lays",
@@ -1899,8 +1912,7 @@
       "en": "Beng Beng",
       "th": "เบ็งเบ็ง"
      },
-     "price": 10,
-     "img": "img/bengbeng.jpg"
+     "price": 10
     },
     {
      "id": "bonbon",
@@ -1908,8 +1920,7 @@
       "en": "Bon bon",
       "th": "บอนบอน"
      },
-     "price": 10,
-     "img": "img/bonbon.jpg"
+     "price": 10
     },
     {
      "id": "euro",
@@ -1917,8 +1928,7 @@
       "en": "Euro custard cake",
       "th": "ยูโร่คัสตาร์ดเค้ก"
      },
-     "price": 10,
-     "img": "img/euro.jpg"
+     "price": 10
     },
     {
      "id": "cereal",
@@ -1934,8 +1944,7 @@
       "en": "Fun-O / Star cup",
       "th": "ฟันโอ / สตาร์คัพ"
      },
-     "price": 5,
-     "img": "img/funo.jpg"
+     "price": 5
     },
     {
      "id": "ovaltine",
@@ -1943,8 +1952,7 @@
       "en": "Ovaltine",
       "th": "โอวัลติน"
      },
-     "price": 15,
-     "img": "img/ovaltine.jpg"
+     "price": 15
     },
     {
      "id": "nutrend",
@@ -1976,8 +1984,7 @@
       "en": "Chocolate snack",
       "th": "ขนมช็อกโกแลต"
      },
-     "price": 15,
-     "img": "img/chocsnack.jpg"
+     "price": 15
     },
     {
      "id": "gummy",
@@ -1985,8 +1992,7 @@
       "en": "Gummy candy",
       "th": "กัมมี่"
      },
-     "price": 50,
-     "img": "img/gummy.jpg"
+     "price": 50
     }
    ]
   },
@@ -2000,6 +2006,9 @@
     "s",
     "i",
     "mk"
+   ],
+   "addons": [
+    "xshot"
    ],
    "items": [
     {
@@ -2130,8 +2139,7 @@
        },
        "price": 80
       }
-     ],
-     "img": "img/macch.jpg"
+     ]
     },
     {
      "id": "carcoco",
@@ -2210,8 +2218,7 @@
       "en": "Vanilla milk latte (iced)",
       "th": "วานิลลามิลค์ลาเต้ (เย็น)"
      },
-     "price": 50,
-     "img": "img/vanilla.jpg"
+     "price": 50
     },
     {
      "id": "espcoco",
@@ -2232,7 +2239,10 @@
       "th": "มอคค่า (ร้อน)"
      },
      "price": 60,
-     "img": "img/hmocha.jpg"
+     "img": "img/hmocha.jpg",
+     "no_mods": [
+      "i"
+     ]
     }
    ]
   },
@@ -2251,8 +2261,8 @@
     {
      "id": "black",
      "name": {
-      "en": "Black tea",
-      "th": "ชาดำ"
+      "en": "Black tea (hot)",
+      "th": "ชาดำ (ร้อน)"
      },
      "desc": {
       "en": "Hot tea",
@@ -2267,8 +2277,8 @@
     {
      "id": "gtea",
      "name": {
-      "en": "Green tea",
-      "th": "ชาเขียว"
+      "en": "Green tea (hot)",
+      "th": "ชาเขียว (ร้อน)"
      },
      "desc": {
       "en": "Hot tea",
@@ -2283,8 +2293,8 @@
     {
      "id": "jasm",
      "name": {
-      "en": "Jasmine tea",
-      "th": "ชามะลิ"
+      "en": "Jasmine tea (hot)",
+      "th": "ชามะลิ (ร้อน)"
      },
      "desc": {
       "en": "Hot tea",
@@ -2325,8 +2335,8 @@
     {
      "id": "herb",
      "name": {
-      "en": "Herbal tea (lemongrass, ginger)",
-      "th": "ชาสมุนไพร (ตะไคร้ ขิง)"
+      "en": "Hot herbal tea (lemongrass, ginger)",
+      "th": "ชาสมุนไพรร้อน (ตะไคร้ ขิง)"
      },
      "desc": {
       "en": "Hot tea",
@@ -2361,8 +2371,7 @@
        },
        "price": 70
       }
-     ],
-     "img": "img/caramel.jpg"
+     ]
     },
     {
      "id": "matcha",
@@ -2413,8 +2422,7 @@
        },
        "price": 70
       }
-     ],
-     "img": "img/thaitea.jpg"
+     ]
     },
     {
      "id": "choc",
@@ -2439,8 +2447,7 @@
        },
        "price": 70
       }
-     ],
-     "img": "img/choc.jpg"
+     ]
     },
     {
      "id": "peatea",
@@ -2481,11 +2488,10 @@
     {
      "id": "pinkmilk",
      "name": {
-      "en": "Pink milk (iced)",
+      "en": "Pink milk (iced, sala syrup)",
       "th": "นมชมพูเย็น"
      },
-     "price": 70,
-     "img": "img/pinkmilk.jpg"
+     "price": 70
     }
    ]
   },
@@ -2737,8 +2743,7 @@
       "en": "Zen Zest",
       "th": "เซนเซสต์"
      },
-     "price": 140,
-     "img": "img/zen.jpg"
+     "price": 140
     },
     {
      "id": "detox",
@@ -2791,8 +2796,7 @@
       "en": "Sunny Papaya Pine",
       "th": "ซันนี่มะละกอสับปะรด"
      },
-     "price": 120,
-     "img": "img/sunpine.jpg"
+     "price": 120
     },
     {
      "id": "matpar",
@@ -2964,11 +2968,10 @@
     {
      "id": "redbull",
      "name": {
-      "en": "Red Bull",
+      "en": "Krating Daeng (Thai Red Bull)",
       "th": "กระทิงแดง"
      },
-     "price": 20,
-     "img": "img/redbull.jpg"
+     "price": 20
     },
     {
      "id": "sponsor",
@@ -3026,8 +3029,7 @@
       "en": "Ha-Young coconut flower",
       "th": "ฮายองน้ำดอกมะพร้าว"
      },
-     "price": 89,
-     "img": "img/hayoung.jpg"
+     "price": 89
     },
     {
      "id": "coconut",
@@ -3107,11 +3109,10 @@
     {
      "id": "pmbottle",
      "name": {
-      "en": "Pink milk (bottle)",
+      "en": "Pink milk (sala syrup, bottle)",
       "th": "นมชมพูขวด"
      },
-     "price": 40,
-     "img": "img/pmbottle.jpg"
+     "price": 40
     },
     {
      "id": "bplsmall",
@@ -3137,8 +3138,7 @@
       "en": "Ginger shot",
       "th": "ช็อตขิง"
      },
-     "price": 50,
-     "img": "img/gingershot.jpg"
+     "price": 50
     }
    ]
   },
@@ -3228,11 +3228,10 @@
     {
      "id": "rotiside",
      "name": {
-      "en": "Roti (with curry)",
-      "th": "โรตี (กับแกง)"
+      "en": "Plain roti (for curry)",
+      "th": "โรตีเปล่า (ทานกับแกง)"
      },
-     "price": 30,
-     "img": "img/rotiside.jpg"
+     "price": 30
     },
     {
      "id": "sticky",
@@ -3263,24 +3262,6 @@
      "addon_only": true
     },
     {
-     "id": "oat",
-     "name": {
-      "en": "Oat milk (drinks)",
-      "th": "นมโอ๊ต (เครื่องดื่ม)"
-     },
-     "price": 20,
-     "img": "img/oat.jpg"
-    },
-    {
-     "id": "almond",
-     "name": {
-      "en": "Almond milk (drinks)",
-      "th": "นมอัลมอนด์ (เครื่องดื่ม)"
-     },
-     "price": 20,
-     "img": "img/almond.jpg"
-    },
-    {
      "id": "dhoney",
      "name": {
       "en": "Honey (drinks)",
@@ -3304,8 +3285,7 @@
       "en": "Extra chicken",
       "th": "เพิ่มไก่"
      },
-     "price": 20,
-     "img": "img/xchicken.jpg"
+     "price": 20
     },
     {
      "id": "xpork",
@@ -3313,8 +3293,7 @@
       "en": "Extra pork",
       "th": "เพิ่มหมู"
      },
-     "price": 20,
-     "img": "img/xpork.jpg"
+     "price": 20
     },
     {
      "id": "xshrimp",
@@ -3322,8 +3301,7 @@
       "en": "Extra shrimp (3 pcs)",
       "th": "เพิ่มกุ้ง 3 ตัว"
      },
-     "price": 40,
-     "img": "img/xshrimp.jpg"
+     "price": 40
     },
     {
      "id": "omelette",
@@ -3331,8 +3309,7 @@
       "en": "Omelette",
       "th": "ไข่เจียว"
      },
-     "price": 40,
-     "img": "img/omelette.jpg"
+     "price": 40
     },
     {
      "id": "drychk",
@@ -3350,7 +3327,8 @@
       "th": "เพิ่มช็อตกาแฟ"
      },
      "price": 20,
-     "img": "img/xshot.jpg"
+     "img": "img/xshot.jpg",
+     "addon_only": true
     }
    ]
   },
@@ -3824,8 +3802,8 @@
     {
      "id": "hn",
      "label": {
-      "en": "Extra honey",
-      "th": "น้ำผึ้ง"
+      "en": "Extra honey (some is already in the bowl)",
+      "th": "น้ำผึ้งเพิ่ม (ในชุดมีให้แล้ว)"
      },
      "tag": {
       "en": "+honey",
@@ -4652,6 +4630,10 @@
     "th": "เครื่องดื่ม"
    },
    "icon": "🥤",
+   "note": {
+    "en": "Photos are for illustration — your drink may look different.",
+    "th": "รูปเป็นภาพประกอบ แก้วจริงอาจต่างจากรูป"
+   },
    "categories": [
     "cf",
     "te",
