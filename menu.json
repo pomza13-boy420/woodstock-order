@@ -1,5 +1,5 @@
 {
- "build": 136,
+ "build": 137,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -105,6 +105,7 @@
     "th": "🍜 เมนูเส้น"
    },
    "mods": [
+    "ns",
     "nx"
    ],
    "items": [
@@ -120,28 +121,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 100
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 80
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 100
       },
       {
        "id": "p",
@@ -168,7 +153,10 @@
        "price": 140
       }
      ],
-     "img": "img/padthai.jpg"
+     "img": "img/padthai.jpg",
+     "no_mods": [
+      "ns"
+     ]
     },
     {
      "id": "glass",
@@ -178,28 +166,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 100
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 80
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 100
       },
       {
        "id": "p",
@@ -225,6 +197,9 @@
        },
        "price": 140
       }
+     ],
+     "no_mods": [
+      "ns"
      ]
     },
     {
@@ -235,26 +210,10 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
-       },
-       "price": 80
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 80
       },
@@ -317,7 +276,10 @@
        "price": 100
       }
      ],
-     "img": "img/gravy.jpg"
+     "img": "img/gravy.jpg",
+     "no_mods": [
+      "ns"
+     ]
     },
     {
      "id": "seeew",
@@ -331,26 +293,10 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
-       },
-       "price": 80
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 80
       },
@@ -379,7 +325,10 @@
        "price": 120
       }
      ],
-     "img": "img/seeew.jpg"
+     "img": "img/seeew.jpg",
+     "no_mods": [
+      "ns"
+     ]
     },
     {
      "id": "soyshrimp",
@@ -388,7 +337,10 @@
       "th": "ผัดหมี่กุ้งซีอิ๊ว"
      },
      "price": 100,
-     "img": "img/soyshrimp.jpg"
+     "img": "img/soyshrimp.jpg",
+     "no_mods": [
+      "ns"
+     ]
     }
    ]
   },
@@ -420,28 +372,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 100
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 100
       },
       {
        "id": "c",
@@ -488,28 +424,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 100
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 100
       },
       {
        "id": "p",
@@ -544,34 +464,22 @@
       "en": "Green curry",
       "th": "แกงเขียวหวาน"
      },
+     "desc": {
+      "en": "The tofu & veg one comes with other vegetables too, such as corn and broccoli.",
+      "th": "แบบเต้าหู้ผัก ร้านใส่ผักอื่นให้ด้วย เช่น ข้าวโพด บรอกโคลี่"
+     },
      "story": {
       "th": "แกงกะทิกับพริกแกงเขียวหวานสด ใส่มะเขือ ใบโหระพา และใบมะกรูด หอมสมุนไพร รสเผ็ดกลาง ๆ หวานมันจากกะทิ",
       "en": "Coconut curry made with fresh green curry paste, Thai eggplant, sweet basil and kaffir lime leaf. Fragrant and medium-hot, with the sweetness of coconut milk."
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 100
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 100
       },
       {
        "id": "p",
@@ -611,28 +519,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 100
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 100
       },
       {
        "id": "p",
@@ -671,8 +563,8 @@
       {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
       },
@@ -713,8 +605,8 @@
       {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
       },
@@ -756,26 +648,26 @@
      },
      "options": [
       {
-       "id": "e",
+       "id": "t",
        "name": {
-        "en": "Egg",
-        "th": "ไข่"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
-       "price": 60
-      },
-      {
-       "id": "p",
-       "name": {
-        "en": "Pork",
-        "th": "หมู"
-       },
-       "price": 80
+       "price": 65
       },
       {
        "id": "c",
        "name": {
         "en": "Chicken",
         "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
        },
        "price": 80
       },
@@ -792,6 +684,9 @@
      "no_mods": [
       "sp",
       "cs"
+     ],
+     "addons": [
+      "xeggtofu"
      ]
     }
    ]
@@ -803,8 +698,8 @@
     "th": "🥘 อาหารผัด"
    },
    "note": {
-    "en": "Steamed rice +20 — add it to your order (fried rice and tamarind shrimp come with rice).",
-    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ข้าวผัด และกุ้งทอดราดซอสมะขาม รวมข้าวแล้ว)"
+    "en": "Steamed rice +20 — add it to your order (Pad Krapow, fried rice and tamarind shrimp come with rice).",
+    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ผัดกะเพรา ข้าวผัด และกุ้งทอดราดซอสมะขาม รวมข้าวแล้ว)"
    },
    "mods": [
     "sp",
@@ -822,28 +717,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 80
       },
       {
        "id": "p",
@@ -884,28 +763,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 80
       },
       {
        "id": "p",
@@ -944,28 +807,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 80
       },
       {
        "id": "p",
@@ -1004,18 +851,10 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
       },
@@ -1059,8 +898,8 @@
       {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
       },
@@ -1086,28 +925,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 80
       },
       {
        "id": "p",
@@ -1146,37 +969,21 @@
       "th": "ผัดกะเพรา"
      },
      "desc": {
-      "en": "Rice not included — steamed rice +฿20 · fried egg +฿20",
-      "th": "ไม่รวมข้าว — เพิ่มข้าวสวย +฿20 · ไข่ดาว +฿20"
+      "en": "Served with steamed rice (included in the price) · fried egg +฿20 · extra meat +฿20 (extra meat: order it in the menu app)",
+      "th": "รวมข้าวสวยแล้ว · ไข่ดาว +฿20 · เพิ่มเนื้อสัตว์ +฿20 (เพิ่มเนื้อสัตว์สั่งได้ในแอปเมนู)"
      },
      "story": {
-      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เลือกได้ทั้งหมู ไก่ กุ้ง หรือผัก เพิ่มไข่ดาวได้",
-      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant — with pork, chicken, shrimp or vegetables. Add a fried egg if you like."
+      "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เสิร์ฟพร้อมข้าวสวย เพิ่มไข่ดาวหรือเพิ่มเนื้อสัตว์ได้",
+      "en": "Stir-fried over high heat with garlic, fresh chilli and holy basil. Bold, peppery and fragrant, served with steamed rice. Add a fried egg or extra meat if you like."
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 60
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 65
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 60
       },
       {
        "id": "p",
@@ -1204,11 +1011,14 @@
       }
      ],
      "img": "img/krapow.jpg",
+     "no_addons": true,
      "addons": [
-      "fegg"
+      "fegg",
+      "xmeat"
      ],
      "tags": [
-      "spicy"
+      "spicy",
+      "rice"
      ]
     },
     {
@@ -1219,28 +1029,12 @@
      },
      "options": [
       {
-       "id": "v",
-       "name": {
-        "en": "Vegetable",
-        "th": "ผัก"
-       },
-       "price": 80
-      },
-      {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 85
-      },
-      {
-       "id": "m",
-       "name": {
-        "en": "Mushroom",
-        "th": "เห็ด"
-       },
-       "price": 80
       },
       {
        "id": "p",
@@ -1286,7 +1080,10 @@
      "no_mods": [
       "sp"
      ],
-     "no_addons": true
+     "no_addons": true,
+     "tags": [
+      "rice"
+     ]
     }
    ]
   },
@@ -1339,8 +1136,8 @@
       {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 65
       },
@@ -1391,8 +1188,8 @@
       {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 65
       }
@@ -1425,8 +1222,8 @@
       "th": "ส้มตำ"
      },
      "desc": {
-      "en": "Add toppings: chicken, pork, shrimp, omelette.",
-      "th": "เพิ่มท็อปปิ้งได้: ไก่ หมู กุ้ง ไข่เจียว"
+      "en": "Add toppings: fried shrimp, moo yor (pork sausage), fried pork, fried chicken.",
+      "th": "เพิ่มท็อปปิ้งได้: กุ้งทอด หมูยอ หมูทอด ไก่ทอด"
      },
      "price": 60,
      "img": "img/papaya.jpg",
@@ -1434,10 +1231,10 @@
       "nx"
      ],
      "addons": [
-      "xchicken",
+      "xfshrimp",
       "xpork",
-      "xshrimp",
-      "omelette"
+      "xfpork",
+      "xfchk"
      ],
      "tags": [
       "spicy"
@@ -1452,12 +1249,6 @@
      "price": 100,
      "no_mods": [
       "nx"
-     ],
-     "addons": [
-      "xchicken",
-      "xpork",
-      "xshrimp",
-      "omelette"
      ],
      "tags": [
       "spicy"
@@ -1552,8 +1343,8 @@
       {
        "id": "t",
        "name": {
-        "en": "Tofu",
-        "th": "เต้าหู้"
+        "en": "Tofu & veg",
+        "th": "เต้าหู้ผัก"
        },
        "price": 80
       },
@@ -1595,6 +1386,18 @@
      },
      "price": 60,
      "img": "img/ffries.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "drychk",
+     "name": {
+      "en": "Dried chicken",
+      "th": "เนื้อไก่อบแห้ง"
+     },
+     "price": 100,
+     "img": "img/drychk.jpg",
      "no_mods": [
       "sp"
      ]
@@ -1702,12 +1505,16 @@
     {
      "id": "fondue",
      "name": {
-      "en": "Chocolate fondue with ice cream & banana",
-      "th": "ช็อกโกแลตฟองดูว์"
+      "en": "Chocolate lava",
+      "th": "ช็อกโกแลตลาวา"
+     },
+     "desc": {
+      "en": "With banana and vanilla ice cream",
+      "th": "มีกล้วยและไอศกรีมวานิลลา"
      },
      "story": {
-      "th": "ช็อกโกแลตอุ่นละลายสำหรับจิ้ม เสิร์ฟพร้อมไอศกรีมและกล้วยหั่นชิ้น ของหวานสำหรับแบ่งกันทาน",
-      "en": "Warm melted chocolate for dipping, served with ice cream and sliced banana. A dessert made for sharing."
+      "th": "ช็อกโกแลตลาวาอุ่น ๆ เสิร์ฟกับกล้วยและไอศกรีมวานิลลา",
+      "en": "Warm chocolate lava, served with banana and vanilla ice cream."
      },
      "price": 120,
      "img": "img/fondue.jpg"
@@ -1744,8 +1551,7 @@
       "en": "Panna cotta mango",
       "th": "พานาคอตต้ามะม่วง"
      },
-     "price": 65,
-     "img": "img/pcmango.jpg"
+     "price": 65
     },
     {
      "id": "pcstraw",
@@ -1759,11 +1565,10 @@
     {
      "id": "banoffee",
      "name": {
-      "en": "Banoffee",
-      "th": "บานอฟฟี่"
+      "en": "Banoffee (1 small-to-medium cup)",
+      "th": "บานอฟฟี่ (1 ถ้วย เล็ก-กลาง)"
      },
-     "price": 55,
-     "img": "img/banoffee.jpg"
+     "price": 55
     },
     {
      "id": "shortcake",
@@ -1806,79 +1611,6 @@
       "th": "ผลไม้กล่อง"
      },
      "price": 50
-    }
-   ]
-  },
-  {
-   "id": "ic",
-   "label": {
-    "en": "🍦 Ice cream",
-    "th": "🍦 ไอศกรีม"
-   },
-   "items": [
-    {
-     "id": "icmango",
-     "name": {
-      "en": "Mango ice cream",
-      "th": "ไอศกรีมมะม่วง"
-     },
-     "price": 90
-    },
-    {
-     "id": "icmangosteen",
-     "name": {
-      "en": "Mangosteen ice cream",
-      "th": "ไอศกรีมมังคุด"
-     },
-     "price": 90
-    },
-    {
-     "id": "icpine",
-     "name": {
-      "en": "Pineapple ice cream",
-      "th": "ไอศกรีมสับปะรด"
-     },
-     "price": 85
-    },
-    {
-     "id": "icorange",
-     "name": {
-      "en": "Orange ice cream",
-      "th": "ไอศกรีมส้ม"
-     },
-     "price": 85
-    },
-    {
-     "id": "iccoco",
-     "name": {
-      "en": "Coconut ice cream",
-      "th": "ไอศกรีมมะพร้าว"
-     },
-     "price": 85
-    },
-    {
-     "id": "ictam",
-     "name": {
-      "en": "Tamarind ice cream",
-      "th": "ไอศกรีมมะขาม"
-     },
-     "price": 85
-    },
-    {
-     "id": "icdurian",
-     "name": {
-      "en": "Durian ice cream",
-      "th": "ไอศกรีมทุเรียน"
-     },
-     "price": 65
-    },
-    {
-     "id": "iccorn",
-     "name": {
-      "en": "Corn ice cream",
-      "th": "ไอศกรีมข้าวโพด"
-     },
-     "price": 60
     }
    ]
   },
@@ -1947,44 +1679,12 @@
      "price": 5
     },
     {
-     "id": "ovaltine",
-     "name": {
-      "en": "Ovaltine",
-      "th": "โอวัลติน"
-     },
-     "price": 15
-    },
-    {
-     "id": "nutrend",
-     "name": {
-      "en": "Nutrend protein bar",
-      "th": "โปรตีนบาร์ Nutrend"
-     },
-     "price": 180
-    },
-    {
-     "id": "grendde",
-     "name": {
-      "en": "Grendde protein bar",
-      "th": "โปรตีนบาร์ Grendde"
-     },
-     "price": 250
-    },
-    {
      "id": "peanutbar",
      "name": {
       "en": "Peanut bar",
       "th": "ถั่วตัด"
      },
      "price": 12
-    },
-    {
-     "id": "chocsnack",
-     "name": {
-      "en": "Chocolate snack",
-      "th": "ขนมช็อกโกแลต"
-     },
-     "price": 15
     },
     {
      "id": "gummy",
@@ -3254,11 +2954,29 @@
     {
      "id": "larbxl",
      "name": {
-      "en": "Larb extra-large",
-      "th": "ลาบพิเศษ"
+      "en": "Extra larb (more of the meat you chose)",
+      "th": "ลาบพิเศษ (เพิ่มเนื้อตามที่สั่ง)"
      },
      "price": 20,
      "img": "img/larb.jpg",
+     "addon_only": true
+    },
+    {
+     "id": "xmeat",
+     "name": {
+      "en": "Extra meat (more of the one you chose)",
+      "th": "เพิ่มเนื้อสัตว์ (ตามที่สั่ง)"
+     },
+     "price": 20,
+     "addon_only": true
+    },
+    {
+     "id": "xeggtofu",
+     "name": {
+      "en": "Extra egg tofu",
+      "th": "เพิ่มเต้าหู้ไข่ไก่"
+     },
+     "price": 10,
      "addon_only": true
     },
     {
@@ -3280,45 +2998,47 @@
      "img": "img/icecup.jpg"
     },
     {
-     "id": "xchicken",
-     "name": {
-      "en": "Extra chicken",
-      "th": "เพิ่มไก่"
-     },
-     "price": 20
-    },
-    {
      "id": "xpork",
      "name": {
-      "en": "Extra pork",
-      "th": "เพิ่มหมู"
+      "en": "Extra moo yor (pork sausage)",
+      "th": "เพิ่มหมูยอ"
      },
      "price": 20
     },
     {
-     "id": "xshrimp",
+     "id": "xfpork",
      "name": {
-      "en": "Extra shrimp (3 pcs)",
-      "th": "เพิ่มกุ้ง 3 ตัว"
+      "en": "Extra fried pork",
+      "th": "เพิ่มหมูทอด"
      },
-     "price": 40
+     "price": 50,
+     "addon_only": true
+    },
+    {
+     "id": "xfshrimp",
+     "name": {
+      "en": "Extra fried shrimp",
+      "th": "เพิ่มกุ้งทอด"
+     },
+     "price": 80,
+     "addon_only": true
+    },
+    {
+     "id": "xfchk",
+     "name": {
+      "en": "Extra fried chicken",
+      "th": "เพิ่มไก่ทอด"
+     },
+     "price": 40,
+     "addon_only": true
     },
     {
      "id": "omelette",
      "name": {
-      "en": "Omelette",
-      "th": "ไข่เจียว"
+      "en": "Thai omelette (2 eggs)",
+      "th": "ไข่เจียว (2 ฟอง)"
      },
      "price": 40
-    },
-    {
-     "id": "drychk",
-     "name": {
-      "en": "Dry chicken meat",
-      "th": "เนื้อไก่อบแห้ง"
-     },
-     "price": 100,
-     "img": "img/drychk.jpg"
     },
     {
      "id": "xshot",
@@ -4597,6 +4317,48 @@
      "label": {
       "en": "No onion",
       "th": "ไม่ใส่หอม"
+     }
+    }
+   ]
+  },
+  "ns": {
+   "label": {
+    "en": "Noodles (optional)",
+    "th": "เลือกเส้น (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "wd",
+     "label": {
+      "en": "Wide rice noodles",
+      "th": "เส้นใหญ่"
+     },
+     "tag": {
+      "en": "wide noodles",
+      "th": "เส้นใหญ่"
+     }
+    },
+    {
+     "id": "sm",
+     "label": {
+      "en": "Thin rice noodles",
+      "th": "เส้นเล็ก"
+     },
+     "tag": {
+      "en": "thin noodles",
+      "th": "เส้นเล็ก"
+     }
+    },
+    {
+     "id": "vm",
+     "label": {
+      "en": "Rice vermicelli",
+      "th": "หมี่ขาว"
+     },
+     "tag": {
+      "en": "rice vermicelli",
+      "th": "หมี่ขาว"
      }
     }
    ]
