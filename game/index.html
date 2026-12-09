@@ -21455,6 +21455,7 @@ const cbgOn = () => (state.cbg && cbgHas(state.cbg.on) ? state.cbg.on : 'pastel'
 const cbgCls = id => 'cbg cb-' + (CBG_BY[id] ? id : 'pastel');
 let cbgMemo = { k: '', at: -1e9 };
 function cbgApply() {
+  if (!state.cbg || !state.cbg.seen) state.cbg = Object.assign({ on: 'pastel', got: {}, seen: {} }, state.cbg || {}, { seen: (state.cbg && state.cbg.seen) || {} });
   const calm = REDUCED_MOTION || state.noFx, k = cbgOn() + (calm ? ':c' : '');
   document.documentElement.classList.toggle('cbgCalm', !!calm);
   if (k !== cbgMemo.k) { cbgMemo.k = k; const el = $('playerCard'); if (el) { for (const c of [...el.classList]) if (c.startsWith('cb-')) el.classList.remove(c); el.classList.add('cbg', 'cb-' + cbgOn()); } }
