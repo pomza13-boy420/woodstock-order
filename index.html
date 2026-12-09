@@ -1715,7 +1715,7 @@ const TEXT = {
         fail: "โหลดเมนูไม่สำเร็จ — กำลังลองใหม่…", failTap: "โหลดเมนูไม่สำเร็จ — แตะ “ดูเมนู” เพื่อลองใหม่",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c, x) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (x > 1 ? ` · วันนี้ได้ ${x} เท่า` : "") + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
-        giftAny: "ของรางวัลจากร้าน", nomeatNote: "แบบไม่ใส่เนื้อสัตว์: น้ำแกงหรือซอสอาจมีน้ำปลา กะปิ หรือซอสหอยนางรม", tags: { spicy: "เผ็ด", nomeat: "ไม่ใส่เนื้อสัตว์ได้", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
+        giftAny: "ของรางวัลจากร้าน", nomeatNote: "แบบไม่ใส่เนื้อสัตว์: น้ำแกงหรือซอสอาจมีน้ำปลา กะปิ หรือซอสหอยนางรม", tags: { spicy: "เผ็ด", rice: "รวมข้าวสวย", nomeat: "ไม่ใส่เนื้อสัตว์ได้", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
         review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", game: "🎮 เล่นเกม วิถีชีวิตชาวเกาะพะงัน", gameGo: "เล่น →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `ราคาช่วงดึก (สั่งหลัง ${h} น.)`, nightAdd: (m, a, b) => `+ ค่าบริการรอบดึก ${m} (${a}–${b} น.)`,
@@ -1849,7 +1849,7 @@ const TEXT = {
         fail: "Couldn't load the menu — trying again…", failTap: "Couldn't load the menu — tap “See the menu” to try again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c, x) => `Every ฿${n} of food (after discounts) = 1 point` + (x > 1 ? ` · ${x}× points today` : "") + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
-        giftAny: "A gift from the shop", nomeatNote: "Meat-free means no meat pieces: the curry paste or sauce may still have fish sauce, shrimp paste or oyster sauce.", tags: { spicy: "Spicy", nomeat: "Meat-free option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
+        giftAny: "A gift from the shop", nomeatNote: "Meat-free means no meat pieces: the curry paste or sauce may still have fish sauce, shrimp paste or oyster sauce.", tags: { spicy: "Spicy", rice: "Rice included", nomeat: "Meat-free option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
         review: "⭐ Review us on Google Maps", reviewGo: "Open →", game: "🎮 Play our Koh Phangan island game", gameGo: "Play →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `Night prices (ordered after ${h})`, nightAdd: (m, a, b) => `+ night surcharge ${m} (${a}–${b})`,
@@ -1937,7 +1937,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 136;
+const BUILD = 137;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -1984,6 +1984,9 @@ const baseKey = k => k.split("@")[0];   // a cart key without its choices ("latt
 // (orders.Catalog.mods) and allows it only for a dish that lists the add-on in its own "addons".
 const dishNames = {};   // item id → its name in every language (for "สำหรับส้มตำ")
 const withOf = k => { const p = (k.split("@")[1] || "").split(",").find(x => x.startsWith("w:")); return p ? p.slice(2) : ""; };
+// A line from a saved cart or the last order is still on the menu: its item is priced, and an add-on taken on a dish's page is
+// still one of that dish's own (the bot refuses any other link, so the page must not count it: chicken left the papaya salad on 2026-12-09).
+const onMenu = k => prices[baseKey(k)] != null && (!withOf(k) || ((itemAt(withOf(k))[0] || {}).addons || []).includes(baseKey(k)));
 // The customer's own note for one dish ("n:ไม่เผ็ดมาก", owner 2026-12-07): the characters that split a key are written as %XX;
 // the bot reads it the same way (orders.NOTE), so the same dish with another note is another line. 60 characters at most.
 const NOTE_MAX = 60;
@@ -2006,7 +2009,7 @@ const foodTotal = () => Object.entries(paired()).reduce((n, [k, q]) => n + q * p
 // Cutlery, a separate cup or box (owner, 2026-12-07): items of a category marked "order_extras", never listed as a menu;
 // the order form asks for them on pickup and delivery. They come last, are no dish in the counts, and leave with the last dish.
 const isExtra = k => !!(menu && (menu.categories.find(c => c.id === catOfItem[baseKey(k).split("~")[0]]) || {}).order_extras);
-const dishCount = () => Object.keys(cart).reduce((n, k) => n + (isExtra(k) ? 0 : cart[k]), 0);
+const dishCount = (c = cart) => Object.keys(c).reduce((n, k) => n + (isExtra(k) ? 0 : c[k]), 0);
 function cartKeys() {   // the cart's lines in the order they are shown and sent: every dish, then what was added to it, then cutlery / boxes
   const out = Object.keys(cart).filter(k => !withOf(k) && !isExtra(k));
   for (const k of Object.keys(cart).filter(withOf)) {
@@ -2043,10 +2046,14 @@ function paired() {   // the cart in its order, a dish before what was added to 
 }
 const setPairs = () => { const p = paired(); return Object.keys(p).reduce((n, k) => n + (/(^|,)cs:rr/.test(k.split("@")[1] || "") ? p[k] : 0), 0)
   - Object.keys(cart).reduce((n, k) => n + (/(^|,)cs:rr/.test(k.split("@")[1] || "") ? cart[k] : 0), 0); };
-function dropOrphans() {   // an add-on that goes into a dish leaves the cart with that dish's last line; cutlery / boxes with the last dish, or when eating in
-  for (const k of Object.keys(cart)) { const d = withOf(k); if (d && !inCart(d)) delete cart[k]; }
-  if (!dishCount() || how === "e") for (const k of Object.keys(cart)) if (isExtra(k)) delete cart[k];
+function dropOrphans(c = cart) {   // an add-on that goes into a dish leaves the cart with that dish's last line; cutlery / boxes with the last dish, or when eating in
+  for (const k of Object.keys(c)) { const d = withOf(k); if (d && !inCart(d, c)) delete c[k]; }
+  if (!dishCount(c) || how === "e") for (const k of Object.keys(c)) if (isExtra(k)) delete c[k];
+  return c;
 }
+// What comes back from a saved cart or the last order: the lines still on the menu, less what would leave the cart at once
+// (the vegetable Pad Krapow went on 2026-12-09: its fried egg must not come back alone and show "1 item" for an empty cart).
+const backLines = lines => dropOrphans(Object.fromEntries(Object.entries(lines || {}).filter(([k]) => onMenu(k))));
 
 // Opening hours per menu group (e.g. the kitchen closes at night, drinks don't). The bot checks again.
 const groupOfKey = {};           // cart key -> group id
@@ -2165,8 +2172,8 @@ function thumb(it) {   // the item's picture (menu.json "img"); tap to see it la
   };
   return im;
 }
-function inCart(id) {   // how many of this item (all its options) are in the cart
-  return Object.keys(cart).reduce((n, k) => n + (k === id || k.startsWith(id + "~") || k.startsWith(id + "@") ? cart[k] : 0), 0);
+function inCart(id, c = cart) {   // how many of this item (all its options) are in the cart
+  return Object.keys(c).reduce((n, k) => n + (k === id || k.startsWith(id + "~") || k.startsWith(id + "@") ? c[k] : 0), 0);
 }
 function sheetX(panel, close) {   // the ✕ in the top corner of a sheet; Esc closes it too; read out as a dialog named by its title
   const back = document.activeElement;
@@ -2188,12 +2195,12 @@ function catCount(cat) {   // under a category tile: "12 รายการ"; a 
   const items = listed(cat);
   return items.length !== 1 ? t().nItems(items.length) : priceFrom(items[0]);
 }
-// A dish's tags: what the catalog says ("spicy"; vegan / veg / gf once the kitchen has confirmed them), and "no-meat option"
-// where one of its choices is vegetable, tofu or mushroom (the choices' own ids: v, t, m).
+// A dish's tags: what the catalog says ("spicy"; "rice" = steamed rice is in the price; vegan / veg / gf once the kitchen has confirmed them), and "no-meat option"
+// where one of its choices is tofu & veg (the choice's own id: t; vegetable, tofu and mushroom are one choice since 2026-12-09).
 const TAG_ICON = { spicy: "🌶", nomeat: "🌿", vegan: "🌿", veg: "🌿" };
 function tagChips(it) {
   const tags = [...(it.tags || [])];
-  if ((it.options || []).some(o => o.id === "v" || o.id === "t" || o.id === "m")) tags.push("nomeat");
+  if ((it.options || []).some(o => o.id === "t")) tags.push("nomeat");
   if (!tags.length) return null;
   const row = el("span", "dtags");
   for (const k of tags) row.append(el("span", "dtag " + k, ((TAG_ICON[k] || "") + " " + (t().tags[k] || k)).trim()));
@@ -2408,9 +2415,9 @@ function renderHome() {
   const steps = $("steps"); steps.textContent = "";
   for (const line of (inTelegram ? t().stepsTg : t().stepsWeb)) steps.append(el("li", "", line));
   drawShut();
-  const again = Object.keys(member.r || {}).filter(k => prices[baseKey(k)] != null && (!withOf(k) || dishNames[withOf(k)]));   // the last order, still on the menu
+  const back = backLines(member.r), again = Object.keys(back);   // the last order, what is still on the menu
   $("again").classList.toggle("hide", !again.length);
-  $("again").textContent = t().again(again.reduce((n, k) => n + member.r[k], 0));
+  $("again").textContent = t().again(dishCount(back));
   $("again").onclick = () => { for (const k of again) cart[k] = Math.min(99, member.r[k]); refresh(); openSheet(true); };
   const list = $("rules"); list.textContent = "";
   const tabled = drawFees();   // the price table takes the first rule as its heading
@@ -2747,9 +2754,9 @@ function loadDraft() {   // once, when the menu has come: only what is still on 
   if (inTelegram) return;
   const d = LS.get("ws_draft");
   if (!d || !d.c || typeof d.c !== "object" || !(Date.now() - (d.ts || 0) < DRAFT_MS)) { try { localStorage.removeItem("ws_draft"); } catch (e) {} return; }
-  let n = 0;
-  for (const [k, q] of Object.entries(d.c)) if (prices[baseKey(k)] != null && Number.isInteger(q) && q > 0 && q < 100) { cart[k] = q; n++; }
-  if (!n) return;
+  const back = backLines(Object.fromEntries(Object.entries(d.c).filter(([, q]) => Number.isInteger(q) && q > 0 && q < 100)));
+  if (!Object.keys(back).length) return;
+  Object.assign(cart, back);
   if (["p", "d", "e"].includes(d.how) && !tableNo()) how = d.how;   // (opened from a table's QR: eating in at that table wins)
   if (["q", "c"].includes(d.pay)) { pay = d.pay; payPicked = true; }
   if (Array.isArray(d.loc) && d.loc.length === 2 && d.loc.every(Number.isFinite)) { loc = d.loc; placeName = String(d.placeName || "").slice(0, 120); pinned = !!d.pinned; }
