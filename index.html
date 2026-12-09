@@ -1936,7 +1936,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 134;
+const BUILD = 135;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2182,8 +2182,10 @@ function priceFrom(it) {   // a dish's price: "฿100", or "฿100+" when one of
   const prices = (it.options && it.options.length) ? it.options.map(o => o.price) : [it.price], low = Math.min(...prices);
   return money(low) + (Math.max(...prices) > low ? "+" : "");
 }
+const listed = cat => cat.items.filter(it => !it.addon_only);   // "addon_only" (ลาบพิเศษ): only a button on its dish's page, never a tile in the menu
 function catCount(cat) {   // under a category tile: "12 รายการ"; a category of one dish shows its price instead ("฿150")
-  return cat.items.length !== 1 ? t().nItems(cat.items.length) : priceFrom(cat.items[0]);
+  const items = listed(cat);
+  return items.length !== 1 ? t().nItems(items.length) : priceFrom(items[0]);
 }
 // A dish's tags: what the catalog says ("spicy"; vegan / veg / gf once the kitchen has confirmed them), and "no-meat option"
 // where one of its choices is vegetable, tofu or mushroom (the choices' own ids: v, t, m).
@@ -2648,18 +2650,18 @@ function renderMenu() {
   if (!q && mine.length > 1) {   // picture grid of this group's categories: tap one to jump to it
     const grid = el("div", "catgrid");
     for (const cat of mine) {
-      const label = tr(cat.label), cut = label.indexOf(" "), pic = cat.items.find(it => it.img);
+      const label = tr(cat.label), cut = label.indexOf(" "), pic = listed(cat).find(it => it.img);
       const tile = el("button", "cattile");
       if (pic) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = pic.img; tile.append(im); }
       else tile.append(el("span", "emo", cut > 0 ? label.slice(0, cut) : "🍽"));
       tile.append(document.createTextNode(cut > 0 ? label.slice(cut + 1) : label), el("small", "", catCount(cat)));
-      tile.onclick = () => { const sec = document.getElementById("cat-" + cat.id); if (sec) sec.scrollIntoView({ behavior: smooth(), block: "start" }); if (cat.items.length === 1) openItem(cat.items[0], cat); };
+      tile.onclick = () => { const sec = document.getElementById("cat-" + cat.id); if (sec) sec.scrollIntoView({ behavior: smooth(), block: "start" }); if (listed(cat).length === 1) openItem(listed(cat)[0], cat); };
       grid.append(tile);
     }
     box.append(grid);
   }
   for (const cat of mine) {
-    const items = cat.items.filter(it => !q || Object.values(it.name).join(" ").toLowerCase().includes(q)
+    const items = listed(cat).filter(it => !q || Object.values(it.name).join(" ").toLowerCase().includes(q)
       || (it.options || []).some(o => Object.values(o.name).join(" ").toLowerCase().includes(q)));
     if (!items.length) continue;
     const sec = el("section"); sec.id = "cat-" + cat.id;
@@ -4200,7 +4202,7 @@ function openStory(it) {   // a recommended dish, told: picture, how it is made 
 function drawSite() {   // the home page's "normal website" parts: popular picks, hours & location
   const S = t().site, a = menu.about || {}, picks = $("picks"); picks.textContent = "";
   const want = a.featured || [], all = [];
-  for (const cat of menu.categories) for (const it of cat.items) if (it.img) all.push([it, cat]);
+  for (const cat of menu.categories) for (const it of listed(cat)) if (it.img) all.push([it, cat]);
   const chosen = (want.length ? want.map(id => all.find(x => x[0].id === id)).filter(Boolean) : all.filter((x, i, arr) => arr.findIndex(y => y[1].id === x[1].id) === i).concat(all).filter((x, i, arr) => arr.indexOf(x) === i)).slice(0, 8);
   // one row that drifts by itself (the list twice, so it loops without a jump); a tap tells about the dish — ordering is in the Menu tab
   const run = el("div", "pickrun");
@@ -4865,7 +4867,7 @@ window.addEventListener("online", () => loadMenu(true));
       const grid = document.createElement("div"); grid.className = "catgrid";
       for (const cat of cats) {
         // the tile's picture: the category's own cover (catalog.json "cover": "img/….jpg"), else the photo of its first item that has one
-        const label = tr(cat.label), cut = label.indexOf(" "), pic = cat.cover || (cat.items.find(it => it.img) || {}).img, tile = document.createElement("button");
+        const label = tr(cat.label), cut = label.indexOf(" "), pic = cat.cover || (listed(cat).find(it => it.img) || {}).img, tile = document.createElement("button");
         tile.className = "cattile";
         if (pic) { const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = pic; tile.append(im); }
         else { const e = document.createElement("span"); e.className = "emo"; e.textContent = cut > 0 ? label.slice(0, cut) : "🍽"; tile.append(e); }
@@ -4878,7 +4880,7 @@ window.addEventListener("online", () => loadMenu(true));
           const chip = chips.querySelector('button[data-cat="' + cat.id + '"]');
           if (chip) chip.click();
           mark(cat.id);
-          if (cat.items.length === 1) openItem(cat.items[0], cat);   // a category with one dish (protein shakes): straight to the dish, no second tap
+          if (listed(cat).length === 1) openItem(listed(cat)[0], cat);   // a category with one dish (protein shakes): straight to the dish, no second tap
         };
         grid.append(tile);
       }
