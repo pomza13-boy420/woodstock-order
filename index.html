@@ -181,6 +181,7 @@
   section { scroll-margin-top: 150px; }
   section h2 { margin: 20px 0 4px; font-size: 18px; color: var(--brown); }
   section .note { margin: 0 0 8px; font-size: 16px; color: var(--hint); white-space: pre-line; }
+  .gnote { margin: 10px 0 0; font-size: 14px; color: var(--hint); }
   .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 8px; }
   .row { display: flex; align-items: center; gap: 12px; }
   .row .what { flex: 1; min-width: 0; }
@@ -1714,7 +1715,7 @@ const TEXT = {
         fail: "โหลดเมนูไม่สำเร็จ — กำลังลองใหม่…", failTap: "โหลดเมนูไม่สำเร็จ — แตะ “ดูเมนู” เพื่อลองใหม่",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c, x) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (x > 1 ? ` · วันนี้ได้ ${x} เท่า` : "") + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
-        giftAny: "ของรางวัลจากร้าน", tags: { spicy: "เผ็ด", nomeat: "มีแบบผัก", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
+        giftAny: "ของรางวัลจากร้าน", nomeatNote: "แบบไม่ใส่เนื้อสัตว์: น้ำแกงหรือซอสอาจมีน้ำปลา กะปิ หรือซอสหอยนางรม", tags: { spicy: "เผ็ด", nomeat: "ไม่ใส่เนื้อสัตว์ได้", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
         review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", game: "🎮 เล่นเกม วิถีชีวิตชาวเกาะพะงัน", gameGo: "เล่น →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `ราคาช่วงดึก (สั่งหลัง ${h} น.)`, nightAdd: (m, a, b) => `+ ค่าบริการรอบดึก ${m} (${a}–${b} น.)`,
@@ -1848,7 +1849,7 @@ const TEXT = {
         fail: "Couldn't load the menu — trying again…", failTap: "Couldn't load the menu — tap “See the menu” to try again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c, x) => `Every ฿${n} of food (after discounts) = 1 point` + (x > 1 ? ` · ${x}× points today` : "") + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
-        giftAny: "A gift from the shop", tags: { spicy: "Spicy", nomeat: "No-meat option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
+        giftAny: "A gift from the shop", nomeatNote: "Meat-free means no meat pieces: the curry paste or sauce may still have fish sauce, shrimp paste or oyster sauce.", tags: { spicy: "Spicy", nomeat: "Meat-free option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
         review: "⭐ Review us on Google Maps", reviewGo: "Open →", game: "🎮 Play our Koh Phangan island game", gameGo: "Play →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `Night prices (ordered after ${h})`, nightAdd: (m, a, b) => `+ night surcharge ${m} (${a}–${b})`,
@@ -1936,7 +1937,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 135;
+const BUILD = 136;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2212,6 +2213,7 @@ function openItem(it, cat, edit) {
   if (it.img) { const im = el("img", "pic"); im.alt = ""; im.src = it.img; panel.append(im); }
   panel.append(el("h2", "", tr(it.name)));
   const chips = tagChips(it); if (chips) panel.append(chips);
+  if (chips && chips.querySelector(".nomeat")) panel.append(el("p", "catnote", t().nomeatNote));   // (not vegetarian until the kitchen says which dishes are)
   const shutG = shutNow(groupOf(it.id));   // the kitchen (or bar) is closed now: say when it opens, above the choices
   if (shutG) panel.append(el("div", "shutbar", t().closedTill(hh(shutG.to_hour || 0)) + " — " + t().shutWhy));
   // rice, roti: what goes with this dish (catalog.json: the category's "addons" = item ids; a dish opts out with "no_addons"),
@@ -2645,6 +2647,7 @@ function renderMenu() {
   box.textContent = ""; chips.textContent = "";
   const shut = shutNow(g);
   if (shut) box.append(el("p", "shutbanner", t().closedBanner(tr(g.label), hh(shut.from_hour || 0), hh(shut.to_hour || 0))));
+  if (!q && g.note && tr(g.note)) box.append(el("p", "gnote", tr(g.note)));   // what goes for the whole group (drinks: the pictures are stock)
   // in the group's own order; a search looks through every group (the Menu tab opens on all categories, so no group is "the" one)
   const mine = (q ? gs.flatMap(x => x.categories) : g.categories).map(id => menu.categories.find(c => c.id === id)).filter(Boolean);
   if (!q && mine.length > 1) {   // picture grid of this group's categories: tap one to jump to it
