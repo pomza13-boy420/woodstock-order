@@ -1,5 +1,5 @@
 {
- "build": 137,
+ "build": 138,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -969,8 +969,8 @@
       "th": "ผัดกะเพรา"
      },
      "desc": {
-      "en": "Served with steamed rice (included in the price) · fried egg +฿20 · extra meat +฿20 (extra meat: order it in the menu app)",
-      "th": "รวมข้าวสวยแล้ว · ไข่ดาว +฿20 · เพิ่มเนื้อสัตว์ +฿20 (เพิ่มเนื้อสัตว์สั่งได้ในแอปเมนู)"
+      "en": "Served with steamed rice (included in the price) · fried egg +฿20 · extra meat +฿20 (not shrimp · order it in the menu app)",
+      "th": "รวมข้าวสวยแล้ว · ไข่ดาว +฿20 · เพิ่มเนื้อสัตว์ +฿20 (ยกเว้นกุ้ง · สั่งได้ในแอปเมนู)"
      },
      "story": {
       "th": "ผัดไฟแรงกับกระเทียม พริกสด และใบกะเพรา หอมฉุน รสจัดจ้าน เสิร์ฟพร้อมข้าวสวย เพิ่มไข่ดาวหรือเพิ่มเนื้อสัตว์ได้",
@@ -1393,8 +1393,12 @@
     {
      "id": "drychk",
      "name": {
-      "en": "Dried chicken",
+      "en": "Crispy chicken",
       "th": "เนื้อไก่อบแห้ง"
+     },
+     "desc": {
+      "en": "Chicken breast, soy sauce, pepper, salt · per bag: protein 20 g · fat 1–2 g · carbs 1 g",
+      "th": "อกไก่ ซอสถั่วเหลือง พริกไทย เกลือ · ต่อถุง: โปรตีน 20 ก. · ไขมัน 1–2 ก. · คาร์บ 1 ก."
      },
      "price": 100,
      "img": "img/drychk.jpg",
@@ -2964,8 +2968,8 @@
     {
      "id": "xmeat",
      "name": {
-      "en": "Extra meat (more of the one you chose)",
-      "th": "เพิ่มเนื้อสัตว์ (ตามที่สั่ง)"
+      "en": "Extra meat (more of the one you chose, not shrimp)",
+      "th": "เพิ่มเนื้อสัตว์ (ตามที่สั่ง · ยกเว้นกุ้ง)"
      },
      "price": 20,
      "addon_only": true
@@ -3003,7 +3007,8 @@
       "en": "Extra moo yor (pork sausage)",
       "th": "เพิ่มหมูยอ"
      },
-     "price": 20
+     "price": 20,
+     "addon_only": true
     },
     {
      "id": "xfpork",
