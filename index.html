@@ -27,7 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Restaurant", "CafeOrCoffeeShop"], "name": "Woodstock", "alternateName": ["Woodstock Chaloklum", "woodstockchaloklum", "Woodstock Koh Phangan", "Woodstock Bar Chaloklum"], "url": "https://woodstockbar-kpg.com/", "logo": "https://woodstockbar-kpg.com/icon-192.png", "image": "https://woodstockbar-kpg.com/shop.jpg", "description": "Thai restaurant and coffee shop in Chaloklum, Koh Phangan: breakfast, Thai food, coffee, smoothies and fresh juices. Eat in, pick up or order food delivery.", "telephone": "+66957599558", "servesCuisine": ["Thai", "Breakfast", "Coffee", "Smoothies", "Vegetarian"], "hasMenu": "https://woodstockbar-kpg.com/", "address": {"@type": "PostalAddress", "streetAddress": "Baan Chaloklum, Moo 7", "addressLocality": "Koh Phangan", "addressRegion": "Surat Thani", "addressCountry": "TH"}, "geo": {"@type": "GeoCoordinates", "latitude": 9.7874761, "longitude": 99.9985566}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "sameAs": ["https://www.instagram.com/woodstock.kpg/", "https://www.facebook.com/woodstockchaloklum", "https://maps.app.goo.gl/MAdSBryCiuzcLHNy9"], "keywords": "Woodstock, Woodstock Chaloklum, woodstockchaloklum, Koh Phangan, kohphangan, Chaloklum, restaurant near me, Thai food, thaifood, food, coffee, coffee shop, café, breakfast, food delivery Koh Phangan, ร้านอาหาร, ร้านอาหารใกล้ฉัน, ร้านกาแฟ, กาแฟ, อาหารไทย, อาหารเช้า, สั่งอาหาร, ส่งถึงที่, เกาะพะงัน, โฉลกหลำ"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Restaurant", "CafeOrCoffeeShop"], "name": "Woodstock", "alternateName": ["Woodstock Chaloklum", "woodstockchaloklum", "Woodstock Koh Phangan", "Woodstock Bar Chaloklum"], "url": "https://woodstockbar-kpg.com/", "logo": "https://woodstockbar-kpg.com/icon-192.png", "image": "https://woodstockbar-kpg.com/shop.jpg", "description": "Thai restaurant and coffee shop in Chaloklum, Koh Phangan: breakfast, Thai food, coffee, smoothies and fresh juices. Eat in, pick up or order food delivery.", "telephone": "+66957599558", "servesCuisine": ["Thai", "Breakfast", "Coffee", "Smoothies"], "priceRange": "฿60–฿150", "hasMenu": "https://woodstockbar-kpg.com/", "address": {"@type": "PostalAddress", "streetAddress": "Baan Chaloklum, Moo 7", "addressLocality": "Koh Phangan", "addressRegion": "Surat Thani", "addressCountry": "TH"}, "geo": {"@type": "GeoCoordinates", "latitude": 9.7874761, "longitude": 99.9985566}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "sameAs": ["https://www.instagram.com/woodstock.kpg/", "https://www.facebook.com/woodstockchaloklum", "https://maps.app.goo.gl/MAdSBryCiuzcLHNy9"], "keywords": "Woodstock, Woodstock Chaloklum, woodstockchaloklum, Koh Phangan, kohphangan, Chaloklum, restaurant near me, Thai food, thaifood, food, coffee, coffee shop, café, breakfast, food delivery Koh Phangan, ร้านอาหาร, ร้านอาหารใกล้ฉัน, ร้านกาแฟ, กาแฟ, อาหารไทย, อาหารเช้า, สั่งอาหาร, ส่งถึงที่, เกาะพะงัน, โฉลกหลำ"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet">
@@ -821,7 +821,7 @@
   .pickrun .pick { position: relative; flex: none; width: 240px; aspect-ratio: 4 / 3; margin-right: 12px; border: 0; border-radius: 12px; cursor: pointer; }
   .pickrun .pick img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
   .pickrun .pick b { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 12px; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.25; text-align: left;
-                     background: linear-gradient(to top, rgba(20, 16, 12, .86), rgba(20, 16, 12, .6) 45%, rgba(20, 16, 12, 0)); }   /* the same shade as the category tiles (white on a white cup still 4.5:1) */
+                     background: linear-gradient(to top, rgba(20, 16, 12, .86), rgba(20, 16, 12, .7) calc(100% - 34px), rgba(20, 16, 12, 0)); }   /* at least .7 dark under every text line (fades out only in the 34px top padding): white name and price stay above 4.5:1 even on a white cup */
   .pickrun .pick img { background: #f1e6cd; }   /* the menu tiles' sand ground while the photo loads (the page's own cream made the frame look empty) */
   .ipanel .story { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--text); }
   .ipanel .storyhint { margin: 14px 0 0; font-size: 13px; color: var(--hint); }
@@ -1058,7 +1058,7 @@
     .pickrun .pick:first-child { width: 320px; aspect-ratio: auto; height: 180px; }
   }
   /* the four category photos (a dark ground under them, set above, so the white names read while a photo loads):
-     from tablet width one big (Thai food), two small, one wide — not four copies of one tile */
+     from tablet width one big (tom yum & curry), two small, one wide — not four copies of one tile */
   @media (min-width: 600px) {
     #feats { grid-template-columns: repeat(4, 1fr); }
     #feats .feat:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
@@ -1341,7 +1341,7 @@
 <!-- ============ map & contact ============ -->
 <div id="mapView" class="cardview wide hide">
   <button class="back" id="mapBack"></button>
-  <div class="acthead"><h2 id="mapTitle"></h2><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>
+  <div class="acthead"><h1 id="mapTitle"></h1><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>
   <iframe class="mapbox" id="mapFrame" title="map" loading="lazy" referrerpolicy="no-referrer"></iframe>
   <div class="mapbtns"><button class="route" id="mapRoute"></button><a class="call" id="mapCall"></a></div>
   <div class="mapside">   <!-- the shop and its contacts: the right column on a wide screen -->
@@ -1438,7 +1438,7 @@
 <!-- ============ member card ============ -->
 <div id="cardView" class="cardview wide hide">
   <button class="back" id="cardBack"></button>
-  <div class="acthead"><h2 id="cardTitle"></h2><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>   <!-- the page's name, like the menu's and the map's -->
+  <div class="acthead"><h1 id="cardTitle"></h1><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>   <!-- the page's name, like the menu's and the map's -->
   <div class="box hide" id="ordersBox"><h3 id="ordersTitle"></h3><div id="orderList"></div></div>
   <input type="file" id="slipFile" accept="image/*" class="hide">
   <div class="box hide" id="profBox"></div>
@@ -1472,7 +1472,7 @@
 <!-- ============ activities (build 83): the check-in board, the mini-events, my tickets ============ -->
 <div id="actView" class="cardview hide">
   <button class="back" id="actBack"></button>
-  <div class="acthead"><h2 id="actTitle"></h2><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>   <!-- on a phone the page says whose it is, like the menu page -->
+  <div class="acthead"><h1 id="actTitle"></h1><img class="tlogo" src="logo.png" alt="Woodstock" width="40" height="42" onerror="this.remove()"></div>   <!-- on a phone the page says whose it is, like the menu page -->
   <p class="tiernote hide" id="actLead"></p>
   <div class="box" id="ciBox"><h3 id="ciTitle"></h3>
     <div class="cigrid" id="ciGrid"></div>
@@ -1638,7 +1638,7 @@ if (tg) {
 
 const TEXT = {
   th: { act: { tab: "กิจกรรม", title: "🎁 กิจกรรม", lead: "เช็กอินทุกวัน รับตั๋วไว้ใช้ตอนสั่งอาหาร", backCard: "← บัตรสมาชิก", open: "ดู →",
-               vipTitle: "อีเว้น VVIP", vipLead: "เฉพาะสมาชิก VVIP ของร้าน", vipRow: "อีเว้นเฉพาะ VVIP", vip: "VVIP", noVip: "ตอนนี้ยังไม่มีอีเว้น VVIP",
+               vipTitle: "อีเวนต์ VVIP", vipLead: "เฉพาะสมาชิก VVIP ของร้าน", vipRow: "อีเวนต์เฉพาะ VVIP", vip: "VVIP", noVip: "ตอนนี้ยังไม่มีอีเวนต์ VVIP",
                ciTitle: "เช็กอิน 7 วัน", day: n => `วันที่ ${n}`, done: "รับแล้ว", today: "กดรับวันนี้", todayGuest: "วันนี้", lock: "รอปลดล็อก",
                kind: { discount: "ค่าอาหาร", percent: "ค่าอาหาร", shipoff: "ค่าส่ง", free: "ของแถม", random: "กล่องสุ่ม", choose: "ตั๋วทอง" }, tok: { free: "ฟรี", random: "สุ่ม" },
                give: { discount: a => `ลดค่าอาหาร ${a}`, percent: (p, a) => `ลดค่าอาหาร ${p}% สูงสุด ${a}`, shipoff: a => `ลดค่าส่ง ${a} (ส่งปกติ)`, free: w => `ฟรี ${w}` },
@@ -1651,7 +1651,7 @@ const TEXT = {
                err: { had: "วันนี้รับไปแล้ว", dev: "เครื่องนี้ใช้รับสิทธิ์ของวันนี้ไปแล้ว", time: "ยังไม่ถึงเวลา หรือหมดเวลาแล้ว", off: "กิจกรรมนี้ปิดอยู่", qr: "QR นี้ใช้ไม่ได้ สแกน QR ที่ร้านอีกครั้ง",
                       gps: "เปิดตำแหน่งของโทรศัพท์ เพื่อยืนยันว่าอยู่ที่ร้าน", far: "รับสิทธิ์นี้ได้เมื่ออยู่ที่ร้านเท่านั้น", pick: "เลือกของที่จะรับก่อน", vvip: "เฉพาะสมาชิก VVIP", mem: "สมัครสมาชิกก่อน", db: "ระบบขัดข้อง ลองใหม่อีกครั้ง" },
                fail: "ส่งไม่สำเร็จ ลองใหม่อีกครั้ง", late: "ร้านยังไม่ตอบ ลองใหม่อีกครั้งในอีกสักครู่",
-               evTitle: "มินิอีเว้น", liveNow: x => `เปิดอยู่ถึง ${x} น.`, startsIn: "เริ่มในอีก", opens: x => `เริ่ม ${x}`, everyDay: "ทุกวัน", days: ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."],
+               evTitle: "มินิอีเวนต์", liveNow: x => `เปิดอยู่ถึง ${x} น.`, startsIn: "เริ่มในอีก", opens: x => `เริ่ม ${x}`, everyDay: "ทุกวัน", days: ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."],
                at: (d, a, b) => `${d} ${a}–${b} น.`, todayAt: "วันนี้", tomorrow: "พรุ่งนี้", oclock: x => `${x} น.`, dleft: (d, h) => `${d} วัน ${h} ชม.`,
                claim: "กดรับสิทธิ์", claimed: "รับแล้ววันนี้", scan: "สแกน QR ที่ร้าน", scanned: "สแกน QR แล้ว", scanHint: "ส่องกล้องไปที่ QR ของกิจกรรมที่ร้าน",
                scanNoCam: "เปิดกล้องไม่ได้ ใช้กล้องของโทรศัพท์สแกน QR ที่ร้านแทนได้", scanWrong: "ไม่ใช่ QR ของกิจกรรมนี้",
@@ -1680,11 +1680,11 @@ const TEXT = {
         pickOne: "เลือก 1 อย่าง", addCart: p => `ใส่ตะกร้า · ${p}`, saveEdit: p => `บันทึกที่แก้ · ${p}`, seeCart: p => `ดูตะกร้า · ${p} ➜`, addedNow: s => `✓ ใส่ตะกร้าแล้ว: ${s}`, editLine: "แก้ไข",
         noteAdd: "+ หมายเหตุสำหรับรายการนี้", noteTell: "พิมพ์บอกร้าน", noteWarn: "ร้านทำตามที่กดเลือกในเว็บ — ของที่ต้องจ่ายเพิ่ม (เช่น เพิ่มไข่ เพิ่มปริมาณ) พิมพ์ในหมายเหตุ ร้านจะไม่ใส่ให้ ให้กดเลือกจากปุ่มด้านบนแทน",
         noteSplit: "จานเดียวกันแต่หมายเหตุต่างกัน จะแยกเป็นคนละรายการในตะกร้า",
-        site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: "บรรยากาศร้าน Woodstock", storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ",
+        site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: (i, n) => `บรรยากาศร้าน Woodstock รูปที่ ${i} จาก ${n}`, storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ",
           ordersTitle: "ติดตามออเดอร์", trackBar: n => `📦 ติดตามออเดอร์${n ? " #" + n : ""} →`, track: "ติดตามออเดอร์",
           noOrders: "ยังไม่มีออเดอร์ที่กำลังติดตาม — เมื่อสั่งอาหารแล้ว สถานะออเดอร์จะขึ้นที่นี่", orderNow: "สั่งอาหารเลย",
           tick: (n, s) => `📦 ออเดอร์${n ? " #" + n : ""} · ${s} · แตะเพื่อดูรายละเอียด`, hello: "ยินดีต้อนรับสู่ Woodstock 🌿",
-          st: { new: "ส่งออเดอร์แล้ว · รอร้านรับ", acc: "รับออเดอร์แล้ว", prep: "กำลังจัดเตรียม", pack: "ออเดอร์เสร็จแล้ว · เตรียมจัดส่ง", out: "อยู่ระหว่างจัดส่ง", rdy: "ออเดอร์เสร็จแล้ว · พร้อมรับที่ร้าน", rdy_e: "ออเดอร์เสร็จแล้ว · พร้อมเสิร์ฟที่ร้าน", done_d: "จัดส่งสำเร็จ", done_p: "รับสินค้าแล้ว", done_e: "เสร็จเรียบร้อย", cancelled: "ออเดอร์ถูกยกเลิก" },
+          st: { new: "ส่งออเดอร์แล้ว · รอร้านรับ", acc: "รับออเดอร์แล้ว", prep: "กำลังจัดเตรียม", pack: "ออเดอร์เสร็จแล้ว · เตรียมจัดส่ง", out: "อยู่ระหว่างจัดส่ง", rdy: "ออเดอร์เสร็จแล้ว · พร้อมรับที่ร้าน", rdy_e: "ออเดอร์เสร็จแล้ว · พร้อมเสิร์ฟที่ร้าน", done_d: "จัดส่งสำเร็จ", done_p: "รับอาหารแล้ว", done_e: "เสร็จเรียบร้อย", cancelled: "ออเดอร์ถูกยกเลิก" },
           payAmt: m => `ยอดโอน ${m}`, payFee: "ยอดนี้ยังไม่รวมค่าส่ง — ร้านจะแจ้งค่าส่งและยอดสุดท้ายให้ทางแชท", payHint: "สแกน QR นี้ด้วยแอปธนาคาร (แตะรูปเพื่อขยาย กดค้างเพื่อบันทึกรูป) แล้วส่งสลิปให้ร้าน", paySlip: "ส่งสลิปทาง WhatsApp", paySave: "บันทึกรูป QR",
           payHint2: "สแกน QR นี้ด้วยแอปธนาคาร (แตะรูปเพื่อขยาย กดค้างเพื่อบันทึกรูป) โอนแล้วกด “ส่งสลิป” — ระบบตรวจให้ทันที ไม่ต้องรอร้าน",
           slipSend: "📎 ส่งสลิป (ระบบตรวจให้ทันที)", slipBusy: "กำลังตรวจสลิป…",
@@ -1697,16 +1697,16 @@ const TEXT = {
             off: "ตอนนี้ระบบตรวจสลิปปิดอยู่ — กรุณาส่งสลิปให้ร้านทาง WhatsApp", late: "ร้านยังไม่ตอบกลับ — ลองกดส่งสลิปอีกครั้ง หรือส่งทาง WhatsApp", fail: "ส่งไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่",
             noqr: "❌ อ่าน QR บนสลิปไม่ได้ — ใช้รูปสลิปต้นฉบับจากแอปธนาคาร (ไม่ครอบตัด ไม่ถ่ายจากหน้าจอ) หรือส่งสลิปให้ร้านทาง WhatsApp", payqr: "❌ รูปนี้คือ QR สำหรับจ่ายเงิน ไม่ใช่สลิป — เลือกรูปสลิปที่ได้หลังโอนเงินแล้ว" },
           paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", ptsWait: n => `⭐ รอรับ ${n} แต้ม (หลังชำระเงิน)`, ptsWaitDone: n => `⭐ รอรับ ${n} แต้ม (เมื่อออเดอร์เสร็จ)`, ptsGot: n => `⭐ ได้รับแล้ว ${n} แต้ม`, howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
-          regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดี ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ขอรหัสยืนยันจากร้าน (ถามพนักงานหรือทักร้าน) แล้วใส่ในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบผู้มาชม — ใส่ชื่อและเบอร์โทรตอนสั่ง",
-          acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, memberTag: "สมาชิก", guestTag: "ผู้มาชม" },
-        sending: "กำลังส่งออเดอร์…", locChecking: "📍 กำลังเช็คตำแหน่ง…",
+          regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดี ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ขอรหัสยืนยันจากร้าน (ถามพนักงานหรือทักร้าน) แล้วใส่ในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบลูกค้าทั่วไป — ใส่ชื่อและเบอร์โทรตอนสั่ง",
+          acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, memberTag: "สมาชิก", guestTag: "ลูกค้าทั่วไป" },
+        sending: "กำลังส่งออเดอร์…", locChecking: "📍 กำลังเช็กตำแหน่ง…",
         locDenied: "📍 สั่งผ่านเว็บได้เฉพาะลูกค้าที่อยู่บนเกาะพะงัน — กรุณากด “อนุญาต” ตำแหน่งแล้วกดส่งอีกครั้ง หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
-        locNone: "📍 เช็คตำแหน่งของโทรศัพท์ไม่ได้ (เปิด GPS แล้วลองใหม่) — สั่งผ่านเว็บได้เฉพาะบนเกาะพะงัน หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
+        locNone: "📍 เช็กตำแหน่งของโทรศัพท์ไม่ได้ (เปิด GPS แล้วลองใหม่) — สั่งผ่านเว็บได้เฉพาะบนเกาะพะงัน หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
         locAway: "📍 ตอนนี้คุณไม่ได้อยู่บนเกาะพะงัน — สั่งผ่านเว็บได้เฉพาะบนเกาะ ถ้าจะสั่งล่วงหน้า ส่งออเดอร์ทาง WhatsApp ด้านล่าง ร้านจะติดต่อกลับ",sentTitle: "✅ ส่งออเดอร์ถึงร้านแล้ว", sentHint: "ร้านจะติดต่อกลับทาง WhatsApp หรือโทรตามเบอร์ที่ให้ไว้ เพื่อยืนยันรายการ — เมื่อร้านรับออเดอร์แล้ว QR ชำระเงินจะขึ้นในหน้าติดตามออเดอร์ ไม่ต้องส่งซ้ำ", sentHintCash: "ร้านจะติดต่อกลับทาง WhatsApp หรือโทรตามเบอร์ที่ให้ไว้ เพื่อยืนยันรายการ — ชำระเงินสดที่ร้านได้เลย ไม่ต้องส่งซ้ำ", sentWa: "ทักร้านทาง WhatsApp", sentDone: "ตกลง",
         autoFail: "⚠️ ส่งอัตโนมัติไม่สำเร็จ — ส่งออเดอร์ให้ร้านทางช่องทางด้านล่างแทนได้เลย",
         pickFirst: "เลือกให้ครบด้านบนก่อน", pickN: (a, b) => b > a ? `เลือก ${a}–${b} อย่าง` : `เลือก ${a} อย่าง`,
         whoTitle: "เราคือใคร", howTitle: "แต้มสะสมและการจัดส่ง", heroMap: "📍 แผนที่และติดต่อ",
-        feats: [["img/home-curry.jpg", "อาหารไทย", "tc"], ["img/yogurt.jpg", "อาหารเช้า", "bf"], ["img/latte.jpg", "กาแฟ & สมูทตี้", "cf"], ["img/home-dessert.jpg", "ของหวาน", "ds"]],
+        feats: [["img/home-curry.jpg", "ต้มยำ & แกง", "tc"], ["img/yogurt.jpg", "อาหารเช้า", "bf"], ["img/latte.jpg", "กาแฟ", "cf"], ["img/home-dessert.jpg", "ของหวาน", "ds"]],
         stepsTg: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "ยืนยันและชำระเงินในแชท ร้านแจ้งสถานะให้ตลอด"],
         stepsWeb: ["เลือกเมนูใส่ตะกร้า", "เลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง แล้วใส่ชื่อ เบอร์โทร", "โอน: รับหรือทานที่ร้าน โอนตาม QR แล้วแนบสลิปก่อน ออเดอร์เข้าร้านเมื่อสลิปผ่าน; จัดส่ง โอนตาม QR หลังร้านรับออเดอร์ · เงินสด: รับหรือทานที่ร้าน จ่ายที่เคาน์เตอร์ก่อน ร้านจึงเริ่มทำ; จัดส่ง จ่ายคนส่ง (ถ้าเข้าเงื่อนไข); สั่งจาก QR ที่โต๊ะ พนักงานมาเก็บเงินที่โต๊ะ"],
         who: "ชื่อและเบอร์ติดต่อ", namePh: "ชื่อที่ให้ร้านเรียก", phonePh: "ร้านโทรหรือ WhatsApp เบอร์นี้", needName: "กรุณาใส่ชื่อ", needPhone: "กรุณาใส่เบอร์โทรที่ติดต่อได้",
@@ -1752,7 +1752,7 @@ const TEXT = {
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b} น.`,
         closedBanner: (n, a, b) => `🌙 ${n}ปิดรับออเดอร์ ${a}–${b} น. เปิดอีกครั้ง ${b} น. (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
         needRemove: (n, b) => `${n}ปิดแล้ว (เปิด ${b} น.) กรุณาเอารายการ${n}ออกจากตะกร้า`,
-        pointsGo: "ดูบัตรสมาชิกและแลกแต้ม ➜", pointsJoin: "สมัครฟรี เริ่มสะสมแต้ม ➜", barNext: (b, per, x) => `สะสมแล้ว ฿${b} / ฿${per} — อีก ฿${per - b} ได้ ${x || 1} แต้ม`, goalLine: (n, need, gift, till) => `🛍 สั่งแล้ว ${Math.min(n, need)}/${need} ครั้ง (ถึง ${till})` + (n >= need ? ` — ได้${gift} แล้ว รับที่ร้าน` : ` — ครบรับ${gift}`), member: "MEMBER", ptsWord: "แต้ม", since: "เริ่มสะสมแต้ม", until: "แต้มหมดอายุ",
+        pointsGo: "ดูบัตรสมาชิกและแลกแต้ม ➜", pointsJoin: "สมัครฟรี เริ่มสะสมแต้ม ➜", barNext: (b, per, x) => `สะสมแล้ว ฿${b} / ฿${per} — อีก ฿${per - b} ได้ ${x || 1} แต้ม`, goalLine: (n, need, gift, till) => `🛍 สั่งแล้ว ${Math.min(n, need)}/${need} ครั้ง (ถึง ${till})` + (n >= need ? ` — ได้${gift} แล้ว รับที่ร้าน` : ` — ครบรับ${gift}`), member: "MEMBER", ptsWord: "แต้ม", since: "สมาชิกตั้งแต่", until: "แต้มหมดอายุ",
         noSince: "หลังออเดอร์แรกเสร็จ", noName: "สมาชิก Woodstock",
         tierNext: (d, l) => `อีก ${d} วัน เลื่อนเป็นระดับ ${l}`, tierTop: "คุณอยู่ระดับสูงสุดแล้ว 🎉",
         tierStart: "ระดับสมาชิกเริ่มนับเมื่อออเดอร์แรกเสร็จเรียบร้อย",
@@ -1782,14 +1782,14 @@ const TEXT = {
                ciKept: "one missed day was forgiven", ciKeptNow: "You missed yesterday, but you have a finished order, so your streak is kept this once.",
                join: "Sign up to check in", joinEv: "Sign up to claim", sending: "Sending…", locating: "Checking your position…",
                got: c => `Ticket #${c} is yours.`, walSee: "See it in My tickets →", gift: c => ` · Card full: collect gift #${c} at the shop`,
-               err: { had: "Already claimed today", dev: "This device has claimed today's already", time: "Not open yet, or over", off: "This event is off", qr: "This QR does not work. Scan the QR at the shop again.",
+               err: { had: "Already claimed today", dev: "This device has already claimed today's reward", time: "Not open yet, or already over", off: "This event is off", qr: "This QR does not work. Scan the QR at the shop again.",
                       gps: "Turn on your phone's location to confirm you are at the shop", far: "You can claim this at the shop only", pick: "Pick what to take first", vvip: "VVIP members only", mem: "Sign up first", db: "Something went wrong. Please try again." },
                fail: "Could not send. Please try again.", late: "No answer from the shop yet. Please try again in a moment.",
                evTitle: "Mini-events", liveNow: x => `Open until ${x}`, startsIn: "Starts in", opens: x => `Starts ${x}`, everyDay: "Every day", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
                at: (d, a, b) => `${d} ${a}–${b}`, todayAt: "today", tomorrow: "tomorrow", oclock: x => x, dleft: (d, h) => `${d} d ${h} h`,
                claim: "Claim", claimed: "Claimed today", scan: "Scan the shop's QR", scanned: "QR scanned", scanHint: "Point the camera at the event's QR at the shop",
                scanNoCam: "The camera cannot be opened. Your phone's own camera can scan the QR at the shop instead.", scanWrong: "This is not the QR of this event",
-               stamps: (n, need) => `Stamps ${n}/${need}`, stampGift: w => `full card: ${w}`, soonTitle: "Coming soon", notify: "Notify Me", notified: "You are on the list",
+               stamps: (n, need) => `Stamps ${n}/${need}`, stampGift: w => `full card: ${w}`, soonTitle: "Coming soon", notify: "Notify me", notified: "You are on the list",
                walTitle: "My tickets", walNone: "No tickets yet. Check in today for your first one.", walJoin: "Sign up and your tickets will be here.", walUse: "Use →", walTill: x => `expires ${x}`,
                leftH: h => `${h} h left`, leftM: m => `${m} min left`, walMore: n => `and ${n} more`, walShop: "collect at the shop", walSeeAll: n => `My tickets (${n})`, walOpen: "Open →",
                homeTitle: "On now", homeCi: "Check in today for a ticket", pipsCi: (n, all) => `${n} of ${all} days checked in`,
@@ -1806,7 +1806,7 @@ const TEXT = {
                picked: w => `Ticket “${w}” is picked. Choose your food: it comes off at checkout.`, pickedOk: w => `Ticket “${w}” is ready for this order`, pickedNeed: (w, need) => `Ticket “${w}”: add ${need} more food to use it`,
                walShow: "Show →", srcReorder: "re-order ticket", srcCode: "promo code", srcPoints: "bought with points", srcMember: "new-member ticket", walDisc: a => `${a} off food`, walWel: a => `up to ${a} off normal delivery`, walShip: (n, a) => `up to ${a} off delivery each · ${n} ticket${n === 1 ? "" : "s"}`,
                codeLabel: "Have a promo code from the shop or a game ticket code? Enter it here", codeGo: "Use code", codeNeed: "Type the code first", srcGame: "🎮 Game ticket",
-               codeErr: { code: "No such code, or it is over", used: "This code has been used up", had: "This number has used this code", dev: "This device has used this code",
+               codeErr: { code: "No such code, or it has expired", used: "This code has been used up", had: "This number has used this code", dev: "This device has used this code",
                           gphone: "This game ticket belongs to a game account with another number. It works only for the member with the same number.", gused: "This game ticket code has been entered already",
                           gexp: "This game ticket has expired", gvoid: "The shop has cancelled this game ticket", goff: "Game tickets are switched off for now", gnet: "Could not reach the game. Please try again.", gdine: "This game ticket is for use at the shop only. Show the code to our staff before you pay." },
                goCi: "Check in →", goClaim: "Claim →", changeNote: "Change from", tixBetter: "Another one saves more: press “Change” to see", hleft: (h, m) => `${h} h ${m} min`, shut: "Close",
@@ -1814,7 +1814,7 @@ const TEXT = {
         pickOne: "Choose one", addCart: p => `Add to cart · ${p}`, saveEdit: p => `Save changes · ${p}`, seeCart: p => `View cart · ${p} ➜`, addedNow: s => `✓ In your cart: ${s}`, editLine: "Edit",
         noteAdd: "+ Note for this item", noteTell: "Tell the kitchen", noteWarn: "The kitchen makes what you pressed. Paid extras (an egg, an extra portion) typed in a note are not added: pick them with the buttons above.",
         noteSplit: "The same dish with a different note becomes its own line in the cart.",
-        site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: "Inside Woodstock", storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact",
+        site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: (i, n) => `Inside Woodstock, photo ${i} of ${n}`, storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact",
           ordersTitle: "Track my order", trackBar: n => `📦 Track order${n ? " #" + n : ""} →`, track: "Track my order",
           noOrders: "No order to track yet — once you order, its status shows up here.", orderNow: "Order now",
           tick: (n, s) => `📦 Order${n ? " #" + n : ""} · ${s} · tap for details`, hello: "Welcome to Woodstock 🌿",
@@ -1831,7 +1831,7 @@ const TEXT = {
             off: "Slip checking is off right now. Please send your slip to the shop on WhatsApp.", late: "No answer from the shop yet. Try sending the slip again, or send it on WhatsApp.", fail: "Could not send. Check your internet and try again.",
             noqr: "❌ The QR code on this slip could not be read. Use the original slip image from your banking app (not cropped, not a photo of a screen), or send it to the shop on WhatsApp.", payqr: "❌ This is the QR code for paying, not a slip. Choose the slip you got after the transfer." },
           paid: "Paid ✓", unpaid: "Waiting for payment", feeWait: "Waiting for the delivery fee", payCash: "Pay cash at the shop", payCashD: "Pay cash to the rider", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", toCashD: "💵 Pay cash to the rider instead", payHow: "Payment: ", ptsWait: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (after payment)`, ptsWaitDone: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (when the order is complete)`, ptsGot: n => `⭐ ${n} point${n === 1 ? "" : "s"} received`, howQr: "📱 Transfer", howCash: "💵 Cash at the shop", howCashD: "💵 Cash to the rider", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
-          regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", pinL: "4-digit PIN", pin2L: "New PIN again", codeL: "Code from the shop (8 letters)", forgot: "Forgot your PIN?", askCode: "💬 Ask the shop for a code on WhatsApp", askCodeMsg: ph => "Hi, may I have a code to set a new member PIN?" + (ph ? " My number: " + ph : ""), resetBtn: "Set a new PIN", resetHint: "Enter your phone, the code the shop gave you and a new 4-digit PIN.", nameNeed: "Enter your name first", phoneBad: "A Thai number (0…, 10 digits), or + and the country code, e.g. +447700900123", pinBad: "The PIN is 4 digits", pinTwice: "The two new PINs are not the same", codeBad: "The shop's code has 8 letters and digits", cfMsg: "This number already has a member card at the shop — ask the shop for a confirmation code (staff or chat), then enter it below with a new PIN.", pfMsg: "The shop could not confirm your account right now — please try again.", pinOffer: "Set a 4-digit PIN to use this card on other phones and in the shop's game", pinOfferBtn: "Set PIN", pinMine: "This number has an account already — enter its PIN", gaErr: { bad_phone: "That phone number is not valid", bad_name: "Enter your name first", phone_taken: "This number has an account — enter your PIN to sign in", bad_pin: "The PIN is 4 digits", bad_login: "Wrong phone number or PIN", bad_reset: "Wrong phone number or code, or the code has run out", reset_dead: "Too many wrong codes — ask the shop for a new one", no_account: "No account on this number yet — set a 4-digit PIN to sign up", reserved: "This number is the shop's own account", pin6: "The shop's account uses a 6-digit PIN" }, gaLeft: n => ` · ${n} tries left`, gaLocked: m => `Too many wrong PINs — the account is locked for ${m} minutes`, loginHint: "Sign in with your phone and 4-digit PIN — the same account as the shop's game. Your points and orders come back to this phone.", regTaken: "This number already has a member card — sign in with your phone and PIN to use its points and tickets.", loginBtn: "Sign in", loginWait: "Signing in…", gaWait: " · fetching your points and tickets…", loginFail: "Could not reach the shop — please try again.", guest: "You can also order as a guest — just add your name and number when you order.",
+          regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", pinL: "4-digit PIN", pin2L: "New PIN again", codeL: "Code from the shop (8 letters and digits)", forgot: "Forgot your PIN?", askCode: "💬 Ask the shop for a code on WhatsApp", askCodeMsg: ph => "Hi, may I have a code to set a new member PIN?" + (ph ? " My number: " + ph : ""), resetBtn: "Set a new PIN", resetHint: "Enter your phone, the code the shop gave you and a new 4-digit PIN.", nameNeed: "Enter your name first", phoneBad: "A Thai number (0…, 10 digits), or + and the country code, e.g. +447700900123", pinBad: "The PIN is 4 digits", pinTwice: "The two new PINs are not the same", codeBad: "The shop's code has 8 letters and digits", cfMsg: "This number already has a member card at the shop — ask the shop for a confirmation code (staff or chat), then enter it below with a new PIN.", pfMsg: "The shop could not confirm your account right now — please try again.", pinOffer: "Set a 4-digit PIN to use this card on other phones and in the shop's game", pinOfferBtn: "Set PIN", pinMine: "This number has an account already — enter its PIN", gaErr: { bad_phone: "That phone number is not valid", bad_name: "Enter your name first", phone_taken: "This number has an account — enter your PIN to sign in", bad_pin: "The PIN is 4 digits", bad_login: "Wrong phone number or PIN", bad_reset: "Wrong phone number or code, or the code has run out", reset_dead: "Too many wrong codes — ask the shop for a new one", no_account: "No account on this number yet — set a 4-digit PIN to sign up", reserved: "This number is the shop's own account", pin6: "The shop's account uses a 6-digit PIN" }, gaLeft: n => ` · ${n} tries left`, gaLocked: m => `Too many wrong PINs — the account is locked for ${m} minutes`, loginHint: "Sign in with your phone and 4-digit PIN — the same account as the shop's game. Your points and orders come back to this phone.", regTaken: "This number already has a member card — sign in with your phone and PIN to use its points and tickets.", loginBtn: "Sign in", loginWait: "Signing in…", gaWait: " · fetching your points and tickets…", loginFail: "Could not reach the shop — please try again.", guest: "You can also order as a guest — just add your name and number when you order.",
           acctTitle: "My details", nameL: "Name", phoneL: "Phone", saved: "Saved ✓", outBtn: "Sign out", acctAs: (n, p) => `Signed in: ${n} · ${p}`, memberTag: "Member", guestTag: "Guest" },
         sending: "Sending your order…", locChecking: "📍 Checking your location…",
         locDenied: "📍 Online orders are for customers on Koh Phangan — please tap “Allow” for location and send again, or send the order by WhatsApp below.",
@@ -1840,7 +1840,7 @@ const TEXT = {
         autoFail: "⚠️ Could not send automatically — please send the order to the shop with one of the options below.",
         pickFirst: "Finish choosing above first", pickN: (a, b) => b > a ? `pick ${a}–${b}` : `pick ${a}`,
         whoTitle: "Who we are", howTitle: "Points & delivery", heroMap: "📍 Map & contact",
-        feats: [["img/home-curry.jpg", "Thai food", "tc"], ["img/yogurt.jpg", "Breakfast", "bf"], ["img/latte.jpg", "Coffee & smoothies", "cf"], ["img/home-dessert.jpg", "Desserts", "ds"]],
+        feats: [["img/home-curry.jpg", "Tom yum & curry", "tc"], ["img/yogurt.jpg", "Breakfast", "bf"], ["img/latte.jpg", "Coffee", "cf"], ["img/home-dessert.jpg", "Desserts", "ds"]],
         stepsTg: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Confirm and pay in the chat — we keep you posted"],
         stepsWeb: ["Pick your dishes", "Choose pickup, dine-in or delivery, then add your name and number", "Transfer: pickup or dine-in, pay with the QR and attach the slip first — the order reaches the shop once the slip passes; delivery, pay with the QR once the shop accepts · Cash: pickup or dine-in, pay at the counter first, then we start; delivery, pay the rider (where allowed); from a table QR, staff collect at your table"],
         who: "Your name and contact number", namePh: "What should we call you?", phonePh: "We call or WhatsApp this number", needName: "Please enter your name", needPhone: "Please enter a phone number we can reach",
@@ -1860,7 +1860,7 @@ const TEXT = {
         review: "⭐ Review us on Google Maps", reviewGo: "Open →", game: "🎮 Play our Koh Phangan island game", gameGo: "Play →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `Night prices (ordered after ${h})`, nightAdd: (m, a, b) => `+ night surcharge ${m} (${a}–${b})`,
-        tixWel: a => `🎟 Use my new-member ticket: up to ${a} off delivery (normal delivery)`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
+        tixWel: a => `🎟 Use my new-member ticket: up to ${a} off normal delivery`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
         tixWelMin: (a, m) => `🎟 New-member ticket, ${a} off delivery — for food of ${m} or more`, tixCan: "Ticket: money off delivery",
         welT: (a, m, x) => `New-member ticket: up to ${a} off delivery — normal delivery, food of ${m} or more` + (x ? ` (valid until ${x})` : ""), costFree: "no points", take: "Get ticket", takeSure: "Confirm?",
         rateSoon: h => `Day prices until ${h} — after that, night prices`, cashSoon: h => `(cash to the rider until ${h})`, nightSoon: (m, h) => `after ${h} a night surcharge of ${m} is added`,
@@ -1885,11 +1885,11 @@ const TEXT = {
         food: "Food", fee: "Delivery", earnCash: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} once you have paid`, earnQr: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} when the order is complete`, free: "free", grand: "To pay", discount: "🎟 Ticket discount", discTg: "🎟 Voucher (kept for later if delivery gets money off)",
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, a, b) => `🌙 ${n} is closed ${a}–${b} and opens again at ${b}. (You can browse, but not order yet.)`,
-        needRemove: (n, b) => `${n} is closed now (opens ${b}). Please remove the ${n.toLowerCase()} items from your cart.`,
+        needRemove: (n, b) => `${n} is closed now (opens ${b}). Please remove those items from your cart.`,
         pointsGo: "Member card & rewards ➜", pointsJoin: "Sign up free and start collecting ➜", barNext: (b, per, x) => `฿${b} / ฿${per} — ฿${per - b} more for ${x || 1} point${(x || 1) > 1 ? "s" : ""}`, goalLine: (n, need, gift, till) => `🛍 ${Math.min(n, need)}/${need} orders (until ${till})` + (n >= need ? ` — your ${gift} is waiting` : ` — reach ${need} for a ${gift}`), member: "MEMBER", ptsWord: "points", since: "Member since", until: "Points expire",
         noSince: "after your first order", noName: "Woodstock member",
         tierNext: (d, l) => `${d} more days to reach ${l}`, tierTop: "You're at the top level 🎉",
-        tierStart: "Your membership starts when your first order is completed.",
+        tierStart: "Your member level starts counting when your first order is completed.",
         vouchers: "🎟 My tickets", discV: (a, x) => `฿${a} off your next order — valid until ${x}`,
         rewards: "🎁 Rewards", costW: n => `${n} point${n === 1 ? "" : "s"}`, redeem: "Redeem", sure: "Confirm?",
         rdSending: "Sending your request… one moment", rdOk: c => `Done ✓ Ticket #${c} is in “My tickets”. Use it when you order`, rdFail: "The request could not be sent. No points were used — please try again.",
@@ -1944,7 +1944,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 142;
+const BUILD = 143;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2501,6 +2501,7 @@ function show(view) {   // "home" | "menu" | "card" | "map" | "act"
   $("menuView").classList.toggle("hide", view !== "menu");
   $("cardView").classList.toggle("hide", view !== "card");
   $("actView").classList.toggle("hide", view !== "act");
+  $("skipLink").href = "#" + (view === "home" ? "home" : view + "View");   // the skip link goes to the page in view, not the hidden home page
   window.scrollTo(0, 0);
 }
 
@@ -3602,6 +3603,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll(".lang button, .wlangs button").forEach(b => { b.classList.toggle("on", b.dataset.lang === lang); b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
   $("skipLink").textContent = lang === "en" ? "Skip to content" : "ข้ามไปที่เนื้อหา";
+  $("viaX").setAttribute("aria-label", t().act.shut); $("mapFrame").title = lang === "en" ? "Map to Woodstock" : "แผนที่ไปร้าน Woodstock";
   document.title = lang === "en" ? "Woodstock Chaloklum, Koh Phangan — Thai Food, Coffee, Breakfast & Food Delivery" : "Woodstock โฉลกหลำ เกาะพะงัน — ร้านอาหารไทย ร้านกาแฟ อาหารเช้า สั่งอาหารส่งถึงที่";
   $("featsTitle").textContent = lang === "en" ? "Food categories" : "หมวดอาหาร";
   $("tabbar").setAttribute("aria-label", lang === "en" ? "Main menu" : "เมนูหลัก");
@@ -4229,7 +4231,7 @@ function drawSite() {   // the home page's "normal website" parts: popular picks
   // one row that drifts by itself (the list twice, so it loops without a jump); a tap tells about the dish — ordering is in the Menu tab
   const run = el("div", "pickrun");
   for (const [it] of chosen) {   // one still row: swipe sideways on a phone, all in view on a computer
-    const b = el("button", "pick"), im = document.createElement("img"); im.alt = tr(it.name); im.src = it.img;
+    const b = el("button", "pick"), im = document.createElement("img"); im.alt = ""; im.src = it.img;   // the button's own text names the dish
     const name = el("b", "", tr(it.name)); name.append(el("span", "pprice", priceFrom(it)));   // the price under the name (design review 2026-12-03)
     b.append(im, name);
     b.onclick = () => openStory(it);
@@ -4242,10 +4244,10 @@ function drawSite() {   // the home page's "normal website" parts: popular picks
   for (const x of a.amenities || []) if (tr(x.label)) am.append(el("span", "", ((x.icon || "") + " " + tr(x.label)).trim()));
   am.classList.toggle("hide", !am.children.length);
   const shots = (a.gallery || []).slice(0, 8), gal = $("gal"); gal.textContent = "";   // the shop's own photos; a tap shows one whole
-  for (const src of shots) {
-    const b = el("button", "shot"), im = document.createElement("img"); im.loading = "lazy"; im.alt = S.galAlt; im.src = src;
+  for (const [i, src] of shots.entries()) {
+    const alt = S.galAlt(i + 1, shots.length), b = el("button", "shot"), im = document.createElement("img"); im.loading = "lazy"; im.alt = alt; im.src = src;
     b.append(im);
-    b.onclick = () => { const z = el("div", "zoom whole"), big = el("img"); big.src = src; big.alt = S.galAlt; z.append(big); z.onclick = () => z.remove(); document.body.append(z); };
+    b.onclick = () => { const z = el("div", "zoom whole"), big = el("img"); big.src = src; big.alt = alt; z.append(big); z.onclick = () => z.remove(); document.body.append(z); };
     gal.append(b);
   }
   $("galTitle").textContent = S.galTitle; $("galSec").classList.toggle("hide", shots.length < 3);
