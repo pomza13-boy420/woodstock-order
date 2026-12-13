@@ -1,5 +1,5 @@
 {
- "build": 146,
+ "build": 147,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4557,12 +4557,12 @@
     "type": "promo",
     "icon": "🎆",
     "title": {
-     "th": "Happy New Year · เช้า 1 ม.ค. มีของแถม",
-     "en": "Happy New Year · a gift on 1 Jan morning"
+     "th": "Happy New Year · 1 ม.ค. มีของแถม",
+     "en": "Happy New Year · a gift on 1 Jan"
     },
     "text": {
-     "th": "1 ม.ค. 08:00–14:00 ค่าอาหาร ฿200 ขึ้นไป รับช็อตขิงหรือมะพร้าวลูกเล็ก 1 อย่าง · กดรับในหน้ากิจกรรม · 31 ธ.ค.–1 ม.ค. แต้มคูณ 2",
-     "en": "1 Jan 08:00–14:00, food of ฿200 or more: a ginger shot or a small coconut · tap to claim on the activities page · 31 Dec–1 Jan double points"
+     "th": "1 ม.ค. 12:00–16:00 ค่าอาหาร ฿200 ขึ้นไป รับช็อตขิงหรือมะพร้าวลูกเล็ก 1 อย่าง · กดรับในหน้ากิจกรรม · 31 ธ.ค.–1 ม.ค. แต้มคูณ 2",
+     "en": "1 Jan 12:00–16:00, food of ฿200 or more: a ginger shot or a small coconut · tap to claim on the activities page · 31 Dec–1 Jan double points"
     },
     "from": "2026-12-27",
     "until": "2027-01-01",
@@ -5398,8 +5398,8 @@
     "id": "newyear",
     "icon": "🥥",
     "title": {
-     "th": "เช้าวันปีใหม่ แก้เมาค้าง",
-     "en": "New Year morning hangover cure"
+     "th": "วันปีใหม่ แก้เมาค้าง",
+     "en": "New Year's Day hangover cure"
     },
     "text": {
      "th": "สั่งค่าอาหาร ฿200 ขึ้นไป รับของแถม 1 อย่าง",
@@ -5408,8 +5408,8 @@
     "from": "2027-01-01",
     "until": "2027-01-01",
     "when": {
-     "from": "08:00",
-     "to": "14:00"
+     "from": "12:00",
+     "to": "16:00"
     },
     "claim": "tap",
     "give": [
