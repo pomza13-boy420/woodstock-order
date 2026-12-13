@@ -144,7 +144,6 @@
   .tiernote { font-size: 13px; color: var(--hint); margin: 10px 0 0; }
   .pinoffer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; width: 100%; }
   .pinoffer small { flex-basis: 100%; }
-  .pinoffer input { width: 96px; }
   .tiernote .outlink, .empty .outlink { padding: 6px 2px; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }   /* "sign out": a small text link in the line, not a button */
   .reward { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
   .reward:first-of-type { border-top: 0; }
@@ -282,7 +281,12 @@
   .tl li.bad::before { background: var(--red); border-color: var(--red); }
   .onote { font-size: 14px; color: var(--hint); margin-top: 8px; }
   #profBox p { margin: 4px 0 10px; font-size: 13px; color: var(--hint); line-height: 1.45; }
-  #profBox .txt, .coderow .txt { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); }
+  #profBox .txt, .coderow .txt, .pinoffer .txt { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); }
+  .pinoffer .txt { flex: 1 1 120px; max-width: 200px; margin: 0; }   /* the "set PIN" offer: the form's own field (16px: no zoom on an iPhone), beside its button */
+  #profBox .pinrow { display: flex; gap: 8px; align-items: flex-start; }   /* sign-up's PIN and the eye that shows it */
+  #profBox .pinrow .txt { flex: 1 1 auto; min-width: 0; }
+  #profBox .eye { flex: none; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 20px; line-height: 1; cursor: pointer; }
+  #profBox .eye[aria-pressed="true"] { border-color: var(--green); }
   #profBox .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
   #profBox .pbtn { flex: 1 1 140px; padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #fff; background: var(--green); }
   #profBox .ptabs { display: flex; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: #efeae1; }
@@ -698,8 +702,8 @@
   .actside > :first-child, .mapside > :first-child { margin-top: 0; }   /* the wrapper's own space is enough */
   .cardview > .tiernote { margin-top: 10px; }
   #actLead { font-size: 16px; }   /* the activities page's line under its title: a sentence to read */
-  #profBox .txt, .coderow .txt { background: #FAF8F5; border: 1px solid #DCD6CD; border-radius: 12px; }
-  #profBox .txt:focus, .coderow .txt:focus { outline: none; border-color: #2D5A27; }
+  #profBox .txt, .coderow .txt, .pinoffer .txt { background: #FAF8F5; border: 1px solid #DCD6CD; border-radius: 12px; }
+  #profBox .txt:focus, .coderow .txt:focus, .pinoffer .txt:focus { outline: none; border-color: #2D5A27; }
   #profBox .pbtn { background: #2D5A27; color: #fff; border: 0; }
   #profBox .pbtn.plain { background: transparent; color: #1E1B18; border: 1px solid #1E1B18; }
   /* member card: espresso with cream type, more air, and both dates always inside the card */
@@ -1700,7 +1704,7 @@ const TEXT = {
             off: "ตอนนี้ระบบตรวจสลิปปิดอยู่ — กรุณาส่งสลิปให้ร้านทาง WhatsApp", late: "ร้านยังไม่ตอบกลับ — ลองกดส่งสลิปอีกครั้ง หรือส่งทาง WhatsApp", fail: "ส่งไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่",
             noqr: "❌ อ่าน QR บนสลิปไม่ได้ — ใช้รูปสลิปต้นฉบับจากแอปธนาคาร (ไม่ครอบตัด ไม่ถ่ายจากหน้าจอ) หรือส่งสลิปให้ร้านทาง WhatsApp", payqr: "❌ รูปนี้คือ QR สำหรับจ่ายเงิน ไม่ใช่สลิป — เลือกรูปสลิปที่ได้หลังโอนเงินแล้ว" },
           paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", ptsWait: n => `⭐ รอรับ ${n} แต้ม (หลังชำระเงิน)`, ptsWaitDone: n => `⭐ รอรับ ${n} แต้ม (เมื่อออเดอร์เสร็จ)`, ptsGot: n => `⭐ ได้รับแล้ว ${n} แต้ม`, howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
-          regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดี ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ขอรหัสยืนยันจากร้าน (ถามพนักงานหรือทักร้าน) แล้วใส่ในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบลูกค้าทั่วไป — ใส่ชื่อและเบอร์โทรตอนสั่ง",
+          regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", pinShow: "แสดง PIN", pinHide: "ซ่อน PIN", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดี ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ส่งคำขอให้ร้านยืนยันเบอร์นี้แล้ว เมื่อพนักงานกดยืนยัน บัตรจะขึ้นที่หน้านี้เองในอีกสักครู่ (ทักร้านก็ได้) · หรือใส่รหัสจากร้านในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบลูกค้าทั่วไป — ใส่ชื่อและเบอร์โทรตอนสั่ง",
           acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, memberTag: "สมาชิก", guestTag: "ลูกค้าทั่วไป" },
         sending: "กำลังส่งออเดอร์…", sendCheck: "กำลังเช็กว่าออเดอร์ถึงร้านแล้ว… รอสักครู่", locChecking: "📍 กำลังเช็กตำแหน่ง…",
         locDenied: "📍 สั่งผ่านเว็บได้เฉพาะลูกค้าที่อยู่บนเกาะพะงัน — กรุณากด “อนุญาต” ตำแหน่งแล้วกดส่งอีกครั้ง หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
@@ -1750,7 +1754,7 @@ const TEXT = {
         qr: "📱 QR / พร้อมเพย์", cash: "💵 เงินสด ตอนรับอาหาร", sendCash: "✅ ส่งออเดอร์", sendQr: "✅ ยืนยัน แล้วรับ QR ในแชท",
         qrHint: "หลังยืนยัน บอทจะส่ง QR ในแชท โอนแล้วส่งรูปสลิปในแชทได้เลยครับ", cashHint: "กดแล้วออเดอร์จะถูกส่งให้ร้านทันที",
         needHow: "กรุณาเลือกวิธีรับอาหาร", needAddr: "กรุณาใส่ที่อยู่ หรือแนบตำแหน่ง",
-        needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งระยะนี้สั่งขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, alcEatIn: "🔞 เหล้าสั่งได้เฉพาะทานที่ร้าน — เลือก “ทานที่ร้าน” หรือเอาเหล้าออกจากตะกร้า", eatOnly: n => `🍽 ${n} สั่งได้เฉพาะทานที่ร้าน — เลือก “ทานที่ร้าน” หรือเอาออกจากตะกร้า`, alcTable: "🔞 เหล้าสั่งได้เมื่อสแกน QR ที่โต๊ะ — สแกน QR ของโต๊ะที่นั่งอยู่ หรือเอาเหล้าออกจากตะกร้า",ppAmt: a => `โอน ${a} ก่อนส่งออเดอร์`, ppSave: "⬇ บันทึกรูป QR", ppSteps: ["", "เปิดแอปธนาคาร → สแกน → เลือกรูป QR จากอัลบั้ม → โอนยอดนี้", ""], ppLocAgain: "📍 เช็กตำแหน่งอีกครั้ง", slipStale: (a, b) => `ยอดเปลี่ยนจาก ${a} เป็น ${b} — สลิปที่แนบใช้กับยอดใหม่ไม่ได้ แก้รายการกลับเป็น ${a} หรือติดต่อร้านทาง WhatsApp`, ppAttach: "📎 แนบสลิป", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", shopClosed: o => `ร้านปิด · เปิด ${o}`, closedNow: o => `🕒 ร้านปิดอยู่ · เปิด ${o} — ดูเมนูได้ สั่งได้เมื่อร้านเปิด`, helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnCashT: n => `💵 พนักงานจะมาเก็บเงินสดที่โต๊ะ ${n} — เตรียมเงินไว้ ร้านเริ่มทำเมื่อได้รับเงินแล้ว`, sentHintCashT: "ร้านได้รับออเดอร์แล้ว — ไม่ต้องส่งซ้ำ", tablePay: (m, n) => [`เตรียมเงิน ${m}`, `พนักงานจะมาเก็บที่โต๊ะ ${n} ก่อนเริ่มทำ`], warnQr: "⚠️ จ่ายก่อนร้านเริ่มทำ — QR จะขึ้นในหน้าติดตามออเดอร์ เมื่อร้านรับออเดอร์แล้ว",
+        needPay: "กรุณาเลือกวิธีชำระเงิน", needMin: (m, d) => `จัดส่งระยะนี้สั่งขั้นต่ำ ${m} — ขาดอีก ${d}`, needShopMin: (m, d) => `สั่งที่ร้านขั้นต่ำ ${m} — ขาดอีก ${d}`, alcEatIn: "🔞 เหล้าสั่งได้เฉพาะทานที่ร้าน — เลือก “ทานที่ร้าน” หรือเอาเหล้าออกจากตะกร้า", eatOnly: n => `🍽 ${n} สั่งได้เฉพาะทานที่ร้าน — เลือก “ทานที่ร้าน” หรือเอาออกจากตะกร้า`, alcTable: "🔞 เหล้าสั่งได้เมื่อสแกน QR ที่โต๊ะ — สแกน QR ของโต๊ะที่นั่งอยู่ หรือเอาเหล้าออกจากตะกร้า",ppAmt: a => `โอน ${a} ก่อนส่งออเดอร์`, ppSave: "⬇ บันทึกรูป QR", ppSteps: ["", "เปิดแอปธนาคาร → สแกน → เลือกรูป QR จากอัลบั้ม → โอนยอดนี้", ""], ppLocAgain: "📍 เช็กตำแหน่งอีกครั้ง", slipStale: (a, b) => `ยอดเปลี่ยนจาก ${a} เป็น ${b} — สลิปที่แนบใช้กับยอดใหม่ไม่ได้ แก้รายการกลับเป็น ${a} หรือติดต่อร้านทาง WhatsApp`, ppAttach: "📎 แนบสลิป", ppGo: "โอนแล้วแนบสลิปก่อน ↓", ppAgain: "📎 เปลี่ยนสลิป", ppReady: "✅ แนบสลิปแล้ว — กดส่งออเดอร์ได้เลย", needSlip: "กรุณาโอนเงินแล้วแนบสลิปก่อนส่งออเดอร์", ppChecking: "⏳ กำลังตรวจสลิปกับธนาคาร…", ppPaid: "✅ ตรวจสลิปผ่าน — จ่ายแล้ว ร้านได้รับออเดอร์และกำลังเตรียมให้", ppRetry: "ออเดอร์ยังไม่ถูกส่ง — แก้แล้วแนบสลิปใหม่", cashNoPts: "· จ่ายเงินสดไม่ได้รับแต้ม — โอนเพื่อสะสมแต้ม", openNow: c => `เปิดอยู่ · ครัวถึง ${c} น.`, kitchenShut: o => `ครัวปิด · เปิด ${o} · เครื่องดื่มยังสั่งได้`, shopPaused: "ปิดรับออเดอร์ชั่วคราว", shopClosed: o => `ร้านปิด · เปิด ${o}`, closedNow: o => `🕒 ร้านปิดอยู่ · เปิด ${o} — ดูเมนูได้ สั่งได้เมื่อร้านเปิด`, paidAsk: "คุณโอนเงินแล้ว กรุณาทักร้าน ร้านจะดูออเดอร์นี้ให้", helloM: (n, p) => `สวัสดี${n ? " คุณ" + n : ""} · ⭐ ${p} แต้ม`, helloGo: "บัตรสมาชิก →", olderOrders: n => `ออเดอร์ก่อนหน้า (${n})`, allRewards: n => `ดูของรางวัลทั้งหมด (${n})`,  warnCash: "⚠️ ต้องจ่ายเงินก่อน — ชำระเงินสดที่เคาน์เตอร์ก่อน ร้านจะเริ่มทำเมื่อได้รับเงินแล้ว", warnCashT: n => `💵 พนักงานจะมาเก็บเงินสดที่โต๊ะ ${n} — เตรียมเงินไว้ ร้านเริ่มทำเมื่อได้รับเงินแล้ว`, sentHintCashT: "ร้านได้รับออเดอร์แล้ว — ไม่ต้องส่งซ้ำ", tablePay: (m, n) => [`เตรียมเงิน ${m}`, `พนักงานจะมาเก็บที่โต๊ะ ${n} ก่อนเริ่มทำ`], warnQr: "⚠️ จ่ายก่อนร้านเริ่มทำ — QR จะขึ้นในหน้าติดตามออเดอร์ เมื่อร้านรับออเดอร์แล้ว",
         food: "ค่าอาหาร", fee: "ค่าส่ง", earnCash: n => `⭐ จะได้รับ ${n} แต้ม เมื่อชำระเงินเรียบร้อย`, earnQr: n => `⭐ จะได้รับ ${n} แต้ม เมื่อออเดอร์เสร็จ`, free: "ฟรี", grand: "ยอดชำระ", discount: "🎟 ส่วนลดจากตั๋ว", discTg: "🎟 คูปองส่วนลด (ถ้าได้ส่วนลดค่าส่ง จะเก็บไว้ใช้ครั้งหน้า)",
         shut: "ปิดอยู่", shutWhy: "สั่งเมนูนี้ได้เมื่อเปิด", closedTill: b => `🌙 ปิดอยู่ · เปิด ${b}`,
         closedBanner: (n, b) => `🌙 ${n}ปิดอยู่ · เปิดอีกครั้ง ${b} (ดูเมนูได้ แต่ยังสั่งไม่ได้)`,
@@ -1835,7 +1839,7 @@ const TEXT = {
             off: "Slip checking is off right now. Please send your slip to the shop on WhatsApp.", late: "No answer from the shop yet. Try sending the slip again, or send it on WhatsApp.", fail: "Could not send. Check your internet and try again.",
             noqr: "❌ The QR code on this slip could not be read. Use the original slip image from your banking app (not cropped, not a photo of a screen), or send it to the shop on WhatsApp.", payqr: "❌ This is the QR code for paying, not a slip. Choose the slip you got after the transfer." },
           paid: "Paid ✓", unpaid: "Waiting for payment", feeWait: "Waiting for the delivery fee", payCash: "Pay cash at the shop", payCashD: "Pay cash to the rider", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", toCashD: "💵 Pay cash to the rider instead", payHow: "Payment: ", ptsWait: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (after payment)`, ptsWaitDone: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (when the order is complete)`, ptsGot: n => `⭐ ${n} point${n === 1 ? "" : "s"} received`, howQr: "📱 Transfer", howCash: "💵 Cash at the shop", howCashD: "💵 Cash to the rider", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
-          regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", pinL: "4-digit PIN", pin2L: "New PIN again", codeL: "Code from the shop (8 letters and digits)", forgot: "Forgot your PIN?", askCode: "💬 Ask the shop for a code on WhatsApp", askCodeMsg: ph => "Hi, may I have a code to set a new member PIN?" + (ph ? " My number: " + ph : ""), resetBtn: "Set a new PIN", resetHint: "Enter your phone, the code the shop gave you and a new 4-digit PIN.", nameNeed: "Enter your name first", phoneBad: "A Thai number (0…, 10 digits), or + and the country code, e.g. +447700900123", pinBad: "The PIN is 4 digits", pinTwice: "The two new PINs are not the same", codeBad: "The shop's code has 8 letters and digits", cfMsg: "This number already has a member card at the shop — ask the shop for a confirmation code (staff or chat), then enter it below with a new PIN.", pfMsg: "The shop could not confirm your account right now — please try again.", pinOffer: "Set a 4-digit PIN to use this card on other phones and in the shop's game", pinOfferBtn: "Set PIN", pinMine: "This number has an account already — enter its PIN", gaErr: { bad_phone: "That phone number is not valid", bad_name: "Enter your name first", phone_taken: "This number has an account — enter your PIN to sign in", bad_pin: "The PIN is 4 digits", bad_login: "Wrong phone number or PIN", bad_reset: "Wrong phone number or code, or the code has run out", reset_dead: "Too many wrong codes — ask the shop for a new one", no_account: "No account on this number yet — set a 4-digit PIN to sign up", reserved: "This number is the shop's own account", pin6: "The shop's account uses a 6-digit PIN" }, gaLeft: n => ` · ${n} tries left`, gaLocked: m => `Too many wrong PINs — the account is locked for ${m} minutes`, loginHint: "Sign in with your phone and 4-digit PIN — the same account as the shop's game. Your points and orders come back to this phone.", regTaken: "This number already has a member card — sign in with your phone and PIN to use its points and tickets.", loginBtn: "Sign in", loginWait: "Signing in…", gaWait: " · fetching your points and tickets…", loginFail: "Could not reach the shop — please try again.", guest: "You can also order as a guest — just add your name and number when you order.",
+          regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", pinL: "4-digit PIN", pin2L: "New PIN again", pinShow: "Show PIN", pinHide: "Hide PIN", codeL: "Code from the shop (8 letters and digits)", forgot: "Forgot your PIN?", askCode: "💬 Ask the shop for a code on WhatsApp", askCodeMsg: ph => "Hi, may I have a code to set a new member PIN?" + (ph ? " My number: " + ph : ""), resetBtn: "Set a new PIN", resetHint: "Enter your phone, the code the shop gave you and a new 4-digit PIN.", nameNeed: "Enter your name first", phoneBad: "A Thai number (0…, 10 digits), or + and the country code, e.g. +447700900123", pinBad: "The PIN is 4 digits", pinTwice: "The two new PINs are not the same", codeBad: "The shop's code has 8 letters and digits", cfMsg: "This number already has a member card at the shop — we have asked the shop to confirm it. Once staff confirm, your card appears here by itself in a moment (you can also message the shop). Or enter a code from the shop below with a new PIN.", pfMsg: "The shop could not confirm your account right now — please try again.", pinOffer: "Set a 4-digit PIN to use this card on other phones and in the shop's game", pinOfferBtn: "Set PIN", pinMine: "This number has an account already — enter its PIN", gaErr: { bad_phone: "That phone number is not valid", bad_name: "Enter your name first", phone_taken: "This number has an account — enter your PIN to sign in", bad_pin: "The PIN is 4 digits", bad_login: "Wrong phone number or PIN", bad_reset: "Wrong phone number or code, or the code has run out", reset_dead: "Too many wrong codes — ask the shop for a new one", no_account: "No account on this number yet — set a 4-digit PIN to sign up", reserved: "This number is the shop's own account", pin6: "The shop's account uses a 6-digit PIN" }, gaLeft: n => ` · ${n} tries left`, gaLocked: m => `Too many wrong PINs — the account is locked for ${m} minutes`, loginHint: "Sign in with your phone and 4-digit PIN — the same account as the shop's game. Your points and orders come back to this phone.", regTaken: "This number already has a member card — sign in with your phone and PIN to use its points and tickets.", loginBtn: "Sign in", loginWait: "Signing in…", gaWait: " · fetching your points and tickets…", loginFail: "Could not reach the shop — please try again.", guest: "You can also order as a guest — just add your name and number when you order.",
           acctTitle: "My details", nameL: "Name", phoneL: "Phone", saved: "Saved ✓", outBtn: "Sign out", acctAs: (n, p) => `Signed in: ${n} · ${p}`, memberTag: "Member", guestTag: "Guest" },
         sending: "Sending your order…", sendCheck: "Checking that your order reached the shop… one moment", locChecking: "📍 Checking your location…",
         locDenied: "📍 Online orders are for customers on Koh Phangan — please tap “Allow” for location and send again, or send the order by WhatsApp below.",
@@ -1885,7 +1889,7 @@ const TEXT = {
         qr: "📱 QR / PromptPay", cash: "💵 Cash on pickup/delivery", sendCash: "✅ Send order", sendQr: "✅ Confirm, get QR in chat",
         qrHint: "After confirming, the bot sends the QR in the chat. Pay, then send your slip photo there.", cashHint: "Your order goes to the shop right away.",
         needHow: "Please choose pickup, dine-in or delivery", needAddr: "Please enter an address or attach your location",
-        needPay: "Please choose how to pay", needMin: (m, d) => `Minimum order for this distance is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, alcEatIn: "🔞 Alcohol is for dining in only: choose “Dine in”, or remove it from the cart", eatOnly: n => `🍽 ${n}: dine-in only — choose “Dine in”, or remove it from the cart`, alcTable: "🔞 Alcohol is ordered by scanning the QR on your table — scan your table's QR, or take it out of the cart",ppAmt: a => `Pay ${a} before sending`, ppSave: "⬇ Save the QR picture", ppSteps: ["", "Open your banking app → Scan → pick the QR from your photos → pay this amount", ""], ppLocAgain: "📍 Check my location again", slipStale: (a, b) => `The total changed from ${a} to ${b} — the slip you attached does not match it. Change the cart back to ${a}, or contact the shop on WhatsApp.`, ppAttach: "📎 Attach the slip", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", shopClosed: o => `Closed · opens ${o}`, closedNow: o => `🕒 We are closed · we open ${o} — browse the menu, order once we are open`, helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnCashT: n => `💵 Staff will come to table ${n} for the cash — have it ready; the kitchen starts once it is paid.`, sentHintCashT: "The shop has your order — no need to send it again.", tablePay: (m, n) => [`Have ${m} ready`, `Staff will come to table ${n} for it before the kitchen starts.`], warnQr: "⚠️ Pay before we cook — the QR shows on your order tracking page once the shop accepts.",
+        needPay: "Please choose how to pay", needMin: (m, d) => `Minimum order for this distance is ${m} — ${d} more needed`, needShopMin: (m, d) => `Minimum order at the shop is ${m} — ${d} more needed`, alcEatIn: "🔞 Alcohol is for dining in only: choose “Dine in”, or remove it from the cart", eatOnly: n => `🍽 ${n}: dine-in only — choose “Dine in”, or remove it from the cart`, alcTable: "🔞 Alcohol is ordered by scanning the QR on your table — scan your table's QR, or take it out of the cart",ppAmt: a => `Pay ${a} before sending`, ppSave: "⬇ Save the QR picture", ppSteps: ["", "Open your banking app → Scan → pick the QR from your photos → pay this amount", ""], ppLocAgain: "📍 Check my location again", slipStale: (a, b) => `The total changed from ${a} to ${b} — the slip you attached does not match it. Change the cart back to ${a}, or contact the shop on WhatsApp.`, ppAttach: "📎 Attach the slip", ppGo: "Pay and attach the slip first ↓", ppAgain: "📎 Change the slip", ppReady: "✅ Slip attached — you can send the order", needSlip: "Please transfer and attach the slip before sending the order", ppChecking: "⏳ Checking the slip with the bank…", ppPaid: "✅ Slip checked — paid. The shop has your order and is preparing it", ppRetry: "The order was not sent — fix it and attach a new slip", cashNoPts: "· Cash earns no points — pay by transfer to collect points.", openNow: c => `Open now · kitchen until ${c}`, kitchenShut: o => `Kitchen closed · opens ${o} · drinks still available`, shopPaused: "Not taking orders right now", shopClosed: o => `Closed · opens ${o}`, closedNow: o => `🕒 We are closed · we open ${o} — browse the menu, order once we are open`, paidAsk: "you have paid already: please message the shop and they will sort out this order", helloM: (n, p) => `Hi${n ? " " + n : ""} · ⭐ ${p} points`, helloGo: "Member card →", olderOrders: n => `Earlier orders (${n})`, allRewards: n => `See all rewards (${n})`,  warnCash: "⚠️ Please pay first — pay cash at the counter; the shop starts your order once it is paid.", warnCashT: n => `💵 Staff will come to table ${n} for the cash — have it ready; the kitchen starts once it is paid.`, sentHintCashT: "The shop has your order — no need to send it again.", tablePay: (m, n) => [`Have ${m} ready`, `Staff will come to table ${n} for it before the kitchen starts.`], warnQr: "⚠️ Pay before we cook — the QR shows on your order tracking page once the shop accepts.",
         food: "Food", fee: "Delivery", earnCash: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} once you have paid`, earnQr: n => `⭐ You will get ${n} point${n === 1 ? "" : "s"} when the order is complete`, free: "free", grand: "To pay", discount: "🎟 Ticket discount", discTg: "🎟 Voucher (kept for later if delivery gets money off)",
         shut: "Closed", shutWhy: "you can order it once open", closedTill: b => `🌙 Closed · opens ${b}`,
         closedBanner: (n, b) => `🌙 ${n} is closed now and opens again ${b}. (You can browse, but not order yet.)`,
@@ -1948,7 +1952,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 150;
+const BUILD = 151;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2560,10 +2564,18 @@ function renderMap() {
 $("mapRoute").onclick = () => openUrl(menu.about.maps);
 
 let curView = "home";
+// The phone's Back button (build 151): the inner pages (menu, member card, activities, map) share one page with home, so the
+// site keeps ONE history entry while one of them is on show; Back then comes home instead of leaving the site. The address
+// is not touched (?t=N and the other parameters stay as they are). Telegram has its own back button: nothing there.
+let histOn = false;   // that one entry is on the history now
 function markTab(view) {   // the tab bar's lit tab: the page on show ("" while the order form covers it: no tab is that page)
   document.querySelectorAll("#tabbar button").forEach(b => { b.classList.toggle("on", b.dataset.tab === view); if (b.dataset.tab === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
 }
 function show(view) {   // "home" | "menu" | "card" | "map" | "act"
+  if (!inTelegram && (view !== "home") !== histOn) {   // home → an inner page: the entry; home again by a button on the page: the entry goes
+    histOn = view !== "home";
+    if (histOn) history.pushState({ ws: 1 }, ""); else history.back();
+  }
   $("mapView").classList.toggle("hide", view !== "map");
   if (view === "map" && menu) renderMap();
   curView = view; markTab(view);
@@ -2573,6 +2585,20 @@ function show(view) {   // "home" | "menu" | "card" | "map" | "act"
   $("actView").classList.toggle("hide", view !== "act");
   $("skipLink").href = "#" + (view === "home" ? "home" : view + "View");   // the skip link goes to the page in view, not the hidden home page
   window.scrollTo(0, 0);
+}
+window.addEventListener("popstate", () => {
+  if (!histOn) return;   // the entry a button home just took away (history.back above)
+  if (closeTop()) { history.pushState({ ws: 1 }, ""); return; }   // something open over the page closes first; the page stays, its entry again
+  histOn = false; show("home");
+});
+function closeTop() {   // the top thing open over the page, closed as its own ✕ would close it; false = nothing open
+  const z = document.querySelector(".zoom, .tixview"); if (z) { z.remove(); return true; }
+  if (document.querySelector(".ishade, .scanview")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); return true; }   // dish pages and the scanner close on Esc
+  if ($("pinView").classList.contains("show")) { $("pinBack").click(); return true; }
+  if ($("via").classList.contains("show")) { closeVia(false); return true; }
+  if ($("details").classList.contains("show")) { $("dBack").click(); return true; }
+  if ($("sheet").classList.contains("show")) { openSheet(false); return true; }
+  return false;
 }
 
 // ---------------- member card ----------------
@@ -2887,7 +2913,7 @@ document.addEventListener("keydown", e => {   // Esc: the order form goes back t
 
 // ---------------- order details ----------------
 function payload() {
-  const d = { cart: cartSorted(), method: how, pay, lang, cname: $("cname").value.trim().slice(0, 60), phone: $("cphone").value.trim().slice(0, 20) };
+  const d = { cart: cartSorted(), method: how, pay, lang, cname: $("cname").value.trim().slice(0, 60), phone: orderPhone() };
   const addr = $("addr").value.trim(), note = $("note").value.trim();
   if (how === "d" && addr) d.address = addr;
   if (how === "d" && loc) d.loc = loc;
@@ -2910,10 +2936,10 @@ function problem() {
   problemAt = ""; problemStop = true;
   const at = (id, text) => { problemAt = id; return text; };
   if (!inTelegram && member.c) return t().shopShut + (member.cm ? " — " + member.cm : "");   // on the website nobody else would stop the order
-  const oh = hoursNow(false);
-  if (oh && !oh.open) return t().closedNow(opensAt(oh.next));   // outside the opening hours: the bot takes no order either
-  const sg = shutGroupInCart();
-  if (sg) return t().needRemove(tr(sg.label), opensAt(shutNow(sg).next));
+  const oh = hoursNow(false), paid = paidRecent(), late = !paid && paidAhead() ? " — " + t().paidAsk : "";   // paid a moment ago (slip attached): the shop or the kitchen closing since does not stop it, the order goes as of the payment (orderText's ts); paid longer ago the bot would refuse it, so the shop sorts it out
+  if (oh && !oh.open && !paid) return t().closedNow(opensAt(oh.next)) + late;   // outside the opening hours: the bot takes no order either
+  const sg = paid ? null : shutGroupInCart();
+  if (sg) return t().needRemove(tr(sg.label), opensAt(shutNow(sg).next)) + late;
   problemStop = false;
   if (!how) return at("howRow", t().needHow);
   if (alcInCart() && how !== "e") return at("howRow", t().alcEatIn);   // alcohol: only to eat at the shop (the bot cuts it from the rest too)
@@ -3436,7 +3462,7 @@ $("send").onclick = () => {
 let here = null;   // [lat, lon, accuracy in m] read just before sending
 // Transfer for pickup / eating in: pay first (owner, 2026-11-21). The QR and the amount show at checkout, the customer attaches
 // the slip, and the order goes with the slip's QR text ("ps"); the shop sees it only once the bank says yes.
-let preSlip = "", preMsg = ["", ""], preBusy = false, preFor = "";   // preFor: the total the slip was attached for
+let preSlip = "", preMsg = ["", ""], preBusy = false, preFor = "", preAt = 0;   // preFor: the total the slip was attached for; preAt: when (ms)
 let hereAt = 0, preWhere = "";   // when "here" was read; preWhere: "" (fine or not asked), "checking", or why not (denied / none / away)
 const preAway = () => ["denied", "none", "away"].includes(preWhere);
 async function placeForPrepay() {   // "transfer" tapped (pay first): is the phone on the island? only then the QR
@@ -3447,6 +3473,9 @@ async function placeForPrepay() {   // "transfer" tapped (pay first): is the pho
   drawDetails();
 }
 const prepayOn = () => !inTelegram && pay === "q" && !!how && how !== "d" && !!opt().slip && !!inboxUrl() && !!opt().qr;
+const paidAhead = () => prepayOn() && !!preSlip && preFor === $("dTotal").textContent;   // paid by transfer, the slip attached for this very total
+const PAID_BACK = 240e3;   // the bot believes an order's ts at most 300 s before it reached the inbox (weborders SENT_BACK): 60 s kept for the GPS wait and the network
+const paidRecent = at => paidAhead() && (at || Date.now()) - preAt < PAID_BACK;   // paid so lately that the order still goes as of the payment
 const nearIsland = (la, lo, acc) => la >= ISLAND[0][0] - 0.03 && la <= ISLAND[1][0] + 0.03 && lo >= ISLAND[0][1] - 0.03 && lo <= ISLAND[1][1] + 0.03 && acc <= 10000;
 const whereNow = () => new Promise(done => {
   if (!navigator.geolocation) return done({ err: "none" });
@@ -3465,7 +3494,7 @@ $("ppFile").onchange = async e => {   // read the slip's QR here (the picture ne
   if (!text) { preSlip = ""; preMsg = [S.noqr, "bad"]; }
   else if (/^000201/.test(text)) { preSlip = ""; preMsg = [S.payqr, "bad"]; }
   else if (!/^[A-Za-z0-9]{20,255}$/.test(text)) { preSlip = ""; preMsg = [S.unreadable, "bad"]; }
-  else { preSlip = text; preFor = $("dTotal").textContent; preMsg = [t().ppReady, "ok"]; }
+  else { preSlip = text; preFor = $("dTotal").textContent; preAt = Date.now(); preMsg = [t().ppReady, "ok"]; }
   drawDetails();
 };
 // After an order sent with its slip: wait for the bank's answer on the order's note (sl.r) before calling it sent.
@@ -3488,18 +3517,19 @@ $("viaX").onclick = () => closeVia(false);
 let sending = false, pre_r = "", pre_v = null;
 async function sendAuto() {
   if (sending) return;
+  const tapAt = Date.now();   // price, way to pay and hours were checked at the tap: the order says this moment, not the end of the GPS wait
   const btn = $("send"), label = btn.textContent;
   sending = true; btn.textContent = t().locChecking; btn.classList.add("off");
   const reuse = !!here && Date.now() - hereAt < 600e3, g = reuse ? { la: here[0], lo: here[1], acc: here[2] } : await whereNow();   // read a moment ago (the transfer's check): not asked twice
   sending = false; btn.textContent = label; btn.classList.remove("off");
-  if (g.err) { here = null; viaWhy = g.err === "denied" ? "denied" : "none"; return openVia(orderText(), false, g.err === "denied" ? t().locDenied : t().locNone); }
-  if (!nearIsland(g.la, g.lo, g.acc)) { here = null; viaWhy = "away"; return openVia(orderText(), false, t().locAway); }
+  if (g.err) { here = null; viaWhy = g.err === "denied" ? "denied" : "none"; return openVia(orderText(tapAt), false, g.err === "denied" ? t().locDenied : t().locNone); }
+  if (!nearIsland(g.la, g.lo, g.acc)) { here = null; viaWhy = "away"; return openVia(orderText(tapAt), false, t().locAway); }
   here = [Number(g.la.toFixed(5)), Number(g.lo.toFixed(5)), Math.round(g.acc)]; if (!reuse) hereAt = Date.now();
   if (prepayOn() && !preSlip) { preWhere = ""; drawDetails(); return $("prepay").scrollIntoView({ behavior: smooth(), block: "start" }); }   // on the island now: the QR shows, pay and attach first
   const pre = prepayOn() && !!preSlip;
   if (!acct && $("cname").value.trim() && $("cphone").value.replace(/\D/g, "").length >= 8)   // remember the customer: the order's phone is their member card from now on
-    acct = { mk: rnd(20), n: $("cname").value.trim().slice(0, 60), t: $("cphone").value.trim().slice(0, 20), auto: 1 };
-  const text = orderText(), code = (text.match(/W1:([A-Za-z0-9_-]+)/) || [])[1];
+    acct = { mk: rnd(20), n: $("cname").value.trim().slice(0, 60), t: orderPhone(), auto: 1 };
+  const text = orderText(tapAt), code = (text.match(/W1:([A-Za-z0-9_-]+)/) || [])[1];
   sending = true; btn.textContent = t().sending; btn.classList.add("off");
   let ok = false;
   try {
@@ -3562,7 +3592,7 @@ async function sendAuto() {
 // ---------------- browser only: the order as a message for the shop ----------------
 // No Telegram, no server: the order becomes a text the customer sends with WhatsApp / LINE (about.whatsapp,
 // about.line in catalog.json), copies, or reads out on the phone. Staff read Thai, so the text is Thai.
-function orderText() {
+function orderText(at) {   // at: when send was tapped (ms); the WhatsApp copies leave it out (now)
   const keep = lang; lang = "th";
   try {
     const total = foodTotal(), p = deliveryPlan(total), L = ["/web 🧾 ออเดอร์จากเว็บ Woodstock"];
@@ -3570,7 +3600,7 @@ function orderText() {
     const atTable = how === "e" ? tableNo() : 0;   // the table whose QR opened the page
     const when = atTable ? "โต๊ะ " + atTable : how === "e" ? $("eatWhen").value.trim().slice(0, 60) : "", cash = pay === "c";   // drawDetails lets "c" stand only where cash is possible
     const sp = speeds().find(x => x.id === speed) || {};   // how a delivery rides out
-    L.push(`👤 ${$("cname").value.trim()} · 📞 ${$("cphone").value.trim()}`);
+    L.push(`👤 ${$("cname").value.trim()} · 📞 ${orderPhone()}`);
     for (const [k, q] of Object.entries(paired())) L.push(`• ${nameOf(k)} × ${q} = ${money(priceOf(k) * q)}`);
     const xoK = Object.keys(cart).filter(k => isExtra(k) && priceOf(k)), xoB = itemsTotal() - total;   // paid boxes: on the bill, not food
     L.push(`💰 ค่าอาหาร ${money(total)}` + (xoB ? ` · 📦 ${xoK.map(k => nameOf(k) + " × " + cart[k]).join(", ")}: ${money(xoB)}` : ""));
@@ -3607,7 +3637,7 @@ function orderText() {
     if (note) L.push("📝 " + note);
     if (keep !== "th") L.push("🌐 ลูกค้าใช้ภาษา: " + keep.toUpperCase());
     // The same order for the shop's system: staff paste this whole message into the shop's Telegram group.
-    const code = { c: cartSorted(), m: how, n: $("cname").value.trim().slice(0, 60), t: $("cphone").value.trim().slice(0, 20), g: keep, ts: Math.floor(Date.now() / 1000) };
+    const code = { c: cartSorted(), m: how, n: $("cname").value.trim().slice(0, 60), t: orderPhone(), g: keep, ts: Math.floor((paidRecent(at) ? preAt : at || Date.now()) / 1000) };   // the bot judges price and hours at this moment: when the transfer was paid (its slip attached), else when send was tapped
     if (how === "d" && addr) code.a = addr;
     if (how === "d" && loc) code.l = loc;
     if (how === "d" && loc && placeName) code.p = placeName.slice(0, 80);
@@ -3643,7 +3673,7 @@ let viaWhy = "", viaTold = "";
 function viaTell(ch, text) {
   if (!inboxUrl() || viaTold === text) return;
   viaTold = text;
-  const code = b64u({ wa: ch, y: viaWhy, k: viaWhy === "fail" ? lastK : "", n: $("cname").value.trim().slice(0, 60), t: $("cphone").value.trim().slice(0, 20), m: how, s: foodTotal(),
+  const code = b64u({ wa: ch, y: viaWhy, k: viaWhy === "fail" ? lastK : "", n: $("cname").value.trim().slice(0, 60), t: orderPhone(), m: how, s: foodTotal(),
                       tb: how === "e" ? tableNo() : 0, g: lang, ts: Math.floor(Date.now() / 1000) });
   try { fetch(inboxUrl(), { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code }) }).catch(() => {}); } catch (e) {}
 }
@@ -3952,6 +3982,7 @@ $("slipFile").onchange = e => {
   if (f && o && !(slipUi[o.k] && slipUi[o.k].busy)) sendSlip(o, f);
 };
 let pollBusy = false;
+let cfWait = LS.get("ws_cfw");   // the shop was asked to confirm this number ("cf"): {mk, t, n, at}; the card comes on this key once staff say yes
 async function pollOrders() {
   if (inTelegram || pollBusy || !inboxUrl() || document.hidden) return;
   pollBusy = true;
@@ -3961,6 +3992,11 @@ async function pollOrders() {
     if (v && v.sl && ui && ui.ts && v.sl.ts === ui.ts) { o.sr = { r: String(v.sl.r || ""), a: Number(v.sl.a) || 0 }; delete slipUi[o.k]; changed = true; }   // the shop's answer about the slip just sent from here
     if (v && JSON.stringify(v) !== JSON.stringify(o.v)) { o.v = v; changed = true; }
   }
+  if (!acct && cfWait && Date.now() - cfWait.at > 1800e3) { cfWait = null; LS.set("ws_cfw", null); }   // half an hour: the shop's code (the form) stays the way
+  if (!acct && cfWait) {   // staff confirmed the number in the group: the bot linked this device's key and wrote its card's note
+    const u = await ask("member=" + cfWait.mk);
+    if (u && u.s && !u.cf && !u.pf && !acct) gaLinked(cfWait.mk, u, cfWait.t, cfWait.n);
+  }
   if (acct && acct.mk && (changed || !pollOrders.memberAt || Date.now() - pollOrders.memberAt > 120e3)) {
     pollOrders.memberAt = Date.now();
     const u = await ask("member=" + acct.mk);
@@ -3968,6 +4004,7 @@ async function pollOrders() {
       logout(); profMode = "login"; profNote = t().site.regTaken; renderCard(); pollBusy = false; return;
     }
     const mine = u && u.rr && redeemWait && u.rr.ts === redeemWait.ts;   // the shop's answer to the "redeem" just pressed here
+    const fresh = !!u && acct.mk + JSON.stringify(u) !== pollOrders.memberSeen; if (u) pollOrders.memberSeen = acct.mk + JSON.stringify(u);   // the same note again: nothing to redraw (a PIN being typed stays)
     if (u && (!redeemWait || mine)) {   // while a redemption is on its way, an older note must not put the old points back
       member.n = u.n || acct.n; member.p = u.p || 0; member.s = u.s || 0; member.x = u.x || ""; member.b = u.b || 0; member.gl = u.gl === undefined ? -1 : u.gl; myPoints = Math.max(0, parseInt(u.p, 10) || 0);
       // tickets: a discount (da, until dx), delivery tickets (sn of them, each up to sa baht, the first runs out on sx), the new member's ticket (sw, until swx), shop rewards to collect (v)
@@ -3979,7 +4016,7 @@ async function pollOrders() {
         redeemNote = u.rr.ok ? t().rdOk(u.rr.c || "") : u.rr.e === "lim" && u.rr.n ? t().rdLim(u.rr.n) : (t().rdErr[u.rr.e] || t().rdFail);
         redeemWait = null;
       }
-      changed = true;
+      if (fresh || mine) changed = true;
     }
   }
   if (!pollOrders.shopAt || Date.now() - pollOrders.shopAt > 60e3) {   // has staff closed the shop for now? (/close in the group)
@@ -4052,7 +4089,10 @@ function logout() {   // this phone forgets the member; the points stay with the
   renderCard();
 }
 function drawProfile() {
-  const S = t().site, box = $("profBox"), line = $("acctLine"); box.textContent = ""; line.textContent = "";
+  const S = t().site, box = $("profBox"), line = $("acctLine"), f = document.activeElement;
+  const shown = JSON.stringify([lang, profMode, profNote, acct && [acct.mk, acct.n, acct.t, acct.ga, acct.wait]]);
+  if (f && f.matches("input") && (box.contains(f) || line.contains(f)) && shown === drawProfile.shown) return;   // a name or PIN being typed: a redraw that changes nothing here leaves the form be
+  drawProfile.shown = shown; box.textContent = ""; line.textContent = "";
   box.classList.toggle("hide", inTelegram || !!acct);   // the sign-up form is for visitors; once signed in, the member sees the card instead
   line.classList.toggle("hide", inTelegram || !acct);
   if (inTelegram) return;
@@ -4078,8 +4118,20 @@ function flabel(text, input) {   // a field with its name above it
 let profMode = "reg";   // the member page's form when not signed in: "reg" (sign up), "login" (sign in), "reset" (forgot PIN)
 let profNote = "";      // what the form says first: why it was switched, or why this phone was signed out of a card
 let authPhone = "";     // the number typed, kept when the form switches (sign up ↔ sign in ↔ forgot PIN)
+let authName = "";      // the name typed to sign up, kept when the form comes back (the shop's link failed)
+let regMine = "";       // the number (phone key) of the account this page made a moment ago: signing up again on it signs in
 const pinBox = (auto) => { const i = el("input", "txt"); i.type = "password"; i.inputMode = "numeric"; i.maxLength = 6; i.autocomplete = auto; i.pattern = "[0-9]*"; return i; };
-const phoneClean = v => (v || "").replace(/[\s().-]/g, "");
+const thaiPhone = v => { const s = (v || "").trim(), m = s.replace(/[\s().-]/g, "").match(/^\+660?([1-9]\d{8})$/); return m ? "0" + m[1] : s; };   // +66 0X… (the Thai 0 kept after the country code) or +66 X… → 0X…: one number, one card (a mobile's 9 digits only: a landline stays +66…, which phoneGood and the game take)
+const phoneClean = v => thaiPhone(v).replace(/[\s().-]/g, "");
+const orderPhone = () => thaiPhone($("cphone").value).slice(0, 20);   // the order form's number, spelled as the member card is
+function pinEye(pin) {   // sign-up's PIN is typed once: an eye beside it shows what was typed
+  const S = t().site, wrap = el("div", "pinrow"), eye = el("button", "eye", "👁");
+  const set = on => { pin.type = on ? "text" : "password"; eye.setAttribute("aria-pressed", on ? "true" : "false"); eye.setAttribute("aria-label", on ? S.pinHide : S.pinShow); };
+  eye.type = "button"; set(false);
+  eye.onmousedown = e => e.preventDefault();   // the PIN keeps the focus (and the keyboard stays up)
+  eye.onclick = () => { set(pin.type === "password"); pin.focus({ preventScroll: true }); };
+  wrap.append(pin, eye); return wrap;
+}
 const phoneGood = (v, signUp) => /^0\d{9}$/.test(v) || (signUp ? /^\+[1-9]\d{7,14}$/ : /^\+?[1-9]\d{7,14}$/).test(v);   // as the game: a Thai number, or + and the country code
 function gaMsg(r) {   // the game database's answer in the page's words
   const S = t().site;
@@ -4090,32 +4142,37 @@ function drawAuth(box) {
   const S = t().site, mode = profMode;
   const msg = el("p", "", profNote || (mode === "reg" ? S.regHint : mode === "reset" ? S.resetHint : S.loginHint));
   const name = el("input", "txt"), phone = el("input", "txt"), pin = pinBox(mode === "login" ? "current-password" : "new-password"), pin2 = pinBox("new-password"), code = el("input", "txt"), row = el("div", "row2");
-  name.maxLength = 24; name.placeholder = t().namePh; name.autocomplete = "name"; name.value = $("cname").value;
+  name.maxLength = 24; name.placeholder = t().namePh; name.autocomplete = "name"; name.value = authName || $("cname").value;
+  if (mode === "reg") pin.maxLength = 4;   // sign-up: 4 digits (6 is only the shop's own account, signing in)
   phone.maxLength = 20; phone.placeholder = t().phonePh; phone.type = "tel"; phone.inputMode = "tel"; phone.autocomplete = "tel"; phone.value = authPhone || $("cphone").value;
   code.maxLength = 12; code.placeholder = "XXXXXXXX"; code.autocomplete = "one-time-code";
   const go = el("button", "pbtn", mode === "reg" ? S.regBtn : mode === "reset" ? S.resetBtn : S.loginBtn), label = go.textContent;
   go.onclick = async () => {
     const ph = phoneClean(phone.value), p1 = pin.value.trim(), n = name.value.trim(), c = code.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    authPhone = phone.value.trim();
+    authPhone = phone.value.trim(); if (mode === "reg") authName = n;
     const bad = mode === "reg" && !n ? S.nameNeed : !phoneGood(ph, mode === "reg") ? S.phoneBad : mode === "reset" && c.length !== 8 ? S.codeBad
       : !(mode === "reg" ? /^\d{4}$/ : /^(\d{4}|\d{6})$/).test(p1) ? S.pinBad : mode === "reset" && p1 !== pin2.value.trim() ? S.pinTwice : "";
     if (bad) { msg.textContent = bad; return; }
     go.disabled = true; go.textContent = S.loginWait; msg.textContent = S.loginWait;
-    const r = await GA.fn(mode === "reg" ? "register" : mode === "reset" ? "reset" : "login", mode === "reg" ? { phone: ph, pin: p1, name: n.slice(0, 24) } : mode === "reset" ? { phone: ph, code: c, pin: p1 } : { phone: ph, pin: p1 });
+    let r = await GA.fn(mode === "reg" ? "register" : mode === "reset" ? "reset" : "login", mode === "reg" ? { phone: ph, pin: p1, name: n.slice(0, 24) } : mode === "reset" ? { phone: ph, code: c, pin: p1 } : { phone: ph, pin: p1 });
+    if (mode === "reg" && r && r.error === "phone_taken" && regMine === phoneKey(ph)) {   // made here a moment ago, only the shop's link failed: sign in with the same phone and PIN
+      const r2 = await GA.fn("login", { phone: ph, pin: p1 }); if (r2 && r2.ok && r2.session) r = r2;
+    }
     go.disabled = false; go.textContent = label;
     if (r && r.error === "phone_taken" && mode === "reg") { profMode = "login"; profNote = S.gaErr.phone_taken; drawProfile(); return; }   // as the game does
     if (r && r.error === "no_account" && mode === "login") { profMode = "reg"; profNote = S.gaErr.no_account; drawProfile(); return; }
     if (!r || !r.ok || !r.session) { msg.textContent = gaMsg(r); return; }
+    if (mode === "reg") regMine = phoneKey(ph);
     go.disabled = true; go.textContent = S.loginWait;
     const got = await gaSignedIn(r.session, mode === "reg" ? "reg" : "login", ph, n || (r.profile && (r.profile.name || r.profile.display_name)) || "");
     go.disabled = false; go.textContent = label;
-    if (got === "ok") { profNote = ""; authPhone = ""; if (joinBack && actCfg()) { joinBack = false; openAct("all", "home"); } return; }
+    if (got === "ok") { if (joinBack && actCfg()) { joinBack = false; openAct("all", "home"); } return; }   // (gaLinked cleared the form's notes)
     if (got === "cf") { profMode = "reset"; profNote = S.cfMsg; drawProfile(); return; }   // the number's card needs the shop's code first
     if (got === "out") return;
     profNote = got === "pf" ? S.pfMsg : S.loginFail; drawProfile();   // (the form was redrawn when the member was shown: say it on the new one)
   };
   row.append(go);
-  if (mode === "reg") box.append(msg, flabel(S.nameL, name), flabel(S.phoneL, phone), flabel(S.pinL, pin), row, el("p", "", S.guest));
+  if (mode === "reg") box.append(msg, flabel(S.nameL, name), flabel(S.phoneL, phone), flabel(S.pinL, pinEye(pin)), row, el("p", "", S.guest));
   else if (mode === "reset") {
     box.append(msg, flabel(S.phoneL, phone), flabel(S.codeL, code), flabel(S.pinL, pin), flabel(S.pin2L, pin2), row);
     if (waUrl()) {   // where the shop's code comes from: a WhatsApp chat with the shop, the number already in the message
@@ -4161,12 +4218,18 @@ async function gaSignedIn(sess, kind, ph, n) {   // a good answer from the game:
 }
 let gaLinkP = null;   // one link at a time: the form and the check on coming back to the page may ask together
 function gaLink(kind, ph, n) {   // → "ok" | "cf" (the number's card needs the shop's code) | "pf" (no proof) | "net"
-  if (!gaLinkP) gaLinkP = gaLinkDo(kind, ph, n).then(r => { gaLinkP = null; if (r === "ok") LS.set("ws_gacf", null); return r; }, () => { gaLinkP = null; return "net"; });
+  if (!gaLinkP) gaLinkP = gaLinkDo(kind, ph, n).then(r => {   // (the own-card way does not pass gaLinked)
+    gaLinkP = null;
+    if (r === "ok") LS.set("ws_gacf", null);
+    else if (r === "cf") LS.set("ws_gacf", { u: gaSig(), at: Date.now(), cf: 1, t: ph });   // the form's way too: coming back to the page does not ask again for 30 minutes
+    return r;
+  }, () => { gaLinkP = null; return "net"; });
   return gaLinkP;
 }
 async function gaLinkDo(kind, ph, n) {
   if (acct && phoneKey(acct.t) !== phoneKey(ph)) logout();   // another number's card on this device: the session wins
-  const own = acct ? acct.mk : "", mk = own || rnd(20);   // this device's card: its own key (the bot knows it holds the card)
+  const asked = !acct && cfWait && phoneKey(cfWait.t) === phoneKey(ph) && Date.now() - cfWait.at < 1800e3 ? cfWait.mk : "";   // the shop was asked to confirm this number: the group's button names that key
+  const own = acct ? acct.mk : "", mk = own || asked || rnd(20);   // this device's card: its own key (the bot knows it holds the card)
   // build 121: the account is good (the game's database said so), so the page shows the member as signed in at once. The shop's
   // bot reads the inbox in rounds, its answer takes some seconds: until then the card is only on the screen (wait), not kept.
   if (!own) { acct = { mk, n: n || "", t: phoneShow(ph), ga: 1, u: gaSig(), wait: 1 }; member.n = n || ""; renderCard(); }
@@ -4183,13 +4246,17 @@ async function gaLinkDo(kind, ph, n) {
   for (let i = 0; i < 20 && !u && mine(); i++) { await new Promise(r => setTimeout(r, i < 6 ? 1500 : 3000)); const v = await ask("member=" + mk); if (v && (v.cf || v.pf || v.s)) u = v; }
   if (!mine()) return "out";   // signed out while waiting: nothing to say
   if (!u) return fail("net");
-  if (u.cf) return fail("cf");
+  if (u.cf) { cfWait = { mk, t: ph, n: n || "", at: Date.now() }; LS.set("ws_cfw", cfWait); return fail("cf"); }   // the bot asks staff to confirm the number: pollOrders waits for this key's card
   if (u.pf) return fail("pf");
+  gaLinked(mk, u, ph, n);
+  return "ok";
+}
+function gaLinked(mk, u, ph, n) {   // the shop linked this device's key to the number's card (u = the card's note): signed in here
   acct = { mk, n: u.n || n, t: phoneShow(ph), ga: 1, u: gaSig() }; LS.set("ws_acct", acct);   // u = the account signed in (the stored session's owner)
+  cfWait = null; LS.set("ws_cfw", null); LS.set("ws_gacf", null); profNote = ""; authPhone = ""; authName = "";
   $("cphone").value = acct.t; if (!$("cname").value) $("cname").value = acct.n;
   try { localStorage.setItem("ws_phone", acct.t); if (acct.n) localStorage.setItem("ws_name", acct.n); } catch (e) {}
   member.n = u.n || n; pollOrders.memberAt = 0; pollOrders(); renderCard();
-  return "ok";
 }
 const gaSig = () => {   // who is signed in, read from the stored session (no network): the account's id, "" = nobody
   try { const v = localStorage.getItem("sb-yiczbtqwppvprvwcsikz-auth-token"); if (!v) return ""; const u = (JSON.parse(v) || {}).user; return String((u && u.id) || "?"); } catch (e) { return "?"; }
@@ -4212,7 +4279,8 @@ async function gaStart() {   // signed in or out through the game (same site, sa
   if (!prof || !prof.phone) return;
   if (acct && acct.ga && !acct.wait && phoneKey(acct.t) === phoneKey(prof.phone)) { acct.u = sig; LS.set("ws_acct", acct); return; }   // already this account's card
   const ph = phoneShow(prof.phone), got = await gaLink("login", ph, prof.name || prof.display_name || "");   // signed in through the game: the card follows, nothing to ask
-  if (got !== "ok" && got !== "out") { LS.set("ws_gacf", { u: sig, at: Date.now(), cf: got === "cf" ? 1 : 0, t: ph }); if (got === "cf") gaNeedCode(ph); }
+  if (got === "cf") gaNeedCode(ph);   // (gaLink kept the 30-minute hold)
+  else if (got !== "ok" && got !== "out") LS.set("ws_gacf", { u: sig, at: Date.now(), cf: 0, t: ph });
 }
 // build 120 (owner 2026-12-03): the check runs again whenever the visitor comes back to this page — the Back button from the game
 // (the page comes back as it was, nothing reloads), another tab, the phone unlocked, or the game signing in or out in another tab.
@@ -5051,6 +5119,7 @@ window.addEventListener("online", () => loadMenu(true));
     "🥥": "Nut", "🥜": "Nut", "🍊": "Citrus", "🍋": "Citrus", "🥭": "Citrus", "🍎": "Apple", "🧊": "Snowflake", "❄": "Snowflake", "💧": "Droplet", "📊": "ChartColumn",
     "🆕": "BadgePlus", "🔔": "Bell", "📣": "Megaphone", "🎂": "Cake", "🧑": "User", "👥": "Users", "🏷": "Tag", "💸": "Banknote", "🪙": "Coins", "🎫": "Ticket", "🎲": "Dices", "🏆": "Trophy", "🌧": "CloudRain", "🎨": "Palette",
     "🎮": "Gamepad2",   // build 114: the island game row on the member page
+    "👁": "Eye",   // build 151: the sign-up PIN's show / hide button
   };
   const KEEP = /^[✓✔★✦←→↑↓©®™]/;
   const RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
