@@ -1,5 +1,5 @@
 {
- "build": 142,
+ "build": 143,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -1367,7 +1367,7 @@
    "id": "sn",
    "label": {
     "en": "🍟 Snacks & Salad",
-    "th": "🍟 ของทานเล่น"
+    "th": "🍟 ของทานเล่น & สลัด"
    },
    "cover": "img/ffries.jpg",
    "mods": [
@@ -1801,7 +1801,8 @@
      "price": 40,
      "img": "img/esp.jpg",
      "no_mods": [
-      "mk"
+      "mk",
+      "i"
      ]
     },
     {
@@ -1813,7 +1814,8 @@
      "price": 60,
      "img": "img/desp.jpg",
      "no_mods": [
-      "mk"
+      "mk",
+      "i"
      ]
     },
     {
@@ -2246,7 +2248,10 @@
       "th": "ชาคาโมมายล์ (กา)"
      },
      "price": 60,
-     "img": "img/camomile.jpg"
+     "img": "img/camomile.jpg",
+     "no_mods": [
+      "i"
+     ]
     },
     {
      "id": "rosetea",
@@ -2800,7 +2805,7 @@
      "id": "goodmate",
      "name": {
       "en": "Goodmate protein 27g",
-      "th": "กู๊ดเมทโปรตีน"
+      "th": "กู๊ดเมทโปรตีน 27 กรัม"
      },
      "price": 58
     },
@@ -5361,7 +5366,7 @@
     "icon": "🥥",
     "title": {
      "th": "เช้าวันปีใหม่ แก้เมาค้าง",
-     "en": "New Year morning"
+     "en": "New Year morning hangover cure"
     },
     "text": {
      "th": "สั่งค่าอาหาร ฿200 ขึ้นไป รับของแถม 1 อย่าง",
@@ -5397,7 +5402,7 @@
     "icon": "🌧",
     "title": {
      "en": "Rainy day",
-     "th": "อีเว้นวันฝนตก"
+     "th": "อีเวนต์วันฝนตก"
     },
     "text": {
      "en": "It is raining: a little something for today's order",
