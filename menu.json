@@ -1,5 +1,5 @@
 {
- "build": 148,
+ "build": 149,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -5374,7 +5374,7 @@
     "from": "2026-12-24",
     "until": "2026-12-26",
     "when": {
-     "from": "08:00",
+     "from": "18:00",
      "to": "23:00"
     },
     "claim": "tap",
