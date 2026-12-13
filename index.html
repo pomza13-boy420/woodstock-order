@@ -242,7 +242,7 @@
   .modchips.off { opacity: .45; pointer-events: none; }
   .modchips button { padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font-size: 13px; font-weight: 600; color: var(--text); }
   .modchips button.on { background: var(--yellow); border-color: var(--yellow); color: var(--brown); }
-  .modhint { margin-top: 10px; font-size: 13px; color: var(--hint); }
+  .modhint { margin-top: 10px; font-size: 14px; color: var(--hint); }
   /* website: popular picks, hours & location, order tracking, profile */
   .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .pick { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; text-align: left; padding: 0; display: flex; flex-direction: column; }
@@ -280,7 +280,7 @@
   .tl li.now::before { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(246, 197, 68, .3); }
   .tl li.bad { color: var(--red); font-weight: 600; }
   .tl li.bad::before { background: var(--red); border-color: var(--red); }
-  .onote { font-size: 13px; color: var(--hint); margin-top: 8px; }
+  .onote { font-size: 14px; color: var(--hint); margin-top: 8px; }
   #profBox p { margin: 4px 0 10px; font-size: 13px; color: var(--hint); line-height: 1.45; }
   #profBox .txt, .coderow .txt { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--card); }
   #profBox .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -376,7 +376,7 @@
   .line .editln { margin-top: 6px; padding: 6px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 14px; font-weight: 600; }
   .line.gone .what { color: var(--hint); text-decoration: line-through; }   /* taken out while the cart is open: "+ เพิ่ม" puts it back */   /* an add-on that goes into the dish above it: tucked under that dish */
   .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; margin: 14px 2px 6px; }
-  .next { font-size: 13px; color: var(--hint); margin: 0 2px 12px; }
+  .next { font-size: 14px; color: var(--hint); margin: 0 2px 12px; }
   .confirm { width: 100%; padding: 15px; border-radius: 14px; background: var(--green); color: #fff; font-size: 18px; font-weight: 700; }
   .confirm:active, .bar:active { opacity: .85; }
   .confirm.off { opacity: .45; }
@@ -400,7 +400,7 @@
     flex: 1; padding: 15px 8px; border-radius: 14px; background: var(--card); border: 2px solid var(--line);
     font-size: 16px; font-weight: 600; text-align: center;
   }
-  .choice small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
+  .choice small { display: block; font-size: 14px; font-weight: 500; opacity: .85; }
   .choice.on { border-color: var(--green); background: var(--green); color: #fff; }
   /* a shop reward shown as a ticket, and the small "use" button next to it in the list */
   .tixview { position: fixed; inset: 0; z-index: 80; background: rgba(20, 18, 16, .72); display: grid; place-items: center; padding: 20px; }
@@ -428,7 +428,7 @@
     background: var(--card); color: var(--text); font: inherit; outline: none; display: block;
   }
   .details textarea:focus { border-color: var(--green); }
-  .zonehint { margin: 8px 2px 0; font-size: 13px; font-weight: 600; color: var(--green); min-height: 0; }
+  .zonehint { margin: 8px 2px 0; font-size: 14px; font-weight: 600; color: var(--green); min-height: 0; }
   .locbtn { display: block; width: 100%; margin-top: 8px; padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 600; text-align: center; }   /* an outlined pill like the site's other second buttons (it was a tight square box, 37px tall) */
   .sums { margin: 10px 2px 2px; font-size: 16px; }
   .sums div { display: flex; justify-content: space-between; padding: 2px 0; }
@@ -627,7 +627,8 @@
     background: transparent; color: var(--text); border: 1px solid var(--text); box-shadow: none; }
   .viabtn.main, .mapbtns .route { border: 0; color: #fff; background: var(--green); }
   .back, .title .nav { border: 0; padding-left: 0; }
-  .choice.on { background: #F1F6EE; color: var(--text); border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); font-weight: 700; }   /* chosen: a green edge on a light green, the words stay dark */
+  .choice.on { position: relative; background: #E8F1E3; color: var(--text); border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green); font-weight: 700; }   /* chosen: a thick green edge on a light green and a tick, the words stay dark (design review build 149: the pale tint alone read as unchosen) */
+  .choice.on:not(.spd):not(.tixnow)::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center; }
   .viabtn.plain { border-color: transparent; color: var(--hint); }
   /* small "selected" states: text-colour fill instead of yellow */
   .lang button.on, .chips button.on { background: var(--text); border-color: var(--text); color: #fff; }
@@ -806,7 +807,7 @@
   .notebody input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: var(--bg); color: var(--text); }
   .notewarn { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
   .notewarn::before { content: "⚠️ "; }
-  .notesplit { margin: 4px 0 0; font-size: 13px; color: var(--hint); }
+  .notesplit { margin: 4px 0 0; font-size: 14px; color: var(--hint); }
   .addhint { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--hint); }
   .addhint.off { opacity: .45; }
   .iadded { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--green); }
@@ -889,7 +890,7 @@
   .payhow .paychg { margin-left: auto; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--green); color: var(--green); background: none; font-size: 13px; font-weight: 600; cursor: pointer; }
   .payhow .slipmsg { flex-basis: 100%; margin-top: 4px; }
   /* how the slip check went (also under a paid order) */
-  .slipmsg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; text-align: left; }
+  .slipmsg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px; font-weight: 600; text-align: left; }
   .slipmsg.ok { color: var(--green); }
   .slipmsg.bad { color: var(--red); }
   .slipmsg .outlink { display: inline-block; padding: 10px 0; margin: -10px 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; }   /* "see it in my tickets": a link in the line, a full finger tall */
@@ -1012,7 +1013,7 @@
   /* in the cart and the order's extras the + is an outline: green fill is kept for the one main button */
   .sheet .stepper button:not(.minus), #xoRows .stepper button:not(.minus) { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
   .sheet .stepper button:not(.minus):hover, #xoRows .stepper button:not(.minus):hover { background: #F1F6EE; }
-  #xoLabel { font-size: 13px; color: var(--hint); }   /* optional extras: a quiet heading */
+  #xoLabel { font-size: 14px; color: var(--hint); }   /* optional extras: a quiet heading */
   #minBar:not(.hide) { display: flex; align-items: center; gap: 12px; }   /* under the smallest order: what is missing and the way back, on one row */
   #minBar .morebtn { width: auto; margin-top: 0; flex: none; padding: 10px 16px; font-size: 15px; }
   .mcard:not(.silver):not(.gold) .pbar { background: rgba(251, 241, 216, .22); }   /* the dark card: the bar to the next level shows on it */
@@ -1274,7 +1275,7 @@
   .choice.tixnow:disabled { opacity: 1; }   /* nothing to pick between: the row only says what is on */
   .tixnow b { flex: none; font-size: 13px; font-weight: 600; color: var(--green); white-space: nowrap; }
   #tixFree { margin-top: 8px; } #tixBtns { margin-top: 8px; }
-  .sheettip { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--green); font-size: 13px; font-weight: 600; }
+  .sheettip { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--green); font-size: 14px; font-weight: 600; }
   .sheettip p { margin: 0; } .sheettip p + p { margin-top: 4px; }
   .toast { position: fixed; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto; max-width: 480px; padding: 12px 16px; border-radius: 14px;
     background: var(--night); color: var(--cream); font-size: 16px; text-align: center; }
@@ -1611,6 +1612,7 @@
       <li><span id="ppS3"></span><button class="ppbtn" id="ppBtn" type="button"></button></li>
     </ol>
     <div class="slipmsg hide" id="ppMsg" role="status" aria-live="polite"></div>
+    <button class="viabtn hide" id="ppWa" type="button"></button>   <!-- no location / off the island: the order goes by chat (the words above point at it) -->
     <input type="file" id="ppFile" accept="image/*" class="hide">
     </div>
     <div class="paywarn hide" id="payWarn" role="alert"></div>
@@ -1700,7 +1702,7 @@ const TEXT = {
           paid: "ชำระแล้ว ✓", unpaid: "รอชำระเงิน", feeWait: "รอแจ้งค่าส่ง", payCash: "จ่ายเงินสดที่ร้าน", payCashD: "จ่ายเงินสดกับคนส่ง", toQr: "📱 เปลี่ยนเป็นโอน", toCash: "💵 เปลี่ยนเป็นจ่ายเงินสดที่ร้าน", toCashD: "💵 เปลี่ยนเป็นจ่ายเงินสดกับคนส่ง", payHow: "วิธีจ่าย: ", ptsWait: n => `⭐ รอรับ ${n} แต้ม (หลังชำระเงิน)`, ptsWaitDone: n => `⭐ รอรับ ${n} แต้ม (เมื่อออเดอร์เสร็จ)`, ptsGot: n => `⭐ ได้รับแล้ว ${n} แต้ม`, howQr: "📱 โอน", howCash: "💵 เงินสดที่ร้าน", howCashD: "💵 เงินสดกับคนส่ง", payBusy: "กำลังเปลี่ยนวิธีจ่าย…", payFailed: "เปลี่ยนไม่สำเร็จ — ลองอีกครั้ง หรือแจ้งร้านทาง WhatsApp", qrSoon: "QR สำหรับโอนจะขึ้นตรงนี้เมื่อร้านกดรับออเดอร์", total: "ยอดรวม", plusFee: " + ค่าส่ง (รอร้านแจ้ง)", waiting: "กำลังรอข้อมูลจากร้าน…", auto: "หน้านี้อัปเดตเองทุก 20 วินาที",
           regTitle: "สมัครสมาชิก", regHint: "สะสมแต้มทุกออเดอร์ ดูแต้ม และติดตามออเดอร์ได้ที่นี่", regBtn: "สมัครสมาชิก", tabReg: "สมัครใหม่", tabLogin: "มีบัญชีแล้ว", loginTitle: "ลงชื่อเข้าใช้", pinL: "PIN 4 หลัก", pin2L: "PIN ใหม่อีกครั้ง", codeL: "รหัสจากร้าน (8 ตัว)", forgot: "ลืม PIN?", askCode: "💬 ขอรหัสจากร้านทาง WhatsApp", askCodeMsg: ph => "สวัสดี ขอรหัสตั้ง PIN ใหม่สำหรับบัญชีสมาชิก" + (ph ? " เบอร์ " + ph : ""), resetBtn: "ตั้ง PIN ใหม่", resetHint: "ใส่เบอร์ รหัสที่ได้จากร้าน และตั้ง PIN ใหม่ 4 หลัก", nameNeed: "ใส่ชื่อก่อน", phoneBad: "เบอร์ไทย 10 หลัก (0…) หรือ + และรหัสประเทศ เช่น +447700900123", pinBad: "PIN ต้องเป็นตัวเลข 4 หลัก", pinTwice: "PIN ใหม่ 2 ช่องไม่ตรงกัน", codeBad: "รหัสจากร้านมี 8 ตัว (ตัวอักษรและตัวเลข)", cfMsg: "เบอร์นี้มีบัตรสมาชิกของร้านอยู่แล้ว — ขอรหัสยืนยันจากร้าน (ถามพนักงานหรือทักร้าน) แล้วใส่ในช่องด้านล่างพร้อมตั้ง PIN", pfMsg: "ร้านยืนยันบัญชีไม่ได้ตอนนี้ — ลองใหม่อีกครั้ง", pinOffer: "ตั้ง PIN 4 หลัก เพื่อใช้บัตรนี้บนเครื่องอื่นและในเกมของร้าน", pinOfferBtn: "ตั้ง PIN", pinMine: "บัญชีของเบอร์นี้มีอยู่แล้ว — ใส่ PIN ของบัญชีนั้น", gaErr: { bad_phone: "เบอร์โทรไม่ถูกต้อง", bad_name: "ใส่ชื่อก่อน", phone_taken: "เบอร์นี้มีบัญชีแล้ว — ใส่ PIN เพื่อเข้าสู่ระบบ", bad_pin: "PIN ต้องเป็นตัวเลข 4 หลัก", bad_login: "เบอร์หรือ PIN ไม่ถูกต้อง", bad_reset: "เบอร์หรือรหัสจากร้านไม่ถูกต้อง หรือรหัสหมดอายุแล้ว", reset_dead: "ใส่รหัสผิดหลายครั้ง รหัสนี้ใช้ไม่ได้แล้ว — ขอรหัสใหม่จากร้าน", no_account: "เบอร์นี้ยังไม่มีบัญชี — ตั้ง PIN 4 หลักเพื่อสมัครได้เลย", reserved: "เบอร์นี้เป็นบัญชีของร้าน", pin6: "บัญชีร้านใช้ PIN 6 หลัก" }, gaLeft: n => ` · ลองได้อีก ${n} ครั้ง`, gaLocked: m => `ใส่ PIN ผิดหลายครั้ง บัญชีล็อกไว้ ${m} นาที`, loginHint: "เข้าด้วยเบอร์โทรและ PIN 4 หลัก — บัญชีเดียวกับเกมของร้าน แต้มและออเดอร์จะกลับมาที่เครื่องนี้", regTaken: "เบอร์นี้มีบัตรสมาชิกอยู่แล้ว — เข้าสู่ระบบด้วยเบอร์และ PIN เพื่อใช้แต้มและตั๋ว", loginBtn: "เข้าสู่ระบบ", loginWait: "กำลังเข้าสู่ระบบ…", gaWait: " · กำลังดึงแต้มและตั๋วจากร้าน…", loginFail: "ติดต่อร้านไม่ได้ — ลองใหม่อีกครั้ง", guest: "ยังไม่สมัครก็สั่งอาหารได้ในแบบลูกค้าทั่วไป — ใส่ชื่อและเบอร์โทรตอนสั่ง",
           acctTitle: "ข้อมูลส่วนตัว", nameL: "ชื่อ", phoneL: "เบอร์โทร", saved: "บันทึกแล้ว ✓", outBtn: "ออกจากระบบ", acctAs: (n, p) => `เข้าสู่ระบบแล้ว: ${n} · ${p}`, memberTag: "สมาชิก", guestTag: "ลูกค้าทั่วไป" },
-        sending: "กำลังส่งออเดอร์…", locChecking: "📍 กำลังเช็กตำแหน่ง…",
+        sending: "กำลังส่งออเดอร์…", sendCheck: "กำลังเช็กว่าออเดอร์ถึงร้านแล้ว… รอสักครู่", locChecking: "📍 กำลังเช็กตำแหน่ง…",
         locDenied: "📍 สั่งผ่านเว็บได้เฉพาะลูกค้าที่อยู่บนเกาะพะงัน — กรุณากด “อนุญาต” ตำแหน่งแล้วกดส่งอีกครั้ง หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
         locNone: "📍 เช็กตำแหน่งของโทรศัพท์ไม่ได้ (เปิด GPS แล้วลองใหม่) — สั่งผ่านเว็บได้เฉพาะบนเกาะพะงัน หรือส่งออเดอร์ทาง WhatsApp ด้านล่าง",
         locAway: "📍 ตอนนี้คุณไม่ได้อยู่บนเกาะพะงัน — สั่งผ่านเว็บได้เฉพาะบนเกาะ ถ้าจะสั่งล่วงหน้า ส่งออเดอร์ทาง WhatsApp ด้านล่าง ร้านจะติดต่อกลับ",sentTitle: "✅ ส่งออเดอร์ถึงร้านแล้ว", sentHint: "ร้านจะติดต่อกลับทาง WhatsApp หรือโทรตามเบอร์ที่ให้ไว้ เพื่อยืนยันรายการ — เมื่อร้านรับออเดอร์แล้ว QR ชำระเงินจะขึ้นในหน้าติดตามออเดอร์ ไม่ต้องส่งซ้ำ", sentHintCash: "ร้านจะติดต่อกลับทาง WhatsApp หรือโทรตามเบอร์ที่ให้ไว้ เพื่อยืนยันรายการ — ชำระเงินสดที่ร้านได้เลย ไม่ต้องส่งซ้ำ", sentWa: "ทักร้านทาง WhatsApp", sentDone: "ตกลง",
@@ -1710,7 +1712,7 @@ const TEXT = {
         feats: [["img/home-curry.jpg", "ต้มยำ & แกง", "tc"], ["img/yogurt.jpg", "อาหารเช้า", "bf"], ["img/latte.jpg", "กาแฟ", "cf"], ["img/home-dessert.jpg", "ของหวาน", "ds"]],
         stepsTg: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "ยืนยันและชำระเงินในแชท ร้านแจ้งสถานะให้ตลอด"],
         stepsWeb: ["เลือกเมนูใส่ตะกร้า", "เลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง แล้วใส่ชื่อ เบอร์โทร", "โอน: รับหรือทานที่ร้าน โอนตาม QR แล้วแนบสลิปก่อน ออเดอร์เข้าร้านเมื่อสลิปผ่าน; จัดส่ง โอนตาม QR หลังร้านรับออเดอร์ · เงินสด: รับหรือทานที่ร้าน จ่ายที่เคาน์เตอร์ก่อน ร้านจึงเริ่มทำ; จัดส่ง จ่ายคนส่ง (ถ้าเข้าเงื่อนไข); สั่งจาก QR ที่โต๊ะ พนักงานมาเก็บเงินที่โต๊ะ"],
-        who: "ชื่อและเบอร์ติดต่อ", namePh: "ชื่อที่ให้ร้านเรียก", phonePh: "ร้านโทรหรือ WhatsApp เบอร์นี้", needName: "กรุณาใส่ชื่อ", needPhone: "กรุณาใส่เบอร์โทรที่ติดต่อได้",
+        who: "ชื่อและเบอร์ติดต่อ", namePh: "ชื่อที่ให้ร้านเรียก", phonePh: "ร้านโทรหรือ WhatsApp เบอร์นี้", needName: "กรุณาใส่ชื่อ", missL: ["ชื่อ", "เบอร์โทร", "ที่อยู่จัดส่ง"], needMany: xs => "ยังขาด: " + xs.join(" · "), needPhone: "กรุณาใส่เบอร์โทรที่ติดต่อได้",
         webSend: "✅ ส่งออเดอร์ให้ร้าน", webHint: "ขั้นต่อไป: เลือกช่องทางส่งออเดอร์ให้ร้าน", payWebPlain: "📱 โอนเงิน (QR)", paySubFirst: "โอนก่อนส่งออเดอร์", paySubAfter: "โอนเมื่อร้านรับออเดอร์", cashPlain: "💵 เงินสด", cashSubShop: "จ่ายที่ร้าน", cashSubD: "จ่ายกับคนส่ง", cashSubT: "จ่ายกับพนักงานที่โต๊ะ", payWayFirst: "เลือกวิธีรับอาหารด้านบนก่อน แล้ววิธีจ่ายจะขึ้นที่นี่ — เงินสด หรือโอน (QR)", manyOk: "เลือกได้หลายอย่าง", addonTitle: "เพิ่มกับจานนี้", forDish: n => "สำหรับ" + n, setPair: n => "🍛 ข้าว + โรตี คิดราคาเซ็ต" + (n > 1 ? " × " + n : ""), dishFirst: "เพิ่มจานก่อน", cashWebHint: "ร้านจะติดต่อกลับเพื่อยืนยันรายการ", warnCashD: "💵 จ่ายเงินสดกับคนส่ง — เตรียมเงินไว้ตอนรับอาหาร", sentHintCashD: "ร้านจะติดต่อกลับทาง WhatsApp หรือโทรตามเบอร์ที่ให้ไว้ เพื่อยืนยันรายการ — ชำระเงินสดกับคนส่งตอนรับอาหาร ไม่ต้องส่งซ้ำ", webCardNone: "สั่งผ่านเว็บได้แต้มทุกออเดอร์ — แต้มจะขึ้นที่หน้านี้เองเมื่อออเดอร์เสร็จ", webCardHas: "แต้มอัปเดตที่หน้านี้เองหลังแต่ละออเดอร์เสร็จ", feeStaff: "ร้านจะแจ้งค่าส่ง",
         webLoc: "📍 ปักหมุดหรือเลือกสถานที่ของคุณ เพื่อดูค่าส่งของจุดนั้น",
         viaTitle: "ส่งออเดอร์ให้ร้าน", viaHint: "เลือกช่องทางด้านล่าง แอปแชทจะเปิดพร้อมข้อความออเดอร์นี้ — กด “ส่ง” ในแชทอีกครั้ง แล้วรอร้านตอบยืนยัน",
@@ -1735,7 +1737,7 @@ const TEXT = {
         needMore: (d, b, m) => `สั่งเพิ่มอีก ${d} — ระยะนี้สั่งขั้นต่ำ ${m}`, addMore: "← เลือกเมนูเพิ่ม",
         codOnly: (k, m, h) => `จ่ายเงินสดกับคนส่งได้เฉพาะส่งปกติ ระยะไม่เกิน ${k} กม. ยอดรวมไม่เกิน ${m} (สั่งก่อน ${h} น.)`, codNo: s => `จ่ายเงินสดกับคนส่งไม่ได้: ${s}`,
         changeLabel: "ให้คนส่งเตรียมเงินทอนไหม?", changeExact: "จ่ายเงินพอดี", changeFrom: n => `ทอนจากแบงก์ ${n}`, needChange: "เลือกก่อนว่าให้คนส่งเตรียมเงินทอนไหม",
-        feeLater: "คำนวณจากตำแหน่งของคุณ", addrOpt: "ที่อยู่ / ชื่อที่พัก / จุดสังเกต (ไม่บังคับ)",
+        feeLater: "คำนวณจากตำแหน่งของคุณ", feePin: "ปักหมุดเพื่อดูค่าส่ง", addrOpt: "ที่อยู่ / ชื่อที่พัก / จุดสังเกต (ไม่บังคับ)",
         locLater: "📍 หลังกดยืนยัน บอทจะขอตำแหน่งของคุณในแชท แล้วบอกค่าส่งก่อนส่งออเดอร์",
         laterHint: "ขั้นต่อไป: ส่งตำแหน่งในแชท บอทจะบอกค่าส่งให้ยืนยันก่อน", sendLater: "✅ ยืนยัน แล้วส่งตำแหน่งในแชท",
         nightFee: (a, b) => `ค่าบริการรอบดึก (${a}–${b} น.)`, maps: "📍 แผนที่", call: "📞 โทร",
@@ -1835,7 +1837,7 @@ const TEXT = {
           paid: "Paid ✓", unpaid: "Waiting for payment", feeWait: "Waiting for the delivery fee", payCash: "Pay cash at the shop", payCashD: "Pay cash to the rider", toQr: "📱 Pay by transfer instead", toCash: "💵 Pay cash at the shop instead", toCashD: "💵 Pay cash to the rider instead", payHow: "Payment: ", ptsWait: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (after payment)`, ptsWaitDone: n => `⭐ ${n} point${n === 1 ? "" : "s"} waiting (when the order is complete)`, ptsGot: n => `⭐ ${n} point${n === 1 ? "" : "s"} received`, howQr: "📱 Transfer", howCash: "💵 Cash at the shop", howCashD: "💵 Cash to the rider", payBusy: "Changing the payment…", payFailed: "Could not change it — try again, or tell the shop on WhatsApp", qrSoon: "The QR to pay appears here once the shop accepts the order", total: "Total", plusFee: " + delivery (the shop will confirm)", waiting: "Waiting for the shop…", auto: "This page updates by itself every 20 seconds",
           regTitle: "Become a member", regHint: "Collect points on every order, see your points and track your orders here.", regBtn: "Sign up", tabReg: "New member", tabLogin: "I have an account", loginTitle: "Sign in", pinL: "4-digit PIN", pin2L: "New PIN again", codeL: "Code from the shop (8 letters and digits)", forgot: "Forgot your PIN?", askCode: "💬 Ask the shop for a code on WhatsApp", askCodeMsg: ph => "Hi, may I have a code to set a new member PIN?" + (ph ? " My number: " + ph : ""), resetBtn: "Set a new PIN", resetHint: "Enter your phone, the code the shop gave you and a new 4-digit PIN.", nameNeed: "Enter your name first", phoneBad: "A Thai number (0…, 10 digits), or + and the country code, e.g. +447700900123", pinBad: "The PIN is 4 digits", pinTwice: "The two new PINs are not the same", codeBad: "The shop's code has 8 letters and digits", cfMsg: "This number already has a member card at the shop — ask the shop for a confirmation code (staff or chat), then enter it below with a new PIN.", pfMsg: "The shop could not confirm your account right now — please try again.", pinOffer: "Set a 4-digit PIN to use this card on other phones and in the shop's game", pinOfferBtn: "Set PIN", pinMine: "This number has an account already — enter its PIN", gaErr: { bad_phone: "That phone number is not valid", bad_name: "Enter your name first", phone_taken: "This number has an account — enter your PIN to sign in", bad_pin: "The PIN is 4 digits", bad_login: "Wrong phone number or PIN", bad_reset: "Wrong phone number or code, or the code has run out", reset_dead: "Too many wrong codes — ask the shop for a new one", no_account: "No account on this number yet — set a 4-digit PIN to sign up", reserved: "This number is the shop's own account", pin6: "The shop's account uses a 6-digit PIN" }, gaLeft: n => ` · ${n} tries left`, gaLocked: m => `Too many wrong PINs — the account is locked for ${m} minutes`, loginHint: "Sign in with your phone and 4-digit PIN — the same account as the shop's game. Your points and orders come back to this phone.", regTaken: "This number already has a member card — sign in with your phone and PIN to use its points and tickets.", loginBtn: "Sign in", loginWait: "Signing in…", gaWait: " · fetching your points and tickets…", loginFail: "Could not reach the shop — please try again.", guest: "You can also order as a guest — just add your name and number when you order.",
           acctTitle: "My details", nameL: "Name", phoneL: "Phone", saved: "Saved ✓", outBtn: "Sign out", acctAs: (n, p) => `Signed in: ${n} · ${p}`, memberTag: "Member", guestTag: "Guest" },
-        sending: "Sending your order…", locChecking: "📍 Checking your location…",
+        sending: "Sending your order…", sendCheck: "Checking that your order reached the shop… one moment", locChecking: "📍 Checking your location…",
         locDenied: "📍 Online orders are for customers on Koh Phangan — please tap “Allow” for location and send again, or send the order by WhatsApp below.",
         locNone: "📍 Could not read your phone's location (turn on GPS and try again). Online orders are for Koh Phangan only — or send the order by WhatsApp below.",
         locAway: "📍 You are not on Koh Phangan right now — online orders are for the island only. To order ahead, send it by WhatsApp below and the shop will get back to you.",sentTitle: "✅ Your order has reached the shop", sentHint: "The shop will contact you on WhatsApp or by phone at the number you gave, to confirm. Once the shop accepts your order, the payment QR appears on the order tracking page — no need to send it again.", sentHintCash: "The shop will contact you on WhatsApp or by phone at the number you gave, to confirm. Pay in cash at the shop — no need to send the order again.", sentWa: "Message the shop on WhatsApp", sentDone: "OK",
@@ -1845,7 +1847,7 @@ const TEXT = {
         feats: [["img/home-curry.jpg", "Tom yum & curry", "tc"], ["img/yogurt.jpg", "Breakfast", "bf"], ["img/latte.jpg", "Coffee", "cf"], ["img/home-dessert.jpg", "Desserts", "ds"]],
         stepsTg: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Confirm and pay in the chat — we keep you posted"],
         stepsWeb: ["Pick your dishes", "Choose pickup, dine-in or delivery, then add your name and number", "Transfer: pickup or dine-in, pay with the QR and attach the slip first — the order reaches the shop once the slip passes; delivery, pay with the QR once the shop accepts · Cash: pickup or dine-in, pay at the counter first, then we start; delivery, pay the rider (where allowed); from a table QR, staff collect at your table"],
-        who: "Your name and contact number", namePh: "What should we call you?", phonePh: "We call or WhatsApp this number", needName: "Please enter your name", needPhone: "Please enter a phone number we can reach",
+        who: "Your name and contact number", namePh: "What should we call you?", phonePh: "We call or WhatsApp this number", needName: "Please enter your name", missL: ["name", "phone", "delivery address"], needMany: xs => "Still needed: " + xs.join(" · "), needPhone: "Please enter a phone number we can reach",
         webSend: "✅ Send order to the shop", webHint: "Next: choose how to send your order to the shop", payWebPlain: "📱 Bank transfer (QR)", paySubFirst: "Pay before sending", paySubAfter: "Pay once the shop accepts", cashPlain: "💵 Cash", cashSubShop: "Pay at the shop", cashSubD: "Pay the rider", cashSubT: "Pay the staff at your table", payWayFirst: "Choose how you get your food above first — the ways to pay show here: cash or bank transfer (QR).", manyOk: "Pick as many as you like", addonTitle: "Add to this dish", forDish: n => "for " + n, setPair: n => "🍛 Rice + roti at the set price" + (n > 1 ? " × " + n : ""), dishFirst: "Add the dish first", cashWebHint: "The shop will contact you to confirm.", warnCashD: "💵 Cash to the rider — have it ready when your food arrives.", sentHintCashD: "The shop will contact you on WhatsApp or by phone at the number you gave, to confirm. Pay the rider in cash when your food arrives — no need to send the order again.", webCardNone: "Website orders earn points — they show up on this page once an order is completed.", webCardHas: "Your points update on this page after each completed order.", feeStaff: "the shop will confirm",
         webLoc: "📍 Pin your spot or pick your place to see its delivery price",
         viaTitle: "Send your order to the shop", viaHint: "Choose a channel below. Your chat app opens with this order typed in — press Send there, then wait for the shop to confirm.",
@@ -1870,7 +1872,7 @@ const TEXT = {
         needMore: (d, b, m) => `Add ${d} more — minimum ${m} for this distance`, addMore: "← Add more dishes",
         codOnly: (k, m, h) => `Cash to the rider is only for normal delivery within ${k} km and a total of up to ${m} (ordered before ${h})`, codNo: s => `No cash to the rider: ${s}`,
         changeLabel: "Should the rider bring change?", changeExact: "Exact amount", changeFrom: n => `Change from a ${n} note`, needChange: "First say whether the rider should bring change",
-        feeLater: "worked out from your location", addrOpt: "Address / place name / landmark (optional)",
+        feeLater: "worked out from your location", feePin: "set your location to see the fee", addrOpt: "Address / place name / landmark (optional)",
         locLater: "📍 After you confirm, the bot asks for your location in the chat and tells you the delivery fee before the order is sent.",
         laterHint: "Next: send your location in the chat — the bot shows the delivery fee for you to confirm.", sendLater: "✅ Confirm, then send location",
         nightFee: (a, b) => `Night surcharge (${a}–${b})`, maps: "📍 Map", call: "📞 Call",
@@ -1946,7 +1948,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 149;
+const BUILD = 150;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2917,10 +2919,10 @@ function problem() {
   if (alcInCart() && how !== "e") return at("howRow", t().alcEatIn);   // alcohol: only to eat at the shop (the bot cuts it from the rest too)
   if (alcInCart() && !tableNo() && !member.ak) return at("howRow", t().alcTable);   // "not this table" and no member's right: the bot would cut it
   if (how !== "e" && eatOnlyNames()) return at("howRow", t().eatOnly(eatOnlyNames()));   // an item marked "eat_in" (the ice cup): the bot cuts it from pickup and delivery
-  if (!$("cname").value.trim()) return at("cname", t().needName);
-  if ($("cphone").value.replace(/\D/g, "").length < 8) return at("cphone", t().needPhone);
+  const miss = [!$("cname").value.trim() && ["cname", t().needName, t().missL[0]], $("cphone").value.replace(/\D/g, "").length < 8 && ["cphone", t().needPhone, t().missL[1]],
+                how === "d" && (!inTelegram || !rules().shop) && !$("addr").value.trim() && !loc && ["addrBox", t().needAddr, t().missL[2]]].filter(Boolean);   // (with a shop pin set, the bot asks for the location in the chat)
+  if (miss.length) return at(miss[0][0], miss.length > 1 ? t().needMany(miss.map(m => m[2])) : miss[0][1]);   // all that is missing, at once; the tap goes to the first
   if (how === "d") {
-    if ((!inTelegram || !rules().shop) && !$("addr").value.trim() && !loc) return at("addrBox", t().needAddr);   // with a shop pin set, the bot asks for the location in the chat
     const pl = deliveryPlan(foodTotal());
     if (pl.need) return t().needMin(money(pl.min), money(pl.need));   // the smallest order the shop delivers that far
   }
@@ -3075,7 +3077,7 @@ function drawDetails() {
     ? S.autoMore(money(p.autoNext.need), money(Math.min(normalFee, p.autoNext.off))) : "";   // a little more food would take (more) money off this delivery's fee
   $("upsell").textContent = more; $("upsell").classList.toggle("hide", !more);
   $("feeLabel").textContent = t().fee + (p.known && now ? " · " + tr(now.label) : "");
-  $("feeValue").textContent = p.later ? t().feeLater : ask ? (p.quote ? t().feeQuote : t().feeStaff) : p.ship - shipCut ? money(p.ship - shipCut) : useWel ? t().feeFreeTix : t().free;
+  $("feeValue").textContent = p.later ? t().feeLater : web && how === "d" && !loc ? t().feePin : ask ? (p.quote ? t().feeQuote : t().feeStaff) : p.ship - shipCut ? money(p.ship - shipCut) : useWel ? t().feeFreeTix : t().free;
   // The row says which right is on; "change" opens the list: the rights, "no ticket", then the tickets bought with points.
   const tb = $("tixBtns"); tb.textContent = "";
   const shows = r => r.text + (r.tk && r.tk.k === "g" ? "" : " · −" + money(r.save));
@@ -3212,6 +3214,7 @@ function drawDetails() {
     if (away) $("ppS3").parentNode.parentNode.after($("ppBtn")); else if ($("ppBtn").parentNode !== $("ppS3").parentNode) $("ppS3").after($("ppBtn"));   // "check again" stays in reach while the steps are hidden
     const pm = preWhere === "checking" ? [t().locChecking, ""] : away ? [{ denied: t().locDenied, none: t().locNone, away: t().locAway }[preWhere], "bad"] : stale ? ["", ""] : preMsg;
     $("ppMsg").textContent = pm[0]; $("ppMsg").className = "slipmsg" + (pm[1] ? " " + pm[1] : "") + (pm[0] ? "" : " hide");
+    $("ppWa").textContent = "🟢 " + t().wa; $("ppWa").classList.toggle("hide", !away || !waUrl());
     if (pay === "q") $("payWarn").classList.add("hide");   // the box says it all
   }
   $("testnote").textContent = inTelegram || !params.has("debug") ? "" : t().test + payload();
@@ -3403,6 +3406,8 @@ $("noteOpen").onclick = () => { noteOpen = true; drawDetails(); $("note").focus(
 $("addr").oninput = $("note").oninput = drawDetails;
 $("dBack").onclick = () => { openDetails(false); openSheet(true); };
 $("minBack").onclick = () => { openDetails(false); const tab = document.querySelector('#tabbar [data-tab="menu"]'); if (tab) tab.click(); };   // under the smallest order: back to the menu for more
+$("ppWa").onclick = () => { if (problem()) return $("send").onclick();   // anything the send button would stop (closed, a name or number missing, a way that cannot take it) stops this too, and the form goes to it
+  viaWhy = preWhere; openVia(orderText(), false, { denied: t().locDenied, none: t().locNone, away: t().locAway }[preWhere]); };   // the same chat screen the send button opens off the island
 $("send").onclick = () => {
   const seen = $("dTotal").textContent + "|" + pay; drawDetails();   // drawn again at the tap: 21:00 / 00:00 may have changed the price or the way to pay
   if (seen !== $("dTotal").textContent + "|" + pay) { $("dHint").textContent = t().rateMoved; $("dHint").classList.add("warn"); $("dHint").classList.remove("hide"); return $("dHint").scrollIntoView({ behavior: smooth(), block: "center" }); }
@@ -3504,6 +3509,10 @@ async function sendAuto() {
     clearTimeout(timer);
     ok = !!(await r.json()).ok;
   } catch (e) { ok = false; }
+  if (!ok) {   // a slow or lost answer is not a lost order: the inbox may have it already, and the bot then tells this page (track=k) — ask before offering WhatsApp, so the shop does not get it twice
+    btn.textContent = t().sendCheck;
+    for (let i = 0; i < 15 && !ok; i++) { await new Promise(r => setTimeout(r, 4000)); ok = !!(await ask("track=" + lastK)); }
+  }
   if (ok && pre) {   // paid before ordering: the shop sees the order only if the slip passes
     btn.textContent = t().ppChecking; preBusy = true; preMsg = [t().ppChecking, ""]; drawDetails();
     const ans = await prepayAnswer(lastK), S = t().site.slip;
@@ -3634,7 +3643,7 @@ let viaWhy = "", viaTold = "";
 function viaTell(ch, text) {
   if (!inboxUrl() || viaTold === text) return;
   viaTold = text;
-  const code = b64u({ wa: ch, y: viaWhy, n: $("cname").value.trim().slice(0, 60), t: $("cphone").value.trim().slice(0, 20), m: how, s: foodTotal(),
+  const code = b64u({ wa: ch, y: viaWhy, k: viaWhy === "fail" ? lastK : "", n: $("cname").value.trim().slice(0, 60), t: $("cphone").value.trim().slice(0, 20), m: how, s: foodTotal(),
                       tb: how === "e" ? tableNo() : 0, g: lang, ts: Math.floor(Date.now() / 1000) });
   try { fetch(inboxUrl(), { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "order", code }) }).catch(() => {}); } catch (e) {}
 }
@@ -3745,7 +3754,8 @@ let lastK = "";                              // the tracking code of the order b
 if (!inTelegram && !member.r && myOrders[0] && myOrders[0].c) member.r = myOrders[0].c;   // the website's own "last order"
 const inboxUrl = () => (menu && menu.about || {}).order_inbox || "";
 async function ask(q) {
-  try { const d = await (await fetch(inboxUrl() + "?" + q + "&_=" + Date.now())).json(); return d && d.ok ? d.v : null; } catch (e) { return null; }
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);   // a stalled line gives up after 8 s (a wait never hangs on it; AbortController, not AbortSignal.timeout: older iPhones)
+  try { const d = await (await fetch(inboxUrl() + "?" + q + "&_=" + Date.now(), { signal: ctl.signal })).json(); return d && d.ok ? d.v : null; } catch (e) { return null; } finally { clearTimeout(timer); }
 }
 const finalState = v => v && (v.s === "done" || v.s === "cancelled" || v.s === "void");
 // which wording a step gets: m = "d" delivery, "e" eating in, else pickup
