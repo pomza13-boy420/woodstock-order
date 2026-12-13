@@ -1,5 +1,5 @@
 {
- "build": 141,
+ "build": 142,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -2990,6 +2990,48 @@
    ]
   },
   {
+   "id": "dx",
+   "label": {
+    "en": "➕ Drink extras",
+    "th": "➕ ของเพิ่มเครื่องดื่ม"
+   },
+   "items": [
+    {
+     "id": "dhoney",
+     "name": {
+      "en": "Honey (drinks)",
+      "th": "น้ำผึ้ง (เครื่องดื่ม)"
+     },
+     "price": 10,
+     "img": "img/dhoney.jpg"
+    },
+    {
+     "id": "icecup",
+     "name": {
+      "en": "Ice cup",
+      "th": "แก้วน้ำแข็ง"
+     },
+     "desc": {
+      "en": "Dine-in only",
+      "th": "สั่งได้เฉพาะทานที่ร้าน"
+     },
+     "price": 5,
+     "img": "img/icecup.jpg",
+     "eat_in": true
+    },
+    {
+     "id": "xshot",
+     "name": {
+      "en": "Extra espresso shot",
+      "th": "เพิ่มช็อตกาแฟ"
+     },
+     "price": 20,
+     "img": "img/xshot.jpg",
+     "addon_only": true
+    }
+   ]
+  },
+  {
    "id": "ad",
    "label": {
     "en": "➕ Add-ons",
@@ -3055,29 +3097,6 @@
      "addon_only": true
     },
     {
-     "id": "dhoney",
-     "name": {
-      "en": "Honey (drinks)",
-      "th": "น้ำผึ้ง (เครื่องดื่ม)"
-     },
-     "price": 10,
-     "img": "img/dhoney.jpg"
-    },
-    {
-     "id": "icecup",
-     "name": {
-      "en": "Ice cup",
-      "th": "แก้วน้ำแข็ง"
-     },
-     "desc": {
-      "en": "Dine-in only",
-      "th": "สั่งได้เฉพาะทานที่ร้าน"
-     },
-     "price": 5,
-     "img": "img/icecup.jpg",
-     "eat_in": true
-    },
-    {
      "id": "xpork",
      "name": {
       "en": "Extra moo yor (pork sausage)",
@@ -3120,16 +3139,6 @@
       "th": "ไข่เจียว (2 ฟอง)"
      },
      "price": 40
-    },
-    {
-     "id": "xshot",
-     "name": {
-      "en": "Extra espresso shot",
-      "th": "เพิ่มช็อตกาแฟ"
-     },
-     "price": 20,
-     "img": "img/xshot.jpg",
-     "addon_only": true
     }
    ]
   },
@@ -4485,7 +4494,8 @@
     "ps",
     "cd",
     "bt",
-    "kf"
+    "kf",
+    "dx"
    ]
   },
   {
@@ -4550,15 +4560,15 @@
     "icon": "🎆",
     "title": {
      "th": "Happy New Year · เช้า 1 ม.ค. มีของแถม",
-     "en": "Happy New Year · a free drink on 1 Jan morning"
+     "en": "Happy New Year · a gift on 1 Jan morning"
     },
     "text": {
-     "th": "31 ธ.ค.–1 ม.ค. แต้มคูณ 2",
-     "en": "31 Dec–1 Jan double points"
+     "th": "1 ม.ค. 08:00–14:00 ค่าอาหาร ฿200 ขึ้นไป รับช็อตขิงหรือมะพร้าวลูกเล็ก 1 อย่าง · กดรับในหน้ากิจกรรม · 31 ธ.ค.–1 ม.ค. แต้มคูณ 2",
+     "en": "1 Jan 08:00–14:00, food of ฿200 or more: a ginger shot or a small coconut · tap to claim on the activities page · 31 Dec–1 Jan double points"
     },
     "from": "2026-12-27",
     "until": "2027-01-01",
-    "go": "card"
+    "go": "act"
    },
    {
     "type": "promo",
@@ -4579,12 +4589,12 @@
     "type": "promo",
     "icon": "🎟",
     "title": {
-     "en": "New members: ฿50 off delivery",
-     "th": "สมาชิกใหม่ รับตั๋วลดค่าส่ง ฿50"
+     "en": "New members: up to ฿50 off delivery",
+     "th": "สมาชิกใหม่ รับตั๋วลดค่าส่งสูงสุด ฿50"
     },
     "text": {
-     "en": "one per number · valid 7 days",
-     "th": "เบอร์ละ 1 ใบ · ใช้ใน 7 วัน"
+     "en": "normal delivery · food of ฿120 or more · one per number · valid 7 days",
+     "th": "ส่งปกติ · ค่าอาหาร ฿120 ขึ้นไป · เบอร์ละ 1 ใบ · ใช้ใน 7 วัน"
     },
     "go": "card"
    },
