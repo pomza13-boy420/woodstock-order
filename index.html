@@ -1681,7 +1681,7 @@ const TEXT = {
         pickOne: "เลือก 1 อย่าง", addCart: p => `ใส่ตะกร้า · ${p}`, saveEdit: p => `บันทึกที่แก้ · ${p}`, seeCart: p => `ดูตะกร้า · ${p} ➜`, addedNow: s => `✓ ใส่ตะกร้าแล้ว: ${s}`, editLine: "แก้ไข",
         noteAdd: "+ หมายเหตุสำหรับรายการนี้", noteTell: "พิมพ์บอกร้าน", noteWarn: "ร้านทำตามที่กดเลือกในเว็บ — ของที่ต้องจ่ายเพิ่ม (เช่น เพิ่มไข่ เพิ่มปริมาณ) พิมพ์ในหมายเหตุ ร้านจะไม่ใส่ให้ ให้กดเลือกจากปุ่มด้านบนแทน",
         noteSplit: "จานเดียวกันแต่หมายเหตุต่างกัน จะแยกเป็นคนละรายการในตะกร้า",
-        site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: (i, n) => `บรรยากาศร้าน Woodstock รูปที่ ${i} จาก ${n}`, storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ", kitchenH: (a, b) => `ครัว ${a}–${b}`, todayH: (a, b) => `วันนี้ ${a}–${b} น.`, todayOff: "วันนี้ร้านปิด",
+        site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: (i, n) => `บรรยากาศร้าน Woodstock รูปที่ ${i} จาก ${n}`, storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ", kitchenH: (a, b) => `ครัว ${a}–${b}`, kitchenOff: d => ` (ปิด ${d})`, todayH: (a, b) => `วันนี้ ${a}–${b} น.`, todayOff: "วันนี้ร้านปิด",
           ordersTitle: "ติดตามออเดอร์", trackBar: n => `📦 ติดตามออเดอร์${n ? " #" + n : ""} →`, track: "ติดตามออเดอร์",
           noOrders: "ยังไม่มีออเดอร์ที่กำลังติดตาม — เมื่อสั่งอาหารแล้ว สถานะออเดอร์จะขึ้นที่นี่", orderNow: "สั่งอาหารเลย",
           tick: (n, s) => `📦 ออเดอร์${n ? " #" + n : ""} · ${s} · แตะเพื่อดูรายละเอียด`, hello: "ยินดีต้อนรับสู่ Woodstock 🌿",
@@ -1816,7 +1816,7 @@ const TEXT = {
         pickOne: "Choose one", addCart: p => `Add to cart · ${p}`, saveEdit: p => `Save changes · ${p}`, seeCart: p => `View cart · ${p} ➜`, addedNow: s => `✓ In your cart: ${s}`, editLine: "Edit",
         noteAdd: "+ Note for this item", noteTell: "Tell the kitchen", noteWarn: "The kitchen makes what you pressed. Paid extras (an egg, an extra portion) typed in a note are not added: pick them with the buttons above.",
         noteSplit: "The same dish with a different note becomes its own line in the cart.",
-        site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: (i, n) => `Inside Woodstock, photo ${i} of ${n}`, storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact", kitchenH: (a, b) => `Kitchen ${a}–${b}`, todayH: (a, b) => `Today ${a}–${b}`, todayOff: "Closed today",
+        site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: (i, n) => `Inside Woodstock, photo ${i} of ${n}`, storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact", kitchenH: (a, b) => `Kitchen ${a}–${b}`, kitchenOff: d => ` (closed ${d})`, todayH: (a, b) => `Today ${a}–${b}`, todayOff: "Closed today",
           ordersTitle: "Track my order", trackBar: n => `📦 Track order${n ? " #" + n : ""} →`, track: "Track my order",
           noOrders: "No order to track yet — once you order, its status shows up here.", orderNow: "Order now",
           tick: (n, s) => `📦 Order${n ? " #" + n : ""} · ${s} · tap for details`, hello: "Welcome to Woodstock 🌿",
@@ -1946,7 +1946,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 145;
+const BUILD = 146;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2086,9 +2086,10 @@ function smooth() { return matchMedia("(prefers-reduced-motion: reduce)").matche
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const dayKey = ms => WEEKDAYS[(bkkOf(ms).getUTCDay() + 6) % 7];
 const hmText = m => two(Math.floor(m / 60) % 24) + ":" + two(m % 60);
-function dayWin(w, kitchen) {   // one day's [open, close] in minutes from its midnight (a close after midnight: past 1440), the kitchen's inside it
+function dayWin(w, kitchen, day) {   // one day's [open, close] in minutes from its midnight (a close after midnight: past 1440), the kitchen's inside it ([0, 0] on its days off)
   const span = x => { const a = hmOf(x[0]), b = hmOf(x[1]); return [a, b > a ? b : b + 1440]; };
-  const H = menu.hours || {}, s = span(w), k = kitchen && H.kitchen ? span(H.kitchen) : s;
+  const H = menu.hours || {}; if (kitchen && (H.kitchen_off || []).includes(day)) return [0, 0];
+  const s = span(w), k = kitchen && H.kitchen ? span(H.kitchen) : s;
   return [Math.max(s[0], k[0]), Math.min(s[1], k[1])];
 }
 function hoursNow(kitchen) {   // {open, until: when it closes (ms), next: when it opens next (ms)}; null = no hours in the menu (always open)
@@ -2096,27 +2097,33 @@ function hoursNow(kitchen) {   // {open, until: when it closes (ms), next: when 
   const now = Date.now(), wins = [];
   for (let i = -1; i < 8; i++) {   // from yesterday (its close after midnight) for a week
     const d = bkkMidnight(now, i), w = wk[dayKey(d)]; if (!w) continue;
-    const [a, b] = dayWin(w, kitchen); if (a < b) wins.push([d + a * 60e3, d + b * 60e3]);
+    const [a, b] = dayWin(w, kitchen, dayKey(d)); if (a < b) wins.push([d + a * 60e3, d + b * 60e3]);
   }
   const cur = wins.find(x => x[0] <= now && now < x[1]), nx = wins.find(x => x[0] > now);
   return { open: !!cur, until: cur ? cur[1] : 0, next: nx ? nx[0] : 0 };
 }
 const opensAt = ms => ms ? nextText(ms, true) : "";
-function weekText() {   // "จ. 16:00–23:00 · อ. 10:00–17:00 · พ.–พฤ. 10:00–00:30 · ศ.–อา. 10:00–01:00 · ครัว 12:00–22:00"
+function dayRuns(D, on) {   // the days where on(i) holds, runs joined: "จ.–อ." / "Mon–Tue"
+  const out = [];
+  for (let i = 0; i < 7; i++) { if (!on(i)) continue; let j = i; while (j < 6 && on(j + 1)) j++; out.push(j > i ? D[i] + "–" + D[j] : D[i]); i = j; }
+  return out.join(", ");
+}
+function weekText() {   // "จ. 16:00–23:00 · อ. 10:00–17:00 · พ.–พฤ. 10:00–00:30 · ศ.–อา. 10:00–01:00 · ครัว 12:00–22:00 (ปิด จ.–อ.)"
   const H = (menu && menu.hours) || {}, wk = H.week || {}, D = AT().days, out = [], key = i => (wk[WEEKDAYS[i]] || []).join("–");
   for (let i = 0; i < 7;) {
     let j = i; while (j < 6 && key(j + 1) === key(i)) j++;
     if (key(i)) out.push((j > i ? D[i] + "–" + D[j] : D[i]) + " " + key(i));
     i = j + 1;
   }
-  if (out.length && H.kitchen) out.push(t().site.kitchenH(H.kitchen[0], H.kitchen[1]));
+  const off = dayRuns(D, i => (H.kitchen_off || []).includes(WEEKDAYS[i]));
+  if (out.length && H.kitchen) out.push(t().site.kitchenH(H.kitchen[0], H.kitchen[1]) + (off ? t().site.kitchenOff(off) : ""));
   return out.join(" · ");
 }
 function todayText() {   // the hero: today's hours and the kitchen's within them; after midnight, while the evening before is still open (to 01:00), that day's
   const wk = menu && menu.hours && menu.hours.week, S = t().site; if (!wk) return "";
   const now = Date.now(), y0 = bkkMidnight(now, -1), y = wk[dayKey(y0)];
-  const w = y && now < y0 + dayWin(y, false)[1] * 60e3 ? y : wk[dayKey(now)]; if (!w) return S.todayOff;
-  const k = dayWin(w, true);
+  const yes = y && now < y0 + dayWin(y, false)[1] * 60e3, w = yes ? y : wk[dayKey(now)]; if (!w) return S.todayOff;
+  const k = dayWin(w, true, yes ? dayKey(y0) : dayKey(now));
   return S.todayH(w[0], w[1]) + (menu.hours.kitchen && k[0] < k[1] ? " · " + S.kitchenH(hmText(k[0]), hmText(k[1])) : "");
 }
 function shutNow(g) {   // closed right now: {next: when it opens again (ms)}; a kitchen group outside the kitchen's hours, or a group's own {from_hour, to_hour} (the regulars' bar menu); else null
