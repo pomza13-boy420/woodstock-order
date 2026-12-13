@@ -1,5 +1,5 @@
 {
- "build": 143,
+ "build": 144,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -355,9 +355,6 @@
      "img": "img/soyshrimp.jpg",
      "no_mods": [
       "ns"
-     ],
-     "addons": [
-      "xmeat"
      ]
     }
    ]
@@ -1139,9 +1136,6 @@
       "sp"
      ],
      "no_addons": true,
-     "addons": [
-      "xmeat"
-     ],
      "tags": [
       "rice"
      ]
@@ -2239,7 +2233,10 @@
       "th": "ชาอัญชันมะนาว"
      },
      "price": 80,
-     "img": "img/peatea.jpg"
+     "img": "img/peatea.jpg",
+     "no_mods": [
+      "i"
+     ]
     },
     {
      "id": "camomile",
@@ -2260,7 +2257,10 @@
       "th": "ชากุหลาบ"
      },
      "price": 80,
-     "img": "img/rosetea.jpg"
+     "img": "img/rosetea.jpg",
+     "no_mods": [
+      "i"
+     ]
     },
     {
      "id": "peajuice",
@@ -2718,7 +2718,7 @@
     {
      "id": "orsoda",
      "name": {
-      "en": "Orange soda (bottle)",
+      "en": "Orange juice (bottle)",
       "th": "น้ำส้มขวด"
      },
      "price": 30,
@@ -2948,7 +2948,7 @@
      "id": "kred",
      "name": {
       "en": "Blue lotus kefir (red)",
-      "th": "คีเฟอร์บัวแดง"
+      "th": "คีเฟอร์บัวน้ำเงิน (แดง)"
      },
      "price": 120
     },
@@ -3086,11 +3086,14 @@
       "th": "เพิ่มปริมาณ"
      },
      "desc": {
-      "en": "more of the whole dish, +฿20 · want more of one thing? say so in the note",
-      "th": "เพิ่มทั้งจาน จ่ายเพิ่ม ฿20 · อยากเน้นอย่างไหน พิมพ์บอกในหมายเหตุได้"
+      "en": "more of the whole dish, +฿20 · not on shrimp plates · want more of one thing? say so in the note",
+      "th": "เพิ่มทั้งจาน จ่ายเพิ่ม ฿20 · ไม่รวมจานกุ้ง · อยากเน้นอย่างไหน พิมพ์บอกในหมายเหตุได้"
      },
      "price": 20,
-     "addon_only": true
+     "addon_only": true,
+     "not_options": [
+      "s"
+     ]
     },
     {
      "id": "xeggtofu",
@@ -5430,7 +5433,10 @@
     "th": "ถุงผ้า Woodstock",
     "en": "Woodstock tote bag"
    }
-  }
+  },
+  "solo_codes": [
+   "XMAS"
+  ]
  },
  "options": {
   "pickup": true,
