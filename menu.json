@@ -1,5 +1,5 @@
 {
- "build": 140,
+ "build": 141,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -3069,8 +3069,13 @@
       "en": "Ice cup",
       "th": "แก้วน้ำแข็ง"
      },
+     "desc": {
+      "en": "Dine-in only",
+      "th": "สั่งได้เฉพาะทานที่ร้าน"
+     },
      "price": 5,
-     "img": "img/icecup.jpg"
+     "img": "img/icecup.jpg",
+     "eat_in": true
     },
     {
      "id": "xpork",
