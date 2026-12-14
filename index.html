@@ -252,6 +252,7 @@
   .visit { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 6px 16px; }
   .visit div { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
   .visit div:last-child { border-bottom: 0; }
+  .wkhours { display: inline-block; vertical-align: top; } .wkhours span { display: block; }   /* the hours: one line a group of days */
   .visit div b { flex: 0 0 5.2em; font-weight: 600; color: var(--brown); }
   .trackbar { display: block; width: 100%; margin: 14px 0 0; padding: 12px 0; border-radius: 999px; overflow: hidden; white-space: nowrap; text-align: left; font-size: 16px; font-weight: 600; color: #fff8e7; background: var(--brown); box-shadow: var(--shadow); }
   .trackbar.live { color: var(--brown); background: var(--yellow); }
@@ -753,9 +754,9 @@
     .tabbar button:hover { color: #1E1B18; }
     .tabbar button.on:hover { color: #2D5A27; }
     .openmenu:hover, .morebtn:hover, .confirm:not(.wait):hover, #profBox .pbtn:hover, .mapbtns .route:hover, .viabtn.main:hover, .stepper button:not(.minus):hover,
-    .ipanel .ibtn:not(.quiet):not(.wait):hover, .ipanel .storygo:hover, .prepay .ppbtn:hover, .bar:hover, .reward button:not(.sure):hover { background: #244A20; }
+    .ipanel .ibtn:not(.quiet):not(.wait):hover, .prepay .ppbtn:hover, .bar:hover, .reward button:not(.sure):hover { background: #244A20; }
     .links .link:hover, .viabtn:hover, #profBox .pbtn.plain:hover, .mapbtns .call:hover, .choice:not(.on):hover,   /* (.links .link, not .link: the green-outline rule further down has the same weight and came last, so the tint never showed) */
-    .again:hover, .stepper .minus:hover, .modchips button:not(.on):hover, .optpick:not(.on):hover, .ipanel .storyclose:hover, .ipanel .ibtn.quiet:hover, .reward button.sure:hover, .locbtn:hover { background: rgba(30, 27, 24, .06); }
+    .again:hover, .stepper .minus:hover, .modchips button:not(.on):hover, .optpick:not(.on):hover, .ipanel .ibtn.quiet:hover, .reward button.sure:hover, .locbtn:hover { background: rgba(30, 27, 24, .06); }
     .hero .lang button:not(.on):hover { background: rgba(255, 255, 255, .16); }
     #profBox .pbtn.plain:hover, .mapbtns .call:hover { color: #1E1B18; }
     .back:hover, .title .nav:hover, .sheet .close:hover, .contact:hover b, #home .trackbar:hover .part { text-decoration: underline; text-underline-offset: 3px; }
@@ -804,7 +805,8 @@
   .xorow .xogot { margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--green); }
   .notelink { min-height: 44px; padding: 8px 0; background: none; border: 0; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .notebody { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-  .notebody.off { opacity: .45; pointer-events: none; }
+  .notebody.off { pointer-events: none; }
+  .notebody.off .modrow, .notebody.off input { opacity: .45; }   /* the chips and the field rest; the words stay readable (4.5:1) */
   .notebody .modrow { margin-bottom: 12px; }
   .notelabel { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--brown); }
   .notecount { font-weight: 400; color: var(--hint); font-size: 13px; }
@@ -813,12 +815,11 @@
   .notewarn::before { content: "⚠️ "; }
   .notesplit { margin: 4px 0 0; font-size: 14px; color: var(--hint); }
   .addhint { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--hint); }
-  .addhint.off { opacity: .45; }
   .iadded { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--green); }
   .paywarn.tablepay b { display: block; font-size: 26px; line-height: 1.2; margin-bottom: 4px; }   /* the sum to have ready at the table */
   #viaText { font-family: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; background: #FAF8F5; border: 1px solid var(--line); border-radius: 12px; }
   .wholead { margin: 0 0 16px; font-size: 18px; line-height: 1.6; color: var(--text); max-width: 46em; }
-  /* home: recommended dishes — one row of pictures that drifts by itself; a tap tells the dish's story (ordering is in the Menu tab) */
+  /* home: recommended dishes — one row of pictures; a tap opens the dish's own page, the one the menu opens */
   #pickBox .picks { display: block; overflow: hidden; margin: 0 -16px; }
   .pickrun { display: flex; width: max-content; animation: pickmove 70s linear infinite; }
   #pickBox .picks:hover .pickrun, #pickBox .picks:focus-within .pickrun { animation-play-state: paused; }
@@ -829,7 +830,6 @@
                      background: linear-gradient(to top, rgba(20, 16, 12, .86), rgba(20, 16, 12, .7) calc(100% - 34px), rgba(20, 16, 12, 0)); }   /* at least .7 dark under every text line (fades out only in the 34px top padding): white name and price stay above 4.5:1 even on a white cup */
   .pickrun .pick img { background: #f1e6cd; }   /* the menu tiles' sand ground while the photo loads (the page's own cream made the frame look empty) */
   .ipanel .story { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--text); }
-  .ipanel .storyhint { margin: 14px 0 0; font-size: 13px; color: var(--hint); }
   /* "pay first": right above the send button (owner: the shop makes the order once the money is in).
      Since build 77 it is a calm note, cream with a gold edge and its first words in bold: red is left for the line that says what stops the order. */
   .prepay { margin: 12px 0 4px; padding: 14px; border-radius: 12px; border: 2px solid var(--green); text-align: center; }
@@ -853,8 +853,6 @@
   .spd .spdprice s { margin-right: 6px; font-size: 13px; font-weight: 400; opacity: .7; }
   .choice:disabled { opacity: .5; }   /* a way that cannot be chosen here: the line under it says why */
   .ipanel .shutbar { margin: 6px 0 10px; padding: 10px 12px; border-radius: 12px; background: #f3efe7; color: var(--text); font-size: 16px; font-weight: 600; }
-  .ipanel .storygo { display: block; width: 100%; margin-top: 16px; padding: 14px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
-  .ipanel .storyclose { display: block; width: 100%; margin-top: 14px; padding: 13px; border-radius: 999px; border: 1px solid var(--text); background: transparent; color: var(--text); font-size: 16px; font-weight: 600; }
   @media (min-width: 900px) { #pickBox .picks { margin: 0 -28px; } .pickrun .pick { width: 300px; } }
   @media (prefers-reduced-motion: reduce) { .pickrun { animation: none; } #pickBox .picks { overflow-x: auto; } }
   /* menu tab: the table of all categories comes first */
@@ -1283,6 +1281,7 @@
   .sheettip p { margin: 0; } .sheettip p + p { margin-top: 4px; }
   .toast { position: fixed; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto; max-width: 480px; padding: 12px 16px; border-radius: 14px;
     background: var(--night); color: var(--cream); font-size: 16px; text-align: center; }
+  .bar.show ~ .toast { bottom: calc(160px + env(safe-area-inset-bottom)); }   /* the cart bar is up: the toast sits above it, not on it */
   .acthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .acthead .tlogo { flex: none; width: 40px; height: auto; }
   .reward button { min-height: 44px; }
@@ -1687,7 +1686,7 @@ const TEXT = {
         pickOne: "เลือก 1 อย่าง", addCart: p => `ใส่ตะกร้า · ${p}`, saveEdit: p => `บันทึกที่แก้ · ${p}`, seeCart: p => `ดูตะกร้า · ${p} ➜`, addedNow: s => `✓ ใส่ตะกร้าแล้ว: ${s}`, editLine: "แก้ไข",
         noteAdd: "+ หมายเหตุสำหรับรายการนี้", noteTell: "พิมพ์บอกร้าน", noteWarn: "ร้านทำตามที่กดเลือกในเว็บ — ของที่ต้องจ่ายเพิ่ม (เช่น เพิ่มไข่ เพิ่มปริมาณ) พิมพ์ในหมายเหตุ ร้านจะไม่ใส่ให้ ให้กดเลือกจากปุ่มด้านบนแทน",
         noteSplit: "จานเดียวกันแต่หมายเหตุต่างกัน จะแยกเป็นคนละรายการในตะกร้า",
-        site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: (i, n) => `บรรยากาศร้าน Woodstock รูปที่ ${i} จาก ${n}`, storyHint: "สั่งเมนูนี้ได้ที่แท็บ “เมนู” ด้านล่าง", storyGo: "🍽 ไปที่เมนูนี้ / สั่งเลย", storyClose: "ปิด", catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ", kitchenH: (a, b) => `ครัว ${a}–${b}`, kitchenOff: d => ` (ปิด ${d})`, todayH: (a, b) => `วันนี้ ${a}–${b} น.`, todayOff: "วันนี้ร้านปิด",
+        site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: (i, n) => `บรรยากาศร้าน Woodstock รูปที่ ${i} จาก ${n}`, catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ", kitchenH: (a, b) => `ครัว ${a}–${b}`, kitchenOff: d => ` (ปิด ${d})`, drinksAll: "เครื่องดื่มสั่งได้ตลอดเวลาที่ร้านเปิด", todayH: (a, b) => `วันนี้ ${a}–${b} น.`, todayOff: "วันนี้ร้านปิด",
           ordersTitle: "ติดตามออเดอร์", trackBar: n => `📦 ติดตามออเดอร์${n ? " #" + n : ""} →`, track: "ติดตามออเดอร์",
           noOrders: "ยังไม่มีออเดอร์ที่กำลังติดตาม — เมื่อสั่งอาหารแล้ว สถานะออเดอร์จะขึ้นที่นี่", orderNow: "สั่งอาหารเลย",
           tick: (n, s) => `📦 ออเดอร์${n ? " #" + n : ""} · ${s} · แตะเพื่อดูรายละเอียด`, hello: "ยินดีต้อนรับสู่ Woodstock 🌿",
@@ -1822,7 +1821,7 @@ const TEXT = {
         pickOne: "Choose one", addCart: p => `Add to cart · ${p}`, saveEdit: p => `Save changes · ${p}`, seeCart: p => `View cart · ${p} ➜`, addedNow: s => `✓ In your cart: ${s}`, editLine: "Edit",
         noteAdd: "+ Note for this item", noteTell: "Tell the kitchen", noteWarn: "The kitchen makes what you pressed. Paid extras (an egg, an extra portion) typed in a note are not added: pick them with the buttons above.",
         noteSplit: "The same dish with a different note becomes its own line in the cart.",
-        site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: (i, n) => `Inside Woodstock, photo ${i} of ${n}`, storyHint: "You can order this from the “Menu” tab below.", storyGo: "🍽 Go to this dish & order", storyClose: "Close", catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact", kitchenH: (a, b) => `Kitchen ${a}–${b}`, kitchenOff: d => ` (closed ${d})`, todayH: (a, b) => `Today ${a}–${b}`, todayOff: "Closed today",
+        site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: (i, n) => `Inside Woodstock, photo ${i} of ${n}`, catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact", kitchenH: (a, b) => `Kitchen ${a}–${b}`, kitchenOff: d => ` (closed ${d})`, drinksAll: "Drinks: any time we are open", todayH: (a, b) => `Today ${a}–${b}`, todayOff: "Closed today",
           ordersTitle: "Track my order", trackBar: n => `📦 Track order${n ? " #" + n : ""} →`, track: "Track my order",
           noOrders: "No order to track yet — once you order, its status shows up here.", orderNow: "Order now",
           tick: (n, s) => `📦 Order${n ? " #" + n : ""} · ${s} · tap for details`, hello: "Welcome to Woodstock 🌿",
@@ -1952,7 +1951,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 151;
+const BUILD = 153;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2114,7 +2113,7 @@ function dayRuns(D, on) {   // the days where on(i) holds, runs joined: "จ.–
   for (let i = 0; i < 7; i++) { if (!on(i)) continue; let j = i; while (j < 6 && on(j + 1)) j++; out.push(j > i ? D[i] + "–" + D[j] : D[i]); i = j; }
   return out.join(", ");
 }
-function weekText() {   // "จ. 16:00–23:00 · อ. 10:00–17:00 · พ.–พฤ. 10:00–00:30 · ศ.–อา. 10:00–01:00 · ครัว 12:00–22:00 (ปิด จ.–อ.)"
+function weekLines() {   // ["จ. 16:00–23:00", "อ. 10:00–17:00", "พ.–พฤ. 10:00–00:30", "ศ.–อา. 10:00–01:00", "ครัว 12:00–22:00 (ปิด จ.–อ.)", "เครื่องดื่มสั่งได้ตลอดเวลาที่ร้านเปิด"]
   const H = (menu && menu.hours) || {}, wk = H.week || {}, D = AT().days, out = [], key = i => (wk[WEEKDAYS[i]] || []).join("–");
   for (let i = 0; i < 7;) {
     let j = i; while (j < 6 && key(j + 1) === key(i)) j++;
@@ -2122,8 +2121,13 @@ function weekText() {   // "จ. 16:00–23:00 · อ. 10:00–17:00 · พ.–�
     i = j + 1;
   }
   const off = dayRuns(D, i => (H.kitchen_off || []).includes(WEEKDAYS[i]));
-  if (out.length && H.kitchen) out.push(t().site.kitchenH(H.kitchen[0], H.kitchen[1]) + (off ? t().site.kitchenOff(off) : ""));
-  return out.join(" · ");
+  if (out.length && H.kitchen) out.push(t().site.kitchenH(H.kitchen[0], H.kitchen[1]) + (off ? t().site.kitchenOff(off) : ""), t().site.drinksAll);   // the bar takes drink orders outside the kitchen's hours (the hours promo said it before build 153)
+  return out;
+}
+function weekNode() {   // the week's hours, one line a group of days and the kitchen on its own (home's "hours" and the map page); null = no hours
+  const L = weekLines(); if (!L.length) return null;
+  const box = el("span", "wkhours"); for (const l of L) box.append(el("span", "", l));
+  return box;
 }
 function todayText() {   // the hero: today's hours and the kitchen's within them; after midnight, while the evening before is still open (to 01:00), that day's
   const wk = menu && menu.hours && menu.hours.week, S = t().site; if (!wk) return "";
@@ -2246,6 +2250,12 @@ function thumb(it) {   // the item's picture (menu.json "img"); tap to see it la
   };
   return im;
 }
+const FIRST_TILES = 6;   // the category tiles on the first screen (two rows on a phone): their pictures load at once
+function tilePic(src, i) {   // a category tile's picture: the first tiles at once and first in line, the rest when they come near
+  const im = el("img"); im.alt = "";
+  if (i < FIRST_TILES) { im.loading = "eager"; im.setAttribute("fetchpriority", "high"); } else im.loading = "lazy";
+  im.src = src; return im;
+}
 function inCart(id, c = cart) {   // how many of this item (all its options) are in the cart
   return Object.keys(c).reduce((n, k) => n + (k === id || k.startsWith(id + "~") || k.startsWith(id + "@") ? c[k] : 0), 0);
 }
@@ -2293,6 +2303,7 @@ function openItem(it, cat, edit) {
   const shade = el("div", "ishade"), panel = el("div", "ipanel");
   if (it.img) { const im = el("img", "pic"); im.alt = ""; im.src = it.img; panel.append(im); }
   panel.append(el("h2", "", tr(it.name)));
+  if (tr(it.story)) panel.append(el("p", "story", tr(it.story)));   // how it is made (catalog "story"; it was on the home page's preview sheet before build 153)
   const chips = tagChips(it); if (chips) panel.append(chips);
   if (chips && chips.querySelector(".nomeat")) panel.append(el("p", "catnote", t().nomeatNote));   // (not vegetarian until the kitchen says which dishes are)
   const shutG = shutNow(groupOf(it.id));   // the kitchen (or bar) is closed now: say when it opens, above the choices
@@ -2305,7 +2316,7 @@ function openItem(it, cat, edit) {
   if (cat && cat.note && tr(cat.note) && !(cat.addons && cat.addons.length)) panel.append(el("p", "catnote", tr(cat.note)));   // what the category says for every dish (a banana in every protein shake …); where add-ons are offered their buttons say it
   const defs = menu.modifiers || {}, opts = it.options || [];
   const mods = ((cat && cat.mods) || []).filter(m => defs[m] && !(it.no_mods || []).includes(m)), pick = {};
-  if (it.desc && !mods.length) panel.append(el("div", "desc", tr(it.desc)));   // (the numbered choices below say it already)
+  if (it.desc && !tr(it.story) && !mods.length) panel.append(el("div", "desc", tr(it.desc)));   // (the numbered choices below say it already; a story says it already: one text, not both)
   // A modifier with "max" above 1 takes several choices (fruit: 2–3); one without "default" must be chosen (base: pick 1).
   const multi = m => (defs[m].max || 1) > 1, least = m => defs[m].min != null ? defs[m].min : (defs[m].default == null ? 1 : 0);
   const order = m => defs[m].choices.map(c => c.id);
@@ -2377,7 +2388,7 @@ function openItem(it, cat, edit) {
       b.setAttribute("aria-pressed", "false"); line.append(b); addEls.push([x, b, null]);
     }
     const box = el("div", ""); box.append(line);
-    for (const a of addEls) if (a[0].desc) box.append(a[2] = el("p", "addhint" + (shutG ? " off" : ""), tr(a[0].name) + ": " + tr(a[0].desc)));   // what an add-on means, in quiet words (extra portion = more of the whole dish)
+    for (const a of addEls) if (a[0].desc) box.append(a[2] = el("p", "addhint", tr(a[0].name) + ": " + tr(a[0].desc)));   // what an add-on means, in quiet words (extra portion = more of the whole dish)
     step(t().addonTitle, box);
   }
   {   // the note: closed behind one quiet link, so the page stays short; open when this line has one already
@@ -2538,7 +2549,7 @@ function renderMap() {
   $("mapRoute").classList.toggle("hide", !a.maps); $("mapCall").classList.toggle("hide", !a.phone);
   if (a.phone) $("mapCall").href = "tel:" + a.phone.replace(/[^0-9+]/g, "");
   $("mapShopTitle").textContent = tr(menu.shop_name) || "Woodstock";
-  $("mapAddress").textContent = tr(a.address) ? "📍 " + tr(a.address) : ""; $("mapHours").textContent = weekText() ? "🕘 " + weekText() : "";
+  $("mapAddress").textContent = tr(a.address) ? "📍 " + tr(a.address) : ""; const mh = $("mapHours"), wk = weekNode(); mh.textContent = ""; if (wk) mh.append("🕘 ", wk);
   $("contactTitle").textContent = t().contact;
   const box = $("contacts"); box.textContent = "";
   const row = (ic, title, sub, go) => {
@@ -2567,15 +2578,21 @@ let curView = "home";
 // The phone's Back button (build 151): the inner pages (menu, member card, activities, map) share one page with home, so the
 // site keeps ONE history entry while one of them is on show; Back then comes home instead of leaving the site. The address
 // is not touched (?t=N and the other parameters stay as they are). Telegram has its own back button: nothing there.
+// Build 153: a sheet open over home (the cart, the order form with its slip, a dish page …) holds that entry too, so Back
+// closes the sheet instead of leaving the site; it goes when the sheet is closed by its own button.
 let histOn = false;   // that one entry is on the history now
+function syncBack(view) {   // the entry is there while an inner page is on show or something is open over the page, else not
+  if (inTelegram) return;
+  const want = (view || curView) !== "home" || !!topOver();
+  if (want === histOn) return;
+  histOn = want;
+  if (want) history.pushState({ ws: 1 }, ""); else history.back();
+}
 function markTab(view) {   // the tab bar's lit tab: the page on show ("" while the order form covers it: no tab is that page)
   document.querySelectorAll("#tabbar button").forEach(b => { b.classList.toggle("on", b.dataset.tab === view); if (b.dataset.tab === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
 }
 function show(view) {   // "home" | "menu" | "card" | "map" | "act"
-  if (!inTelegram && (view !== "home") !== histOn) {   // home → an inner page: the entry; home again by a button on the page: the entry goes
-    histOn = view !== "home";
-    if (histOn) history.pushState({ ws: 1 }, ""); else history.back();
-  }
+  syncBack(view);   // home → an inner page: the entry; home again by a button on the page: the entry goes
   $("mapView").classList.toggle("hide", view !== "map");
   if (view === "map" && menu) renderMap();
   curView = view; markTab(view);
@@ -2587,18 +2604,28 @@ function show(view) {   // "home" | "menu" | "card" | "map" | "act"
   window.scrollTo(0, 0);
 }
 window.addEventListener("popstate", () => {
-  if (!histOn) return;   // the entry a button home just took away (history.back above)
-  if (closeTop()) { history.pushState({ ws: 1 }, ""); return; }   // something open over the page closes first; the page stays, its entry again
-  histOn = false; show("home");
+  if (!histOn) return;   // the entry a button home just took away (history.back in syncBack)
+  histOn = false;        // Back took the entry
+  if (!closeTop() && curView !== "home") show("home");   // something open over the page closes first, else an inner page goes home
+  syncBack();            // still an inner page, or more open under it (the order form → the cart): the entry again
 });
-function closeTop() {   // the top thing open over the page, closed as its own ✕ would close it; false = nothing open
-  const z = document.querySelector(".zoom, .tixview"); if (z) { z.remove(); return true; }
-  if (document.querySelector(".ishade, .scanview")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); return true; }   // dish pages and the scanner close on Esc
-  if ($("pinView").classList.contains("show")) { $("pinBack").click(); return true; }
-  if ($("via").classList.contains("show")) { closeVia(false); return true; }
-  if ($("details").classList.contains("show")) { $("dBack").click(); return true; }
-  if ($("sheet").classList.contains("show")) { openSheet(false); return true; }
-  return false;
+function topOver() {   // the top thing open over the page: how its own ✕ closes it; null = nothing open
+  const z = document.querySelector(".zoom, .tixview"); if (z) return () => z.remove();
+  if (document.querySelector(".ishade, .scanview")) return () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));   // dish pages and the scanner close on Esc
+  if ($("pinView").classList.contains("show")) return () => $("pinBack").click();
+  if ($("via").classList.contains("show")) return () => closeVia(false);
+  if ($("details").classList.contains("show")) return () => $("dBack").click();
+  if ($("sheet").classList.contains("show")) return () => openSheet(false);
+  return null;
+}
+function closeTop() { const f = topOver(); if (f) f(); return !!f; }   // false = nothing open
+if (!inTelegram) {
+  // a sheet opened or closed anywhere (each is a direct child of the page, or one of these four shown by its "show" class): the entry follows
+  const watch = new MutationObserver(() => syncBack());
+  watch.observe(document.body, { childList: true });
+  for (const id of ["sheet", "details", "via", "pinView"]) watch.observe($(id), { attributes: true, attributeFilter: ["class"] });
+  // the page loaded again on its own entry (a reload, or back here without the browser's saved page): step off it, so the next Back is not a dead press
+  if (history.state && history.state.ws) history.back();
 }
 
 // ---------------- member card ----------------
@@ -2765,10 +2792,10 @@ function renderMenu() {
   const mine = (q ? gs.flatMap(x => x.categories) : g.categories).map(id => menu.categories.find(c => c.id === id)).filter(Boolean);
   if (!q && mine.length > 1) {   // picture grid of this group's categories: tap one to jump to it
     const grid = el("div", "catgrid");
-    for (const cat of mine) {
+    for (const [i, cat] of mine.entries()) {
       const label = tr(cat.label), cut = label.indexOf(" "), pic = listed(cat).find(it => it.img);
       const tile = el("button", "cattile");
-      if (pic) { const im = el("img"); im.loading = "lazy"; im.alt = ""; im.src = pic.img; tile.append(im); }
+      if (pic) tile.append(tilePic(pic.img, i));
       else tile.append(el("span", "emo", cut > 0 ? label.slice(0, cut) : "🍽"));
       tile.append(document.createTextNode(cut > 0 ? label.slice(cut + 1) : label), el("small", "", catCount(cat)));
       tile.onclick = () => { const sec = document.getElementById("cat-" + cat.id); if (sec) sec.scrollIntoView({ behavior: smooth(), block: "start" }); if (listed(cat).length === 1) openItem(listed(cat)[0], cat); };
@@ -2925,8 +2952,8 @@ function payload() {
   return JSON.stringify(d);
 }
 
-function drawShut() {   // staff's pause (/close), or outside the opening hours: one line on the home page
-  const h = hoursNow(false), text = member.c ? t().shopShut + (member.cm ? " — " + member.cm : "") : h && !h.open ? t().closedNow(opensAt(h.next)) : "";
+function drawShut() {   // staff's pause (/close): one line on the home page (outside the hours the hero's status line already says it)
+  const text = member.c ? t().shopShut + (member.cm ? " — " + member.cm : "") : "";
   $("shopShut").textContent = text; $("shopShut").classList.toggle("hide", !text); drawTable();
 }
 function drawTable() { const sh = hoursNow(false), n = member.c || (sh && !sh.open) ? 0 : tableNo(); $("tableNote").textContent = n ? t().tableAt(n) : ""; $("tableNote").classList.toggle("hide", !n); }   // home: "table 5 — order here"
@@ -4359,41 +4386,18 @@ function labelNode(text) {
   String(text).split(/(\s+)/).forEach(part => { if (/^\s+$/.test(part)) f.append(" "); else if (part) { const w = el("span", "nb", part); f.append(w); } });
   return f;
 }
-function openStory(it) {   // a recommended dish, told: picture, how it is made and what goes in it. No ordering here.
-  const S = t().site, shade = el("div", "ishade"), panel = el("div", "ipanel"), close = () => shade.remove();
-  if (it.img) { const im = el("img", "pic"); im.alt = ""; im.src = it.img; panel.append(im); }
-  panel.append(el("h2", "", tr(it.name)));
-  const text = tr(it.story) || tr(it.desc);
-  if (text) panel.append(el("p", "story", text));
-  const cat = menu.categories.find(c => c.items.some(x => x.id === it.id)), gid = cat && groupOfKey[it.id];
-  if (cat && gid) {   // the dish in the menu: open its group, show its tile, and its order panel on top
-    const go = el("button", "storygo", S.storyGo);
-    go.onclick = () => {
-      close(); openGroup(gid);
-      const mv = $("menuView"); if (mv) mv.classList.remove("cats");   // not the page of category tiles
-      const tile = (document.querySelector('#menu .badge[data-item="' + it.id + '"]') || {}).parentElement;
-      if (tile) tile.scrollIntoView({ block: "center" });
-      openItem(it, cat);
-    };
-    panel.append(go);
-  } else panel.append(el("p", "storyhint", S.storyHint));
-  const x = el("button", "storyclose", S.storyClose); x.onclick = close; panel.append(x);
-  shade.onclick = e => { if (e.target === shade) close(); };
-  sheetX(panel, close);
-  shade.append(panel); document.body.append(shade);
-}
 function drawSite() {   // the home page's "normal website" parts: popular picks, hours & location
   const S = t().site, a = menu.about || {}, picks = $("picks"); picks.textContent = "";
   const want = a.featured || [], all = [];
   for (const cat of menu.categories) for (const it of listed(cat)) if (it.img) all.push([it, cat]);
   const chosen = (want.length ? want.map(id => all.find(x => x[0].id === id)).filter(Boolean) : all.filter((x, i, arr) => arr.findIndex(y => y[1].id === x[1].id) === i).concat(all).filter((x, i, arr) => arr.indexOf(x) === i)).slice(0, 8);
-  // one row that drifts by itself (the list twice, so it loops without a jump); a tap tells about the dish — ordering is in the Menu tab
+  // one row; a tap opens the dish's own page, the one the menu opens (build 153: no preview sheet before it)
   const run = el("div", "pickrun");
-  for (const [it] of chosen) {   // one still row: swipe sideways on a phone, all in view on a computer
+  for (const [it, cat] of chosen) {   // one still row: swipe sideways on a phone, all in view on a computer
     const b = el("button", "pick"), im = document.createElement("img"); im.alt = ""; im.src = it.img;   // the button's own text names the dish
     const name = el("b", "", tr(it.name)); name.append(el("span", "pprice", priceFrom(it)));   // the price under the name (design review 2026-12-03)
     b.append(im, name);
-    b.onclick = () => openStory(it);
+    b.onclick = () => openItem(it, cat);
     run.append(b);
   }
   picks.append(run);
@@ -4413,7 +4417,7 @@ function drawSite() {   // the home page's "normal website" parts: popular picks
   $("visitTitle").textContent = S.visitTitle;
   const v = $("visit"); v.textContent = "";
   const line = (label, text) => { if (!text) return; const d = el("div"); d.append(el("b", "", label), typeof text === "string" ? el("span", "", text) : text); v.append(d); };
-  line(S.hoursL, weekText()); line(S.addrL, tr(a.address));
+  line(S.hoursL, weekNode()); line(S.addrL, tr(a.address));
   if (a.phone || a.whatsapp) {   // each number stays on one line ("063-495-" / "9896" was hard to read on a phone)
     const tel = el("span");
     if (a.phone) tel.append(el("span", "nb", a.phone));
@@ -5046,6 +5050,7 @@ window.addEventListener("online", () => loadMenu(true));
   document.getElementById("menu").before(all);
   function drawAll() {
     all.textContent = "";
+    let shown = 0;   // tiles drawn so far, over all the groups: the first ones are on the first screen
     for (const g of groups()) {
       const cats = g.categories.map(id => menu.categories.find(c => c.id === id)).filter(Boolean);
       if (!cats.length) continue;
@@ -5057,7 +5062,7 @@ window.addEventListener("online", () => loadMenu(true));
         // the tile's picture: the category's own cover (catalog.json "cover": "img/….jpg"), else the photo of its first item that has one
         const label = tr(cat.label), cut = label.indexOf(" "), pic = cat.cover || (listed(cat).find(it => it.img) || {}).img, tile = document.createElement("button");
         tile.className = "cattile";
-        if (pic) { const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = pic; tile.append(im); }
+        if (pic) tile.append(tilePic(pic, shown++));
         else { const e = document.createElement("span"); e.className = "emo"; e.textContent = cut > 0 ? label.slice(0, cut) : "🍽"; tile.append(e); }
         const n = document.createElement("small"); n.textContent = catCount(cat);
         tile.append(labelNode(plain(label)), n);
