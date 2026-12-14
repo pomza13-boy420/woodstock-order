@@ -1,5 +1,5 @@
 {
- "build": 151,
+ "build": 153,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4608,19 +4608,6 @@
      "en": "cash or transfer"
     },
     "go": "card"
-   },
-   {
-    "type": "news",
-    "icon": "🕒",
-    "title": {
-     "th": "ครัวเปิด 12:00–22:00 (ปิดจันทร์–อังคาร)",
-     "en": "Kitchen 12:00–22:00 (closed Mon–Tue)"
-    },
-    "text": {
-     "th": "เครื่องดื่มสั่งได้ตลอดเวลาเปิดร้าน",
-     "en": "drinks whenever we are open"
-    },
-    "go": "menu"
    }
   ],
   "featured": [
