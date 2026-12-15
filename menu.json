@@ -1,5 +1,5 @@
 {
- "build": 154,
+ "build": 155,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4633,20 +4633,6 @@
    "en": "We Stay True • Stay Together\nPom & the Woodstock crew"
   },
   "amenities": [
-   {
-    "icon": "👨‍🍳",
-    "label": {
-     "en": "Great food",
-     "th": "อาหารอร่อย"
-    }
-   },
-   {
-    "icon": "😊",
-    "label": {
-     "en": "Friendly people",
-     "th": "คนอารมณ์ดี"
-    }
-   },
    {
     "icon": "📶",
     "label": {
