@@ -235,6 +235,8 @@
   .tile:active { opacity: .8; }
   .ishade { position: fixed; inset: 0; z-index: 30; background: rgba(30, 18, 10, .6); display: flex; align-items: flex-end; }
   .ipanel { width: 100%; max-height: 90vh; overflow-y: auto; background: var(--bg); border-radius: 20px 20px 0 0; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
+  .ipanel .picframe { position: relative; }
+  .ipanel .pictag { position: absolute; left: 0; bottom: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(20, 16, 12, .78); color: #fff; font-size: 14px; font-weight: 600; }
   .ipanel .pic { display: block; width: calc(100% + 32px); margin: 0 -16px; max-height: 300px; object-fit: cover; border-radius: 20px 20px 0 0; }
   .ipanel h2 { margin: 14px 0 2px; font-size: 24px; color: var(--brown); }
   .modchips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -868,8 +870,7 @@
   .catall h3:first-child { margin-top: 14px; }
   .catall .cattile.shut img, .catall .cattile.shut .emo { filter: grayscale(.7) brightness(.85); opacity: .6; }   /* closed now: the tile rests, its pill says when it opens */
   .catall .cattile.shut { color: var(--hint); }
-  .catall .catshut { margin: -6px 0 10px; font-size: 13px; color: var(--hint); }
-  .catall .shutpill { position: absolute; top: 8px; left: 8px; right: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(20, 16, 12, .72); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.3; text-align: center; }
+  .catall .catshut { margin: -6px 0 10px; font-size: 14px; font-weight: 600; color: var(--brown); }
   .catall .catgrid { margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
   .catall .cattile { position: relative; font-size: 13px; line-height: 1.3; padding: 0 6px 10px; }
   @media (min-width: 360px) { .catall .cattile { font-size: 15px; } }   /* the largest size at which the longest name still fits a tile of three a row (narrower phones keep 13px) */
@@ -1694,7 +1695,7 @@ const TEXT = {
                           gexp: "ตั๋วจากเกมนี้หมดอายุแล้ว", gvoid: "ตั๋วจากเกมนี้ถูกร้านยกเลิกแล้ว", goff: "ระบบตั๋วจากเกมปิดอยู่ชั่วคราว", gnet: "เชื่อมต่อระบบเกมไม่ได้ ลองใหม่อีกครั้ง", gdine: "ตั๋วจากเกมใบนี้ใช้ที่ร้านเท่านั้น แสดงโค้ดให้พนักงานก่อนจ่ายเงิน" },
                goCi: "เช็กอิน →", goClaim: "รับสิทธิ์ →", changeNote: "ทอนจากแบงก์", tixBetter: "มีส่วนลดที่ลดได้มากกว่านี้ กด “เปลี่ยน” เพื่อดู", hleft: (h, m) => `${h} ชม. ${m} นาที`, shut: "ปิด",
                codWhy: { km: k => `ระยะเกิน ${k} กม.`, speed: "เลือกส่งด่วนอยู่", late: h => `สั่งหลัง ${h} น.`, total: m => `ยอดรวมเกิน ${m}` } },
-        pickOne: "เลือก 1 อย่าง", addCart: p => `ใส่ตะกร้า · ${p}`, saveEdit: p => `บันทึกที่แก้ · ${p}`, seeCart: p => `ดูตะกร้า · ${p} ➜`, addedNow: s => `✓ ใส่ตะกร้าแล้ว: ${s}`, editLine: "แก้ไข",
+        pickOne: "เลือก 1 อย่าง", pickTwo: (a, b) => `${a} หรือ ${b}`, hotTag: "☕ ร้อน · รูปเป็นแก้วเย็น", addCart: p => `ใส่ตะกร้า · ${p}`, saveEdit: p => `บันทึกที่แก้ · ${p}`, seeCart: p => `ดูตะกร้า · ${p} ➜`, addedNow: s => `✓ ใส่ตะกร้าแล้ว: ${s}`, editLine: "แก้ไข",
         noteAdd: "+ หมายเหตุสำหรับรายการนี้", noteTell: "พิมพ์บอกร้าน", noteWarn: "ของที่ต้องจ่ายเพิ่ม ต้องกดปุ่มด้านบน พิมพ์ในหมายเหตุไม่นับ",
         noteSplit: "จานเดียวกันแต่หมายเหตุต่างกัน จะแยกเป็นคนละรายการในตะกร้า",
         site: { cartBack: "ตะกร้าเดิมยังอยู่ — สั่งต่อได้เลย", galTitle: "บรรยากาศร้าน", galAlt: (i, n) => `บรรยากาศร้าน Woodstock รูปที่ ${i} จาก ${n}`, catsAll: "← หมวดทั้งหมด", catsPick: "เลือกหมวด", pickTitle: "เมนูแนะนำ", pickMore: "ดูเมนูทั้งหมดและสั่งอาหาร →", visitTitle: "เวลาเปิดและที่ตั้ง", hoursL: "เวลาเปิด", addrL: "ที่อยู่", contactL: "ติดต่อ", kitchenH: (a, b) => `ครัว ${a}–${b}`, kitchenOff: d => ` (ปิด ${d})`, drinksAll: "เครื่องดื่มสั่งได้ตลอดเวลาที่ร้านเปิด", todayH: (a, b) => `วันนี้ ${a}–${b} น.`, todayOff: "วันนี้ร้านปิด",
@@ -1829,7 +1830,7 @@ const TEXT = {
                           gexp: "This game ticket has expired", gvoid: "The shop has cancelled this game ticket", goff: "Game tickets are switched off for now", gnet: "Could not reach the game. Please try again.", gdine: "This game ticket is for use at the shop only. Show the code to our staff before you pay." },
                goCi: "Check in →", goClaim: "Claim →", changeNote: "Change from", tixBetter: "Another one saves more: press “Change” to see", hleft: (h, m) => `${h} h ${m} min`, shut: "Close",
                codWhy: { km: k => `over ${k} km`, speed: "express is chosen", late: h => `ordered after ${h}`, total: m => `total over ${m}` } },
-        pickOne: "Choose one", addCart: p => `Add to cart · ${p}`, saveEdit: p => `Save changes · ${p}`, seeCart: p => `View cart · ${p} ➜`, addedNow: s => `✓ In your cart: ${s}`, editLine: "Edit",
+        pickOne: "Choose one", pickTwo: (a, b) => `${a} or ${b}`, hotTag: "☕ Hot · picture shows the iced one", addCart: p => `Add to cart · ${p}`, saveEdit: p => `Save changes · ${p}`, seeCart: p => `View cart · ${p} ➜`, addedNow: s => `✓ In your cart: ${s}`, editLine: "Edit",
         noteAdd: "+ Note for this item", noteTell: "Tell the kitchen", noteWarn: "Paid extras only count when pressed above",
         noteSplit: "The same dish with a different note becomes its own line in the cart.",
         site: { cartBack: "Your cart is still here — carry on", galTitle: "The place", galAlt: (i, n) => `Inside Woodstock, photo ${i} of ${n}`, catsAll: "← All categories", catsPick: "Choose a category", pickTitle: "Popular picks", pickMore: "See the full menu & order →", visitTitle: "Hours & location", hoursL: "Open", addrL: "Address", contactL: "Contact", kitchenH: (a, b) => `Kitchen ${a}–${b}`, kitchenOff: d => ` (closed ${d})`, drinksAll: "Drinks: any time we are open", todayH: (a, b) => `Today ${a}–${b}`, todayOff: "Closed today",
@@ -1962,7 +1963,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 154;
+const BUILD = 155;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2324,7 +2325,8 @@ function itemAt(id) {   // an item id → [the item, its category]
 // the cart — the same page, its choices already set, and the button saves them over that line.
 function openItem(it, cat, edit) {
   const shade = el("div", "ishade"), panel = el("div", "ipanel");
-  if (it.img) { const im = el("img", "pic"); im.alt = ""; im.src = it.img; panel.append(im); }
+  const hotTag = el("span", "pictag hide", t().hotTag);   // the drinks' pictures are the iced glass: "hot" picked says so on the picture (build 155)
+  if (it.img) { const im = el("img", "pic"); im.alt = ""; im.src = it.img; const fr = el("div", "picframe"); fr.append(im, hotTag); panel.append(fr); }
   panel.append(el("h2", "", tr(it.name)));
   if (tr(it.story)) panel.append(el("p", "story", tr(it.story)));   // how it is made (catalog "story"; it was on the home page's preview sheet before build 153)
   const chips = tagChips(it); if (chips) panel.append(chips);
@@ -2382,7 +2384,7 @@ function openItem(it, cat, edit) {
       b.onclick = () => { opt = o.id; draw(); };
       list.append(b);
     }
-    step(t().pickOne, list);
+    step(opts.length === 2 ? t().pickTwo(tr(opts[0].name), tr(opts[1].name)) : t().pickOne, list);   // two choices name themselves ("ร้อน หรือ เย็น"); more keep "เลือก 1 อย่าง" (build 155)
   }
   const modBoxes = [];
   const noteBox = el("div", "inote"), noteBody = el("div", "notebody");   // "+ note": the customer's own words (the chips that leave something out are a step of their own since build 154)
@@ -2438,6 +2440,7 @@ function openItem(it, cat, edit) {
   foot.append(said, row); panel.append(foot);
   function draw() {
     panel.querySelectorAll(".optpick").forEach((b, i) => { const on = opts[i].id === opt; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); });
+    hotTag.classList.toggle("hide", opt !== "h");
     for (const [x, b, h] of addEls) {   // an add-on not sold with the choice picked ("not_options": the extra portion on a shrimp plate) goes away, unticked
       const off = (x.not_options || []).includes(opt);
       if (off) sides.delete(x.id);
@@ -5118,7 +5121,7 @@ window.addEventListener("online", () => loadMenu(true));
       const cats = g.categories.map(id => menu.categories.find(c => c.id === id)).filter(Boolean);
       if (!cats.length) continue;
       const h = document.createElement("h3"); h.textContent = plain(tr(g.label)); all.append(h);
-      const shut = shutNow(g), pill = shut ? t().shut : "";   // closed now: each tile dimmed with a short "ปิดอยู่"; when it opens is said once under the group's name (build 154)
+      const shut = shutNow(g);   // closed now: each tile dimmed (its name read out with "ปิดอยู่"); that it is closed and when it opens is said once under the group's name (build 155: no pill on every tile)
       if (shut && shut.next && !shop) { const w = document.createElement("p"); w.className = "catshut"; w.textContent = t().closedTill(opensAt(shut.next)); all.append(w); }
       const grid = document.createElement("div"); grid.className = "catgrid";
       for (const cat of cats) {
@@ -5129,7 +5132,7 @@ window.addEventListener("online", () => loadMenu(true));
         else { const e = document.createElement("span"); e.className = "emo"; e.textContent = cut > 0 ? label.slice(0, cut) : "🍽"; tile.append(e); }
         const n = document.createElement("small"); n.textContent = catCount(cat);
         tile.append(labelNode(plain(label)), n);
-        if (pill) { const sp = document.createElement("span"); sp.className = "shutpill"; sp.textContent = pill; tile.append(sp); }
+        if (shut) tile.setAttribute("aria-label", plain(label) + " · " + t().shut);
         tile.onclick = () => {
           hold = { id: cat.id, until: Date.now() + 1500 };
           landing(false);
