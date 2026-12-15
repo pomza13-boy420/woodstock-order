@@ -1,5 +1,5 @@
 {
- "build": 153,
+ "build": 154,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -366,8 +366,8 @@
     "th": "🍲 ต้มยำ & แกง"
    },
    "note": {
-    "en": "Curries come without rice or roti · steamed rice +20 · roti +30 · set rice + roti +35 (choose it on the dish).",
-    "th": "ราคาแกงไม่รวมข้าวและโรตี · ข้าวสวย +20 · โรตี +30 · เซ็ตข้าว+โรตี +35 (เลือกในหน้าเมนู)"
+    "en": "Curries come without rice or roti · steamed rice +20 · roti +30 · rice and roti together +35.",
+    "th": "ราคาแกงไม่รวมข้าวและโรตี · ข้าวสวย +20 · โรตี +30 · ข้าว+โรตี คู่กัน +35"
    },
    "mods": [
     "sp",
@@ -3086,8 +3086,8 @@
       "th": "เพิ่มปริมาณ"
      },
      "desc": {
-      "en": "more of the whole dish, +฿20 · not on shrimp plates · want more of one thing? say so in the note",
-      "th": "เพิ่มทั้งจาน จ่ายเพิ่ม ฿20 · ไม่รวมจานกุ้ง · อยากเน้นอย่างไหน พิมพ์บอกในหมายเหตุได้"
+      "en": "more of the whole dish · ticked it? say in the note which part · not on shrimp plates",
+      "th": "เพิ่มทั้งจาน · ถ้ากดแล้ว อยากเน้นอย่างไหน พิมพ์บอกในหมายเหตุได้ · ไม่รวมจานกุ้ง"
      },
      "price": 20,
      "addon_only": true,
@@ -4500,7 +4500,8 @@
     "cd",
     "bt",
     "kf",
-    "dx"
+    "dx",
+    "pk"
    ]
   },
   {
@@ -4514,8 +4515,7 @@
    "categories": [
     "sn",
     "ds",
-    "ic",
-    "pk"
+    "ic"
    ]
   }
  ],
