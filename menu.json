@@ -1,5 +1,5 @@
 {
- "build": 157,
+ "build": 158,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -4569,8 +4569,8 @@
   {
    "id": "play",
    "label": {
-    "en": "Play",
-    "th": "เล่นเกม"
+    "en": "PS5",
+    "th": "PS5"
    },
    "icon": "🎮",
    "categories": [
