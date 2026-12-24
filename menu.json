@@ -1,5 +1,5 @@
 {
- "build": 156,
+ "build": 157,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -3151,6 +3151,54 @@
    ]
   },
   {
+   "id": "gm",
+   "label": {
+    "en": "🎮 PS5",
+    "th": "🎮 PS5"
+   },
+   "items": [
+    {
+     "id": "ps5",
+     "name": {
+      "en": "PS5, 1 hour",
+      "th": "เล่น PS5 1 ชั่วโมง"
+     },
+     "desc": {
+      "en": "Play at the shop only. The number you add is the number of hours. Pick up the controllers at the counter with your table number. If others are waiting, up to 1 hour in a row per table.",
+      "th": "เล่นที่ร้านเท่านั้น จำนวนที่สั่งคือจำนวนชั่วโมง รับจอยที่เคาน์เตอร์โดยแจ้งเบอร์โต๊ะ ถ้ามีคิวรอ เล่นต่อเนื่องได้สูงสุด 1 ชั่วโมงต่อโต๊ะ"
+     },
+     "options": [
+      {
+       "id": "2",
+       "name": {
+        "en": "1–2 controllers",
+        "th": "1–2 จอย"
+       },
+       "price": 50
+      },
+      {
+       "id": "3",
+       "name": {
+        "en": "3 controllers",
+        "th": "3 จอย"
+       },
+       "price": 70
+      },
+      {
+       "id": "4",
+       "name": {
+        "en": "4 controllers",
+        "th": "4 จอย"
+       },
+       "price": 90
+      }
+     ],
+     "no_mods": true,
+     "eat_in": true
+    }
+   ]
+  },
+  {
    "id": "xo",
    "label": {
     "en": "With the order",
@@ -4517,6 +4565,17 @@
     "ds",
     "ic"
    ]
+  },
+  {
+   "id": "play",
+   "label": {
+    "en": "Play",
+    "th": "เล่นเกม"
+   },
+   "icon": "🎮",
+   "categories": [
+    "gm"
+   ]
   }
  ],
  "about": {
@@ -5063,6 +5122,38 @@
     }
    },
    {
+    "id": "ps30",
+    "cost": 3,
+    "type": "item",
+    "valid": "today",
+    "only": "web",
+    "limit": {
+     "per": "day",
+     "max": 1,
+     "group": "ps5"
+    },
+    "label": {
+     "en": "PS5 at the shop: 30 minutes free",
+     "th": "เล่น PS5 ที่ร้านฟรี 30 นาที"
+    }
+   },
+   {
+    "id": "ps60",
+    "cost": 5,
+    "type": "item",
+    "valid": "today",
+    "only": "web",
+    "limit": {
+     "per": "day",
+     "max": 1,
+     "group": "ps5"
+    },
+    "label": {
+     "en": "PS5 at the shop: 1 hour free",
+     "th": "เล่น PS5 ที่ร้านฟรี 1 ชั่วโมง"
+    }
+   },
+   {
     "id": "gift10",
     "cost": 10,
     "type": "item",
@@ -5099,7 +5190,14 @@
     "until": "2027-01-01",
     "x": 2
    }
-  ]
+  ],
+  "free_play": {
+   "min": 200,
+   "minutes": 30,
+   "not": [
+    "ps5"
+   ]
+  }
  },
  "activities": {
   "on": true,
