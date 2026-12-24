@@ -1,5 +1,5 @@
 {
- "build": 158,
+ "build": 159,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -728,12 +728,12 @@
   {
    "id": "sf",
    "label": {
-    "en": "🥘 Stir-fried",
-    "th": "🥘 อาหารผัด"
+    "en": "🥘 Made to order",
+    "th": "🥘 อาหารตามสั่ง"
    },
    "note": {
-    "en": "Steamed rice +20 — add it to your order (Pad Krapow, fried rice and tamarind shrimp come with rice).",
-    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ผัดกะเพรา ข้าวผัด และกุ้งทอดราดซอสมะขาม รวมข้าวแล้ว)"
+    "en": "Steamed rice +20 — add it to your order (Pad Krapow, fried rice, rice soup and tamarind shrimp come with rice).",
+    "th": "ข้าวสวย +20 — สั่งเพิ่มได้ครับ (ผัดกะเพรา ข้าวผัด ข้าวต้ม และกุ้งทอดราดซอสมะขาม รวมข้าวแล้ว)"
    },
    "mods": [
     "sp",
@@ -784,6 +784,47 @@
       }
      ],
      "img": "img/frice.jpg",
+     "no_mods": [
+      "sp"
+     ],
+     "no_addons": true,
+     "addons": [
+      "xmeat"
+     ]
+    },
+    {
+     "id": "ricesoup",
+     "name": {
+      "en": "Rice soup",
+      "th": "ข้าวต้ม"
+     },
+     "options": [
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
+     "img": "img/ricesoup.jpg",
      "no_mods": [
       "sp"
      ],
@@ -1257,6 +1298,48 @@
      ]
     },
     {
+     "id": "yumwoon",
+     "name": {
+      "en": "Glass noodle salad",
+      "th": "ยำวุ้นเส้น"
+     },
+     "options": [
+      {
+       "id": "p",
+       "name": {
+        "en": "Pork",
+        "th": "หมู"
+       },
+       "price": 80
+      },
+      {
+       "id": "c",
+       "name": {
+        "en": "Chicken",
+        "th": "ไก่"
+       },
+       "price": 80
+      },
+      {
+       "id": "s",
+       "name": {
+        "en": "Shrimp",
+        "th": "กุ้ง"
+       },
+       "price": 100
+      }
+     ],
+     "no_mods": [
+      "nx"
+     ],
+     "addons": [
+      "xmeat"
+     ],
+     "tags": [
+      "spicy"
+     ]
+    },
+    {
      "id": "friedchk",
      "name": {
       "en": "Fried chicken",
@@ -1369,42 +1452,6 @@
    ],
    "items": [
     {
-     "id": "frroll",
-     "name": {
-      "en": "Fried spring rolls (veg)",
-      "th": "ปอเปี๊ยะทอด (ผัก)"
-     },
-     "price": 100,
-     "img": "img/frroll.jpg",
-     "no_mods": [
-      "sp"
-     ]
-    },
-    {
-     "id": "cheese",
-     "name": {
-      "en": "Cheese balls",
-      "th": "ชีสบอล"
-     },
-     "price": 80,
-     "img": "img/cheese.jpg",
-     "no_mods": [
-      "sp"
-     ]
-    },
-    {
-     "id": "burmese",
-     "name": {
-      "en": "Burmese vegetable salad",
-      "th": "สลัดผักพม่า"
-     },
-     "price": 100,
-     "img": "img/burmese.jpg",
-     "no_mods": [
-      "sp"
-     ]
-    },
-    {
      "id": "fresh",
      "name": {
       "en": "Fresh spring rolls",
@@ -1447,6 +1494,45 @@
      "img": "img/fresh.jpg",
      "no_mods": [
       "sp"
+     ],
+     "tags": [
+      "best"
+     ]
+    },
+    {
+     "id": "frroll",
+     "name": {
+      "en": "Fried spring rolls (veg)",
+      "th": "ปอเปี๊ยะทอด (ผัก)"
+     },
+     "price": 100,
+     "img": "img/frroll.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "cheese",
+     "name": {
+      "en": "Cheese balls",
+      "th": "ชีสบอล"
+     },
+     "price": 80,
+     "img": "img/cheese.jpg",
+     "no_mods": [
+      "sp"
+     ]
+    },
+    {
+     "id": "burmese",
+     "name": {
+      "en": "Burmese vegetable salad",
+      "th": "สลัดผักพม่า"
+     },
+     "price": 100,
+     "img": "img/burmese.jpg",
+     "no_mods": [
+      "sp"
      ]
     },
     {
@@ -1457,79 +1543,6 @@
      },
      "price": 60,
      "img": "img/ffries.jpg",
-     "no_mods": [
-      "sp"
-     ]
-    },
-    {
-     "id": "yumwoon",
-     "name": {
-      "en": "Glass noodle salad",
-      "th": "ยำวุ้นเส้น"
-     },
-     "options": [
-      {
-       "id": "p",
-       "name": {
-        "en": "Pork",
-        "th": "หมู"
-       },
-       "price": 80
-      },
-      {
-       "id": "c",
-       "name": {
-        "en": "Chicken",
-        "th": "ไก่"
-       },
-       "price": 80
-      },
-      {
-       "id": "s",
-       "name": {
-        "en": "Shrimp",
-        "th": "กุ้ง"
-       },
-       "price": 100
-      }
-     ],
-     "tags": [
-      "spicy"
-     ]
-    },
-    {
-     "id": "ricesoup",
-     "name": {
-      "en": "Rice soup",
-      "th": "ข้าวต้ม"
-     },
-     "options": [
-      {
-       "id": "p",
-       "name": {
-        "en": "Pork",
-        "th": "หมู"
-       },
-       "price": 80
-      },
-      {
-       "id": "c",
-       "name": {
-        "en": "Chicken",
-        "th": "ไก่"
-       },
-       "price": 80
-      },
-      {
-       "id": "s",
-       "name": {
-        "en": "Shrimp",
-        "th": "กุ้ง"
-       },
-       "price": 100
-      }
-     ],
-     "img": "img/ricesoup.jpg",
      "no_mods": [
       "sp"
      ]
@@ -1742,7 +1755,7 @@
       "th": "เอสเพรสโซ"
      },
      "price": 40,
-     "img": "img/esp.jpg",
+     "img": "img/desp.jpg",
      "no_mods": [
       "mk",
       "i"
@@ -2237,7 +2250,10 @@
     "th": "🥤 ปั่น · โซดา · น้ำผลไม้"
    },
    "mods": [
+    "mf",
+    "mfx",
     "s",
+    "hn",
     "i"
    ],
    "items": [
@@ -2289,14 +2305,6 @@
        "price": 70
       },
       {
-       "id": "mx",
-       "name": {
-        "en": "Mixed fruit",
-        "th": "ผลไม้รวม"
-       },
-       "price": 80
-      },
-      {
        "id": "wm",
        "name": {
         "en": "Watermelon",
@@ -2311,8 +2319,33 @@
         "th": "มะพร้าว"
        },
        "price": 80
+      },
+      {
+       "id": "or",
+       "name": {
+        "en": "Orange",
+        "th": "ส้ม"
+       },
+       "price": 70
       }
      ],
+     "img": "img/shake.jpg",
+     "no_mods": [
+      "mf",
+      "mfx"
+     ]
+    },
+    {
+     "id": "mixshake",
+     "name": {
+      "en": "Mixed fruit shake",
+      "th": "ผลไม้รวมปั่น"
+     },
+     "desc": {
+      "en": "Pick up to 3 fruits. Each extra fruit +฿10.",
+      "th": "เลือกผลไม้ได้ 3 อย่าง เพิ่มอีกอย่างละ ฿10"
+     },
+     "price": 80,
      "img": "img/shake.jpg"
     },
     {
@@ -2355,13 +2388,26 @@
        "price": 70
       }
      ],
-     "img": "img/soda.jpg"
+     "img": "img/soda.jpg",
+     "no_mods": [
+      "mf",
+      "mfx",
+      "hn"
+     ]
     },
     {
      "id": "juice",
      "name": {
       "en": "Juice",
       "th": "น้ำผลไม้"
+     },
+     "desc": {
+      "en": "Freshly squeezed for every glass, so it takes a little while.",
+      "th": "คั้นสดทุกแก้ว ต้องรอสักครู่"
+     },
+     "story": {
+      "en": "Freshly squeezed for every glass, so it takes a little while.",
+      "th": "คั้นสดทุกแก้ว ต้องรอสักครู่"
      },
      "options": [
       {
@@ -2413,7 +2459,12 @@
        "price": 70
       }
      ],
-     "img": "img/juice.jpg"
+     "img": "img/juice.jpg",
+     "no_mods": [
+      "mf",
+      "mfx",
+      "hn"
+     ]
     }
    ]
   },
@@ -4457,6 +4508,231 @@
      }
     }
    ]
+  },
+  "mf": {
+   "label": {
+    "en": "Fruit",
+    "th": "ผลไม้"
+   },
+   "min": 2,
+   "max": 3,
+   "choices": [
+    {
+     "id": "le",
+     "label": {
+      "en": "Lemon",
+      "th": "มะนาว"
+     },
+     "tag": {
+      "en": "Lemon",
+      "th": "มะนาว"
+     }
+    },
+    {
+     "id": "pi",
+     "label": {
+      "en": "Pineapple",
+      "th": "สับปะรด"
+     },
+     "tag": {
+      "en": "Pineapple",
+      "th": "สับปะรด"
+     }
+    },
+    {
+     "id": "ma",
+     "label": {
+      "en": "Mango",
+      "th": "มะม่วง"
+     },
+     "tag": {
+      "en": "Mango",
+      "th": "มะม่วง"
+     }
+    },
+    {
+     "id": "st",
+     "label": {
+      "en": "Strawberry",
+      "th": "สตรอว์เบอร์รี่"
+     },
+     "tag": {
+      "en": "Strawberry",
+      "th": "สตรอว์เบอร์รี่"
+     }
+    },
+    {
+     "id": "ba",
+     "label": {
+      "en": "Banana",
+      "th": "กล้วย"
+     },
+     "tag": {
+      "en": "Banana",
+      "th": "กล้วย"
+     }
+    },
+    {
+     "id": "wm",
+     "label": {
+      "en": "Watermelon",
+      "th": "แตงโม"
+     },
+     "tag": {
+      "en": "Watermelon",
+      "th": "แตงโม"
+     }
+    },
+    {
+     "id": "co",
+     "label": {
+      "en": "Coconut",
+      "th": "มะพร้าว"
+     },
+     "tag": {
+      "en": "Coconut",
+      "th": "มะพร้าว"
+     }
+    },
+    {
+     "id": "or",
+     "label": {
+      "en": "Orange",
+      "th": "ส้ม"
+     },
+     "tag": {
+      "en": "Orange",
+      "th": "ส้ม"
+     }
+    }
+   ]
+  },
+  "mfx": {
+   "label": {
+    "en": "Extra fruit (optional)",
+    "th": "เพิ่มผลไม้ (ไม่บังคับ)"
+   },
+   "min": 0,
+   "max": 8,
+   "choices": [
+    {
+     "id": "le",
+     "label": {
+      "en": "Lemon",
+      "th": "มะนาว"
+     },
+     "tag": {
+      "en": "+Lemon",
+      "th": "เพิ่มมะนาว"
+     },
+     "price": 10
+    },
+    {
+     "id": "pi",
+     "label": {
+      "en": "Pineapple",
+      "th": "สับปะรด"
+     },
+     "tag": {
+      "en": "+Pineapple",
+      "th": "เพิ่มสับปะรด"
+     },
+     "price": 10
+    },
+    {
+     "id": "ma",
+     "label": {
+      "en": "Mango",
+      "th": "มะม่วง"
+     },
+     "tag": {
+      "en": "+Mango",
+      "th": "เพิ่มมะม่วง"
+     },
+     "price": 10
+    },
+    {
+     "id": "st",
+     "label": {
+      "en": "Strawberry",
+      "th": "สตรอว์เบอร์รี่"
+     },
+     "tag": {
+      "en": "+Strawberry",
+      "th": "เพิ่มสตรอว์เบอร์รี่"
+     },
+     "price": 10
+    },
+    {
+     "id": "ba",
+     "label": {
+      "en": "Banana",
+      "th": "กล้วย"
+     },
+     "tag": {
+      "en": "+Banana",
+      "th": "เพิ่มกล้วย"
+     },
+     "price": 10
+    },
+    {
+     "id": "wm",
+     "label": {
+      "en": "Watermelon",
+      "th": "แตงโม"
+     },
+     "tag": {
+      "en": "+Watermelon",
+      "th": "เพิ่มแตงโม"
+     },
+     "price": 10
+    },
+    {
+     "id": "co",
+     "label": {
+      "en": "Coconut",
+      "th": "มะพร้าว"
+     },
+     "tag": {
+      "en": "+Coconut",
+      "th": "เพิ่มมะพร้าว"
+     },
+     "price": 10
+    },
+    {
+     "id": "or",
+     "label": {
+      "en": "Orange",
+      "th": "ส้ม"
+     },
+     "tag": {
+      "en": "+Orange",
+      "th": "เพิ่มส้ม"
+     },
+     "price": 10
+    }
+   ]
+  },
+  "hn": {
+   "label": {
+    "en": "More sweetness: honey (optional)",
+    "th": "เพิ่มความหวานด้วยน้ำผึ้ง (ไม่บังคับ)"
+   },
+   "min": 0,
+   "choices": [
+    {
+     "id": "1",
+     "label": {
+      "en": "Add honey",
+      "th": "เพิ่มน้ำผึ้ง"
+     },
+     "tag": {
+      "en": "+honey",
+      "th": "เพิ่มน้ำผึ้ง"
+     },
+     "price": 10
+    }
+   ]
   }
  },
  "groups": [
@@ -4619,6 +4895,7 @@
    }
   ],
   "featured": [
+   "fresh",
    "padthai",
    "yuzu",
    "mango",
