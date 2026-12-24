@@ -1462,22 +1462,6 @@
      ]
     },
     {
-     "id": "drychk",
-     "name": {
-      "en": "Crispy chicken",
-      "th": "เนื้อไก่อบแห้ง"
-     },
-     "desc": {
-      "en": "Chicken breast, soy sauce, pepper, salt · per bag: protein 20 g · fat 1–2 g · carbs 1 g",
-      "th": "อกไก่ ซอสถั่วเหลือง พริกไทย เกลือ · ต่อถุง: โปรตีน 20 ก. · ไขมัน 1–2 ก. · คาร์บ 1 ก."
-     },
-     "price": 100,
-     "img": "img/drychk.jpg",
-     "no_mods": [
-      "sp"
-     ]
-    },
-    {
      "id": "yumwoon",
      "name": {
       "en": "Glass noodle salad",
