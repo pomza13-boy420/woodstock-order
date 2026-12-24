@@ -227,6 +227,7 @@
   .dtags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin-top: 5px; }   /* a dish's tags: spicy, no-meat option … */
   .dtag { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--text); white-space: nowrap; }
   .dtag.spicy { color: #B3261E; border-color: rgba(179, 38, 30, .35); }
+  .dtag.best { background: #F2B62B; border-color: #F2B62B; font-weight: 600; }   /* a best seller, in the shop's gold */
   .dtag .ico-l { width: 14px; height: 14px; }
   .ipanel .dtags { justify-content: flex-start; margin: 2px 0 4px; }
   .tile .badge { position: absolute; top: 6px; right: 6px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--green);
@@ -288,7 +289,7 @@
   .pinoffer .txt { flex: 1 1 120px; max-width: 200px; margin: 0; }   /* the "set PIN" offer: the form's own field (16px: no zoom on an iPhone), beside its button */
   #profBox .pinrow { display: flex; gap: 8px; align-items: flex-start; }   /* sign-up's PIN and the eye that shows it */
   #profBox .pinrow .txt { flex: 1 1 auto; min-width: 0; }
-  #profBox .eye { flex: none; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 20px; line-height: 1; cursor: pointer; }
+  #profBox .eye { flex: none; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 20px; line-height: 1; cursor: pointer; opacity: 1; }
   #profBox .eye[aria-pressed="true"] { border-color: var(--green); }
   #profBox .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
   #profBox .pbtn { flex: 1 1 140px; padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #fff; background: var(--green); }
@@ -455,7 +456,7 @@
   .via.show { display: flex; }
   .viabox { background: var(--bg, #fbf5e6); width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
   .viabox { position: relative; }
-  .viabox .viax { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
+  .viabox .viax { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; opacity: 1; }
   .viabox h2 { font-size: 18px; margin: 0 0 6px; padding-right: 44px; color: var(--brown); }
   .viabox p { font-size: 13px; color: var(--hint); margin: 0 0 10px; }
   .viabox pre { white-space: pre-wrap; word-break: break-word; font: 14px/1.45 inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; max-height: 34vh; overflow: auto; }
@@ -866,7 +867,7 @@
   @media (min-width: 900px) { #pickBox .picks { margin: 0 -28px; } .pickrun .pick { width: 300px; } }
   @media (prefers-reduced-motion: reduce) { .pickrun { animation: none; } #pickBox .picks { overflow-x: auto; } }
   /* menu tab: the table of all categories comes first */
-  #menuView.cats #menu, #menuView.cats #catbar { display: none; }
+  #menuView.cats #menu, #menuView.cats .catwrap { display: none; }
   #menuView:not(.cats) #catAll { display: none; }
   #menu > .catgrid { display: none; }   /* the group's own small table: the big one replaces it */
   .catall h3 { margin: 24px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--hint); }
@@ -949,6 +950,12 @@
   .catbar button.on { color: var(--text); font-weight: 600; border-bottom-color: #2D5A27; }
   .catbar button.shut { opacity: .5; }
   .catbar i { flex: none; width: 1px; margin: 12px 0; background: var(--line); }
+  /* a mouse in a window too narrow for every category: an arrow at the end that has more (a finger swipes, so no arrows there; the wheel moves the row too) */
+  .catwrap { position: relative; }
+  .top .catgo { display: none; z-index: 1; padding: 0; border-radius: 0; position: absolute; top: 0; bottom: 0; width: 40px; align-items: center; justify-content: center; background: var(--bg); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; opacity: 1; }
+  .top .catgo.prev { left: -16px; border-right: 1px solid var(--line); } .top .catgo.next { right: -16px; border-left: 1px solid var(--line); }
+  .catgo:hover { color: var(--green); }
+  @media (hover: hover) and (pointer: fine) and (max-width: 899px) { .top .catgo.on { display: flex; } }
   @media (min-width: 900px) { .catbar { flex-wrap: wrap; overflow: visible; row-gap: 0; } }   /* a computer: every category in sight (a mouse cannot swipe a strip with no scrollbar) */
   /* menu cards: one corner radius, white, a hairline, no glow */
   .cattile, .tile, .item, .line, .shutbanner { background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
@@ -1520,7 +1527,7 @@
     <div class="gtabs" id="gtabs"></div>
     <input class="search" id="search" type="search" autocomplete="off">
     <div class="chips" id="chips"></div>
-    <nav class="catbar" id="catbar"></nav>
+    <div class="catwrap"><button type="button" class="catgo prev" id="catPrev" tabindex="-1" aria-hidden="true">‹</button><nav class="catbar" id="catbar"></nav><button type="button" class="catgo next" id="catNext" tabindex="-1" aria-hidden="true">›</button></div>
   </div>
   <main><div id="menu"></div></main>
 </div>
@@ -1727,7 +1734,7 @@ const TEXT = {
         fail: "โหลดเมนูไม่สำเร็จ — กำลังลองใหม่…", failTap: "โหลดเมนูไม่สำเร็จ — แตะ “ดูเมนู” เพื่อลองใหม่",
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c, x) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (x > 1 ? ` · วันนี้ได้ ${x} เท่า` : "") + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
-        giftAny: "ของรางวัลจากร้าน", nomeatNote: "แบบไม่ใส่เนื้อสัตว์: น้ำแกงหรือซอสอาจมีน้ำปลา กะปิ หรือซอสหอยนางรม", tags: { spicy: "เผ็ด", rice: "รวมข้าวสวย", nomeat: "ไม่ใส่เนื้อสัตว์ได้", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
+        giftAny: "ของรางวัลจากร้าน", nomeatNote: "แบบไม่ใส่เนื้อสัตว์: น้ำแกงหรือซอสอาจมีน้ำปลา กะปิ หรือซอสหอยนางรม", tags: { best: "ขายดี", spicy: "เผ็ด", rice: "รวมข้าวสวย", nomeat: "ไม่ใส่เนื้อสัตว์ได้", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
         review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `ราคาช่วงดึก (สั่งหลัง ${h} น.)`, nightAdd: (m, a, b) => `+ ค่าบริการรอบดึก ${m} (${a}–${b} น.)`,
@@ -1861,7 +1868,7 @@ const TEXT = {
         fail: "Couldn't load the menu — trying again…", failTap: "Couldn't load the menu — tap “See the menu” to try again.",
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c, x) => `Every ฿${n} of food (after discounts) = 1 point` + (x > 1 ? ` · ${x}× points today` : "") + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
-        giftAny: "A gift from the shop", nomeatNote: "Meat-free means no meat pieces: the curry paste or sauce may still have fish sauce, shrimp paste or oyster sauce.", tags: { spicy: "Spicy", rice: "Rice included", nomeat: "Meat-free option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
+        giftAny: "A gift from the shop", nomeatNote: "Meat-free means no meat pieces: the curry paste or sauce may still have fish sauce, shrimp paste or oyster sauce.", tags: { best: "Best seller", spicy: "Spicy", rice: "Rice included", nomeat: "Meat-free option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
         review: "⭐ Review us on Google Maps", reviewGo: "Open →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `Night prices (ordered after ${h})`, nightAdd: (m, a, b) => `+ night surcharge ${m} (${a}–${b})`,
@@ -1949,7 +1956,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 158;
+const BUILD = 159;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2291,7 +2298,7 @@ function catCount(cat) {   // under a category tile: "12 รายการ"; a 
 }
 // A dish's tags: what the catalog says ("spicy"; "rice" = steamed rice is in the price; vegan / veg / gf once the kitchen has confirmed them), and "no-meat option"
 // where one of its choices is tofu & veg (the choice's own id: t; vegetable, tofu and mushroom are one choice since 2026-12-09).
-const TAG_ICON = { spicy: "🌶", nomeat: "🌿", vegan: "🌿", veg: "🌿" };
+const TAG_ICON = { best: "⭐", spicy: "🌶", nomeat: "🌿", vegan: "🌿", veg: "🌿" };
 function tagChips(it) {
   const tags = [...(it.tags || [])];
   if ((it.options || []).some(o => o.id === "t")) tags.push("nomeat");
@@ -5006,6 +5013,18 @@ window.addEventListener("online", () => loadMenu(true));
   if (!bar || !chips) return;
   const plain = s => String(s).replace(/\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*/gu, "").trim();
   let drawnFor = "", hold = { id: "", until: 0 };
+  // build 159: arrows (and the wheel) for a mouse, see .catgo
+  const prev = document.getElementById("catPrev"), next = document.getElementById("catNext");
+  const ends = () => { const most = bar.scrollWidth - bar.clientWidth; prev.classList.toggle("on", bar.scrollLeft > 4); next.classList.toggle("on", bar.scrollLeft < most - 4); };
+  const go = by => { bar.scrollLeft += by * Math.max(160, bar.clientWidth - 120); };   // at once: a glide was dropped when the page redrew
+  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  bar.addEventListener("scroll", ends, { passive: true });
+  bar.addEventListener("wheel", e => {
+    if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const was = bar.scrollLeft; bar.scrollLeft += e.deltaMode ? e.deltaY * 30 : e.deltaY;
+    if (bar.scrollLeft !== was) e.preventDefault();   // at its end the page scrolls as usual
+  }, { passive: false });
+  new ResizeObserver(ends).observe(bar);
   function draw() {
     if (!menu) return;
     const key = lang + "|" + groups().map(g => g.id + (shutNow(g) ? "!" : "")).join(",");
@@ -5035,6 +5054,7 @@ window.addEventListener("online", () => loadMenu(true));
     if (hold.id && Date.now() < hold.until) return mark(hold.id);   // just tapped: keep that one lit while the page glides to it
     const on = chips.querySelector("button.on") || chips.querySelector("button");
     mark(on ? on.dataset.cat : "");
+    ends();
   }
   // ---- the Menu tab opens on a table of every category; the row above stays, small, for switching once inside one
   const view = document.getElementById("menuView"), all = document.createElement("div");
