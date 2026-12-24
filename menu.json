@@ -1621,47 +1621,12 @@
      "img": "img/pumpk.jpg"
     },
     {
-     "id": "pcmango",
-     "name": {
-      "en": "Panna cotta mango",
-      "th": "พานาคอตต้ามะม่วง"
-     },
-     "price": 65
-    },
-    {
-     "id": "pcstraw",
-     "name": {
-      "en": "Panna cotta strawberry",
-      "th": "พานาคอตต้าสตรอว์เบอร์รี่"
-     },
-     "price": 70,
-     "img": "img/pcstraw.jpg"
-    },
-    {
      "id": "banoffee",
      "name": {
       "en": "Banoffee (1 small-to-medium cup)",
       "th": "บานอฟฟี่ (1 ถ้วย เล็ก-กลาง)"
      },
      "price": 55
-    },
-    {
-     "id": "shortcake",
-     "name": {
-      "en": "Strawberry shortcake",
-      "th": "สตรอว์เบอร์รี่ช็อตเค้ก"
-     },
-     "price": 89,
-     "img": "img/shortcake.jpg"
-    },
-    {
-     "id": "cheesecake",
-     "name": {
-      "en": "Cheesecake",
-      "th": "ชีสเค้ก"
-     },
-     "price": 100,
-     "img": "img/cheesecake.jpg"
     },
     {
      "id": "bananacoco",
