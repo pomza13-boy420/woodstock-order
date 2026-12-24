@@ -923,8 +923,9 @@
   .heroshade { background: linear-gradient(180deg, rgba(20, 18, 16, .28) 0%, rgba(20, 18, 16, .1) 34%, rgba(20, 18, 16, .62) 60%, rgba(20, 18, 16, .86) 100%); }   /* phone: the roof and the lights stay bright; the name and its line sit on the darker lower part (the lit door was under them) */
   .hero.haslogo p, .hero p { margin: 8px 0 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: .95; }
   .hero .cta { margin-top: 20px; }
-  .hero .openmenu { flex: 0 1 320px; }
-  .visitmap { display: block; width: 100%; margin: 12px 0 0; padding: 13px; border-radius: 999px; font-size: 16px; font-weight: 500; text-align: center; }
+  .hero .openmenu { flex: 1 1 0; min-width: 0; max-width: 320px; }
+  .heromap { flex: none; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .7); background: rgba(20, 16, 12, .55); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }   /* the map and contact page (build 158: its tab went to the game) */
+  .heromap:hover { background: rgba(255, 255, 255, .16); } .heromap:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   /* the running strip: a plain band, 44px, right under the hero */
   .trackbar, .trackbar.live { height: 44px; line-height: 44px; padding: 0; margin: 0 -16px; width: calc(100% + 32px); border: 0; border-radius: 0;
                               background: #F2EFE9; color: #1E1B18; font-size: 16px; font-weight: 600; box-shadow: none; }
@@ -934,7 +935,6 @@
   @media (min-width: 900px) {
     .trackbar, .trackbar.live { margin: 0 -28px; width: calc(100% + 56px); }
     .hero.haslogo p, .hero p { font-size: 18px; }
-    .visitmap { width: auto; padding: 13px 28px; }
   }
   /* menu page: one row of categories (plain words, the chosen one underlined) instead of two rows of pills */
   #gtabs, #chips { display: none; }
@@ -1371,7 +1371,7 @@
   <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><b id="tabHome"></b></button>
   <button data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-2 1.5-3 4-3 7v3h3"/><path d="M17 3v18"/></svg><b id="tabMenu"></b><i class="tcount hide" id="tabCount"></i></button>
   <button data-tab="act" class="hide" id="tabActBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.500 8a2.500 2.500 0 0 1 0-5C10 3 12 8 12 8s2-5 4.500-5a2.500 2.500 0 0 1 0 5"/></svg><b id="tabAct"></b><i class="tdot hide" id="tabActDot"></i></button>   <!-- build 83: the activities page; shown once the owner has switched it on (website only) -->
-  <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><b id="tabMap"></b></button>
+  <button data-tab="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.320 5H6.680a4 4 0 0 0-3.978 3.590C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.500-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.320 5z"/></svg><b id="tabGame"></b></button>   <!-- build 158 (owner 2026-12-25): the island game (game/index.html, a page of its own); the map opens from the first screen -->
   <button data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><b id="tabCard"></b><i class="tdot hide" id="tabDot"></i></button>
 </nav>
 <script>try { if (document.documentElement.classList.contains("web") && localStorage.getItem("ws_acttab") === "1") document.getElementById("tabActBtn").classList.remove("hide"); } catch (e) {}</script>   <!-- the tab this phone saw last time is there from the start (the menu file has the last word) -->
@@ -1392,7 +1392,7 @@
 
       <div class="facts"><span id="hours"></span><span id="address"></span></div>
       <span class="opennow wait" id="openNow">&nbsp;</span>   <!-- its place is kept until the menu says whether the kitchen is open -->
-      <div class="cta"><button class="openmenu" id="openMenu">🍽 ดูเมนู</button></div>
+      <div class="cta"><button class="openmenu" id="openMenu">🍽 ดูเมนู</button><button class="heromap" id="heroMap">📍 แผนที่</button></div>
     </div>
   </header>
   <div class="home">
@@ -1438,7 +1438,6 @@
     <section id="visitSec">
     <h2 class="sec" id="visitTitle"></h2>
     <div class="visit" id="visit"></div>
-    <button class="link visitmap hide" id="heroMap"></button>   <!-- one row of links is enough: the map tab is in the bar below -->
     <div class="links">
       <button class="link hide" id="waLink">💬 WhatsApp</button>
       <button class="link" id="mapsLink"></button>
@@ -1480,7 +1479,6 @@
     <button class="arow" id="mWallet"><span class="hm" id="mWalletText"></span><span class="hgo" id="mWalletGo"></span></button>
     <button class="arow hide" id="mVip"><span class="hm" id="mVipText"></span><span class="hgo" id="mVipGo"></span></button>
   </div>
-  <a class="arow" id="mGame" href="game/"><span class="hm" id="mGameText"></span><span class="hgo" id="mGameGo"></span></a>   <!-- build 114: the shop's island game (game/index.html, a page of its own, full screen) — for everyone on this page -->
   <a class="arow hide" id="mReview" target="_blank" rel="noopener"><span class="hm" id="mReviewText"></span><span class="hgo" id="mReviewGo"></span></a>   <!-- the shop's page on Google Maps: read the reviews, write one -->
   <p class="tiernote hide" id="acctLine"></p>
 </div>
@@ -1712,7 +1710,7 @@ const TEXT = {
         locAway: "📍 ตอนนี้คุณไม่ได้อยู่บนเกาะพะงัน — ร้านจัดส่งเฉพาะบนเกาะ ถ้าจะสั่งล่วงหน้า ส่งออเดอร์ทาง WhatsApp ด้านล่าง ร้านจะติดต่อกลับ",sentTitle: "✅ ร้านได้รับออเดอร์แล้ว", sentHint: "หน้านี้จะแจ้งเมื่อร้านรับออเดอร์ (ปกติไม่กี่นาที)", sentHintQr: "สแกน QR เพื่อจ่าย แล้วแนบสลิปตรงนี้ — ร้านเริ่มทำเมื่อจ่ายแล้ว", sentHintFee: "ร้านจะแจ้งค่าส่งก่อน แล้ว QR สำหรับโอนจะขึ้นที่นี่", sentAsk: "มีคำถามเรื่องออเดอร์นี้? ทัก WhatsApp", waAsk: "สอบถามออเดอร์", viaKeyNote: "ส่งข้อความตามนี้ทั้งหมด บรรทัดสุดท้ายคือรหัสออเดอร์ให้ร้าน", locLine: "📍 ตอนส่ง เว็บจะเช็กว่ามือถืออยู่บนเกาะพะงัน", sentHintCash: "ร้านเริ่มทำเมื่อจ่ายเงินที่เคาน์เตอร์", sentDone: "ตกลง",
         autoFail: "ส่งอัตโนมัติไม่สำเร็จ (อินเทอร์เน็ตมีปัญหา)",
         pickFirst: "เลือกให้ครบด้านบนก่อน", pickN: (a, b) => b > a ? `เลือก ${a}–${b} อย่าง` : `เลือก ${a} อย่าง`,
-        whoTitle: "เราคือใคร", howTitle: "แต้มสะสมและการจัดส่ง", heroMap: "📍 แผนที่และติดต่อ",
+        whoTitle: "เราคือใคร", howTitle: "แต้มสะสมและการจัดส่ง", heroMap: "📍 แผนที่",
         feats: [["img/home-curry.jpg", "ต้มยำ & แกง", "tc"], ["img/yogurt.jpg", "อาหารเช้า", "bf"], ["img/latte.jpg", "กาแฟ", "cf"], ["img/home-dessert.jpg", "ของหวาน", "ds"]],
         stepsTg: ["เลือกเมนูใส่ตะกร้า", "ใส่ชื่อ เบอร์โทร แล้วเลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง", "ยืนยันและชำระเงินในแชท ร้านแจ้งสถานะให้ตลอด"],
         stepsWeb: ["เลือกเมนูใส่ตะกร้า", "เลือกรับที่ร้าน ทานที่ร้าน หรือจัดส่ง แล้วใส่ชื่อ เบอร์โทร", "โอน: รับหรือทานที่ร้าน โอนตาม QR แล้วแนบสลิปก่อน ออเดอร์เข้าร้านเมื่อสลิปผ่าน; จัดส่ง โอนตาม QR หลังร้านรับออเดอร์ · เงินสด: รับหรือทานที่ร้าน จ่ายที่เคาน์เตอร์ก่อน ร้านจึงเริ่มทำ; จัดส่ง จ่ายคนส่ง (ถ้าเข้าเงื่อนไข); สั่งจาก QR ที่โต๊ะ พนักงานมาเก็บเงินที่โต๊ะ"],
@@ -1721,7 +1719,7 @@ const TEXT = {
         webLoc: "📍 ปักหมุดหรือเลือกสถานที่ของคุณ เพื่อดูค่าส่งของจุดนั้น",
         viaTitle: "⚠️ ออเดอร์ยังไม่ถึงร้าน — กดส่งทาง WhatsApp", viaHint: "เลือกช่องทางด้านล่าง แอปแชทจะเปิดพร้อมข้อความออเดอร์นี้ — กด “ส่ง” ในแชทอีกครั้ง แล้วรอร้านตอบยืนยัน",
         viaNone: "คัดลอกข้อความออเดอร์ แล้วส่งให้ร้าน หรือโทรสั่งได้เลย", wa: "ส่งทาง WhatsApp", lineBtn: "ส่งทาง LINE", copy: "📋 คัดลอกข้อความออเดอร์", copied: "✓ คัดลอกแล้ว",
-        callShop: "📞 โทรสั่งกับร้าน", viaDone: "🗑 ล้างตะกร้า (ไม่ใช่ปุ่มส่งออเดอร์)", viaClearAsk: "ล้างตะกร้าเลยไหม? ปุ่มนี้ไม่ได้ส่งออเดอร์ให้ร้าน", viaClearYes: "ล้างตะกร้า", viaClearNo: "เก็บไว้", viaBack: "← กลับไปแก้ไข", again: n => `🔁 สั่งเหมือนครั้งล่าสุด (${n} รายการ)`, shopShut: "🚪 ตอนนี้ร้านปิดรับออเดอร์ชั่วคราว", openMenu: "🍽 ดูเมนู", openMenuTable: n => `🍽 สั่งอาหาร · โต๊ะ ${n}`, openDrinksTable: n => `🍹 สั่งเครื่องดื่ม · โต๊ะ ${n}`, enter: "▶  เข้าร้าน", chooseLang: "🌐 เลือกภาษา", tabHome: "หน้าแรก", tabMenu: "เมนู", tabMap: "แผนที่", tabCard: "สมาชิก",
+        callShop: "📞 โทรสั่งกับร้าน", viaDone: "🗑 ล้างตะกร้า (ไม่ใช่ปุ่มส่งออเดอร์)", viaClearAsk: "ล้างตะกร้าเลยไหม? ปุ่มนี้ไม่ได้ส่งออเดอร์ให้ร้าน", viaClearYes: "ล้างตะกร้า", viaClearNo: "เก็บไว้", viaBack: "← กลับไปแก้ไข", again: n => `🔁 สั่งเหมือนครั้งล่าสุด (${n} รายการ)`, shopShut: "🚪 ตอนนี้ร้านปิดรับออเดอร์ชั่วคราว", openMenu: "🍽 ดูเมนู", openMenuTable: n => `🍽 สั่งอาหาร · โต๊ะ ${n}`, openDrinksTable: n => `🍹 สั่งเครื่องดื่ม · โต๊ะ ${n}`, enter: "▶  เข้าร้าน", chooseLang: "🌐 เลือกภาษา", tabHome: "หน้าแรก", tabMenu: "เมนู", tabGame: "เกม", tabCard: "สมาชิก",
         mapTitle: "📍 แผนที่และติดต่อ", mapLoading: "กำลังโหลดแผนที่…", cardTitle: "💳 บัตรสมาชิก", route: "เส้นทาง", callBtn: "โทร", contact: "ติดต่อ", phone: "โทรศัพท์", modHint: "เลือกความหวาน/น้ำแข็งก่อน แล้วกด + เพิ่ม", onlyFor: s => "เฉพาะ" + s, price: "ราคา", done: "เลือกเมนูเพิ่ม", nItems: n => n + " รายการ", search: "🔍 ค้นหาเมนู…", add: "+ เพิ่ม", home: "← หน้าหลัก",
         items: n => `🧺 ${n} รายการ`, view: "แตะเพื่อดูตะกร้าและสั่ง", cart: "🧺 ตะกร้าของคุณ", close: "เลือกเมนูเพิ่ม",
         total: "รวม", confirm: "ไปกรอกรายละเอียด ➜", none: "ไม่พบเมนูที่ค้นหา", noneClear: "ล้างคำค้น",
@@ -1730,7 +1728,7 @@ const TEXT = {
         test: "โหมดทดสอบ (เปิดนอก Telegram) — ข้อมูลที่จะส่งให้บอท: ",
         points: "⭐ แต้มสะสมของคุณ", pointsRule: (n, d, c, x) => `ทุก ฿${n} ของค่าอาหาร (หลังส่วนลด) = 1 แต้ม` + (x > 1 ? ` · วันนี้ได้ ${x} เท่า` : "") + (c ? " (เฉพาะโอนจ่าย)" : "") + (d ? ` · อายุ ${Math.round(d / 30)} เดือนนับจากออเดอร์ล่าสุด` : ""), tapOrder: "แตะเพื่อสั่ง",
         giftAny: "ของรางวัลจากร้าน", nomeatNote: "แบบไม่ใส่เนื้อสัตว์: น้ำแกงหรือซอสอาจมีน้ำปลา กะปิ หรือซอสหอยนางรม", tags: { spicy: "เผ็ด", rice: "รวมข้าวสวย", nomeat: "ไม่ใส่เนื้อสัตว์ได้", vegan: "วีแกน", veg: "มังสวิรัติ", gf: "ไม่มีกลูเตน" },
-        review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", game: "🎮 เล่นเกม วิถีชีวิตชาวเกาะพะงัน", gameGo: "เล่น →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
+        review: "⭐ รีวิวร้านเราบน Google Maps", reviewGo: "เปิด →", reviewAsk: "ชอบไหมครับ? รีวิวให้ร้านบน Google Maps →", rulesTitle: "🛵 ค่าจัดส่ง", fees: { far: "ระยะจากร้าน", col: { normal: "ส่งปกติ", express: "ส่งด่วน" }, min: m => `สั่งขั้นต่ำ ${m}`, quote: "ร้านแจ้งค่าส่งทางแชท", late: h => `สั่งหลัง ${h} น.` }, rulesMore: n => `ดูกติกาจัดส่งอีก ${n} ข้อ`, rulesLess: "ย่อกติกา",
         feeQuote: "ร้านแจ้งทางแชทก่อนทำอาหาร", feeFreeTix: "ฟรี (ตั๋วสมาชิกใหม่)",
         speedLabel: "ส่งแบบไหน?", speedKm: (k, b) => `~${k} กม. จากร้าน` + (b ? ` · ${b}` : ""), lateRate: h => `ราคาช่วงดึก (สั่งหลัง ${h} น.)`, nightAdd: (m, a, b) => `+ ค่าบริการรอบดึก ${m} (${a}–${b} น.)`,
         tixWel: a => `🎟 ใช้ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, tixWelOn: a => `✅ ใช้ตั๋วสมาชิกใหม่ ลดค่าส่ง ${a} แล้ว (แตะเพื่อไม่ใช้)`,
@@ -1846,7 +1844,7 @@ const TEXT = {
         locAway: "📍 You are not on Koh Phangan right now — we deliver on the island only. To order ahead, send it by WhatsApp below and the shop will get back to you.",sentTitle: "✅ The shop has your order", sentHint: "This page will tell you when the shop accepts it (usually a few minutes).", sentHintQr: "Pay with the QR and attach the slip here — we start cooking once it is paid.", sentHintFee: "The shop tells you the delivery fee first, then the QR to pay appears here.", sentAsk: "Questions about this order? Message us on WhatsApp", waAsk: "About my order", viaKeyNote: "Send the message as it is — the last line is your order code for the shop", locLine: "📍 When you send, we check your phone is on Koh Phangan", sentHintCash: "The kitchen starts once you pay at the counter.", sentDone: "OK",
         autoFail: "It could not be sent automatically (a connection problem).",
         pickFirst: "Finish choosing above first", pickN: (a, b) => b > a ? `pick ${a}–${b}` : `pick ${a}`,
-        whoTitle: "Who we are", howTitle: "Points & delivery", heroMap: "📍 Map & contact",
+        whoTitle: "Who we are", howTitle: "Points & delivery", heroMap: "📍 Map",
         feats: [["img/home-curry.jpg", "Tom yum & curry", "tc"], ["img/yogurt.jpg", "Breakfast", "bf"], ["img/latte.jpg", "Coffee", "cf"], ["img/home-dessert.jpg", "Desserts", "ds"]],
         stepsTg: ["Pick your dishes", "Add your name and number, choose pickup, dine-in or delivery", "Confirm and pay in the chat — we keep you posted"],
         stepsWeb: ["Pick your dishes", "Choose pickup, dine-in or delivery, then add your name and number", "Transfer: pickup or dine-in, pay with the QR and attach the slip first — the order reaches the shop once the slip passes; delivery, pay with the QR once the shop accepts · Cash: pickup or dine-in, pay at the counter first, then we start; delivery, pay the rider (where allowed); from a table QR, staff collect at your table"],
@@ -1855,7 +1853,7 @@ const TEXT = {
         webLoc: "📍 Pin your spot or pick your place to see its delivery price",
         viaTitle: "⚠️ The shop does not have your order yet — send it by WhatsApp", viaHint: "Choose a channel below. Your chat app opens with this order typed in — press Send there, then wait for the shop to confirm.",
         viaNone: "Copy the order text and send it to the shop, or call us.", wa: "Send by WhatsApp", lineBtn: "Send by LINE", copy: "📋 Copy the order text", copied: "✓ Copied",
-        callShop: "📞 Call the shop", viaDone: "🗑 Empty cart (does not send the order)", viaClearAsk: "Empty the cart? This does not send the order to the shop.", viaClearYes: "Empty cart", viaClearNo: "Keep it", viaBack: "← Back to edit", again: n => `🔁 Order the same as last time (${n} item${n === 1 ? "" : "s"})`, shopShut: "🚪 We are not taking orders right now", openMenu: "🍽 See the menu", openMenuTable: n => `🍽 Order · table ${n}`, openDrinksTable: n => `🍹 Order drinks · table ${n}`, enter: "▶  ENTER", chooseLang: "🌐 Choose language", tabHome: "Home", tabMenu: "Menu", tabMap: "Map", tabCard: "Member",
+        callShop: "📞 Call the shop", viaDone: "🗑 Empty cart (does not send the order)", viaClearAsk: "Empty the cart? This does not send the order to the shop.", viaClearYes: "Empty cart", viaClearNo: "Keep it", viaBack: "← Back to edit", again: n => `🔁 Order the same as last time (${n} item${n === 1 ? "" : "s"})`, shopShut: "🚪 We are not taking orders right now", openMenu: "🍽 See the menu", openMenuTable: n => `🍽 Order · table ${n}`, openDrinksTable: n => `🍹 Order drinks · table ${n}`, enter: "▶  ENTER", chooseLang: "🌐 Choose language", tabHome: "Home", tabMenu: "Menu", tabGame: "Game", tabCard: "Member",
         mapTitle: "📍 Map & contact", mapLoading: "Loading the map…", cardTitle: "💳 Member card", route: "Directions", callBtn: "Call", contact: "Contact", phone: "Phone", modHint: "Choose sweetness / ice first, then tap + Add", onlyFor: s => s + " only", price: "Price", done: "Add more items", nItems: n => n + (n === 1 ? " item" : " items"), search: "🔍 Search the menu…", add: "+ Add", home: "← Home",
         items: n => `🧺 ${n} item${n === 1 ? "" : "s"}`, view: "Tap to view cart and order", cart: "🧺 Your cart", close: "Add more items",
         total: "Total", confirm: "Go to checkout ➜", none: "No dishes found", noneClear: "Clear search",
@@ -1864,7 +1862,7 @@ const TEXT = {
         test: "Test mode (opened outside Telegram) — data that would go to the bot: ",
         points: "⭐ Your points", pointsRule: (n, d, c, x) => `Every ฿${n} of food (after discounts) = 1 point` + (x > 1 ? ` · ${x}× points today` : "") + (c ? " (transfers only)" : "") + (d ? ` · valid ${Math.round(d / 30)} months from your latest order` : ""), tapOrder: "Tap to order",
         giftAny: "A gift from the shop", nomeatNote: "Meat-free means no meat pieces: the curry paste or sauce may still have fish sauce, shrimp paste or oyster sauce.", tags: { spicy: "Spicy", rice: "Rice included", nomeat: "Meat-free option", vegan: "Vegan", veg: "Vegetarian", gf: "Gluten-free" },
-        review: "⭐ Review us on Google Maps", reviewGo: "Open →", game: "🎮 Play our Koh Phangan island game", gameGo: "Play →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
+        review: "⭐ Review us on Google Maps", reviewGo: "Open →", reviewAsk: "Enjoyed it? Leave us a review on Google Maps →", rulesTitle: "🛵 Delivery fees", fees: { far: "Distance", col: { normal: "Normal", express: "Express" }, min: m => `min order ${m}`, quote: "quoted by chat", late: h => `Ordered after ${h}` }, rulesMore: n => `See ${n} more delivery rules`, rulesLess: "Show less",
         feeQuote: "the shop confirms by chat before cooking", feeFreeTix: "Free (new member ticket)",
         speedLabel: "Which delivery?", speedKm: (k, b) => `~${k} km from the shop` + (b ? ` · ${b}` : ""), lateRate: h => `Night prices (ordered after ${h})`, nightAdd: (m, a, b) => `+ night surcharge ${m} (${a}–${b})`,
         tixWel: a => `🎟 Use my new-member ticket: up to ${a} off normal delivery`, tixWelOn: a => `✅ New-member ticket: ${a} off delivery (tap to undo)`,
@@ -1951,7 +1949,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 157;
+const BUILD = 158;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -3725,7 +3723,7 @@ function applyLang() {
   $("tabbar").setAttribute("aria-label", lang === "en" ? "Main menu" : "เมนูหลัก");
   setTimeout(a11yNames, 0);
   $("wenter").textContent = t().enter; $("wchoose").textContent = t().chooseLang; $("openMenu").textContent = openLabel();   // opened from a table's QR: the button says the table
-  $("tabHome").textContent = t().tabHome; $("tabMenu").textContent = t().tabMenu; $("tabMap").textContent = t().tabMap; $("tabCard").textContent = t().tabCard; $("tabAct").textContent = t().act.tab;
+  $("tabHome").textContent = t().tabHome; $("tabMenu").textContent = t().tabMenu; $("tabGame").textContent = t().tabGame; $("tabCard").textContent = t().tabCard; $("tabAct").textContent = t().act.tab;
   $("search").placeholder = t().search;
   $("sheetTitle").textContent = t().cart; $("sheetClose").textContent = t().close;
   $("totalLabel").textContent = t().total; $("next").textContent = tableNo() ? t().nextTable(tableNo()) : t().next; $("confirm").textContent = t().confirm;
@@ -3747,8 +3745,9 @@ document.querySelectorAll(".lang button, .wlangs button").forEach(b => b.onclick
 $("openMenu").onclick = () => { if (menu) openGroup(group || groups()[0].id); else { menuGo = true; loadMenu(true); } };   // no menu yet (it failed): try again now, and open it when it comes
 $("wenter").onclick = () => { $("welcome").classList.add("hide"); show("home"); };
 document.querySelectorAll("#tabbar button").forEach(b => b.onclick = () => {
-  if (!menu) return;
   const tab = b.dataset.tab;
+  if (tab === "game") { location.href = "game/?lang=" + (lang === "en" ? "en" : "th"); return; }   // the game opens in the site's language (it can switch inside too)
+  if (!menu) return;
   if (tab === "menu") openGroup(group || groups()[0].id);
   else if (tab === "act") openAct("all", "home");
   else { if (tab === "card") renderCard(); show(tab); }
@@ -4899,8 +4898,6 @@ function drawMemberLinks() {   // the member page: a row into the wallet, and fo
   const rv = $("mReview"), maps = (menu.about || {}).maps;   // (and, for everyone, the row to the shop's page on Google Maps)
   rv.classList.toggle("hide", !maps);
   if (maps) { rv.href = maps; $("mReviewText").textContent = t().review; $("mReviewGo").textContent = t().reviewGo; }
-  $("mGameText").textContent = t().game; $("mGameGo").textContent = t().gameGo;   // build 114: the island game, for everyone
-  $("mGame").href = "game/?lang=" + (lang === "en" ? "en" : "th");   // the game opens in the site's language (it can switch inside too)
   const on = !!actCfg(), S = AT();
   const signed = !!(acct && acct.mk);
   $("mLinks").classList.toggle("hide", !on || !signed);
@@ -5121,7 +5118,7 @@ window.addEventListener("online", () => loadMenu(true));
     "🥪": "Sandwich", "🍕": "Pizza", "🐟": "Fish", "🔥": "Flame", "☀": "Sun", "🌴": "TreePalm", "🏝": "TreePalm", "🌅": "Sunset", "🍌": "Banana", "🍗": "Drumstick",
     "🥥": "Nut", "🥜": "Nut", "🍊": "Citrus", "🍋": "Citrus", "🥭": "Citrus", "🍎": "Apple", "🧊": "Snowflake", "❄": "Snowflake", "💧": "Droplet", "📊": "ChartColumn",
     "🆕": "BadgePlus", "🔔": "Bell", "📣": "Megaphone", "🎂": "Cake", "🧑": "User", "👥": "Users", "🏷": "Tag", "💸": "Banknote", "🪙": "Coins", "🎫": "Ticket", "🎲": "Dices", "🏆": "Trophy", "🌧": "CloudRain", "🎨": "Palette",
-    "🎮": "Gamepad2",   // build 114: the island game row on the member page
+    "🎮": "Gamepad2",   // the PS5 menu, the game tickets
     "👁": "Eye",   // build 151: the sign-up PIN's show / hide button
   };
   const KEEP = /^[✓✔★✦←→↑↓©®™]/;
