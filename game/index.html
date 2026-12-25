@@ -1021,6 +1021,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   #toasts{bottom:calc(120px + var(--sb))}
   #bottom{bottom:calc(76px + var(--sb));max-width:calc(100vw - 300px)}body.touch #bottom{bottom:calc(20px + var(--sb));max-width:calc(100vw - 300px)}
 }
+
+@media (max-height:560px) and (orientation:landscape){
+  body.touch #topLeft{width:max(min(330px,calc(100vw - 470px)),min(250px,calc(100vw - 316px)))}
+  body.touch #actBtn{width:80px;height:80px;bottom:calc(14px + var(--sb))}
+  body.touch #itemsBtn{left:auto;right:calc(112px + var(--sr));bottom:calc(12px + var(--sb));width:58px;height:58px}
+  body.touch #bikeBtn{left:auto;right:calc(178px + var(--sr));bottom:calc(12px + var(--sb));width:58px;height:58px;font-size:22px}
+  body.touch #ballBtn{right:calc(244px + var(--sr));bottom:calc(12px + var(--sb));width:58px;height:58px;font-size:22px}
+  body.touch #itemsTray{left:calc(12px + var(--sl));bottom:calc(12px + var(--sb));max-height:min(60vh,300px)}
+  body.touch #topRight{padding:5px 6px}body.touch #minimap{width:66px;height:66px}
+  body.touch #zoneName,body.touch #worldChip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.25}
+  body.touch #bottom{left:calc(50% - 42px);max-width:calc(100vw - 412px)}body:has(#itemsTray.open) #toasts{visibility:hidden}
+  body.touch.canBall #bottom{left:calc(50% - 75px);max-width:calc(100vw - 478px)}
+}
 </style>
 </head>
 <body>
@@ -22332,7 +22345,7 @@ const FS = {
     const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
     try {
       const p = req.call(el, { navigationUI: 'hide' });
-      const lock = () => { try { const q = screen.orientation && screen.orientation.lock('portrait'); if (q && q.catch) q.catch(() => {}); } catch (e) {   } };
+      const lock = () => { try { const q = screen.orientation && screen.orientation.lock(innerWidth > innerHeight ? 'landscape' : 'portrait'); if (q && q.catch) q.catch(() => {}); } catch (e) {   } };
       if (p && p.then) p.then(lock).catch(() => {}); else lock();
     } catch (e) {   }
   },
