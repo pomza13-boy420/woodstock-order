@@ -331,7 +331,7 @@
     font-weight: 700; font-size: 18px; width: calc(100% - 24px); box-shadow: 0 6px 20px rgba(0, 0, 0, .28);
   }
   .bar.show { display: flex; }
-  .bar small { display: block; font-weight: 500; font-size: 13px; opacity: .92; text-align: left; }
+  .bar { text-align: left; } .bar small { display: block; font-weight: 500; font-size: 13px; opacity: .92; }
   .bar .sum { background: var(--yellow); color: var(--brown); border-radius: 12px; padding: 8px 12px; }
   /* ---- loading + welcome (dark) ---- */
   .splash, .welcome { position: fixed; inset: 0; background: #080808; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
@@ -874,12 +874,13 @@
   /* menu tab: the table of all categories comes first */
   #menuView.cats #menu, #menuView.cats .catwrap { display: none; }
   #menuView:not(.cats) #catAll { display: none; }
+  #menuView.cats .top { padding-bottom: 12px; }   /* no row of categories under the search box here: its edge stays off the line */
   #menu > .catgrid { display: none; }   /* the group's own small table: the big one replaces it */
   .catall h3 { margin: 24px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--hint); }
   .catall h3:first-child { margin-top: 14px; }
   .catall .cattile.shut img, .catall .cattile.shut .emo { filter: grayscale(.7) brightness(.85); opacity: .6; }   /* closed now: the tile rests, its pill says when it opens */
   .catall .cattile.shut { color: var(--hint); }
-  .catall .catshut { margin: -6px 0 10px; font-size: 14px; font-weight: 600; color: var(--brown); }
+  .catall .catshut { margin: 4px 0 10px; font-size: 14px; font-weight: 600; color: var(--brown); }
   .catall .catgrid { margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
   .catall .cattile { position: relative; font-size: 13px; line-height: 1.3; padding: 0 6px 10px; }
   @media (min-width: 360px) { .catall .cattile { font-size: 15px; } }   /* the largest size at which the longest name still fits a tile of three a row (narrower phones keep 13px) */
@@ -946,6 +947,7 @@
   #gtabs, #chips { display: none; }
   .top { padding-bottom: 0; border-radius: 0; box-shadow: none; }
   .search { border-radius: 12px; }
+  @media (max-width: 389px) { input[type="tel"]::placeholder { font-size: 14px; } } input::placeholder { text-overflow: ellipsis; }
   .tile .price, .cattile small { color: var(--text); font-weight: 500; }
   .cattile small { color: var(--hint); font-weight: 400; }
   .catbar { display: flex; gap: 22px; overflow-x: auto; margin: 6px -16px 0; padding: 0 16px; scrollbar-width: none; }
@@ -997,7 +999,7 @@
   .hero .opennow { display: inline-flex; align-self: flex-start; width: auto; align-items: center; gap: 8px; margin: 12px 0 16px; padding: 7px 14px; border-radius: 999px; background: rgba(20,16,12,.6); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; }
   .hero .opennow.hide { display: none; }
   .hero .opennow.wait { visibility: hidden; }
-  .opennow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5bd06a; }
+  .opennow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #5bd06a; }
   .opennow.shut::before { background: #e0a43a; }
   /* a member is greeted under the hero: points and the bar to the next one */
   .hello, .arow { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font-size: 16px; text-align: left; cursor: pointer; }
@@ -1407,6 +1409,7 @@
   html.ny27 #openMenu, html.ny27 #confirm, html.ny27 #send, html.ny27 .bar, html.ny27 .ibtn { box-shadow: 0 0 0 2px #e3b448, 0 6px 16px rgba(0, 0, 0, .18); }
   html.ny27 #openMenu, html.ny27 #confirm, html.ny27 #send, html.ny27 .ibtn { position: relative; }
   html.ny27 #openMenu::before, html.ny27 #confirm::before, html.ny27 #send::before, html.ny27 .bar::before, html.ny27 .ibtn::before { content: ""; position: absolute; left: 20px; right: 20px; top: -7px; height: 16px; background: var(--nysnow) repeat-x left top / 72px 16px; border-radius: 9px 9px 7px 7px; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(40, 60, 90, .35)); }
+  @media (max-width: 389px) { html.ny27 #howTitle::after { display: none; } }   /* the longest heading needs the whole line on a small phone */
   html.ny27 h2.sec::after { content: ""; display: inline-block; width: 20px; height: 20px; margin-left: 10px; vertical-align: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1v22M2.500 6.500l19 11M21.500 6.500l-19 11M12 5l-3-3M12 5l3-3M12 19l-3 3M12 19l3 3' fill='none' stroke='%23c58a17' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
   html.ny27 .tabbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(115deg, #c9302c 0 12px, #fff 12px 20px, #2d7a3a 20px 32px, #fff 32px 40px); pointer-events: none; }
   /* every card of the menu (the categories, the dishes, the recommended ones): snow along its top edge, a gold rim, and in the corner an ornament, four kinds in turn */
@@ -1417,6 +1420,7 @@
   html.ny27 :is(.cattile, .tile, .pick):nth-child(4n) { --nyorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M16 0v9' stroke='%23e3b448' stroke-width='1.600'/%3E%3Cpath d='M16 9c7 0 8 7 8.500 13 .3 4 2 5 3.500 8H4c1.500-3 3.200-4 3.500-8C8 16 9 9 16 9z' fill='%23e3a92c' stroke='%23fff' stroke-width='1.300' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='33' r='3' fill='%239c6a12'/%3E%3Cpath d='M12 9c-4-5-8-2-5 1 2 1 4 0 5-1zM20 9c4-5 8-2 5 1-2 1-4 0-5-1z' fill='%23c9302c'/%3E%3C/svg%3E"); }
   html.ny27 :is(.cattile, .tile, .pickrun .pick)::before, html.ny27 #feats .feat::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 16px; background: var(--nysnow) repeat-x left top / 72px 16px; pointer-events: none; z-index: 1; filter: drop-shadow(0 1px 1px rgba(40, 60, 90, .35)); }
   html.ny27 :is(.cattile, .tile, .pickrun .pick)::after { content: ""; position: absolute; left: 8px; top: 0; width: 26px; height: 33px; background: var(--nyorn) center / contain no-repeat; pointer-events: none; z-index: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+  body:has(> .ishade, > .scanview, > .tixview, > .zoom, #sheet.show, #details.show, #via.show, #pinView.show) .deer { visibility: hidden; }   /* choosing or ordering: nobody walks over the buttons */
   html.ny27 .toast { box-shadow: 0 0 0 2px #e3b448, 0 8px 24px rgba(0, 0, 0, .3); }
   .nyhat { display: block; width: 66px; height: 50px; margin: -8px 0 -40px 14px; position: relative; z-index: 2; transform: rotate(-9deg); pointer-events: none; }
   .nychip { display: inline-flex; align-items: center; min-height: 34px; margin-right: auto; padding: 0 14px; border-radius: 999px; background: #9c2321; border: 1px solid #e3b448; color: #fff3d6; font-size: 14px; font-weight: 600; white-space: nowrap; }
@@ -2060,7 +2064,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 161;
+const BUILD = 162;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2964,21 +2968,20 @@ function renderMenu() {
   watchSections();
 }
 
-let observer = null;
-function watchSections() {
-  if (observer) observer.disconnect();
-  if (!("IntersectionObserver" in window)) return;
-  observer = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) {
-      const id = e.target.id.slice(4);
-      document.querySelectorAll("#chips button").forEach(c => {
-        const on = c.dataset.cat === id; c.classList.toggle("on", on);
-        if (on) c.scrollIntoView({ block: "nearest", inline: "center" });
-      });
-    }
-  }, { rootMargin: "-160px 0px -60% 0px" });
-  document.querySelectorAll("section").forEach(s => observer.observe(s));
+// The category being read is lit in the row above: the last one whose top has come up to just under the page's own bar. Measured, not a
+// fixed height: on a computer the bar holds two rows of categories, and a fixed one lit the category before (build 162).
+function spy() {
+  const top = document.querySelector("#menuView .top"), mv = $("menuView");
+  if (!top || mv.classList.contains("hide") || mv.classList.contains("cats")) return;
+  const line = top.getBoundingClientRect().bottom + 100; let id = "";
+  for (const s of document.querySelectorAll("#menu section")) { if (id && s.getBoundingClientRect().top > line) break; id = s.id.slice(4); }
+  const last = document.querySelector("#menu section:last-of-type");
+  if (last && scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) id = last.id.slice(4);   // the page's end: the last one cannot come up any further
+  document.querySelectorAll("#chips button").forEach(c => { const on = c.dataset.cat === id; if (c.classList.contains("on") !== on) c.classList.toggle("on", on); });
 }
+let spying = 0;
+function watchSections() { if (!spying) spying = requestAnimationFrame(() => { spying = 0; spy(); }); }
+addEventListener("scroll", watchSections, { passive: true });
 
 // ---------------- cart ----------------
 function refresh() {
@@ -4485,12 +4488,13 @@ function goCat(catId) {   // open the menu at one category (the photo tiles on t
   openGroup(g.id);
   const mv = $("menuView"); if (mv) mv.classList.remove("cats");
   const sec = document.getElementById("cat-" + catId); if (sec) sec.scrollIntoView({ block: "start" });
+  watchSections();
 }
 // Thai has no spaces between words and the browser sometimes cuts a borrowed word in half ("โบว์ / ล"): a label breaks only
-// at its spaces and dots; each piece stays whole.
+// at its spaces and dots; each piece stays whole ("ของเพิ่มเครื่องดื่ม", too long for a tile on a phone, may break before "เครื่องดื่ม").
 function labelNode(text) {
   const f = document.createDocumentFragment();
-  String(text).split(/(\s+)/).forEach(part => { if (/^\s+$/.test(part)) f.append(" "); else if (part) { const w = el("span", "nb", part); f.append(w); } });
+  String(text).split(/(\s+)/).forEach(part => { if (/^\s+$/.test(part)) f.append(" "); else part.split(/(?=เครื่องดื่ม)/).forEach((p, i) => { if (i) f.append(document.createElement("wbr")); if (p) f.append(el("span", "nb", p)); }); });
   return f;
 }
 function drawSite() {   // the home page's "normal website" parts: popular picks, hours & location
@@ -5500,7 +5504,7 @@ window.addEventListener("online", () => loadMenu(true));
       k.globalAlpha = 1; requestAnimationFrame(draw);
     })(t0);
   }
-  const busy = () => document.hidden || !!document.querySelector(".ny, .scanview, .zoom, .payqr.big, .deer") || [...document.querySelectorAll(".payqr img")].some(q => q.offsetParent) || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName);
+  const busy = () => document.hidden || !!topOver() || !!document.querySelector(".ny, .scanview, .zoom, .payqr.big, .deer") || [...document.querySelectorAll(".payqr img")].some(q => q.offsetParent) || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName);
 
   setInterval(() => {
     const B = rule(); snowOn(!!B);
