@@ -4352,7 +4352,7 @@ function defaultState() {
     dive: { gear: 0, paid: false, quiz: false, cert: false, sPaid: false, lessons: 0, snork: false, photos: {}, cleaned: 0, eco: 0, pb: 0, deep: 0, dives: 0, taken: {} },
 
     role: { cur: null, day: 0, stamps: 0, stampsTotal: 0, stampDay: 0, stampToday: 0, free: 0, reviews: [], reviewDay: 0, ateDay: 0,
-            shiftDay: 0, shifts: 0, goodShifts: 0, owner: false, stock: {}, price: {}, deco: {}, hires: {}, sales: [], salesDay: 0, till: 0, profitTotal: 0 },
+            shiftDay: 0, shifts: 0, goodShifts: 0, owner: false, stock: {}, price: Object.fromEntries(SHOP_GOODS.map(id => [id, 1])), deco: {}, hires: {}, sales: [], salesDay: 0, till: 0, profitTotal: 0 },
 
     dogs: { happy: Object.fromEntries(DOGS_DEF.map(d => [d.id, 70])), fed: '', bathed: {}, walks: 0, walkDay: 0, walkToday: 0, found: 0, xp: 0 },
   };
