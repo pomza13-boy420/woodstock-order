@@ -1424,7 +1424,7 @@ const ITEM_DB = {
   seaTrash:    { name: 'ขยะทะเล',                   icon: '🛍️', price: 10,  cat: 'sea', trash: true },
   pearlNecklace: { name: 'สร้อยไข่มุกเกาะเต่า',      icon: '📿', price: 480, cat: 'otop' },
   incense:      { name: 'ธูปตะไคร้หอมมวนมือ',      icon: '🌾', price: 140, usable: true, cat: 'herbal' },
-  lantern:      { name: 'โคมลอยขอพร',              icon: '🏮', price: 150, usable: true },
+  lantern:      { name: 'โคมลอยขอพร',              icon: '🏮', price: 150, cat: 'other', usable: true },
 
   bambooBasket: { name: 'ตะกร้าไม้ไผ่สานมือ',        icon: '🧺', price: 105, cat: 'otop' },
   cocoSoap:     { name: 'สบู่น้ำมันมะพร้าวสมุนไพร',   icon: '🧼', price: 150, cat: 'otop' },
@@ -19076,7 +19076,7 @@ const psMax = id => Math.min(9999, Math.max(1, ((ITEM_DB[id] || {}).price || 0) 
 const DROP_TIER = { 1: ['ธรรมดา', '#6b7d8c'], 2: ['หายาก', '#2d7fb8'], 3: ['ตำนาน', '#b07800'] };
 const tierChip = t => { const d = DROP_TIER[t] || DROP_TIER[1]; return `<span class="chip tierChip" style="background:${d[1]}">${d[0]}</span>`; };
 const psFree = id => have(id) - questKeep(id).qty;
-const psCanSell = id => { const it = ITEM_DB[id]; return !!it && !it.trash && !/^lab[A-Z]/.test(id) && psFree(id) > 0; };
+const psCanSell = id => { const it = ITEM_DB[id]; return !!it && !it.trash && psFree(id) > 0; };
 const PStall = {
   v: '', data: null, busy: false, err: '', pick: '', qty: 1, price: 0, ask: 0,
   redraw() { if (UI.modal !== 'pstall') return; const b = $('mBody'), y = b ? b.scrollTop : 0; refreshModal(); if (b) b.scrollTop = y; },
