@@ -4831,7 +4831,7 @@ const World = {
   leave() { this.clear(); if (Cloud.client && Cloud.user) Cloud.client.rpc('world_leave', {}).then(() => {}, () => {}); },
 };
 function drawOther(w) {
-  const ax = A(w.x), ay = A(w.y), dir = w.dir || 'down', fr = w.moving ? [1, 0, 2, 0][Math.floor(w.walk * 6) % 4] : 0;
+  const ax = A(w.x), ay = A(w.y), dir = w.dir || 'down', fr = w.moving ? mvWalk(w.walk * 9.6) : 0;
   L.globalAlpha = w.alpha;
   if (w.mode === 'boat' && w.boat >= 1 && w.boat <= 4) {
     const di = w.bdir % BOAT_DIRS, B = BOATS[w.boat] || BOATS[1];
@@ -9930,9 +9930,95 @@ function drawHat(b, look, p, view) {
     b.px(fx, 4, U('#ffd23f'));
   }
 }
-function drawCharFront(look, frame, back) {
-  const p = charPal(look), b = new PB(16, 24);
+
+const mvWalk = ph => 10 + (Math.floor(ph / 0.8) & 7), mvRun = ph => 20 + (Math.floor(ph / 0.9) & 7);
+class PBMove extends PB {
+  constructor(m) { super(20, 27); this.m = m; this.mx = 2; this.my = 2; }
+  px(x, y, c) { super.px(x + this.mx, y + this.my, c); }
+  get(x, y) { return super.get(x + this.mx, y + this.my); }
+  at(dx, dy) { this.mx = 2 + dx; this.my = 2 + dy; }
+}
+
+const MV_SIDE = {
+  walk: [[-4, 0, 0], [-2, 0, 0], [0, 0, 0], [2, 0, 0], [4, 0, 0], [3, 1, 1], [0, 2, 2], [-3, 1, 1]],
+  run: [[-3, 0, 1], [0, 0, 1], [3, 0, 0], [5, 2, 0], [5, 4, 2], [2, 4, 3], [-2, 3, 3], [-5, 1, 1]],
+};
+const MV_FRONT = {
+  walk: { down: [1, 1, 0, 0, -1, -2, -2, 0], up: [-1, 0, 0, 0, 0, -1, -2, -2] },
+  run: { down: [1, 1, 0, -1, -3, -4, -3, -1], up: [-1, 0, 0, -1, -2, -4, -4, -2] },
+};
+const MV_BOB = { walk: [0, 0, -1, -1], run: [0, 1, 0, -1] };
+const MV_ARM = { walk: [3, 2, 0, -2, -3, -2, 0, 2], run: [3, 2, 0, -2, -3, -2, 0, 2] };
+function mvLegPix(look, c, skin, x, y) {
+  if (look.pantsId === 'denim' && y >= 19) return skin;
+  if (look.pantsId === 'elephant' && (x * 5 + y * 3) % 11 === 0) return U('#e9b83a');
+  return c;
+}
+function mvSideLeg(b, look, p, hx, dy, L3, far) {
+  const [f, lift, knee] = L3, c = far ? p.paD : p.pa, skin = far ? p.skD : p.sk, sh = far ? dk(p.shoe, 0.78) : p.shoe;
+  const y0 = 17 + dy, y1 = 20 - lift, ax = hx + f, kick = lift >= 3 && f > 0;
+  const ky = kick ? 19 + Math.min(0, dy) : (y0 + y1) / 2, kx = hx + f / 2 - knee;
+  const seg = (xa, ya, xb, yb) => { const n = Math.max(1, Math.ceil(Math.max(Math.abs(xb - xa), Math.abs(yb - ya)))); for (let i = 0; i <= n; i++) { const x = Math.round(xa + (xb - xa) * i / n), y = Math.round(ya + (yb - ya) * i / n); for (let k = 0; k < 3; k++) b.px(x + k, y, mvLegPix(look, c, skin, x + k, y)); } };
+  if (kick) {
+    seg(hx, y0, kx + 1, ky); seg(kx + 1, ky, ax, ky); b.rect(ax + 2, ky - 1, 2, 3, sh); return;
+  }
+  seg(hx, y0, kx, ky); seg(kx, ky, ax, y1);
+  b.rect(ax - 1, y1 + 1, 4, 2, sh);
+  shoePx(b, look, far ? { sk: skin, shoe: sh } : p, ax - 1, y1 + 1, 4);
+}
+function mvLegsSide(b, look, p) {
+  const { gait, i } = b.m, dy = MV_BOB[gait][i % 4], T = MV_SIDE[gait];
+  b.at(0, 0);
+  mvSideLeg(b, look, p, 7, dy, T[(i + 4) % 8], true);
+  mvSideLeg(b, look, p, 6, dy, T[i], false);
+  b.at(0, dy);
+  for (let x = 5; x <= 10; x++) b.px(x, 17, x >= 8 ? p.paD : p.pa);
+}
+function mvArmSide(b, look, p, far) {
+  const { gait, i } = b.m, a = MV_ARM[gait][far ? (i + 4) % 8 : i], sk = far ? p.skD : p.sk;
+  const slv = (x, y) => (look.shirt === 'tank' ? sk : far ? dk(shirtPx(look, p, x, y, 'D'), 0.85) : shirtPx(look, p, x, y, 'D'));
+  const ex = 7 + Math.round(a * 0.6);
+  for (let k = 0; k < 2; k++) { b.px(7 + k, 12, slv(7 + k, 12)); b.px(ex + k, 13, slv(ex + k, 13)); }
+  if (gait === 'run') {
+    b.rect(ex, 14, 2, 1, sk); b.rect(ex - 2, a < 0 ? 13 : 14, 2, 2, sk);
+  } else b.rect(7 + a, 14, 2, 2, sk);
+}
+function mvLegsFront(b, look, p, back) {
+  const { gait, i } = b.m, dy = MV_BOB[gait][i % 4], T = MV_FRONT[gait][back ? 'up' : 'down'];
+  const leg = (x0, off, right) => {
+    const y1 = 20 + off;
+    for (let y = 17 + dy; y <= y1; y++) for (let x = x0; x < x0 + 4; x++) { const s = x >= 8; b.px(x, y, mvLegPix(look, s ? p.paD : p.pa, s ? p.skD : p.sk, x, y)); }
+    for (let y = Math.max(18 + dy, y1 - 1); y <= y1; y++) b.px(right ? 12 : 3, y, mvLegPix(look, right ? p.paD : p.pa, right ? p.skD : p.sk, right ? 12 : 3, y));
+    const fy = Math.max(18 + dy, y1 + 1), small = off <= -3;
+    if (small) b.rect(right ? 8 : 5, fy, 3, 2, dk(p.shoe, 0.8));
+    else { b.rect(right ? 9 : 4, fy, 3, 2, p.shoe); shoePx(b, look, p, right ? 9 : 4, fy, 3); }
+  };
+  b.at(0, 0);
+  const l = T[i], r = T[(i + 4) % 8];
+  if (l <= r) { leg(4, l, false); leg(8, r, true); } else { leg(8, r, true); leg(4, l, false); }
+  b.at(0, dy);
+}
+function mvArmsFront(b, look, p, back) {
+  const { gait, i } = b.m, one = (right) => {
+    const a = -MV_ARM[gait][right ? (i + 4) % 8 : i], sk = right ? p.skD : p.sk, x0 = right ? 12 : 2;
+    const sl = look.shirt === 'tank' ? sk : shirtPx(look, p, x0, 12, right ? 'D' : 'L'), inn = right ? -1 : 1, fwd = back ? -a : a;
+    if (gait === 'run') {
+      b.rect(x0, 12, 2, 2, sl);
+      if (a >= 2) { if (!back) b.rect(x0 + inn, 13, 2, 2, sk); else b.rect(x0, 14, 2, 1, sk); }
+      else if (a <= -2) { b.rect(x0 - inn, 13, 1, 2, sl); b.rect(x0, 14, 2, 2, sk); }
+      else b.rect(x0, 14, 2, 2, sk);
+    } else {
+      const o = fwd >= 2 ? 1 : fwd <= -2 ? -1 : 0;
+      b.rect(x0, 12, 2, 2 + Math.max(0, o), sl); b.rect(x0 + (a >= 3 && !back ? inn : 0), 14 + o, 2, 2, sk);
+    }
+  };
+  one(false); one(true);
+}
+function drawCharFront(look, frame, back, m) {
+  const p = charPal(look), b = m ? new PBMove(m) : new PB(16, 24);
+  if (m) b.at(0, MV_BOB[m.gait][m.i % 4]);
   drawRod(b, look, false);
+  if (m) mvLegsFront(b, look, p, back); else {
   for (let y = 17; y <= 20; y++) for (let x = 4; x <= 11; x++) b.px(x, y, x >= 8 ? p.paD : p.pa);
   b.rect(3, 19, 1, 2, p.pa); b.rect(12, 19, 1, 2, p.paD);
   b.px(7, 19, p.paD); b.px(7, 20, p.paD);
@@ -9942,11 +10028,13 @@ function drawCharFront(look, frame, back) {
   b.rect(4, lfy, 3, 2, p.shoe); b.rect(9, rfy, 3, 2, p.shoe);
   shoePx(b, look, p, 4, lfy, 3); shoePx(b, look, p, 9, rfy, 3);
   if (frame === 2) b.rect(4, 22, 3, 1, 0);
+  }
   for (let y = 12; y <= 16; y++) for (let x = 4; x <= 11; x++) b.px(x, y, shirtPx(look, p, x, y, x === 4 ? 'L' : x === 11 ? 'D' : ''));
   if (!back && look.shirt === 'ws') for (const [x, y] of [[6, 13], [8, 13], [10, 13], [7, 14], [9, 14]]) b.px(x, y, U('#9be28a'));
   if (!back) { b.px(7, 12, p.sk); b.px(8, 12, p.skD); }
+  if (m) mvArmsFront(b, look, p, back);
   const la = frame === 1 ? 1 : frame === 2 ? -1 : 0;
-  for (const [x0, off] of [[2, la], [12, -la]]) {
+  if (!m) for (const [x0, off] of [[2, la], [12, -la]]) {
     b.rect(x0, 12, 2, 2 + Math.max(0, off), look.shirt === 'tank' ? (x0 === 12 ? p.skD : p.sk) : shirtPx(look, p, x0, 12, x0 === 2 ? 'L' : 'D'));
     b.rect(x0, 14 + off, 2, 2, x0 === 12 ? p.skD : p.sk);
   }
@@ -9978,10 +10066,12 @@ function drawCharFront(look, frame, back) {
   drawHat(b, look, p, back ? 'back' : 'front');
   return b;
 }
-function drawCharSide(look, frame) {
-  const p = charPal(look), b = new PB(16, 24);
+function drawCharSide(look, frame, m) {
+  const p = charPal(look), b = m ? new PBMove(m) : new PB(16, 24), lean = m && m.gait === 'run' ? -1 : 0;
+  if (m) b.at(0, MV_BOB[m.gait][m.i % 4]);
   drawRod(b, look, true);
-  if (frame === 0) {
+  if (m) { mvLegsSide(b, look, p); mvArmSide(b, look, p, true); }
+  else if (frame === 0) {
     for (let y = 17; y <= 20; y++) for (let x = 5; x <= 10; x++) b.px(x, y, x >= 8 ? p.paD : p.pa);
     if (look.pantsId === 'denim') b.rect(5, 19, 6, 2, p.sk);
     b.rect(4, 21, 6, 2, p.shoe); shoePx(b, look, p, 4, 21, 6);
@@ -9996,7 +10086,8 @@ function drawCharSide(look, frame) {
   drawBag(b, look, 'side');
   drawNeck(b, look, 'side');
   const ax = frame === 1 ? 5 : frame === 2 ? 9 : 7;
-  b.rect(ax, 12, 2, 2, look.shirt === 'tank' ? p.sk : shirtPx(look, p, ax, 12, 'D')); b.rect(ax + (frame === 1 ? -1 : frame === 2 ? 1 : 0), 14, 2, 2, p.sk);
+  if (m) { mvArmSide(b, look, p, false); b.at(lean, MV_BOB[m.gait][m.i % 4]); }
+  else { b.rect(ax, 12, 2, 2, look.shirt === 'tank' ? p.sk : shirtPx(look, p, ax, 12, 'D')); b.rect(ax + (frame === 1 ? -1 : frame === 2 ? 1 : 0), 14, 2, 2, p.sk); }
   for (let y = 3; y <= 11; y++) for (let x = 3; x <= 11; x++) {
     if ((y === 3 || y === 11) && (x === 3 || x === 11)) continue;
     b.px(x, y, y === 11 ? p.skD : p.sk);
@@ -10015,9 +10106,10 @@ const CHAR_CACHE = {};
 function charSprite(look, dir, frame, id) {
   const key = id + '|' + dir + '|' + frame;
   if (CHAR_CACHE[key]) return CHAR_CACHE[key];
-  let pb = (dir === 'left' || dir === 'right') ? drawCharSide(look, frame) : drawCharFront(look, frame, dir === 'up');
+  const m = frame >= 10 ? { gait: frame >= 20 ? 'run' : 'walk', i: frame % 10 } : null;
+  let pb = (dir === 'left' || dir === 'right') ? drawCharSide(look, frame, m) : drawCharFront(look, frame, dir === 'up', m);
   if (dir === 'right') pb = pb.flip();
-  return (CHAR_CACHE[key] = finish(pb, 8, 23, { ol: CHAR_OL }));
+  return (CHAR_CACHE[key] = m ? finish(pb, 10, 25, { ol: CHAR_OL }) : finish(pb, 8, 23, { ol: CHAR_OL }));
 }
 const HAT_CAPC = { redcap: '#d62839', volcap: '#2e9d5b' };
 function hatLook(lk, id) {
@@ -10573,7 +10665,7 @@ function drawFolk(f, ax, ay, t) {
     L.drawImage(s.c, 0, 0, s.c.width, 18, x - s.ox, y - 15 + (act === 'sleep' ? 1 : 0), s.c.width, 18);
     return;
   }
-  let frame = f.moving ? [1, 0, 2, 0][Math.floor(f.phase / 1.6) % 4] : 0, dir = f.dir, oy = 0;
+  let frame = f.moving ? mvWalk(f.phase) : 0, dir = f.dir, oy = 0;
   if (act === 'dance') { const k = Math.floor(t * 4 + f.seed); oy = k % 2 ? -1 : 0; frame = k % 2 ? 1 : 2; dir = ['down', 'left', 'down', 'right'][Math.floor(t * 1.5 + f.seed) % 4]; }
   shadowAt(ax, ay, 11);
   blit(charSprite(f.look, dir, frame, f.key), ax, ay + oy);
@@ -11350,7 +11442,7 @@ function drawSeated(look, key, s, cx, cy, bob) {
   L.drawImage(sp.c, 0, 0, sp.c.width, 18, Math.round(s.x - cx - sp.ox), Math.round(s.y - cy - 19 + (bob || 0)), sp.c.width, 18);
 }
 function drawWalker(look, key, o, dir, moving, ph, cx, cy) {
-  const fr = moving ? [1, 0, 2, 0][Math.floor(ph / 1.6) % 4] : 0, s = charSprite(look, dir, fr, key);
+  const fr = moving ? mvWalk(ph) : 0, s = charSprite(look, dir, fr, key);
   L.fillStyle = 'rgba(30,16,8,.3)'; L.fillRect(Math.round(o.x - cx - 5), Math.round(o.y - cy), 11, 2);
   L.drawImage(s.c, Math.round(o.x - cx - s.ox), Math.round(o.y - cy - s.oy));
 }
@@ -11681,7 +11773,7 @@ function render() {
   if (vis(A(POLICE_DOOR.x - 52), A(POLICE_DOOR.y), 20)) push(A(POLICE_DOOR.y), () => blit(charSprite(COP_LOOK, 'down', 0, 'COP'), A(POLICE_DOOR.x - 52), A(POLICE_DOOR.y)));
   if (Patrol.len > 0 && vis(A(Patrol.x), A(Patrol.y), 30)) push(A(Patrol.y), drawPatrol);
   for (const w of World.visible()) push(A(w.y), () => drawOther(w));
-  if (Law.cop && vis(A(Law.cop.x), A(Law.cop.y), 20)) { const cp = Law.cop, dx = state.x - cp.x, dy = state.y - cp.y, dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'), fr = Math.floor(cp.t * 6) % 3; push(A(cp.y), () => blit(charSprite(COP_LOOK, dir, fr, 'COP'), A(cp.x), A(cp.y))); }
+  if (Law.cop && vis(A(Law.cop.x), A(Law.cop.y), 20)) { const cp = Law.cop, dx = state.x - cp.x, dy = state.y - cp.y, dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'), fr = mvRun(cp.t * 14); push(A(cp.y), () => blit(charSprite(COP_LOOK, dir, fr, 'COP'), A(cp.x), A(cp.y))); }
   if (Incense.smoke) {
     const sm = Incense.smoke, k = Math.min(1, sm.t / 1.5) * Math.max(0, Math.min(1, (INCENSE.smokeSec - sm.t) / 6));
     push(A(sm.y) + 40, () => {
@@ -11819,7 +11911,7 @@ function render() {
     if (!vis(ax, ay, 30)) continue;
     push(ay, () => { if (n.aura) auraBack(ax, ay); shadowAt(ax, ay, 11); blit(charSprite(n.look, npcDir(n), 0, id), ax, ay); if (n.aura) auraFront(ax, ay, 0.3); });
   }
-  const frame = runtime.moving ? [1, 0, 2, 0][Math.floor(runtime.walkPhase / 1.6) % 4] : 0;
+  const frame = !runtime.moving ? 0 : runtime.run ? mvRun(runtime.walkPhase) : mvWalk(runtime.walkPhase);
 
   for (const f of ferriesNow()) if (vis(A(f.x), A(f.y), 90)) push(A(f.y) - 4, () => drawFerryAt(f, false));
   if (runtime.heli) { const h = runtime.heli; push(1e9, () => { drawHeliClouds(h); drawHeliAt(A(h.x), A(h.y), Math.round(h.alt * HELI.alt), h.face, true); }); }
@@ -11844,7 +11936,7 @@ function render() {
     L.drawImage(s.c, 0, 0, s.c.width, 13, x - s.ox, y - 16, s.c.width, 13);
     if (state.swimRing) for (let i = 0; i < 14; i++) { const a = i / 14 * 6.2832, px = Math.round(x + Math.cos(a) * 6), py = Math.round(y - 4 + Math.sin(a) * 2); L.fillStyle = (i >> 1) % 2 ? '#f4f1e8' : '#e63946'; L.fillRect(px - 1, py - 1, 2, 2); }
   });
-  else push(A(state.y), () => { if (myAura()) auraBack(A(state.x), A(state.y)); shadowAt(A(state.x), A(state.y), 11); blit(charSprite(playerLook(), runtime.dir || 'down', frame, playerKey()), A(state.x), A(state.y) - (runtime.run && frame ? 1 : 0)); if (myAura()) auraFront(A(state.x), A(state.y), 0); });
+  else push(A(state.y), () => { if (myAura()) auraBack(A(state.x), A(state.y)); shadowAt(A(state.x), A(state.y), 11); blit(charSprite(playerLook(), runtime.dir || 'down', frame, playerKey()), A(state.x), A(state.y)); if (myAura()) auraFront(A(state.x), A(state.y), 0); });
   list.sort((a, b) => a.y - b.y);
   for (const o of list) o.f();
 
@@ -15021,7 +15113,7 @@ function drawRescue(g, R) {
   const C = R.cap, ct = C.t, P = ENC_CAP, t = R.anim, lerp = encLerp;
   if (R.h && R.h.lead) return drawMahout(g, R);
   if (ct < P[0] || ct >= P[4]) return;
-  const walk = [1, 0, 2, 0][Math.floor(ct * 8) % 4];
+  const walk = mvWalk(ct * 12.8);
   let vx, dir = 'left', fr = 0;
   if (ct < P[1]) { vx = lerp(178, 144, (ct - P[0]) / (P[1] - P[0])); fr = walk; }
   else if (ct < P[3]) vx = 144;
@@ -15053,7 +15145,7 @@ function mahoutX(ct) {
 function drawMahout(g, R) {
   const C = R.cap, ct = C.t, P = ENC_CAP;
   if (ct < P[0] || ct >= P[4]) return;
-  const walking = ct < P[1] || ct >= P[2] + 0.3, dir = ct < P[2] + 0.15 ? 'left' : 'right', fr = walking ? [1, 0, 2, 0][Math.floor(ct * 7) % 4] : 0;
+  const walking = ct < P[1] || ct >= P[2] + 0.3, dir = ct < P[2] + 0.15 ? 'left' : 'right', fr = walking ? mvWalk(ct * 11.2) : 0;
   const vx = Math.round(mahoutX(ct)), s = charSprite(MAHOUT_LOOK, dir, fr, 'mahout' + dir);
   if (ct >= P[1]) {
     const a = encAnimalPos(R), hx = dir === 'left' ? vx - 8 : vx - 5, hy = 72;
@@ -16543,7 +16635,7 @@ function drawMarkets(push, t) {
     for (let i = 0; i < m.crowd; i++) {
       const w = marketWalker(m, i, t), ax = A(w.x), ay = A(w.y);
       if (!vis(ax, ay, 30)) continue;
-      const li = (i * 5 + m.id.length) % TOURIST_LOOKS.length, fr = w.moving ? [1, 0, 2, 0][Math.floor(t * 6 + i) % 4] : 0;
+      const li = (i * 5 + m.id.length) % TOURIST_LOOKS.length, fr = w.moving ? mvWalk(t * 9.6 + i) : 0;
       push(ay, () => { const s = charSprite(TOURIST_LOOKS[li], w.dir, fr, 'TL' + li); L.fillStyle = 'rgba(20,30,20,.22)'; L.fillRect(ax - cam.ax - 4, ay - cam.ay, 9, 2); L.drawImage(s.c, ax - cam.ax - s.ox, ay - cam.ay - s.oy); });
     }
     if (m.music && vis(A(m.music.x), A(m.music.y), 30)) {
@@ -16860,7 +16952,7 @@ function joggersNow() {
     const p = parkPt(a * Math.sin(th), b * Math.cos(th)), q = parkPt(a * Math.sin(th + 0.05 * f.cw), b * Math.cos(th + 0.05 * f.cw));
     const dx = q.x - p.x, dy = q.y - p.y;
     return { x: p.x, y: p.y, dir: Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'),
-      frame: [1, 0, 2, 0][Math.floor(runtime.t * 7 + i * 2) % 4], look: TOURIST_LOOKS[f.k % TOURIST_LOOKS.length], key: 'jogger' + i };
+      frame: mvRun(runtime.t * 13 + i * 2), look: TOURIST_LOOKS[f.k % TOURIST_LOOKS.length], key: 'jogger' + i };
   });
 }
 
@@ -23877,7 +23969,7 @@ else if (!state.intro) openModal('intro');
 try { localStorage.removeItem('kp_prev_save'); } catch (e) {   }
 Cloud.init();
 if (LOCAL_GAME && location.hash === '#dev') {
-  window.__kp = { update, climbMul,
+  window.__kp = { update, climbMul, charSprite,
     get state() { return state; }, set state(s) { state = normalizeSave(s); runtime.hudDirty = true; },
     runtime, mainCheck, mainGranted, World, NODES, NPCS, QUESTS, Cloud, Fishing, UI, CONFIG, MV, fogSeen, travelFare, TRAVEL_PORTS, FISHING_SPOTS, HOME_DOOR, BRIDGE, DECOR, ART, AP, TP, PX, WALK, TER,
     DOCKS, BOATS, SCHOOLS, SEA_SPOTS, view, keys, makeBoatTop, makeDockSign, charSprite, playerLook, playerKey,
