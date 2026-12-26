@@ -1,5 +1,5 @@
 {
- "build": 159,
+ "build": 160,
  "shop_name": {
   "en": "Woodstock",
   "th": "Woodstock"
@@ -5763,7 +5763,15 @@
   },
   "solo_codes": [
    "XMAS"
-  ]
+  ],
+  "boxes": {
+   "on": true,
+   "from": "2026-12-26",
+   "until": "2027-01-01",
+   "amount": 5,
+   "per_day": 4,
+   "ticket_until": "2027-01-31"
+  }
  },
  "options": {
   "pickup": true,
