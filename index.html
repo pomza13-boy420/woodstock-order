@@ -33,7 +33,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Pattaya&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>   /* a normal browser gets the class "web" before anything is drawn (opened from Telegram's keyboard button the initData is EMPTY, so that cannot be the test: the platform is "unknown" only in a plain browser) */
-  if (!(window.Telegram && Telegram.WebApp && Telegram.WebApp.platform && Telegram.WebApp.platform !== "unknown")) document.documentElement.classList.add("web");
+  if (!(window.Telegram && Telegram.WebApp && Telegram.WebApp.platform && Telegram.WebApp.platform !== "unknown")) {
+    document.documentElement.classList.add("web");
+    /* the New Year dress: until 10 January 2027, midnight in Bangkok, then the page is its everyday self (on the shop's own computer ?nyat=<time> shows another moment) */
+    let now = Date.now(); if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) now = Date.parse(new URLSearchParams(location.search).get("nyat") || "") || now;
+    if (now < Date.parse("2027-01-11T00:00:00+07:00")) document.documentElement.classList.add("ny27");
+  }
   document.documentElement.classList.add("js");   /* scripts run: the parts that wait for the menu may wait unseen (with scripts off nothing is held back) */
 </script>
 <style>
@@ -1091,7 +1096,7 @@
   html { scroll-padding-top: 84px; scroll-padding-bottom: 104px; touch-action: manipulation; }   /* two fingers zoom the page (build 76); a quick second tap on + adds one more and does not zoom */
   /* build 76: the page behind stays where it is while a dish page, the cart, the order form or another layer is open
      (it used to move under the finger, and closing a dish left the customer in another category); the gutter keeps a computer's layout from jumping */
-  html:has(.ishade, .zoom, .tixview, .sheet.show, .details.show, .pinview.show, .via.show, .payqr.big) { overflow: hidden; scrollbar-gutter: stable; }
+  html:has(.ishade, .ny, .zoom, .tixview, .sheet.show, .details.show, .pinview.show, .via.show, .payqr.big) { overflow: hidden; scrollbar-gutter: stable; }
   /* the title: brand set large, the kind of place under it */
   .hero h1.htitle { display: flex; flex-direction: column; gap: 6px; }
   .hero h1.htitle .hkind { font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.4; opacity: .92; }
@@ -1335,6 +1340,93 @@
   }
   /* the loading screen: first visit only */
   .splash.gone { display: none; }
+  /* ---- New Year 2027 greeting (build 160): over the whole page when the site is opened, until the end of 1 January; its script is the last one in this file ---- */
+  .ny { position: fixed; inset: 0; z-index: 88; display: grid; overflow: hidden auto; overscroll-behavior: contain; padding: calc(64px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #10192b, #080c15); color: #f8f7f4; text-align: center; transition: opacity .3s; }
+  html:has(.ny) { background: #0c1322; }   /* the strip kept for the scrollbar on a computer */
+  .ny.out { opacity: 0; pointer-events: none; }
+  .ny .nyart { position: fixed; left: 50%; bottom: 0; height: min(74vh, 720px); aspect-ratio: 987 / 694; transform: translateX(-50%); pointer-events: none; }
+  .ny .nyart img { display: block; width: 100%; height: 100%; opacity: .85; -webkit-mask-image: linear-gradient(transparent 2%, #000 18%); mask-image: linear-gradient(transparent 2%, #000 18%); }
+  .ny .nyart::after { content: ""; position: absolute; inset: -30% -60%; background: radial-gradient(ellipse farthest-side, rgba(8, 12, 21, .84), rgba(8, 12, 21, .66) 50%, transparent); }
+  .ny canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ny .nybody { position: relative; margin: auto; width: 100%; max-width: 560px; }
+  .ny .nylogo { display: block; height: clamp(120px, 25vh, 210px); width: auto; margin: 0 auto 12px; filter: drop-shadow(0 0 22px rgba(245, 201, 107, .45)); }
+  .ny h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: clamp(38px, 11vw, 60px); line-height: 1.3; letter-spacing: 0; color: #ffe8b8; text-shadow: 0 0 22px rgba(245, 201, 107, .5), 0 2px 6px #000; text-wrap: balance; }
+  .ny .nysub { margin: 2px 0 0; font-size: clamp(15px, 4.7vw, 18px); font-weight: 600; color: #f5c96b; }
+  .ny .nylead { margin: 10px auto 0; max-width: 440px; font-size: 16px; line-height: 1.65; color: #f0f1f5; text-shadow: 0 1px 4px #000; text-wrap: balance; }
+  .ny .nyyear { font-size: clamp(88px, 28vw, 150px); font-weight: 700; line-height: 1.1; color: #f5c96b; text-shadow: 0 0 30px rgba(245, 201, 107, .6), 0 2px 8px #000; }
+  .ny .nycount { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 440px; margin: 18px auto 0; }
+  .ny .nycount div { padding: 8px 2px 10px; border-radius: 14px; background: rgba(8, 12, 21, .78); border: 1px solid rgba(245, 201, 107, .35); font-size: 14px; color: #e2e6ef; }
+  .ny .nycount b { display: block; font-size: 32px; line-height: 1.25; font-weight: 700; color: #f5c96b; font-variant-numeric: tabular-nums; }
+  .ny:focus { outline: none; }
+  .ny .nybtns { margin-top: 22px; }
+  .ny .nybtns button { width: 100%; max-width: 260px; min-height: 52px; padding: 10px 16px; border: 0; border-radius: 999px; background: #f5c96b; color: #18140c; font: inherit; font-size: 17px; font-weight: 600; }
+  .ny .nybar { position: fixed; z-index: 1; top: calc(12px + env(safe-area-inset-top)); left: 16px; right: 16px; display: flex; justify-content: space-between; }
+  .ny .nybar button { min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(8, 12, 21, .72); color: #fff; font: inherit; font-size: 15px; font-weight: 600; }
+  .ny .nybar .nyx { padding: 0; font-size: 18px; }
+  .ny button:focus-visible { outline: 3px solid #ffe8b8; outline-offset: 2px; }
+  @media (max-height: 700px) { .ny .nylogo { height: 100px; margin-bottom: 4px; } .ny .nycount { margin-top: 12px; } .ny .nybtns { margin-top: 14px; } }
+  /* ---- a thin snowfall over the pages, and now and then a small gift box to catch (build 160): the script after the New Year greeting's ---- */
+  .snowfx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 86; pointer-events: none; }   /* over everything, the order form and the payment too (never over the QR itself) */
+  .giftbox { position: fixed; top: 0; z-index: 12; width: 64px; height: 64px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; animation: boxfall var(--t, 7s) linear forwards; }
+  .giftbox svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35)); animation: boxsway 1.7s ease-in-out infinite alternate; }
+  .giftbox.got { animation-play-state: paused; }   /* it stays under the finger until it is gone: the tap must not land on what lies beneath */
+  .giftbox.got svg { animation: boxgot .45s ease-out forwards; }
+  @keyframes boxfall { from { transform: translateY(-70px); } to { transform: translateY(100vh); } }
+  @keyframes boxsway { from { transform: translateX(-9px) rotate(-12deg); } to { transform: translateX(9px) rotate(12deg); } }
+  @keyframes boxgot { 40% { transform: scale(1.5); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+  .deer { position: fixed; left: 0; z-index: 61; width: 88px; height: 92px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; animation: deerrun 14s linear forwards; }
+  .deer::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, .55), rgba(255, 214, 120, 0) 66%); }   /* the light around each of them */
+  .deer .fig { position: relative; display: block; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 4px rgba(0, 0, 0, .35)); animation: deerhop .62s ease-in-out infinite alternate; }
+  .deer .fig > svg { display: block; width: 66px; height: 61px; } .deer.santa .fig > svg { width: 58px; height: 72px; }
+  .deer.left .fig { scale: -1 1; } .deer.left { animation-direction: reverse; animation-fill-mode: both; }
+  .deer .lg { transform-box: fill-box; transform-origin: 50% 0; animation: deerleg .62s ease-in-out infinite alternate; } .deer .lg.b { animation-direction: alternate-reverse; }
+  .deer.mom .fig { width: 84px; height: 86px; animation: momfloat 1.6s ease-in-out infinite alternate; }
+  .deer.mom .who { position: absolute; left: 14px; top: 2px; width: 56px; height: 66px; overflow: hidden; }
+  .deer.mom .who img { position: absolute; left: -35px; top: -14px; width: 114px; height: auto; max-width: none; clip-path: polygon(29.500% 35.500%, 32% 34.500%, 36.500% 35%, 39.500% 38.500%, 43.500% 41.500%, 46.500% 42%, 44.600% 37%, 43.200% 32%, 45% 26.500%, 49.500% 21%, 55% 18.700%, 61% 18.200%, 67% 20.300%, 71.500% 25%, 74.500% 31%, 75.800% 38%, 73.500% 44%, 74.500% 50%, 75.500% 60%, 74.500% 70%, 70% 76.500%, 42% 79%, 40.500% 70%, 42.500% 58%, 41.500% 52%, 38% 48.500%, 35.500% 43.500%, 35% 38.500%); }
+  .deer.mom .fig > svg { position: absolute; left: 0; bottom: 0; width: 84px; height: 34px; } .deer.mom .cap { position: absolute; left: 32px; top: -6px; width: 34px; height: 26px; transform: rotate(4deg); } .deer.mom .cap svg { width: 34px; height: 26px; }
+  .deer.mom .puff { position: absolute; left: 7px; top: 27px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f4f4fb, #b9bbd6 75%); opacity: 0; animation: puff 2.7s ease-out infinite; } .deer.mom .puff:nth-of-type(2) { animation-delay: .9s; } .deer.mom .puff:nth-of-type(3) { animation-delay: 1.8s; }
+  .deer.hi { animation-play-state: paused; } .deer.hi .fig { animation-duration: .28s; }
+  .boom { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 87; pointer-events: none; }
+  .toast.wish { font-size: 17px; line-height: 1.55; }
+  @keyframes momfloat { from { transform: translateY(3px) rotate(1.500deg); } to { transform: translateY(-4px) rotate(-1.500deg); } }
+  @keyframes puff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 18% { opacity: .95; } 100% { transform: translate(-9px, -42px) scale(1.900); opacity: 0; } }
+  @keyframes deerrun { from { transform: translateX(-110px); } to { transform: translateX(calc(100vw + 14px)); } }
+  @keyframes deerhop { from { transform: translateY(3px) rotate(2deg); } to { transform: translateY(-6px) rotate(-3deg); } }
+  @keyframes deerleg { from { transform: rotate(13deg); } to { transform: rotate(-13deg); } }
+  @media (prefers-reduced-motion: reduce) { .deer, .deer .fig, .deer .lg, .deer.mom .puff { animation: none; } .deer.mom .puff { opacity: .8; } .deer { left: 16px; } .giftbox { top: 38%; animation: none; } .giftbox svg, .giftbox.got svg { animation: none; } }
+  .toast.withgo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .toast.withgo button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #f5c96b; color: #18140c; font: inherit; font-size: 15px; font-weight: 600; }
+  /* ---- the New Year dress of the website (html.ny27, set in the head until 10 January 2027, build 160): lights, snow on the buttons, gold rims ---- */
+  html.ny27 { --nylights: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34' viewBox='0 0 160 34'%3E%3Cpath d='M0 4Q40 24 80 4T160 4' fill='none'/%3E%3Cpath d='M0 3Q40 23 80 3Q120 23 160 3' fill='none' stroke='%232f5a34' stroke-width='2'/%3E%3Cg transform='translate(20 18)'%3E%3Ccircle r='7.5' fill='%23e5483a' opacity='.28'/%3E%3Crect x='-2' y='-7' width='4' height='4' rx='1' fill='%233b4a3a'/%3E%3Cpath d='M0-4c3 0 4 3 4 5 0 3-2 5-4 7-2-2-4-4-4-7 0-2 1-5 4-5z' fill='%23e5483a'/%3E%3C/g%3E%3Cg transform='translate(60 18)'%3E%3Ccircle r='7.5' fill='%23f5c96b' opacity='.28'/%3E%3Crect x='-2' y='-7' width='4' height='4' rx='1' fill='%233b4a3a'/%3E%3Cpath d='M0-4c3 0 4 3 4 5 0 3-2 5-4 7-2-2-4-4-4-7 0-2 1-5 4-5z' fill='%23f5c96b'/%3E%3C/g%3E%3Cg transform='translate(100 18)'%3E%3Ccircle r='7.5' fill='%234fae5a' opacity='.28'/%3E%3Crect x='-2' y='-7' width='4' height='4' rx='1' fill='%233b4a3a'/%3E%3Cpath d='M0-4c3 0 4 3 4 5 0 3-2 5-4 7-2-2-4-4-4-7 0-2 1-5 4-5z' fill='%234fae5a'/%3E%3C/g%3E%3Cg transform='translate(140 18)'%3E%3Ccircle r='7.5' fill='%23f5c96b' opacity='.28'/%3E%3Crect x='-2' y='-7' width='4' height='4' rx='1' fill='%233b4a3a'/%3E%3Cpath d='M0-4c3 0 4 3 4 5 0 3-2 5-4 7-2-2-4-4-4-7 0-2 1-5 4-5z' fill='%23f5c96b'/%3E%3C/g%3E%3C/svg%3E"); --nysnow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='16' viewBox='0 0 72 16'%3E%3Cpath d='M0 6C6 1 14 1 20 4c6-4 16-4 22 0 8-4 20-3 30 2v3c-4 0-5 4-9 4s-4-4-8-4-4 6-8 6-4-5-9-5-5 3-9 3-4-4-8-4-5 5-9 5-6-4-10-5-8 0-12 0z' fill='%23fff'/%3E%3C/svg%3E"); }
+  .nylights, html.ny27 .viabox::before, html.ny27 .sheet::before, html.ny27 .ipanel::before, html.ny27 .details > header::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34px; background: var(--nylights) repeat-x center top / 160px 34px; pointer-events: none; z-index: 2; animation: nyglow 2.4s ease-in-out infinite alternate; }
+  @keyframes nyglow { from { filter: brightness(.82); } to { filter: brightness(1.18); } }
+  html.ny27 .viabox::before { position: sticky; display: block; top: -18px; margin: -18px -16px 0; }
+  html.ny27 .sheet { padding-top: 38px; }
+  html.ny27 .details > header { position: relative; } html.ny27 .details > header::after { top: 100%; height: 22px; background-size: 104px 22px; }
+  html.ny27 .viabox, html.ny27 .sheet, html.ny27 .ipanel { border-top: 3px solid #d8a437; }
+  html.ny27 #openMenu, html.ny27 #confirm, html.ny27 #send, html.ny27 .bar, html.ny27 .ibtn { box-shadow: 0 0 0 2px #e3b448, 0 6px 16px rgba(0, 0, 0, .18); }
+  html.ny27 #openMenu, html.ny27 #confirm, html.ny27 #send, html.ny27 .ibtn { position: relative; }
+  html.ny27 #openMenu::before, html.ny27 #confirm::before, html.ny27 #send::before, html.ny27 .bar::before, html.ny27 .ibtn::before { content: ""; position: absolute; left: 20px; right: 20px; top: -7px; height: 16px; background: var(--nysnow) repeat-x left top / 72px 16px; border-radius: 9px 9px 7px 7px; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(40, 60, 90, .35)); }
+  html.ny27 h2.sec::after { content: ""; display: inline-block; width: 20px; height: 20px; margin-left: 10px; vertical-align: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1v22M2.500 6.500l19 11M21.500 6.500l-19 11M12 5l-3-3M12 5l3-3M12 19l-3 3M12 19l3 3' fill='none' stroke='%23c58a17' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html.ny27 .tabbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(115deg, #c9302c 0 12px, #fff 12px 20px, #2d7a3a 20px 32px, #fff 32px 40px); pointer-events: none; }
+  /* every card of the menu (the categories, the dishes, the recommended ones): snow along its top edge, a gold rim, and in the corner an ornament, four kinds in turn */
+  html.ny27 :is(.cattile, .tile, .item, .pick) { --nyorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M16 0v11' stroke='%23e3b448' stroke-width='1.600'/%3E%3Crect x='13' y='10' width='6' height='5' rx='1.500' fill='%23e3b448'/%3E%3Ccircle cx='16' cy='25' r='11' fill='%23c9302c' stroke='%23fff' stroke-width='1.200'/%3E%3Cpath d='M6 24q10 6 20 0' fill='none' stroke='%23f5d98a' stroke-width='2.200'/%3E%3Ccircle cx='12' cy='20' r='2.400' fill='%23ffb3a8'/%3E%3C/svg%3E"); }
+  html.ny27 :is(.cattile, .tile, .item) { position: relative; border-color: #e3b448; background: linear-gradient(#fff 55%, #fdf3dc); }
+  html.ny27 :is(.cattile, .tile, .pick):nth-child(4n+2) { --nyorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M16 0v9' stroke='%23e3b448' stroke-width='1.600'/%3E%3Cpath d='M16 8l4.300 9 9.700 1.300-7.100 6.800 1.800 9.800L16 30.200l-8.700 4.700 1.800-9.800L2 18.300 11.700 17z' fill='%23f0b92e' stroke='%23fff' stroke-width='1.300' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  html.ny27 :is(.cattile, .tile, .pick):nth-child(4n+3) { --nyorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M16 0v11' stroke='%23e3b448' stroke-width='1.600'/%3E%3Crect x='13' y='10' width='6' height='5' rx='1.500' fill='%23e3b448'/%3E%3Ccircle cx='16' cy='25' r='11' fill='%232d7a3a' stroke='%23fff' stroke-width='1.200'/%3E%3Cpath d='M6 24q10 6 20 0' fill='none' stroke='%23f5d98a' stroke-width='2.200'/%3E%3Ccircle cx='12' cy='20' r='2.400' fill='%23b7e3bd'/%3E%3C/svg%3E"); }
+  html.ny27 :is(.cattile, .tile, .pick):nth-child(4n) { --nyorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M16 0v9' stroke='%23e3b448' stroke-width='1.600'/%3E%3Cpath d='M16 9c7 0 8 7 8.500 13 .3 4 2 5 3.500 8H4c1.500-3 3.200-4 3.500-8C8 16 9 9 16 9z' fill='%23e3a92c' stroke='%23fff' stroke-width='1.300' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='33' r='3' fill='%239c6a12'/%3E%3Cpath d='M12 9c-4-5-8-2-5 1 2 1 4 0 5-1zM20 9c4-5 8-2 5 1-2 1-4 0-5-1z' fill='%23c9302c'/%3E%3C/svg%3E"); }
+  html.ny27 :is(.cattile, .tile, .pickrun .pick)::before, html.ny27 #feats .feat::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 16px; background: var(--nysnow) repeat-x left top / 72px 16px; pointer-events: none; z-index: 1; filter: drop-shadow(0 1px 1px rgba(40, 60, 90, .35)); }
+  html.ny27 :is(.cattile, .tile, .pickrun .pick)::after { content: ""; position: absolute; left: 8px; top: 0; width: 26px; height: 33px; background: var(--nyorn) center / contain no-repeat; pointer-events: none; z-index: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+  html.ny27 .toast { box-shadow: 0 0 0 2px #e3b448, 0 8px 24px rgba(0, 0, 0, .3); }
+  .nyhat { display: block; width: 66px; height: 50px; margin: -8px 0 -40px 14px; position: relative; z-index: 2; transform: rotate(-9deg); pointer-events: none; }
+  .nychip { display: inline-flex; align-items: center; min-height: 34px; margin-right: auto; padding: 0 14px; border-radius: 999px; background: #9c2321; border: 1px solid #e3b448; color: #fff3d6; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .nychip::before { content: "สวัสดีปีใหม่ 2027"; } html:lang(en) .nychip::before { content: "Happy New Year 2027"; }
+  @media (min-width: 900px) {
+    html.ny27 .tabbar::before { top: auto; bottom: 0; }
+    html.ny27 .nyhat { width: 82px; height: 62px; margin: -10px 0 -50px 18px; }
+    html.ny27 .sheet { padding-top: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nylights, html.ny27 [class]::before, html.ny27 header::after { animation: none; } }
   html.web .welcome { display: none; }   /* the "enter the shop" screen is Telegram's: the website opens on its own home page */
 </style>
 </head>
@@ -1683,6 +1775,12 @@ const TEXT = {
                welShort: a => `ตั๋วสมาชิกใหม่ ลดค่าส่งสูงสุด ${a}`, autoText: "ส่วนลดค่าส่งอัตโนมัติ", tagUsed: "ใช้ส่วนลดแล้ว", ptsKeep: "ส่วนลดค่าส่งอัตโนมัติลดได้เท่ากันหรือมากกว่า จึงไม่ใช้ตั๋วแลกแต้ม · ตั๋วยังอยู่กับคุณ",
                ifDeliver: "ถ้าให้จัดส่ง: ", autoMore: (need, off) => `สั่งอาหารเพิ่มอีก ${need} รับส่วนลดค่าส่ง ${off} (ส่งปกติ)`, autoHave: off => `ค่าอาหารถึงแล้ว ส่งปกติลดค่าส่ง ${off}`,
                picked: w => `เลือกตั๋ว “${w}” ไว้แล้ว เลือกอาหารได้เลย ตั๋วจะใช้ให้ตอนสั่ง`, pickedOk: w => `ตั๋ว “${w}” พร้อมใช้กับออเดอร์นี้`, pickedNeed: (w, need) => `ตั๋ว “${w}”: สั่งอาหารเพิ่มอีก ${need} ถึงจะใช้ได้`,
+               bx: { src: "กล่องของขวัญ", name: "กล่องของขวัญ กดเพื่อเก็บ", sending: "จับได้แล้ว! กำลังเก็บเข้าบัตร…", got: (a, sum, n, all) => `ได้ส่วนลดค่าส่ง ${a} · รวม ${sum} (${n}/${all} กล่อง)`, full: "ครบทุกกล่องของวันนี้แล้ว ใช้ได้ตอนสั่งแบบจัดส่ง",
+                     guest: a => `จับกล่องได้แล้ว! สมัครสมาชิกหรือเข้าสู่ระบบ เพื่อรับส่วนลดค่าส่ง ${a}`, join: "รับเลย", had: "วันนี้บัญชีนี้เก็บครบทุกกล่องแล้ว", dev: "วันนี้เครื่องนี้เก็บครบทุกกล่องแล้ว", off: "หมดเวลาเก็บกล่องของขวัญแล้ว", see: "ดูตั๋ว" },
+               deer: { deer: "กวางเรนเดียร์ กดเพื่อรับคำอวยพร", santa: "ซานต้า กดเพื่อรับคำอวยพร", mom: "สาว Woodstock กดเพื่อรับคำอวยพร", say: {
+                 deer: ["🦌 ขอบคุณที่แวะมาหาเรา 🙏 ขอให้ปีใหม่นี้มีแต่เรื่องดี ๆ ✨", "🎄 ขอบคุณที่อุดหนุน Woodstock 💚 ขอให้สุขภาพแข็⁠งแรงตลอดปี 💪", "🌟 ขอบคุณสำหรับปีที่ผ่านมา ขอให้ปีหน้าสมหวังทุกเรื่อง 🥳", "❄️ ขอบคุณที่เป็นส่วนหนึ่งของร้านเรา 🥰 ขอให้มีความสุขทุกวัน"],
+                 santa: ["🎅 โฮ่ โฮ่ โฮ่! ขอบคุณที่มาหาเรา 🎁 ขอให้ได้ของขวัญที่หวังไว้", "🎅 ขอบคุณจากใจ ❤️ ขอให้งานราบรื่น เงินทองไหลมาเทมา 💰", "🛷 ขอบคุณที่อยู่ด้วยกัน 🎉 ขอให้เดินทางปลอดภัยตลอดปี 🌴"],
+                 mom: ["💨 ขอบคุณที่มานั่งชิลด้วยกัน 😌 ขอให้ปีใหม่นี้สบายใจทุกวัน ✌️", "🌹 ขอบคุณจากใจคนในร้าน 🙏 ขอให้อิ่มอร่อย หัวเราะได้ทุกวัน 😄", "✨ WE STAY TRUE ✨ ขอบคุณที่รักร้านเรา 💛 สุขสันต์ปีใหม่ 2027 🎆"] } },
                walShow: "แสดงตั๋ว →", srcReorder: "ตั๋วสั่งซ้ำ", srcCode: "โค้ดส่วนลด", srcPoints: "แลกแต้ม", srcMember: "ตั๋วสมาชิกใหม่", walDisc: a => `ลดค่าอาหาร ${a}`, walWel: a => `ลดค่าส่งสูงสุด ${a} (ส่งปกติ)`, walShip: (n, a) => `ลดค่าส่งสูงสุด ${a} ต่อใบ · ${n} ใบ`,
                codeLabel: "มีโค้ดส่วนลดของร้าน หรือโค้ดตั๋วจากเกม? ใส่ที่นี่", codeGo: "ใช้โค้ด", codeNeed: "ใส่โค้ดก่อน", srcGame: "🎮 ตั๋วจากเกม",
                codeErr: { code: "ไม่พบโค้ดนี้ หรือโค้ดหมดเวลาแล้ว", used: "โค้ดนี้มีคนใช้ครบจำนวนแล้ว", had: "เบอร์นี้ใช้โค้ดนี้ไปแล้ว", dev: "เครื่องนี้ใช้โค้ดนี้ไปแล้ว",
@@ -1817,6 +1915,12 @@ const TEXT = {
                welShort: a => `New-member ticket: up to ${a} off delivery`, autoText: "Automatic delivery discount", tagUsed: "Discount on", ptsKeep: "The automatic delivery discount saves as much or more, so the points ticket is not used · it stays yours",
                ifDeliver: "For delivery: ", autoMore: (need, off) => `Add ${need} more food for ${off} off normal delivery`, autoHave: off => `Your food reaches it: ${off} off normal delivery`,
                picked: w => `Ticket “${w}” is picked. Choose your food: it comes off at checkout.`, pickedOk: w => `Ticket “${w}” is ready for this order`, pickedNeed: (w, need) => `Ticket “${w}”: add ${need} more food to use it`,
+               bx: { src: "Gift box", name: "Gift box: tap to catch it", sending: "Caught it! Adding it to your card…", got: (a, sum, n, all) => `${a} off delivery · ${sum} in total (${n}/${all} boxes)`, full: "That is every box for today. Use it on a delivery order",
+                     guest: a => `You caught a gift box! Sign up or sign in to get ${a} off delivery`, join: "Get it", had: "This account has caught all its boxes today", dev: "This phone has caught all its boxes today", off: "The gift boxes are over", see: "My tickets" },
+               deer: { deer: "Reindeer: tap for a wish", santa: "Santa: tap for a wish", mom: "The Woodstock lady: tap for a wish", say: {
+                 deer: ["🦌 Thank you for stopping by 🙏 May the new year bring you only good things ✨", "🎄 Thank you for supporting Woodstock 💚 We wish you a healthy year 💪", "🌟 Thank you for this past year. May your wishes come true in the next 🥳", "❄️ Thank you for being part of our place 🥰 Be happy every day"],
+                 santa: ["🎅 Ho ho ho! Thank you for coming 🎁 May you get the gift you hoped for", "🎅 Thank you from the heart ❤️ May work go smoothly and luck find you 💰", "🛷 Thank you for being with us 🎉 Travel safely all year 🌴"],
+                 mom: ["💨 Thank you for chilling with us 😌 May every day be easy this year ✌️", "🌹 Thank you from all of us 🙏 Eat well and laugh every day 😄", "✨ WE STAY TRUE ✨ Thank you for loving our bar 💛 Happy New Year 2027 🎆"] } },
                walShow: "Show →", srcReorder: "re-order ticket", srcCode: "promo code", srcPoints: "bought with points", srcMember: "new-member ticket", walDisc: a => `${a} off food`, walWel: a => `up to ${a} off normal delivery`, walShip: (n, a) => `up to ${a} off delivery each · ${n} ticket${n === 1 ? "" : "s"}`,
                codeLabel: "Have a promo code from the shop or a game ticket code? Enter it here", codeGo: "Use code", codeNeed: "Type the code first", srcGame: "🎮 Game ticket",
                codeErr: { code: "No such code, or it has expired", used: "This code has been used up", had: "This number has used this code", dev: "This device has used this code",
@@ -1956,7 +2060,7 @@ try {
 let myPoints = Math.max(0, parseInt(member.p, 10) || 0);
 // Raise BUILD by one with every change to this file. menu.json carries the number of the newest page ("build",
 // written by the bot); a phone still holding an older copy of this page then reloads itself once to get the new one.
-const BUILD = 159;
+const BUILD = 160;
 let menu = null;                 // menu.json
 let group = null;                // which half of the menu is open: a group id
 const cart = {};                 // "item" or "item~option" -> quantity
@@ -2634,6 +2738,7 @@ window.addEventListener("popstate", () => {
 });
 function topOver() {   // the top thing open over the page: how its own ✕ closes it; null = nothing open
   const z = document.querySelector(".zoom, .tixview"); if (z) return () => z.remove();
+  const ny = document.querySelector(".ny .nyx"); if (ny) return () => ny.click();   // the New Year greeting
   if (document.querySelector(".ishade, .scanview")) return () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));   // dish pages and the scanner close on Esc
   if ($("pinView").classList.contains("show")) return () => $("pinBack").click();
   if ($("via").classList.contains("show")) return () => closeVia(false);
@@ -4063,6 +4168,7 @@ async function pollOrders() {
           actMsg[w] = a.rr.ok ? (w.slice(0, 3) === "nt:" ? [S.notified, "ok"] : [S.got(a.rr.c || "") + (a.rr.g ? S.gift(a.rr.g) : "") + (a.rr.k ? " · " + S.ciKept : ""), "ok", "wal"]) : [(w === "pc" && S.codeErr[a.rr.e]) || S.err[a.rr.e] || S.fail, "bad"];
           if (w === "pc" && a.rr.ok) $("pcIn").value = "";
           actWait = null;
+          if (w === "bx") document.dispatchEvent(new CustomEvent("ws-box", { detail: a.rr }));   // a gift box caught (the script at the end of this file)
           if (w === "ci") ciSel = 0;
           if (w.slice(0, 3) === "ev:") scanGot = null;
           if (a.rr.g) pollOrders.memberAt = 0;   // a gift from the shop: it shows with the shop rewards on the card
@@ -4551,10 +4657,10 @@ function leftText(ms) {   // time left: in the last hour by the second ("12:45")
   if (s < 3600) return two(Math.floor(s / 60)) + ":" + two(s % 60);
   return d ? AT().dleft(d, h) : AT().hleft(h, Math.floor(s % 3600 / 60));
 }
-function toast(text) {   // a word that an action was taken, above the tab bar, for a few seconds
+function toast(text, ms) {   // a word that an action was taken, above the tab bar, for a few seconds
   document.querySelectorAll(".toast").forEach(n => n.remove());
   const n = el("p", "toast", text); n.setAttribute("role", "status"); document.body.append(n);
-  setTimeout(() => n.remove(), 5000);
+  setTimeout(() => n.remove(), ms || 5000);
 }
 function drawSheetTip() {   // the cart: the ticket picked in the wallet (and what it still needs), and what a little more food would bring
   const box = $("sheetTip"), S = AT(), total = foodTotal(), lines = [];
@@ -4642,7 +4748,7 @@ function tixText(x) {
   if (x.k === "g") return x.gm && x.e && tr(x.e.l) ? tr(x.e.l) : S.free(tixFreeName(x, true));   // 🎮 the game's free ticket has its own name ("1 free herbal tea")
   return (own || (x.k === "f" ? S.discount(money(x.a)) : x.k === "p" ? S.percent(x.q, money(x.a)) : S.shipoff(money(x.a)))) + (x.tw ? " ⏰ " + tixHm(x.tw[0]) + "–" + tixHm(x.tw[1]) : "");
 }
-function tixSrc(x) { const d = /^ci(\d+)\./.exec(x.r), e = /^ev:([a-z0-9]+)\./.exec(x.r), ev = e && actHolders().find(v => v.id === e[1]); return d ? AT().ciTitle + " · " + AT().day(d[1]) : ev ? tr(ev.title) : /^re\./.test(x.r) ? AT().srcReorder : /^pc:/.test(x.r) ? AT().srcCode : x.gm ? AT().srcGame : ""; }
+function tixSrc(x) { const d = /^ci(\d+)\./.exec(x.r), e = /^ev:([a-z0-9]+)\./.exec(x.r), ev = e && actHolders().find(v => v.id === e[1]); return d ? AT().ciTitle + " · " + AT().day(d[1]) : ev ? tr(ev.title) : /^re\./.test(x.r) ? AT().srcReorder : /^pc:/.test(x.r) ? AT().srcCode : x.r === "bx" ? AT().bx.src : x.gm ? AT().srcGame : ""; }
 const tixCats = x => (tixGive(x) || {}).cats || [];   // a ticket for part of the menu: the categories it counts
 const tixScope = (x, total) => { const cs = tixCats(x), p = paired(); return cs.length ? Object.keys(p).reduce((n, k) => n + (cs.includes(catOfItem[baseKey(k).split("~")[0]]) ? p[k] * priceOf(k) : 0), 0) : total; };   // the food its money can come off
 const tixFood = (x, total) => { const s = tixScope(x, total), h = x.hf ? Math.floor(s / 2) : s; return x.k === "f" ? Math.min(x.a, h) : x.k === "p" ? Math.min(x.a || 1e9, Math.floor(s * x.q / 100), h) : 0; };
@@ -5143,7 +5249,7 @@ window.addEventListener("online", () => loadMenu(true));
   };
   const KEEP = /^[✓✔★✦←→↑↓©®™]/;
   const RE = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
-  const SKIP = "#viaText, #testnote, script, style, textarea, input, select, option, title";
+  const SKIP = "#viaText, #testnote, .wish, script, style, textarea, input, select, option, title";
   function icon(name) {
     const node = name && ((L.icons && L.icons[name]) || L[name]);
     if (!node) return null;
@@ -5188,6 +5294,223 @@ window.addEventListener("online", () => loadMenu(true));
   sweep(document.body);
   new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") fix(m.target); else if (m.type === "attributes") hint(m.target); else m.addedNodes.forEach(sweep); } })
     .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder"] });
+})();
+</script>
+
+<!-- ============ New Year 2027 greeting ============
+     Over the page when the site is opened: the countdown until midnight, "2027" with fireworks in the first hours, the shop's thanks from
+     6 in the morning of 1 January, nothing from 2 January on (Bangkok time). Closed once = not again in this visit, until the next of the three. -->
+<script>
+(function () {
+  const NEW = Date.parse("2027-01-01T00:00:00+07:00"), MORNING = NEW + 6 * 3600e3, END = NEW + 86400e3;
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname), at = local && Date.parse(params.get("nyat") || "");   // on the shop's own computer: ?nyat=2027-01-01T08:00:00%2B07:00 shows that moment
+  const ahead = at ? at - Date.now() : 0, clock = () => Date.now() + ahead;
+  const stage = () => { const n = clock(); return n < NEW ? "count" : n < MORNING ? "party" : n < END ? "thanks" : ""; };
+  const seen = v => { try { if (v) sessionStorage.setItem("ws_ny", v); return sessionStorage.getItem("ws_ny"); } catch (e) { return ""; } };
+  // not over what somebody came for: a table's QR, an event's QR, a link from the game, an order on its way
+  if (!stage() || inTelegram || tableAsk || scanGot || params.has("gc") || params.has("go") || liveOrders().length || (!at && seen() === stage())) return;
+  const W = {
+    th: { h: "สุขสันต์วันปีใหม่", sub: "Happy New Year 2027 · WE STAY TRUE", lead: "ขอให้ทุกวันในปีใหม่นี้เต็มไปด้วยความสุข สุขภาพแข็ง\u2060แรง พลังบวกดีๆ และช่วงเวลาสุดชิลล์ตลอดทั้งปี", units: ["วัน", "ชั่วโมง", "นาที", "วินาที"],
+          thanks: "ขอบคุณจากใจ", tsub: "สวัสดีปีใหม่ 2027", tlead: "ขอบคุณที่อยู่กับ Woodstock Bar ตลอดปีที่ผ่านมา ขอให้ปีนี้ใจดีกับคุณในทุกๆ วัน มั่งคั่ง ร่ำรวย สมหวังดังตั้งใจ แล้วพบกันที่ร้าน", close: "เข้าหน้าเว็บ", x: "ปิด", other: "EN" },
+    en: { h: "Happy New Year", sub: "Hello 2027 · WE STAY TRUE", lead: "May every day of the new year bring you happiness, good health, good vibes and plenty of time to chill.", units: ["days", "hours", "min", "sec"],
+          thanks: "Thank you", tsub: "Happy New Year 2027", tlead: "Thank you for being with Woodstock Bar this past year. May 2027 be kind to you every single day. See you at the bar!", close: "Enter the site", x: "Close", other: "ไทย" } };
+  const back = document.activeElement, box = el("div", "ny"), art = el("div", "nyart"), pic = el("img"), cv = el("canvas"), bar = el("div", "nybar"), body = el("div", "nybody"), logo = el("img", "nylogo");
+  const btn = (cls, fn) => { const b = el("button", cls); b.type = "button"; b.onclick = fn; return b; };
+  box.tabIndex = -1; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "nyTitle"); cv.setAttribute("aria-hidden", "true");
+  pic.src = "img/ny-bg.webp"; pic.alt = ""; logo.src = "img/ny-logo.webp"; logo.alt = "Woodstock Bar"; logo.width = 384; logo.height = 400;
+  const langBtn = btn("", () => { document.querySelector('.lang button[data-lang="' + (lang === "en" ? "th" : "en") + '"]').click(); draw(); }), x = btn("nyx", () => shut()), enter = btn("", () => shut());
+  const h = el("h2"), sub = el("p", "nysub"), lead = el("p", "nylead"), year = el("div", "nyyear", "2027"), count = el("div", "nycount"), btns = el("div", "nybtns"), nums = [0, 1, 2, 3].map(() => { const d = el("div"), b = el("b"), i = el("span"); d.append(b, i); count.append(d); return [b, i]; });
+  h.id = "nyTitle"; x.textContent = "✕"; art.append(pic); bar.append(langBtn, x); btns.append(enter); body.append(logo, h, sub, year, lead, count, btns); box.append(art, cv, body, bar);
+  let now = "", timer = 0, raf = 0;
+  function draw() {   // the words of the moment, in the page's language
+    const w = W[lang] || W.en, th = now === "thanks";
+    box.lang = lang; h.textContent = th ? w.thanks : w.h; sub.textContent = th ? w.tsub : w.sub; lead.textContent = th ? w.tlead : w.lead;
+    year.classList.toggle("hide", now !== "party"); count.classList.toggle("hide", now !== "count"); sub.classList.toggle("hide", now === "party");
+    nums.forEach((n, i) => n[1].textContent = w.units[i]); enter.textContent = w.close; langBtn.textContent = w.other; x.setAttribute("aria-label", w.x);
+  }
+  function tick() {
+    const s = stage(); if (!s) return shut();
+    if (s !== now) { now = s; draw(); }
+    if (s === "count") { const left = Math.ceil((NEW - clock()) / 1000); [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].forEach((n, i) => { const v = String(n).padStart(2, "0"); if (nums[i][0].textContent !== v) nums[i][0].textContent = v; }); }
+  }
+  function shut() {
+    if (box.classList.contains("out")) return;
+    seen(now); clearInterval(timer); cancelAnimationFrame(raf); removeEventListener("resize", size); document.removeEventListener("keydown", keys);
+    box.classList.add("out"); x.classList.remove("nyx"); setTimeout(() => box.remove(), 320);
+    if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
+  }
+  const keys = e => {   // Esc closes; Tab stays inside
+    if (e.key === "Escape") return shut();
+    if (e.key !== "Tab") return;
+    const all = [enter, langBtn, x], i = all.indexOf(document.activeElement); e.preventDefault(); all[(i + (e.shiftKey ? all.length - 1 : 1) + (i < 0 && e.shiftKey ? 1 : 0)) % all.length].focus();
+  };
+  // snow and leaves; fireworks in the first hours of the year
+  const c = cv.getContext("2d"), R = Math.random, pick = a => a[Math.floor(R() * a.length)], LEAF = ["#e07a3f", "#d9534f", "#f0ad4e", "#7fb069", "#c86d51"], FIRE = ["#f5c96b", "#ff6b6b", "#7fd1ff", "#9be37a", "#ff9ff3", "#ffffff"];
+  let w, hh, bits = [], sparks = [], shot = 0, last = 0, t = 0;
+  const flake = document.createElement("canvas"); flake.width = flake.height = 32;
+  { const f = flake.getContext("2d"), g = f.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "#fff"); g.addColorStop(.5, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); f.fillStyle = g; f.fillRect(0, 0, 32, 32); }
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); w = innerWidth; hh = innerHeight; cv.width = w * r; cv.height = hh * r; c.setTransform(r, 0, 0, r, 0, 0); }
+  const piece = top => { const leaf = R() < .35; return { leaf, x: R() * w, y: top ? -20 : R() * hh, r: leaf ? 7 + R() * 7 : 1.5 + R() * 3.5, v: .7 + R() * 1.3, amp: .3 + R(), f: .01 + R() * .02, p: R() * 6.28, a: R() * 6.28, spin: (R() - .5) * .04, o: .5 + R() * .5, col: pick(LEAF) }; };
+  function paint(ms) {
+    const st = last ? Math.min((ms - last) / 16.7, 3) : 1; last = ms; t += st; c.clearRect(0, 0, w, hh);
+    bits.forEach((p, i) => {
+      p.y += p.v * st; p.x += Math.sin(t * p.f + p.p) * p.amp * st; p.a += p.spin * st; if (p.y > hh + 20) bits[i] = piece(true);
+      c.globalAlpha = p.o; const s = p.r;
+      if (!p.leaf) { c.drawImage(flake, p.x - s * 1.5, p.y - s * 1.5, s * 3, s * 3); return; }
+      c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = p.col; c.beginPath(); c.moveTo(0, -s); c.bezierCurveTo(s * .85, -s * .4, s * .85, s * .4, 0, s); c.bezierCurveTo(-s * .85, s * .4, -s * .85, -s * .4, 0, -s); c.fill(); c.restore();
+    });
+    if (now === "party" && ms > shot) { const X = w * (.1 + R() * .8), Y = hh * (.08 + R() * .4), col = pick(FIRE), v = 3.5 + R() * 3; for (let i = 0; i < 44; i++) { const a = i / 44 * 6.283, q = v * (.5 + R() * .5); sparks.push({ x: X, y: Y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, life: 1, col }); } shot = ms + 500 + R() * 700; }
+    c.lineWidth = 2; c.lineCap = "round"; sparks = sparks.filter(p => p.life > 0);
+    sparks.forEach(p => { const d = Math.pow(.972, st); p.vx *= d; p.vy = p.vy * d + .03 * st; p.x += p.vx * st; p.y += p.vy * st; p.life -= .012 * st; c.globalAlpha = Math.max(p.life, 0); c.strokeStyle = p.col; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 4, p.y - p.vy * 4); c.stroke(); });
+    c.globalAlpha = 1; raf = requestAnimationFrame(paint);
+  }
+  tick(); document.body.append(box); timer = setInterval(tick, 250); document.addEventListener("keydown", keys);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { size(); addEventListener("resize", size); bits = Array.from({ length: w < 600 ? 36 : 64 }, () => piece(false)); raf = requestAnimationFrame(paint); }
+  setTimeout(() => { if (document.contains(box)) box.focus({ preventScroll: true }); }, 60);
+})();
+</script>
+
+<!-- ============ the New Year dress: the lights, the hat on the logo and the greeting in the first picture (CSS: html.ny27) ============ -->
+<script>
+(function () {
+  const root = document.documentElement, hero = document.querySelector(".hero"), logo = hero && hero.querySelector(".logo"), row = hero && hero.querySelector(".row1");
+  if (!root.classList.contains("ny27") || !hero) return;
+  const parts = [el("i", "nylights"), el("span", "nyhat"), el("span", "nychip")];
+  parts[0].setAttribute("aria-hidden", "true"); hero.append(parts[0]);
+  parts[1].setAttribute("aria-hidden", "true"); parts[1].innerHTML = `<svg viewBox='0 0 80 60' aria-hidden='true'><path d='M12 44C14 20 34 4 52 8c14 3 18 14 19 24-6-8-12-10-16-8 6 6 9 12 10 20z' fill='#c9302c'/><path d='M22 40c4-14 14-24 28-26' fill='none' stroke='#e76a5c' stroke-width='3' stroke-linecap='round'/><rect x='6' y='40' width='64' height='14' rx='7' fill='#fff'/><circle cx='71' cy='35' r='7' fill='#fff'/></svg>`; if (logo) logo.before(parts[1]);
+  if (row) row.prepend(parts[2]);
+  const t = setInterval(() => { if (Date.now() < Date.parse("2027-01-11T00:00:00+07:00")) return; clearInterval(t); parts.forEach(n => n.remove()); root.classList.remove("ny27"); }, 30000);   // a page left open over that midnight
+})();
+</script>
+
+<!-- ============ snow and gift boxes (activities.boxes in the catalog says from when until when) ============
+     A thin snowfall over every page of the site; and at odd moments a small gift box falls. Caught in time it takes a few baht off a
+     delivery: the bot keeps count (so many a day for an account and for a phone) and puts a day's boxes in one ticket, see activities.py "bx".
+     And every minute a reindeer, Santa or the lady of the logo comes by: tapped, thanks with a wish and fireworks (nothing to win). -->
+<script>
+(function () {
+  if (inTelegram) return;
+  const rule = () => { const b = (actCfg() || {}).boxes, d = bkkDay(Date.now()); return b && b.on && b.from <= d && d <= b.until ? b : null; };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, S = () => AT().bx;
+  const covered = () => document.hidden || !!topOver() || !!document.querySelector(".ny");   // something is open over the page: no boxes (the snow and the ones who come by go on, over an order and its payment too)
+
+  // ---- the snow: few, small, drawn 30 times a second, a faint blue rim so it shows on the light pages too
+  let cv = null, c, w, h, bits = [], last = 0, qrs = [], qrAt = 0;
+  const flake = document.createElement("canvas"); flake.width = flake.height = 24;
+  { const f = flake.getContext("2d"), g = f.createRadialGradient(12, 12, 0, 12, 12, 12); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.5, "rgba(255,255,255,.95)"); g.addColorStop(.72, "rgba(120,150,190,.5)"); g.addColorStop(1, "rgba(120,150,190,0)"); f.fillStyle = g; f.fillRect(0, 0, 24, 24); }
+  const bit = top => ({ x: Math.random() * w, y: top ? -8 : Math.random() * h, r: 2 + Math.random() * 2.6, v: .5 + Math.random() * .8, p: Math.random() * 6.28, f: .3 + Math.random() * .6, o: .45 + Math.random() * .4 });
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); w = document.documentElement.clientWidth; h = innerHeight; cv.width = w * r; cv.height = h * r; c.setTransform(r, 0, 0, r, 0, 0); }
+  function snow(ms) {
+    if (!cv) return;
+    requestAnimationFrame(snow);
+    if (ms - last < 32) return;
+    const st = Math.min((ms - last) / 16.7, 4); last = ms;
+    if (document.hidden) return;
+    c.clearRect(0, 0, w, h);
+    if (document.querySelector(".ny")) return;   // the greeting has a snowfall of its own
+    if (ms - qrAt > 300) { qrAt = ms; qrs = [...document.querySelectorAll(".payqr img")].filter(q => q.offsetParent).map(q => q.getBoundingClientRect()); }   // nothing in front of a payment QR: it is scanned and photographed
+    bits.forEach((b, i) => { b.y += b.v * st; b.x += Math.sin(ms / 1000 * b.f + b.p) * .3 * st; if (b.y > h + 8) bits[i] = bit(true); if (qrs.some(q => b.x > q.left - 6 && b.x < q.right + 6 && b.y > q.top - 6 && b.y < q.bottom + 6)) return; c.globalAlpha = b.o; c.drawImage(flake, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); });
+  }
+  function snowOn(on) {
+    if (on === !!cv || still) return;
+    if (!on) { removeEventListener("resize", size); cv.remove(); cv = null; return; }
+    cv = el("canvas", "snowfx"); cv.setAttribute("aria-hidden", "true"); c = cv.getContext("2d"); size(); addEventListener("resize", size);
+    bits = Array.from({ length: w < 700 ? 22 : 44 }, () => bit(false)); document.body.append(cv); requestAnimationFrame(snow);
+  }
+
+  // ---- the boxes. ws_bxp: caught, the shop has not answered yet (each box has its own id, so sending it again never counts twice);
+  // ws_bxn: [the day, how many fell on this phone]: so many a day fall, caught or not; ws_bxd: the day the shop said this phone has had
+  // all of its boxes. A visitor who is not a member keeps what was caught on the phone; it goes to the card once signed in.
+  const waiting = () => LS.get("ws_bxp") || [], keep = v => LS.set("ws_bxp", v);
+  const member_ = () => !!(acct && acct.mk);
+  const today = () => bkkDay(Date.now()), of = v => Array.isArray(v) ? v : [];
+  const fell = () => { const v = of(LS.get("ws_bxn")); return v[0] === today() ? v[1] : 0; };
+  const caughtToday = () => { const v = of(act.bx); return member_() && v[1] === today() ? v[0] : 0; };
+  const left = B => LS.get("ws_bxd") === today() ? 0 : B.per_day - Math.max(fell(), caughtToday() + waiting().length);
+  let nextAt = Date.now() + 12e3 + Math.random() * 18e3, sendAt = 0, box = null;
+  function say(text, label, go) { toast(text, label ? 9000 : 5000); const n = document.querySelector(".toast"); if (n && label) { const b = el("button", "", label); b.type = "button"; b.onclick = () => { n.remove(); go(); }; n.classList.add("withgo"); n.append(b); } }
+  function drop() {
+    LS.set("ws_bxn", [today(), fell() + 1]);
+    const x = 12 + Math.random() * Math.max(0, document.documentElement.clientWidth - 88);
+    box = el("button", "giftbox"); box.type = "button"; box.setAttribute("aria-label", S().name); box.style.left = x + "px"; box.style.setProperty("--t", (6 + Math.random() * 2).toFixed(1) + "s");
+    box.innerHTML = '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="15" width="24" height="16" rx="2" fill="#c0392b"/><rect x="3" y="10" width="28" height="7" rx="2" fill="#d9483a"/><rect x="14.5" y="10" width="5" height="21" fill="#f5c96b"/><path d="M17 10C13 2 5 4 8 8c1.600 2 5.500 2 9 2zM17 10c4-8 12-6 9-2-1.600 2-5.500 2-9 2z" fill="none" stroke="#f5c96b" stroke-width="2.400" stroke-linejoin="round"/></svg>';
+    const me = box, gone = () => { me.remove(); if (box === me) box = null; };
+    const got = () => { if (me.classList.contains("got")) return; me.classList.add("got"); setTimeout(gone, 450); caught(); };
+    me.onpointerdown = got; me.onclick = got;   // at the touch itself: a falling thing has moved on by the time the finger lifts
+    me.onanimationend = e => { if (e.target === me) gone(); };
+    if (still) setTimeout(() => { if (!me.classList.contains("got")) gone(); }, 8000);
+    document.body.append(me);
+  }
+  function caught() {
+    const B = rule(); if (!B) return;
+    keep([...waiting(), rnd(12)].slice(0, B.per_day));
+    if (member_()) { say(S().sending); sendAt = 0; pump(); }
+    else say(S().guest(money(B.amount * waiting().length)), S().join, () => { renderCard(); show("card"); });
+  }
+  function pump() {   // one box at a time to the shop; no answer: again a little later, the same box
+    const q = waiting(); if (!q.length || !member_() || actWait || Date.now() < sendAt || document.hidden) return;
+    sendAt = Date.now() + 100e3; actSend("bx", { bx: q[0] });
+  }
+  document.addEventListener("ws-box", e => {
+    const a = e.detail, B = (actCfg() || {}).boxes || {}, all = B.per_day || 0; sendAt = 0;
+    if (a.ok) { keep(waiting().slice(1)); say(S().got(money(B.amount || 0), money(a.b || 0), a.n || 0, all) + (a.n >= all ? " · " + S().full : ""), S().see, () => openAct("wallet", "home")); }
+    else if (a.e === "had" || a.e === "dev" || a.e === "off") { keep([]); if (a.e === "dev") LS.set("ws_bxd", today()); say(S()[a.e]); }
+    else sendAt = Date.now() + 60e3;
+  });
+  // ---- who comes by, once a minute on every page, one after another: reindeer of four kinds, Santa, and the lady of the shop's own logo
+  // in a sleigh, smoking. Tapped: thanks with a wish, and fireworks. They wait while something is being typed, a payment QR is on the screen or the greeting is open.
+  const HAT = `<path d="M66 15C64 5 72-4 82-3c7 1 9 6 9 11-3-3-6-4-8-3 2 3 3 6 3 11z" fill="#c9302c"/><rect x="63" y="12" width="26" height="6" rx="3" fill="#fff"/><circle cx="91" cy="9" r="3.600" fill="#fff"/>`, LAMPS = `<g><circle cx="65" cy="2" r="2.600" fill="#e5483a"/><circle cx="60" cy="10" r="2.600" fill="#f5c96b"/><circle cx="78" cy="2" r="2.600" fill="#4fae5a"/><circle cx="86" cy="3" r="2.600" fill="#5aa9e6"/></g>`;
+  const COATS = [["#9a6335", "#6f4423", "#d9b48a", "#e8cfa4", "#e23b2e", "#c0392b", ""], ["#f1ece2", "#b9ab98", "#ffffff", "#c79a5a", "#5aa9e6", "#2d7a3a", ""], ["#6b4a36", "#43291a", "#b48a66", "#e8cfa4", "#e23b2e", "#2d7a3a", HAT], ["#c58a4a", "#8a5a2b", "#f0d3a6", "#8a5a2b", "#e23b2e", "#8e3fa8", LAMPS]];
+  const deerSvg = c => `<svg viewBox="0 0 100 92" aria-hidden="true"><g stroke="${c[1]}" stroke-width="5" stroke-linecap="round" fill="none"><g class="lg b"><path d="M32 62l-6 12 2 12"/><path d="M62 62l8 11-2 13"/></g></g><path d="M17 47c-6-4-8-9-6-12 5 0 9 4 11 9z" fill="#f3e3cb"/><path d="M18 52c0-9 9-13 24-13 10 0 16 1 21-3l8-14 13 7-9 17c-2 12-8 20-22 20H34c-10 0-16-5-16-14z" fill="${c[0]}"/><path d="M27 61c9 4 27 4 37-1-3 4-7 6-13 6H36c-4 0-7-2-9-5z" fill="${c[2]}"/><g stroke="${c[1]}" stroke-width="5.500" stroke-linecap="round" fill="none"><g class="lg a"><path d="M27 60l-8 11-1 14"/><path d="M56 63l5 12 7 9"/></g></g><g stroke="${c[3]}" stroke-width="3.400" stroke-linecap="round" fill="none"><path d="M72 17C66 12 64 7 65 1M68 12l-8-2M77 16c1-6 4-10 9-13M80 9l-2-7"/></g><path d="M69 20c-6-3-10-2-12 1 3 4 8 5 12 3z" fill="${c[1]}"/><path d="M68 23c2-6 9-9 15-6 4 2 5 5 9 7 5 2 5 9-1 10-8 2-19 2-22-4z" fill="${c[0]}"/><circle cx="81" cy="23" r="2.200" fill="#23160c"/><circle cx="94" cy="27" r="4.600" fill="${c[4]}"/><circle cx="92.600" cy="25.400" r="1.300" fill="#ffd9d2"/><path d="M62 35c3 5 9 8 15 7" stroke="${c[5]}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="71" cy="45" r="4" fill="#f5c96b"/>${c[6]}</svg>`;
+  const SANTA = `<svg viewBox="0 0 84 104" aria-hidden="true"><path d="M8 48c-8 8-9 30 2 36h22V44c-8-6-18-4-24 4z" fill="#8a5a2f"/><path d="M12 47c5 3 12 3 18 0" stroke="#f0d9a8" stroke-width="3" fill="none"/><g class="lg b"><path d="M36 78h12v14H36z" fill="#a82622"/><path d="M34 90h20c1 5-1 8-4 8H34z" fill="#2a211b"/></g><g class="lg a"><path d="M52 78h12v14H52z" fill="#c9302c"/><path d="M50 90h22c1 5-1 8-4 8H50z" fill="#2a211b"/></g><path d="M30 82c-3-20 4-36 20-36s23 16 20 36z" fill="#c9302c"/><path d="M29 78h42v7H29z" fill="#fff"/><path d="M30 65h40v6H30z" fill="#2a211b"/><rect x="46" y="63.500" width="10" height="9" rx="2" fill="#f0b92e"/><path d="M36 52c-8 2-12 6-18 4" stroke="#a82622" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M65 53c5 3 9 0 12-7" stroke="#c9302c" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="78" cy="42" r="5" fill="#2d7a3a"/><circle cx="51" cy="32" r="14" fill="#f3c6a0"/><path d="M36 32c0 14 6 23 16 23s16-9 15-23c-4 5-9 5-14 5s-13 0-17-5z" fill="#fff"/><path d="M44 38c4-3 7-2 9 0 2-2 6-3 9 0-3 4-7 4-9 2-2 2-6 2-9-2z" fill="#e9e4da"/><circle cx="47" cy="30" r="1.900" fill="#23160c"/><circle cx="59" cy="30" r="1.900" fill="#23160c"/><circle cx="53" cy="35" r="2.800" fill="#e58b72"/><path d="M36 24C35 8 46 1 57 4c9 2 14 9 15 18-4-5-8-6-11-5 3 2 5 4 5 8z" fill="#c9302c"/><rect x="33" y="21" width="36" height="7" rx="3.500" fill="#fff"/><circle cx="73" cy="23" r="4.500" fill="#fff"/></svg>`;
+  const MOM = `<span class="who"><img src="logo.png" alt=""></span><i class="puff"></i><i class="puff"></i><i class="puff"></i><span class="cap"><svg viewBox='0 0 80 60' aria-hidden='true'><path d='M12 44C14 20 34 4 52 8c14 3 18 14 19 24-6-8-12-10-16-8 6 6 9 12 10 20z' fill='#c9302c'/><rect x='6' y='40' width='64' height='14' rx='7' fill='#fff'/><circle cx='71' cy='35' r='7' fill='#fff'/></svg></span><svg viewBox="0 0 84 34" aria-hidden="true"><path d="M8 30h64q8 0 7-8" fill="none" stroke="#e3b448" stroke-width="3" stroke-linecap="round"/><path d="M18 24v6M60 24v6" stroke="#e3b448" stroke-width="3"/><path d="M5 5c3 0 6 2 8 5h50c5 0 6-4 12-6 2 11-4 21-14 21H18C9 25 5 16 5 5z" fill="#a82622"/><path d="M13 10h50c5 0 6-4 12-6" fill="none" stroke="#f5c96b" stroke-width="2.600" stroke-linecap="round"/><path d="M31 14l1.500 3 3.300.5-2.400 2.300.6 3.200-3-1.500-3 1.500.6-3.200-2.400-2.300 3.300-.5zM47 14l1.500 3 3.300.5-2.400 2.300.6 3.200-3-1.500-3 1.500.6-3.200-2.400-2.300 3.300-.5z" fill="#f5c96b"/></svg>`;
+  const TURN = ["deer0", "santa", "mom", "deer1", "santa", "deer2", "mom", "deer3"], said = {};
+  let deerAt = Date.now() + 8e3, turn = Math.floor(Math.random() * TURN.length), fromLeft = true;
+  function deer() {
+    const who = TURN[turn++ % TURN.length], kind = who.replace(/\d/, ""), S = AT().deer, d = el("button", "deer " + kind), fig = el("span", "fig");
+    d.type = "button"; d.setAttribute("aria-label", S[kind]); d.style.top = Math.round(18 + Math.random() * 30) + "%";
+    if (!fromLeft) d.classList.add("left"); fromLeft = !fromLeft;
+    fig.innerHTML = kind === "santa" ? SANTA : kind === "mom" ? MOM : deerSvg(COATS[+who.slice(4)]); d.append(fig);
+    d.onclick = () => {
+      if (d.classList.contains("hi")) return;
+      d.classList.add("hi"); setTimeout(() => d.classList.remove("hi"), 2800);
+      const list = S.say[kind]; said[kind] = said[kind] == null ? Math.floor(Math.random() * list.length) : said[kind] + 1;
+      toast("", 9000); const n = document.querySelector(".toast"); n.classList.add("wish"); n.textContent = list[said[kind] % list.length];   // "wish" first: its emoji stay emoji
+      const b = d.getBoundingClientRect(); boom(b.x + b.width / 2, b.y + b.height / 2);
+    };
+    d.onanimationend = e => { if (e.target === d) d.remove(); };
+    if (still) setTimeout(() => d.remove(), 12e3);
+    document.body.append(d);
+  }
+  function boom(x, y) {   // fireworks around the one tapped: a flash of light, then five bursts of sparks (reduced motion: the light alone, fading)
+    document.querySelectorAll(".boom").forEach(n => n.remove());
+    const b = el("canvas", "boom"), k = b.getContext("2d"), r = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, C = ["#ffd66b", "#ff5a4a", "#6fdc84", "#7cc4ff", "#ff8fd0", "#ffffff"], t0 = performance.now();
+    b.width = W * r; b.height = H * r; k.scale(r, r); b.setAttribute("aria-hidden", "true"); document.body.append(b);
+    const at = (v, m) => Math.max(30, Math.min(m - 30, v)), sets = (still ? [] : [[0, 0, 0], [-95, -80, 260], [95, -95, 480], [-50, -160, 760], [70, 90, 980]]).map(([dx, dy, w], n) => ({ x: at(x + dx, W), y: at(y + dy, H), w, c: C[n], s: Array.from({ length: 34 }, (_, q) => { const a = q / 34 * 6.283 + Math.random() * .1, v = 55 + Math.random() * 65; return [Math.cos(a) * v, Math.sin(a) * v, Math.random() < .3 ? C[Math.floor(Math.random() * 6)] : null]; }) }));
+    (function draw(now) {
+      const t = now - t0; k.clearRect(0, 0, W, H);
+      if (t > 2500 || !b.isConnected) return b.remove();
+      const g = Math.max(0, 1 - t / 1300); if (g) { const l = k.createRadialGradient(x, y, 0, x, y, 170); l.addColorStop(0, `rgba(255,225,140,${.75 * g})`); l.addColorStop(1, "rgba(255,225,140,0)"); k.fillStyle = l; k.fillRect(x - 170, y - 170, 340, 340); }
+      k.lineCap = "round";
+      for (const o of sets) {
+        const u = (t - o.w) / 1400; if (u <= 0 || u >= 1) continue;
+        const e = 1 - Math.pow(1 - u, 3), f = 1 - Math.pow(1 - Math.max(0, u - .07), 3); k.globalAlpha = Math.min(1, (1 - u) * 1.8);
+        for (const [vx, vy, c2] of o.s) { k.strokeStyle = c2 || o.c; k.lineWidth = 2.6 * (1 - u) + .8; k.beginPath(); k.moveTo(o.x + vx * f, o.y + vy * f + 26 * f * u); k.lineTo(o.x + vx * e, o.y + vy * e + 30 * u * u + 1); k.stroke(); }
+      }
+      k.globalAlpha = 1; requestAnimationFrame(draw);
+    })(t0);
+  }
+  const busy = () => document.hidden || !!document.querySelector(".ny, .scanview, .zoom, .payqr.big, .deer") || [...document.querySelectorAll(".payqr img")].some(q => q.offsetParent) || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName);
+
+  setInterval(() => {
+    const B = rule(); snowOn(!!B);
+    if (B && Date.now() >= deerAt && !busy()) { deerAt = Date.now() + 60e3; deer(); }
+    if (waiting().length) pump();
+    if (!B || box || Date.now() < nextAt) return;
+    if (covered() || tableScan() || left(B) <= 0) return;   // at a table there is no delivery to take money off
+    nextAt = Date.now() + 35e3 + Math.random() * 60e3; drop();
+  }, 1000);
+  if (["localhost", "127.0.0.1"].includes(location.hostname) && params.has("box")) { nextAt = deerAt = 0; turn = +params.get("box") - 1 || 0; }   // on the shop's own computer: ?box=1 lets the first one fall at once, and the first one come by (?box=2 Santa, 3 the lady, 4, 6, 8 the other reindeer)
 })();
 </script>
 </body>
