@@ -5228,12 +5228,12 @@ function spareList(npcId) {
 function sellerIdOf(key) { for (const id in NPCS) if (NPCS[id].sells.includes(key)) return id; return ''; }
 function navTarget(key) {
   const [type, id] = String(key).split(':');
-  if (type === 'shop' && NPCS[id]) return { x: NPCS[id].x, y: NPCS[id].y + 30, name: NPCS[id].name };
+  if (type === 'shop' && NPCS[id]) return { get x() { return NPCS[id].x; }, get y() { return NPCS[id].y + 30; }, name: NPCS[id].name };
   if (type === 'board') return navNearest(QUEST_BOARDS.map(b => ({ x: b.x, y: b.y + 30 })), 'บอร์ดภารกิจเกาะ');
   if (type === 'npc' && NPCS[id]) {
     const qid = currentQuest(id), Q = qid && QUESTS[qid];
     if (Q && have(Q.item) < Q.qty) { const src = itemSource(Q.item); if (src) return src; }
-    return { x: NPCS[id].x, y: NPCS[id].y + 30, name: NPCS[id].name };
+    return { get x() { return NPCS[id].x; }, get y() { return NPCS[id].y + 30; }, name: NPCS[id].name };
   }
   if (type === 'qb') {
     const a = state.qb.active.find(x => x.id === id), q = a && qbGet(a.id);
@@ -6777,9 +6777,93 @@ function roomFloor(fl) {
   if (fl === 2) roomSay('สวัสดีค่ะ ลองชุดได้ตามสบายนะคะ', 3.5);
 }
 
+const PomDay = {
+  from: 16.5 * 60, to: 19.5 * 60, id: 'woodstock_mgr',
+  home: null, bikeA: [7375, 4078], bikeB: [7862, 3782], spot: [7926, 3714],
+  walkV: 75, rideV: 190, pts: null, s: 0, len: 0, s1: 0, s2: 0, dir: 'down', moving: false, ph: 0, hold: 0, cool: 0, ready: false,
+  build() {
+    const n = NPCS[this.id];
+    if (!this.home) this.home = [n.x, n.y];
+    const mid = navPath(this.bikeA[0], this.bikeA[1], this.bikeB[0], this.bikeB[1]);
+    if (!mid || !mid.length) return false;
+    const raw = [this.home, this.bikeA, ...mid.slice(1, -1), this.bikeB, this.spot], P = [];
+    let s = 0;
+    raw.forEach((p, i) => { if (i) s += Math.hypot(p[0] - raw[i - 1][0], p[1] - raw[i - 1][1]); P.push([p[0], p[1], s]); });
+    this.pts = P; this.len = s; this.s1 = P[1][2]; this.s2 = P[P.length - 2][2];
+    return true;
+  },
+  goal() { return state.flags.visitedWoodstock && state.clock >= this.from && state.clock < this.to && !wxWet() ? this.len : 0; },
+  mode() { return this.s <= 0 ? 'shop' : this.s >= this.len ? 'beach' : this.s > this.s1 && this.s < this.s2 ? 'ride' : 'walk'; },
+  place(back) {
+    const P = this.pts, n = NPCS[this.id];
+    let i = 1;
+    while (i < P.length - 1 && P[i][2] < this.s) i++;
+    const a = P[i - 1], b = P[i], k = b[2] > a[2] ? (this.s - a[2]) / (b[2] - a[2]) : 1;
+    n.x = a[0] + (b[0] - a[0]) * k; n.y = a[1] + (b[1] - a[1]) * k;
+    const dx = (b[0] - a[0]) * (back ? -1 : 1), dy = (b[1] - a[1]) * (back ? -1 : 1);
+    this.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+  },
+  tick(dt) {
+    if (!this.pts) { if (this.fail || !state.flags.visitedWoodstock || state.clock < this.from) { this.ready = true; return; } if (!this.build()) { this.fail = true; return; } }
+    const n = NPCS[this.id], g = this.goal(), far = Math.hypot(state.x - n.x, state.y - n.y);
+    this.moving = false;
+    if (this.s === g) { this.ready = true; return; }
+    const G = g ? this.spot : this.home;
+    if (!this.ready || (far > 1400 && Math.hypot(state.x - G[0], state.y - G[1]) > 1400)) { this.ready = true; this.s = g; this.place(!g); return; }
+    if (UI.modal === 'npc' && UI.npc === this.id) return;
+    this.cool = Math.max(0, this.cool - dt);
+    if (far < 85 && !runtime.room && this.cool <= 0) { this.hold += dt; if (this.hold < 6) return; this.hold = 0; this.cool = 12; }
+    if (far >= 85) this.hold = 0;
+    const v = (this.mode() === 'ride' || (g ? this.s === this.s1 : this.s === this.s2) ? this.rideV : this.walkV) * dt, back = g < this.s;
+    let s = back ? Math.max(g, this.s - v) : Math.min(g, this.s + v);
+    for (const q of [this.s1, this.s2]) if ((this.s - q) * (s - q) < 0) s = q;
+    this.s = s; this.moving = true; this.ph += dt * 9; this.place(back);
+  },
+  draw(push) {
+    if (!this.pts) return false;
+    const n = NPCS[this.id], m = this.mode(), ax = A(n.x), ay = A(n.y);
+    if (m !== 'ride') {
+      const b = this.s >= this.s2 ? this.bikeB : this.bikeA, bx = A(b[0]), by = A(b[1]);
+      if (vis(bx, by, 30)) push(by - 1, () => blit(spr('rmleft0', () => makeRideMoto('left', 0)), bx, by));
+    }
+    if (m === 'shop') return false;
+    if (!vis(ax, ay, 40)) return true;
+    if (m === 'beach') {
+      const sit = state.clock >= 18 * 60 || Math.hypot(state.x - n.x, state.y - n.y) < 130;
+      push(ay, () => { if (sit) { blit(npcPix(this.id, 'towel', 'down', 0), ax, ay); blit(npcPix(this.id, 'sit', 'down', 0), ax, ay); } else blit(npcPix(this.id, 'lie', 'down', 0), ax, ay); });
+    } else if (m === 'ride') push(ay, () => { shadowAt(ax, ay, 11); blit(npcPix(this.id, 'ride', this.dir, 0), ax, ay); });
+    else push(ay, () => { shadowAt(ax, ay, 11); blit(this.moving ? npcPix(this.id, 'walk', this.dir, Math.floor(this.ph / 0.8) % 8) : charSprite(n.look, npcDir(n), 0, this.id), ax, ay); });
+    return true;
+  },
+};
+
+const PluemRest = {
+  ids: ['sa', 'bench', 'sb', 'tan'],
+  free(R, s) { return !seatTaken(s) && R.sit !== s; },
+  busy(R) { return !!(R.dine || runtime.shift || R.pl.q.length); },
+  queue(R) {
+    const P = R.pl;
+    P.stops = (P.stops || 0) + 1;
+    if (P.stops % 5 || R.dine) return false;
+    const s = ROOM_SEATS.filter(q => this.ids.includes(q.id) && this.free(R, q)).sort((a, b) => Math.hypot(a.x - P.x, a.y - P.y) - Math.hypot(b.x - P.x, b.y - P.y))[0];
+    if (!s) return false;
+    P.q.push({ to: [s.ax, s.ay], face: 'left', fn: () => { if (!R.dine && !runtime.shift && this.free(R, s)) P.rest = { s, t: R.guests.length ? 14 : 28 }; } });
+    return true;
+  },
+  tick(R, dt) {
+    const r = R.pl.rest;
+    if (!r) return false;
+    r.t -= dt;
+    if (r.t > 0 && !this.busy(R)) { R.pl.moving = false; return true; }
+    R.pl.rest = null; R.pl.dir = 'left';
+    return false;
+  },
+  draw(P, cx, cy) { const sp = npcPix('ws_pluem', 'sit', 'left', 0), s = P.rest.s; L.drawImage(sp.c, Math.round(s.x - cx - sp.ox), Math.round(s.y - cy - sp.oy)); },
+};
 function updatePluem(R, dt) {
   const P = R.pl;
   if (!P) return;
+  if (PluemRest.tick(R, dt)) return;
   if (P.path && P.path.length) {
     const p = P.path[0], dx = p[0] - P.x, dy = p[1] - P.y, d = Math.hypot(dx, dy), sp = (P.tray ? 58 : 30) * dt;
     if (d <= sp) { P.x = p[0]; P.y = p[1]; P.path.shift(); }
@@ -6791,9 +6875,11 @@ function updatePluem(R, dt) {
   if (P.wait > 0) { P.wait -= dt; return; }
   if (!P.q.length) {
     if (R.dine && R.dine.ph === 'wait') return;
-    P.i = (P.i + 1) % PLUEM_PATH.length;
-    const [x, y, w, face] = PLUEM_PATH[P.i];
-    P.q.push({ to: [x, y], wait: w, face });
+    if (!PluemRest.queue(R)) {
+      P.i = (P.i + 1) % PLUEM_PATH.length;
+      const [x, y, w, face] = PLUEM_PATH[P.i];
+      P.q.push({ to: [x, y], wait: w, face });
+    }
   }
   const s = P.q.shift();
   P.cur = s; P.path = s.to ? wsPath(0, P.x, P.y, s.to[0], s.to[1]) : [];
@@ -6811,7 +6897,7 @@ function roomSit(s) {
   R.sit = s; R.x = s.x; R.y = s.y; R.moving = false; runtime.dir = s.dir; runtime.target = null;
   audio.sfx('ui');
 }
-const seatTaken = s => { const R = runtime.room; return R.guests.some(g => g.seat === s) || (runtime.shift && runtime.shift.q.some(c => c.seat === s && c.st !== 'out')); };
+const seatTaken = s => { const R = runtime.room; return !!(R.pl && R.pl.rest && R.pl.rest.s === s) || R.guests.some(g => g.seat === s) || (runtime.shift && runtime.shift.q.some(c => c.seat === s && c.st !== 'out')); };
 function updateRoom(dt, mx, my) {
   const R = runtime.room, len = Math.hypot(mx, my);
   R.t += dt;
@@ -7127,6 +7213,7 @@ const canShift = () => isRole('staff') && state.role.shiftDay !== state.day;
 const dishShort = id => ITEM_DB[id].name.replace(' WOODSTOCK', '').replace('พะงันสูตรเย็น', '');
 function startShift() {
   if (!runtime.room || !canShift() || runtime.shift) return;
+  if (runtime.room.pl) runtime.room.pl.rest = null;
   runtime.shift = { t: 0, done: 0, ok: 0, recs: 0, tips: 0, q: [], spawnT: 1.5, seq: 0, hold: null, panelT: 0 };
   state.role.shiftDay = state.day; markDirty(); saveLocal();
   if (UI.modal) closeModal();
@@ -10103,7 +10190,21 @@ function drawCharSide(look, frame, m) {
   return b;
 }
 const CHAR_CACHE = {};
+
+const NPC_PIX = {"woodstock_mgr":{"pal":["#2b2230","#6fae63","#4f8a4a","#38693a","#1f1a1c","#d9a273","#b1845e","#f3a3a3","#575a64","#4a4d55","#393c42","#7d5a49","#e0c060","#2b2f3a","#8fb595","#69856e","#2e7d5b","#f1efe6","#8d8f94","#171315","#4d5053","#bfe6f2","#b8c0c6","#1f6f80","#2fa3b8","#ffe36e","#24232b","#13444d","#506065","#0d2e35","#6b5f2e","#60171d","#e63946","#e6e6e6","#0f0e12","#f4f1e8","#cfcabc"],"idle":{"w":18,"h":26,"ox":9,"oy":24,"down":["24.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jklga4.a2fi6jk2na4.a2fi6jk2ga5.2ai6jk2a7.a4o4pa8.a4o4pa7.a4f2p4ga6.a4q2p4qa7.a3r2a3ra8.a3s2a3sa9.3a2.3a23."],"left":["24.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.aijfljka10.aijlfjka10.aij2njka10.aij2fjka10.ai4jka10.a3o3pa10.a3o3pa10.a6fa10.a6qa9.a6ra10.a6sa11.6a25."],"right":["24.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.akj2fjia10.akj2fjia10.akj2fjia10.akj2fjia10.ak4jia10.a3p3oa10.a3p3oa10.a6fa10.a6qa11.a6ra10.a6sa11.6a23."],"up":["24.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.afli6jk2ga4.a2ni6jk2ga4.a2fi6jk2ga5.2ai6jk2a7.a4o4pa8.a4o4pa7.a4f2p4ga6.a4q2p4qa7.a3r2a3ra8.a3s2a3sa9.3a2.3a23."]},"walk":{"w":18,"h":28,"ox":9,"oy":26,"down":["60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jk2na4.a2fi6jk2ga4.a2fi6jk2a5.a2fi6jka7.2ao4p3qa8.ao2pop3ra8.ao2p2a3sa8.a3qa.3a9.a3ra13.a3sa14.3a28.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jk2na4.a2fi6jk2ga4.a2fi6jk2a5.a2fi6jka7.2ao4p3qa8.ao2pop3ra8.ao2p2a3sa8.a3qa.3a9.a3ra13.a3sa14.3a28.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jk2na4.a2fi6jk2ga4.a2fi6jk2a5.a2fi6jka7.2ao7p2a7.ao2po4pa8.ao2p2a3pa8.af2g2a3qa8.a3q2a3ra8.a3r2a3sa8.a3sa.3a10.3a28.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jklga4.a2fi6jk2ga5.2ai6jk2na6.ai6jk2ga5.2ao7p2a7.ao2po4pa8.ao2p2a2poa8.a3q2a2gfa8.a3r2a3qa8.a3s2a3ra9.3a.a3sa14.3a23.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jklga4.a2fi6jk2ga5.2ai6jk2na6.ai6jk2ga6.a3qo4p2a7.a3ro3poa8.a3s2a2poa9.3a.a3qa13.a3ra13.a3sa14.3a23.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jklga4.a2fi6jk2ga5.2ai6jk2na6.ai6jk2ga6.a3qo4p2a7.a3ro3poa8.a3s2a2poa9.3a.a3qa13.a3ra13.a3sa14.3a23.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jklga4.a2fi6jk2ga5.2ai6jk2na6.ai6jk2ga5.2ao7p2a7.ao7pa8.ao2p2a3pa8.a3q2a3ga8.a3r2a3qa8.a3s2a3ra9.3a.a3sa14.3a23.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a2ef4ef2ea6.ae8fea6.a2fa4fafga6.a2fa4fafga6.afh6fhga6.a4f2g3fga6.2a8g2a5.a2fi2jfg2jkgla4.a2fi2jm3jk2na4.a2fi6jk2ga4.a2fi6jk2a5.a2fi6jka7.2ao7p2a7.ao7pa8.ao2p2a3pa8.af2g2a3qa8.a3q2a3ra8.a3r2a3sa8.a3sa.3a10.3a28."],"left":["60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.afl3jka10.alf3jka9.a2n4jka9.a2f4jka10.ai4jka9.a6o2pa7.a2qop6oa5.a3r2qa4o2qa4.a3s2r2a3q2ra5.3a2s2a4rsa8.2a.a4sa13.4a22.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.afl3jka10.alf3jka9.a2n4jka9.a2f4jka10.ai4jka10.a5op2a8.a2q5oqsa6.a3r2q2o2qra6.a3s2ra2qrsa7.3a2sa3rsa10.3a3sa14.3a23.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.aijfljka10.aijlfjka10.aij2njka10.aij2fjka10.ai4jka10.a5opa10.a4o2pa11.a3o2qa10.ara2q2ra10.asaq2rsa11.2a2rsa13.a2sa15.2a26.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.aijfljka10.aijlfjka10.aij2njka10.aij2fjka10.ai4jka10.a5opa10.a3o3pa10.a3os2pa10.a2fga2qa9.a4qa2ra9.a4ra2sa9.a4s3a11.4a27.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.ai3jfla10.ai3jlfa10.ai4j2na9.ai4j2fa9.ai4jka9.a2p4osoa7.a6opo2qa6.aq4oa2q2ra5.a2r3q2a3rsa5.as4r2a3sa7.a4sa.3a9.4a28.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.ai3jfla10.ai3jlfa10.ai4j2na9.ai4j2fa9.ai4jka10.a4op2qa8.a4osoqra8.aq3oaqrsa7.a2r3qa2rsa7.as4ra2sa9.a4s3a11.4a27.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.aijfljka10.aijlfjka10.aij2njka10.aij2fjka10.ai4jka10.a3o3pa10.a4o2pa11.a3opa12.a3fga11.a2qr2qa11.a5ra11.a5sa12.5a25.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.ae9da6.a2f2t2f3eta6.a2fa4f2eta5.a3fa3fg2eta6.a3fh2f3ea7.afg7fa8.a7ga10.aijfljka10.aijlfjka10.aij2njka10.aij2fjka10.ai4jka10.a5opa10.a5opa9.a3q3opa9.a3ra2fga9.a2sa2qr2qa9.3a5ra11.a5sa12.5a23."],"right":["60.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.ak3j2fa10.ak3j2fa10.ak4j2fa9.ak4j2fa9.ak4jia9.a2p6oa7.a6opo2qa5.a2q4oa2q3ra4.a2r3q2a2r3sa4.as4r2a2s3a6.a4sa.2a10.4a28.","60.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.ak3j2fa10.ak3j2fa10.ak4j2fa9.ak4j2fa9.ak4jia9.2ap5oa8.asq5o2qa7.ar2q2o2q3ra6.asr2qa2r3sa6.as3ra2s3a8.a3s3a12.3a28.","42.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.akj2fjia10.akj2fjia10.akj2fjia10.akj2fjia10.ak4jia10.ap5oa10.a2p4oa10.a2q3oa11.a2r2qara10.as2rqasa11.as2r2a13.a2sa15.2a26.","42.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.akj2fjia10.akj2fjia10.akj2fjia10.akj2fjia10.ak4jia10.ap5oa10.a3p3oa10.a2ps3oa10.a2qag2fa10.a2ra4qa9.a2sa4ra10.3a4sa13.4a23.","60.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.a2f3jia10.a2f3jia9.a2f4jia9.a2f4jia10.ak4jia9.aos4o2pa7.a2qop6oa6.a2r2qa4oqa6.as3r2a3q2ra6.a3s2a4rsa7.3a.a4sa13.4a22.","60.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.a2f3jia10.a2f3jia9.a2f4jia9.a2f4jia10.ak4jia9.a2qp4oa9.arqos4oa8.asrqa3oqa8.as2ra3q2ra8.a2sa4rsa9.3a4sa13.4a23.","42.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.akj2fjia10.akj2fjia10.akj2fjia10.akj2fjia10.ak4jia10.a3p3oa10.a2p4oa11.ap3oa12.ag3fa12.a2qr2qa11.a5ra11.a5sa12.5a24.","42.6a11.a5cba9.ad5c2ba7.a2d5c3ba6.a10da6.a9dea6.at3e2f2t2fa6.at2e4fa2fa6.at2eg3fa3fa6.a3e2fh3fa7.a7fgfa8.a7ga9.akj2fjia10.akj2fjia10.akj2fjia10.akj2fjia10.ak4jia10.ap5oa10.ap5oa10.ap3o3qa9.ag2fa3ra8.a2qr2qa2sa8.a5r3a9.a5sa12.5a26."],"up":["60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.a2ni6jk2ga4.a2fi6jk2ga5.2ai6jk2ga6.ai6jk2ga5.2a4o4p2a6.a5o4pa7.a4qo5pa7.a3rap4qa7.a3s2a3ra9.3a.a3sa14.3a23.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.a2ni6jk2ga4.a2fi6jk2ga5.2ai6jk2ga6.ai6jk2ga5.2a4o4p2a6.a5o4pa7.a4qo5pa7.a3rap4qa7.a3s2a3ra9.3a.a3sa14.3a23.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.a2ni6jk2ga4.a2fi6jk2ga5.2ai6jk2ga6.ai6jk2ga5.2a4o4p2a7.a4o4pa7.a5o4pa7.a4fap4ga7.a3qap4qa8.3a.a3ra13.a3sa14.3a23.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.a2ni6jk2ga4.a2fi6jk2ga5.2ai6jk2ga6.ai6jk2ga6.a4o4p2a7.a4o4pa8.a4o5pa6.a4fop4qa6.a4q2a3ra8.a3r2a3sa9.3a.a3sa14.3a23.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.afli6jk2ga4.a2fi6jk2ga4.a2ni6jk2a5.a2fi6jka7.2a4o4p2a7.a4o5pa6.a5op4qa6.a4qoa3ra8.a3r2a3sa8.a3sa.3a10.3a28.","60.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.afli6jk2ga4.a2fi6jk2ga4.a2ni6jk2a5.a2fi6jka7.2a4o4p2a7.a4o5pa6.a5op4qa6.a4qoa3ra8.a3r2a3sa8.a3sa.3a10.3a28.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.afli6jk2ga4.a2fi6jk2ga4.a2ni6jk2a5.a2fi6jka7.2a4o4p2a7.a4o4pa8.a4o5pa6.a4foa4ga6.a4qoa3qa8.a3ra.3a9.a3sa14.3a28.","42.6a11.ab5ca9.a2b5cda7.a3b5c2da6.a10da6.a10da6.a8e2ta6.a8e2ta6.a8e2ta6.a8e2ta6.a10ga6.2a8g2a5.alfi6jk2ga4.afli6jk2ga4.a2fi6jk2ga4.a2ni6jk2a5.a2fi6jka7.2a4o4pa8.a4o4pa7.a5o4pa7.a4qop4ga7.a3r2a4qa7.a3s2a3ra8.a3sa.3a10.3a28."]},"ride":{"w":40,"h":40,"ox":20,"oy":36,"down":["377.6a33.ab5ca31.a2b5cda29.a3b5c2da28.a10da28.a2ef4ef2ea28.ae8fea28.a2fa4fafga28.a2fa4fafga28.afh6fhga28.a4f2g3fga28.2a8g2a27.a2f3ufg3u2fa26.a2f8u2fa25.4a2u5vu3a25.a2fa2u5vua2f2a22.atfg10wugata22.a2tax6yxu3ta24.2asx3yz2yxs3a26.asu6ydsa28.asu6yusa28.a2r6x2ra29.asatawat2sa30.2at3au2a32.at3au34.at3ata33.at3ata33.at3ata34.a3ta36.3a58."],"left":["380.6a33.ab5ca31.a2b5cda29.a3b5c2da28.a10da28.ae9da28.a2f2t2f3eta28.a2fa4f2eta27.a3fa3fg2eta28.a3fh2f3ea29.afg7fa30.a7gna30.a2n2kj2ka25.8al3fjka24.a3tfg4fl2kjka23.atA2atf3gn4jka24.aByB3nanC4jk2a23.Dxwu2an2fb2o2pcAta21.EzxwyB.afgp3bpcABF22.EuwyB.a2fa5c2BGF20.atuwy3Bcfn5ByBFta18.atAwnx2yxrbB6y2Aata16.at2a2wxyBr2Hk5yx2wanta15.atn2wrw2e2Aan5xw2rwAta15.atn2wrwAt7DtAw2rwAta15.atna2wAata5.ataA2wAata16.at4ata7.ataA2ata18.a4ta9.a4ta20.4a11.4a90."],"right":["374.6a33.a5cba31.ad5c2ba29.a2d5c3ba28.a10da28.a9dea28.at3e2f2t2fa28.at2e4fa2fa28.at2eg3fa3fa28.a3e2fh3fa29.a7fgfa29.an7ga31.a2kj2k2na31.akj3fl8a25.akj2kl4fgf3ta24.ak4jn3gft2aAta22.2ak4jCna3nByBa22.atAc2p2ob2fn2auwxD22.FBAcp3bpgfa.BywxzE20.FG2B5ca2fa.BywuE20.atFBy5Bnfc3Bywuta18.ata2A6yBbrx2yxnwAta16.atna2wx5yk2HrByx2w2ata15.atAw2rw5xna2A2ewr2wnta15.atAw2rwAt7DtAwr2wnta15.ataA2wAata5.ataA2wanta16.at2aAata7.at4ata18.a4ta9.a4ta20.4a11.4a91."],"up":["337.6a33.ab5ca31.a2b5cda29.a3b5c2da28.a10da28.a10da28.a8e2ta28.a8e2ta28.a8e2ta28.a8e2ta28.a10ga28.2a8g2a27.alfi6jk2ga26.afli6jk2ga26.a2ni6jk2ga26.a2fi6jk2ga26.I2ai6jk2a2I24.IAoa4o4pao2AI23.IAoa4o4pao2AI24.I2oB7y2o2I25.a2fB7y2fa26.a2fB7y2fa26.a2rDxG3xGx2ra26.a2raDIAwAID2ra27.2a2.I3AI.2a32.I3AI35.I3AI35.I3AI35.I3AI36.3I98."]},"sit":{"w":32,"h":32,"ox":16,"oy":28,"down":["205.6a25.ab5ca23.a2b5cda21.a3b5c2da20.a10da20.a2ef4ef2ea20.ae8fea20.a2fa4fafga20.a2fa4fafga20.afh6fhga20.a4f2g3fga20.2a8g2a19.a2fi2jfg2jk2fa18.a2fi2jg3jk2fa18.afgi6jkgfa18.afgi6jkgfa17.agfgi6jkgfga15.2afga4o2popa2g2a13.agfg3afpop2f3a3ga13.3a3faf2pfa2f4a16.a3faf2pfa2fga18.a4fg2ag4fa18.af4a2.2a3fa18.2a2fa4.a2f2a19.a2fa4.a2fa21.2a6.2a11."]},"lie":{"w":32,"h":32,"ox":16,"oy":23,"down":["359.5af2a23.abde5fa9.2a10.a2b2d4f2g9a2fa8.a3b2dt2a2fg5i2o4fa5.4a3c2dt2fhfg5j2o4f4a.a3ya3c2d5fgflnfj2o4fa3J2a3ya3c2d5fglfnfj2p4fa3J2a3ya3c2defgefg5j2p4fa3J2a3ya3c2d4efg5k2p2f2ay3J2a3yJa4d4ef10a3y3J2a3y2Ja3d3t2ay3J3y3J3y3J2a3y3J6a3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3x3K3x3K3x3K3x3K3x3Ka.30a193."]},"towel":{"w":32,"h":32,"ox":16,"oy":23,"down":["481.30a.a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3y3J3y3J3y3J3y3J3y3J2a3x3K3x3K3x3K3x3K3x3Ka.30a193."]}},"ws_pluem":{"pal":["#2b2230","#3a2416","#5a3a2a","#2b1b10","#f6d2b0","#f3a3a3","#c9ac90","#b5b5b5","#7a5440","#9a9a9a","#787878","#3b3b3b","#2b2b2b","#674736","#623d25"],"walk":{"w":18,"h":28,"ox":9,"oy":26,"down":["59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega5.aha8ga6.a3hijegjika6.a2eh6i2ka5.a2eh6i3ka5.2ah6i3ka6.ah6i3ga6.al6im2ga6.al6nm2a7.a3l5ma7.a4lma3ca7.a4la.3a9.a3ca13.a3ca14.3a28.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega6.2a8ga6.a3hijegjika6.a3h6i2ka5.a3e6i3ka4.a2em6i3ka5.2amn5i3ga6.am6im2ga6.am6nm2a7.a8ma8.a7mca8.a4ma3ca8.a3ma.3a9.a3ca14.3a28.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega7.a8ga8.ahijegjika7.a2h6i2ka5.a3h6i3ka4.a3h6i3ka4.a3e6i3ga4.a2em6im2ga5.2am6nm2a7.a8ma8.a8ma8.a4ml3ma8.a3m2a3ca8.a3c2a3ca9.3a2.3a23.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega7.a8g2a7.ahijegji3ka5.a2h6i3ka4.a3h6ik2ga4.a3h6ik2ga4.a3e6ik2a5.a2em6ima7.2am6nla8.a7mla8.a5ml2ma8.a3caml2ma9.3a.a3ca13.a3ca14.3a23.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega7.a8ga.a6.ahijegji3ka5.a2h6ik2ga4.a3h6ik2ga4.a3h6ik2a5.a3e6ika6.a2em6ila7.2am6nla8.a5mlmla8.a3camlm2la8.3a.alm2la12.a3ca13.a3ca14.3a23.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega7.a8ga.a6.ahijegji3ka5.a2h6ik2ga4.a3h6ik2ga4.a3h6ik2a5.a3e6ika6.a2em6ila7.2am6nla8.a5mlmla8.a3camlm2la8.3a.alm2la12.a3ca13.a3ca14.3a23.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega7.a8g2a7.ahijegji3ka5.a2h6i3ka4.a3h6ik2ga4.a3h6ik2ga4.a3e6ik2a5.a2em6ima7.2am6nma8.a8ma8.a8ma8.a3caml2ma9.3a.a3ma13.a3ca14.3a23.","59.8a9.a8ba7.a2b2c6ba6.a10ba5.a11bda4.a2b8e2da4.a2bea4eae2da4.a2bea4eae2da4.a2bf6ef2da5.a4e2g3ega7.a8ga8.ahijegjika7.a2h6i2ka5.a3h6i3ka4.a3h6i3ka4.a3e6i3ga4.a2em6im2ga5.2am6nm2a7.a8ma8.a8ma8.aml2ml3ma8.a3c2a3ma8.a3c2a3ca9.3a2.3a23."],"left":["78.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.a2k3jka9.ai2k3jka9.a2e4jka9.a2e4jka9.a2i4jka9.a2i4lma9.a2i4l2ma8.a4lalmlma6.aclml2a2l2ca5.a2c2la2.a3ca5.a4ca2.a2ca7.4a4.2a23.","78.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.a2k3jka9.ai2k3jka9.a2e4jka9.a2e4jka9.a2i4jka9.a2i4la10.a2i4la11.a5la11.a4la11.a6ca10.a4c2a12.4a27.","60.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.ahj2kjka9.a2ij2kjka9.a2ij2ejka9.a2ij2ejka9.a2i4jka9.a2i4la10.a2i4la11.a5la12.a2lmla13.a3la12.a3cla12.a4ca13.4a25.","60.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.ahj2kjka9.a2ij2kjka9.a2ij2ejka9.a2ij2ejka9.a2i4jka9.a2i4la10.a2i4la11.a5la10.ac3l2mla8.a3c5la8.a4ca3ca9.5a3ca14.3a24.","78.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.ah3j2ka9.a2i3j2ka9.a2i4j2ea8.a2i4j2ea8.a2i4jka9.a2i4la10.a2i5la9.ac3l3ma8.aclc6la6.a3cl3a3ca6.a4ca.a3ca7.4a3.3a23.","60.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.ah3j2ka9.a2i3j2ka9.a2i4j2ea8.a2i4j2ea8.a2i4jka9.a2i5a10.a2i4la11.a5la12.a4la11.ac3la11.a3cl2ca10.a3ca2ca11.3a.2a25.","60.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.ahj2kjka9.a2ij2kjka9.a2ij2ejka9.a2ij2ejka9.a2i4jka9.a2i4la10.a2i4la11.a5la11.a4la13.a4la12.a3cla13.a3ca14.3a25.","60.7a9.2a7ba7.a3b2o5ba6.a10ba6.ab5e3bda6.a6e3b2da5.a2ea4e2b2da4.a3ea3eg2b2da5.a3ef2e3b2a6.aeg7ea8.a7ga10.ahj2kjka9.a2ij2kjka9.a2ij2ejka9.a2ij2ejka9.a2i4jka9.a2i4lma9.a2i4lma9.a6lma9.a5l2ma8.a2c5la9.a7cla9.4a4ca13.4a24."],"right":["77.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.ak3j2ka10.ak3j2kia9.ak4j2ea9.ak4j2ea9.ak4j2ia9.am4l2ia8.a2m4l2ia7.amlmla4la7.a2c2l2almlca6.a3ca2.a2l2ca6.a2ca2.a4ca7.2a4.4a21.","77.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.ak3j2ka10.ak3j2kia9.ak4j2ea9.ak4j2ea9.ak4j2ia10.a4l2ia10.a4l2ia10.a5la12.a4la11.a6ca11.2a4ca13.4a23.","59.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.akj2kjha10.akj2kj2ia9.akj2ej2ia9.akj2ej2ia9.ak4j2ia10.a4l2ia10.a4l2ia10.a5la11.alm2la12.a3la13.al3ca12.a4ca13.4a25.","59.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.akj2kjha10.akj2kj2ia9.akj2ej2ia9.akj2ej2ia9.ak4j2ia10.a4l2ia10.a4l2ia10.a5la10.al2m3lca9.a5l3ca8.a3ca4ca8.a3c5a10.3a27.","77.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.a2k3jha10.a2k3j2ia8.a2e4j2ia8.a2e4j2ia9.ak4j2ia10.a4l2ia9.a5l2ia9.a3m3lca8.a6lclca7.a3c3al3ca6.a3ca.a4ca7.3a3.4a21.","59.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.a2k3jha10.a2k3j2ia8.a2e4j2ia8.a2e4j2ia9.ak4j2ia10.5a2ia10.a4l2ia10.a5la11.a4la13.a3lca11.a2cl3ca10.a2ca3ca11.2a.3a23.","59.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.akj2kjha10.akj2kj2ia9.akj2ej2ia9.akj2ej2ia9.ak4j2ia10.a4l2ia10.a4l2ia10.a5la12.a4la11.a4la12.al3ca12.a3ca14.3a26.","59.7a10.a7b2a7.a5b2o3ba6.a10ba6.ad3b5eba5.a2d3b6ea5.a2d2b4ea2ea5.a2d2bg3ea3ea5.2a3b2ef3ea7.a7egea8.a7ga9.akj2kjha10.akj2kj2ia9.akj2ej2ia9.akj2ej2ia9.ak4j2ia9.am4l2ia9.am4l2ia9.am6la9.a2m5la10.a5l2ca8.al7ca8.a4c4a10.4a26."],"up":["59.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga5.aha8ga6.a3h6j2ka5.a2ehji2jij3ka5.2ah2j2i2j3ka6.ah6jk2ga6.ah6jk2ga6.a5l3m2a7.a3l5ma8.a4la3ma8.a3l2a3ca8.a3la.3a9.a3ca13.a3ca14.3a28.","59.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga6.ha8ga6.a3h6j2ka5.a3hji2jij3ka4.a2eh2j2i2j3ka5.2ah6jk2ga6.ah6jk2ga6.a5l3m2a7.al7ma8.a2lm2a3ma8.a2l2ma3ma8.a3l2a3ca8.a3ca.3a9.a3ca14.3a28.","77.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga6.2a8ga6.a3h6j2ka5.a3hji2jij3ka4.a2eh2j2i2j3ka4.a2eh6jk2ga5.2ah6jk2a7.a5l3ma8.al7ma8.a2lm2a3ma8.a2lm2a3ma8.a2c2ma3ma8.a2cb2a3ca9.3a2.3a23.","59.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga7.a8g2a6.a2h6j3ka4.a3hji2jij3ka4.a3h2j2i2jk2ga4.a2eh6jk2a5.a2eh6jka7.2alm3l3ma8.al7ma8.a2lm2a3ma8.al2m2a3ma8.a3c2al2ma9.3a.a3ca13.a3ca14.3a23.","59.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga7.a8gaka5.a2h6j3ka4.a3hji2jijk2ga4.a3h2j2i2jk2a5.a2eh6jka6.a2eh6jka7.2alm3l3ma8.al7ma8.al2ma2l2ma8.a3c2al2ma9.3a.al2ma13.a3ca13.a3ca14.3a23.","77.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga7.a8gaka5.a2h6j3ka4.a3hji2jijk2ga4.a3h2j2i2jk2a5.a2eh6jka6.a2eh6jka7.2alm3l3ma8.al7ma8.al2ma2l2ma8.a3c2al2ma9.3a.a3ca13.a3ca14.3a23.","77.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga7.a8g2a6.a2h6j3ka4.a3hji2jij3ka4.a3h2j2i2jk2ga4.a2eh6jk2ga4.a2eh6jk2a6.2alm3l3ma8.al7ma8.al2m2a3ma8.a2lm2a3ma8.al2m2a3ca8.a3c2a3ca9.3a2.3a23.","59.8a9.a7bda7.a2b2c4b2da6.a2bc5b2da6.a8b2da5.a9b3da4.a9b3da4.a9b3da5.a8b2da6.ae7bdga6.da8ga6.a3h6j2ka5.a3hji2jij3ka4.a2eh2j2i2j3ka5.2ah6jk2ga6.ah6jk2ga6.a5l3m2a7.al7ma8.al2mla3ma8.a2l2ma3ma8.a3l2a3ca8.a3ca.3a9.a3ca14.3a28."]},"sit":{"w":32,"h":32,"ox":16,"oy":24,"left":["237.7a23.2a7ba21.a3b2o5ba20.a10ba20.ab5e3bda20.a6e3b2da19.a2ea4e2b2da18.a3ea3eg2b2da19.a3ef2e3b2a20.aeg7ea22.ae6ga25.a2jkjka24.li2jkjka24.lihjkjka24.aehk2jka23.a2ek2l2ma22.a6l2ma22.a5l3ma22.a2la28.a2la28.a2la27.ao2ca27.5a82."]}}};
+function npcPix(id, kind, dir, i) {
+  const P = NPC_PIX[id], K = P && P[kind];
+  if (!K || !K[dir]) return null;
+  const key = id + '|' + dir + '|' + kind + i;
+  if (CHAR_CACHE[key]) return CHAR_CACHE[key];
+  const pb = new PB(K.w, K.h);
+  let o = 0;
+  K[dir][i % K[dir].length].replace(/(\d*)(\D)/g, (m, n, c) => { n = +n || 1; if (c !== '.') pb.d.fill(U(P.pal[c < 'a' ? c.charCodeAt(0) - 39 : c.charCodeAt(0) - 97]), o, o + n); o += n; });
+  return (CHAR_CACHE[key] = { c: pbCanvas(pb), ox: K.ox, oy: K.oy, glow: null });
+}
 function charSprite(look, dir, frame, id) {
+  const px = npcPix(id, 'idle', dir, 0);
+  if (px) return px;
   const key = id + '|' + dir + '|' + frame;
   if (CHAR_CACHE[key]) return CHAR_CACHE[key];
   const m = frame >= 10 ? { gait: frame >= 20 ? 'run' : 'walk', i: frame % 10 } : null;
@@ -11442,7 +11543,7 @@ function drawSeated(look, key, s, cx, cy, bob) {
   L.drawImage(sp.c, 0, 0, sp.c.width, 18, Math.round(s.x - cx - sp.ox), Math.round(s.y - cy - 19 + (bob || 0)), sp.c.width, 18);
 }
 function drawWalker(look, key, o, dir, moving, ph, cx, cy) {
-  const fr = moving ? mvWalk(ph) : 0, s = charSprite(look, dir, fr, key);
+  const fr = moving ? mvWalk(ph) : 0, s = (moving && npcPix(key, 'walk', dir, Math.floor(ph / 0.8) % 8)) || charSprite(look, dir, fr, key);
   L.fillStyle = 'rgba(30,16,8,.3)'; L.fillRect(Math.round(o.x - cx - 5), Math.round(o.y - cy), 11, 2);
   L.drawImage(s.c, Math.round(o.x - cx - s.ox), Math.round(o.y - cy - s.oy));
 }
@@ -11490,7 +11591,8 @@ function drawRoom() {
         if (c.st === 'wait') { const p = Math.max(0, c.pat / c.max), x = Math.round(c.seat.x - cx - 8), y = Math.round(c.seat.y - cy - 23); L.fillStyle = '#2b2230'; L.fillRect(x, y, 17, 3); L.fillStyle = p > 0.5 ? '#7dff9a' : p > 0.25 ? '#ffd23f' : '#ff5a4a'; L.fillRect(x + 1, y + 1, Math.max(1, Math.round(15 * p)), 1); }
       });
     }
-    if (!SH && R.pl) push(R.pl.y, () => { const P = R.pl; drawWalker(WS_PLUEM.look, 'ws_pluem', P, P.dir, P.moving, P.ph, cx, cy); if (P.tray) drawTray(P.x, P.y, cx, cy); });
+    if (!SH && R.pl && R.pl.rest) push(R.pl.rest.s.dk + 0.1, () => PluemRest.draw(R.pl, cx, cy));
+    else if (!SH && R.pl) push(R.pl.y, () => { const P = R.pl; drawWalker(WS_PLUEM.look, 'ws_pluem', P, P.dir, P.moving, P.ph, cx, cy); if (P.tray) drawTray(P.x, P.y, cx, cy); });
     if (!SH) for (const g of R.guests) push(g.seat.dk, () => drawSeated(g.look, g.key, g.seat, cx, cy, Math.sin(t * 2 + g.seat.x) * 0.4));
     if (D && D.seat) {
       const s = D.seat;
@@ -11907,6 +12009,7 @@ function render() {
     push(ay - wr + 2, () => drawWindsock(ax + wr + 4, ay - wr + 2));
   }
   for (const id in NPCS) {
+    if (id === PomDay.id && PomDay.draw(push)) continue;
     const n = NPCS[id], ax = A(n.x), ay = A(n.y);
     if (!vis(ax, ay, 30)) continue;
     push(ay, () => { if (n.aura) auraBack(ax, ay); shadowAt(ax, ay, 11); blit(charSprite(n.look, npcDir(n), 0, id), ax, ay); if (n.aura) auraFront(ax, ay, 0.3); });
@@ -23745,7 +23848,7 @@ function update(dt) {
   Dance.update(dt);
   partyTick(dt); moonTick(); motoTick(dt); wellTick(dt); Breath.update(dt); festTick();
   View.update(dt);
-  updateFolk(dt);
+  updateFolk(dt); PomDay.tick(dt);
   Brawl.update(dt);
   Stall.update(dt);
   updateFishBoats(dt);
@@ -23995,7 +24098,7 @@ if (LOCAL_GAME && location.hash === '#dev') {
     startShift, pickDish, serveTable, finishShift, shiftFront, runShopDay, stockAdd, buyDeco, toggleHire, collectTill, submitReview, SHIFT_WANTS, dogSprite,
     api: { addItem, addCoins, addExp, deliverQuest, craft, buyUpgrade, repairBridge, upgradeHome, travelTo, sellItem, useItem, openModal, closeModal, interact, checkMilestones, isWalkable, saveLocal, getCurrentObjective, sleepAtHome, collectIncome, pendingIncome,
       buyBoat, boardBoat, dockBoat, useBoat, seaAt, boatFits, placeSchool },
-    Law, Lantern, Incense, Chairs, BEACH_CHAIRS, POLICE_DOOR, OFFENSES, LAW_MODALS, TAO_PIERS, deliverQuest, Patrol, World, drawOther, CHAR_CACHE, Gate, MUST_LOGIN, syncNodes, NODE_KIND, get terrainReady() { return terrainReady; },
+    PomDay, PluemRest, Law, Lantern, Incense, Chairs, BEACH_CHAIRS, POLICE_DOOR, OFFENSES, LAW_MODALS, TAO_PIERS, deliverQuest, Patrol, World, drawOther, CHAR_CACHE, Gate, MUST_LOGIN, syncNodes, NODE_KIND, get terrainReady() { return terrainReady; },
   };
 }
 startTerrainPaint();
