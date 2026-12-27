@@ -11731,7 +11731,8 @@ function npcPix(id, kind, dir, i) {
   K[dir][i % K[dir].length].replace(/(\d*)(\D)/g, (m, n, c) => { n = +n || 1; if (c !== '.') pb.d.fill(U(P.pal[c < 'a' ? c.charCodeAt(0) - 39 : c.charCodeAt(0) - 97]), o, o + n); o += n; });
   return (CHAR_CACHE[key] = { c: pbCanvas(pb), ox: K.ox, oy: K.oy, glow: null });
 }
-function charSprite(look, dir, frame, id) {
+function charSprite(look, dir, frame, id) { const s = charSpriteOf(look, dir, frame, id); if (s) s.ch = 1; return s; }
+function charSpriteOf(look, dir, frame, id) {
   const px = npcPix(id, 'idle', dir, 0);
   if (px) return px;
   const key = id + '|' + dir + '|' + frame;
@@ -12040,7 +12041,32 @@ function drawHDPreview(canvas, look) {
 const L = lctx;
 const vis = (ax, ay, m) => ax > cam.ax - m && ax < cam.ax + view.vw + m && ay > cam.ay - m && ay < cam.ay + view.vh + m + 40;
 const A = v => Math.round(v / AP);
-function blit(s, ax, ay) { L.drawImage(s.c, ax - cam.ax - s.ox, ay - cam.ay - s.oy); }
+
+const SEE = { on: false, a: 0, t: 0, R: 26, W: 10, H: 20, min: 0.16, keep: 0.06, show: 0.82, cov: new Uint8Array(200), mask: new WeakMap(), x: 0, y: 0, last: 0,
+  cv(k) { let c = this[k]; if (!c) { c = this[k] = document.createElement('canvas'); c.width = c.height = this.R * 2; } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = false; return g; },
+  alpha(c) { let m = this.mask.get(c); if (!m) { try { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; m = new Uint8Array(c.width * c.height); for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 150 ? 1 : 0; } catch (e) { m = new Uint8Array(0); } this.mask.set(c, m); } return m; },
+  hit(c, x, y) {
+    const w = c.width, h = c.height; if (!c.getContext || x >= this.x + this.W || y >= this.y + this.H || x + w <= this.x || y + h <= this.y) return;
+    const m = this.alpha(c); if (!m.length) return;
+    for (let j = 0; j < this.H; j++) { const v = this.y + j - y; if (v < 0 || v >= h) continue; for (let i = 0; i < this.W; i++) { const u = this.x + i - x; if (u >= 0 && u < w && m[v * w + u]) this.cov[j * this.W + i] = 1; } }
+  },
+  begin(ax, ay) {
+    this.x = ax - cam.ax - (this.W >> 1); this.y = ay - cam.ay - this.H; this.cov.fill(0); this.on = true;
+    const R = this.R, g = this.cv('s0'); g.clearRect(0, 0, 2 * R, 2 * R); g.drawImage(low, -(this.x + (this.W >> 1) - R), -(this.y + (this.H >> 1) - R));
+  },
+  end() {
+    this.on = false; let n = 0; for (const q of this.cov) n += q; this.last = n / this.cov.length;
+    const dt = Math.max(0, Math.min(0.1, runtime.t - this.t)), want = this.last >= (this.a > 0 ? this.keep : this.min) ? 1 : 0; this.t = runtime.t;
+    this.a = want ? Math.min(1, this.a + dt * 6) : Math.max(0, this.a - dt * 4); if (this.a <= 0) return;
+    const R = this.R, D = 2 * R, x0 = this.x + (this.W >> 1) - R, y0 = this.y + (this.H >> 1) - R, g = this.cv('s1');
+    g.clearRect(0, 0, D, D); let i = 0;
+    for (const [dx, dy] of [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { g.globalAlpha = 1 / ++i; g.drawImage(low, dx - x0, dy - y0); }
+    g.globalAlpha = this.show; g.drawImage(this.s0, 0, 0); g.globalAlpha = 1;
+    if (!this.gr) { this.gr = g.createRadialGradient(R, R, R * 0.5, R, R, R); this.gr.addColorStop(0, '#000'); this.gr.addColorStop(1, 'rgba(0,0,0,0)'); }
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = this.gr; g.fillRect(0, 0, D, D);
+    L.globalAlpha = this.a; L.drawImage(this.s1, x0, y0); L.globalAlpha = 1;
+  } };
+function blit(s, ax, ay) { const x = ax - cam.ax - s.ox, y = ay - cam.ay - s.oy; if (SEE.on && !s.ch) SEE.hit(s.c, x, y); L.drawImage(s.c, x, y); }
 function toScreen(wx, wy) { return [(wx / AP - cam.ax) * view.S, (wy / AP - cam.ay) * view.S]; }
 
 function drawFerryAt(f, withPlayer) {
@@ -13585,8 +13611,10 @@ function render() {
   });
   else if (World.myEmote && EMOTE_POSE[World.myEmote.k] && !runtime.moving) push(A(state.y), () => poseChar(playerLook(), playerKey(), A(state.x), A(state.y), runtime.dir || 'down', EMOTE_POSE[World.myEmote.k], World.myEmote.t, myAura()));
   else push(A(state.y), () => { if (myAura()) auraBack(A(state.x), A(state.y)); shadowAt(A(state.x), A(state.y), 11); blit(charSprite(playerLook(), runtime.dir || 'down', frame, playerKey()), A(state.x), A(state.y)); if (myAura()) auraFront(A(state.x), A(state.y), 0); });
+  const me = runtime.heli || runtime.ride || onBoat() ? null : list[list.length - 1];
   list.sort((a, b) => a.y - b.y);
-  for (const o of list) o.f();
+  for (const o of list) { o.f(); if (o === me) SEE.begin(A(state.x), A(state.y)); }
+  if (me) SEE.end();
 
   const GULL = [['X.....X', '.X...X.', '..XXX..'], ['..XXX..', '.X...X.', 'X.....X'], ['.......', 'XXXXXXX', '..XXX..']];
   for (const s of SCHOOLS) {
