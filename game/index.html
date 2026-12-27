@@ -12050,13 +12050,14 @@ const SEE = { on: false, a: 0, t: 0, R: 26, W: 10, H: 20, min: 0.16, keep: 0.06,
     const m = this.alpha(c); if (!m.length) return;
     for (let j = 0; j < this.H; j++) { const v = this.y + j - y; if (v < 0 || v >= h) continue; for (let i = 0; i < this.W; i++) { const u = this.x + i - x; if (u >= 0 && u < w && m[v * w + u]) this.cov[j * this.W + i] = 1; } }
   },
-  begin(ax, ay) {
+  begin(ax, ay, lo, hi) {
+    this.lo = lo || this.keep; this.hi = hi || this.min;
     this.x = ax - cam.ax - (this.W >> 1); this.y = ay - cam.ay - this.H; this.cov.fill(0); this.on = true;
     const R = this.R, g = this.cv('s0'); g.clearRect(0, 0, 2 * R, 2 * R); g.drawImage(low, -(this.x + (this.W >> 1) - R), -(this.y + (this.H >> 1) - R));
   },
   end() {
     this.on = false; let n = 0; for (const q of this.cov) n += q; this.last = n / this.cov.length;
-    const dt = Math.max(0, Math.min(0.1, runtime.t - this.t)), want = this.last >= (this.a > 0 ? this.keep : this.min) ? 1 : 0; this.t = runtime.t;
+    const dt = Math.max(0, Math.min(0.1, runtime.t - this.t)), want = this.last >= (this.a > 0 ? this.lo : this.hi) ? 1 : 0; this.t = runtime.t;
     this.a = want ? Math.min(1, this.a + dt * 6) : Math.max(0, this.a - dt * 4); if (this.a <= 0) return;
     const R = this.R, D = 2 * R, x0 = this.x + (this.W >> 1) - R, y0 = this.y + (this.H >> 1) - R, g = this.cv('s1');
     g.clearRect(0, 0, D, D); let i = 0;
@@ -12921,8 +12922,9 @@ function wsFurnSpr(o) {
 }
 function drawWsFurn(o, cx, cy) {
   const s = wsFurnSpr(o);
-  if (o.k === 'rack') L.drawImage(s.c, Math.round((o.X0 + o.X1) / 2 - cx - s.ox), Math.round(o.Y1 - cy - s.oy));
-  else L.drawImage(s.c, o.X0 - cx - s.ox, o.Y1 - cy - s.oy);
+  const x = o.k === 'rack' ? Math.round((o.X0 + o.X1) / 2 - cx - s.ox) : o.X0 - cx - s.ox, y = o.k === 'rack' ? Math.round(o.Y1 - cy - s.oy) : o.Y1 - cy - s.oy;
+  if (SEE.on) SEE.hit(s.c, x, y);
+  L.drawImage(s.c, x, y);
 }
 
 function makeWsBg0() {
@@ -13180,8 +13182,10 @@ function drawRoom() {
     drawWalker(playerLook(), playerKey(), R, runtime.dir || 'up', R.moving, runtime.walkPhase, cx, cy);
     if (SH && SH.hold) drawTray(R.x, R.y, cx, cy);
   });
+  const me = SEE.room = R.sit ? null : list[list.length - 1];
   list.sort((a, b) => a.y - b.y);
-  for (const o of list) o.f();
+  for (const o of list) { o.f(); if (o === me) SEE.begin(Math.round(R.x) - cx + cam.ax, Math.round(R.y) - cy + cam.ay, 0.4, 0.5); }
+  if (me) SEE.end();
   drawWsOverhead(R, cx, cy, t, nightAlpha());
 
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
