@@ -17908,8 +17908,17 @@ const PlayTime = {
   },
   sec() {
     if (document.hidden || !state) return;
-    if (this.lx != null && Math.hypot(state.x - this.lx, state.y - this.ly) > 4 && !runtime.cross && !runtime.ride) this.walk++;
-    this.lx = state.x; this.ly = state.y;
+    const [k, x, y] = PlayTime.spot();
+    if (this.lx != null && k === this.lk && Math.hypot(x - this.lx, y - this.ly) > 4 && !runtime.cross && !runtime.ride) this.walk++;
+    this.lk = k; this.lx = x; this.ly = y;
+    if (stick.active && Math.hypot(stick.dx, stick.dy) > 0.25) {
+      const a = Math.atan2(stick.dy, stick.dx), d = this.la == null ? 0 : Math.abs(Math.atan2(Math.sin(a - this.la), Math.cos(a - this.la)));
+      if (this.la == null) this.la = a; else if (d > 0.6) { this.la = a; this.taps++; }
+    } else this.la = null;
+  },
+  spot() {
+    const R = runtime.room, D = runtime.dive;
+    return D ? ['d', D.x, D.y] : R ? ['r' + (R.fall || R.kind || '') + (R.floor || 1), R.x, R.y] : ['w', state.x, state.y];
   },
   async send() {
     const w = Math.min(60, this.walk), n = this.taps;
